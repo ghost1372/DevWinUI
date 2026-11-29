@@ -1,13 +1,14 @@
 ﻿// https://github.com/SuGar0218/SuGarToolkit.WinUI3
 using System.Windows.Input;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Windows.System;
 
 namespace DevWinUI;
 
-[TemplatePart(Name = nameof(PrimaryButton), Type = typeof(Button))]
-[TemplatePart(Name = nameof(SecondaryButton), Type = typeof(Button))]
-[TemplatePart(Name = nameof(CloseButton), Type = typeof(Button))]
+[TemplatePart(Name = nameof(PrimaryButton), Type = typeof(ButtonBase))]
+[TemplatePart(Name = nameof(SecondaryButton), Type = typeof(ButtonBase))]
+[TemplatePart(Name = nameof(CloseButton), Type = typeof(ButtonBase))]
 [TemplatePart(Name = nameof(TitleArea), Type = typeof(UIElement))]
 [TemplatePart(Name = nameof(DialogSpace), Type = typeof(Grid))]
 [TemplatePart(Name = nameof(CommandSpace), Type = typeof(Grid))]
@@ -31,7 +32,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public object? Header
     {
-        get => (object?) GetValue(HeaderProperty);
+        get => (object?)GetValue(HeaderProperty);
         set => SetValue(HeaderProperty, value);
     }
 
@@ -44,13 +45,13 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     private static void OnHeaderChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ContentDialogView self = (ContentDialogView) d;
+        ContentDialogView self = (ContentDialogView)d;
         self.DetermineTitleVisibilityState();
     }
 
     public DataTemplate? HeaderTemplate
     {
-        get => (DataTemplate?) GetValue(HeaderTemplateProperty);
+        get => (DataTemplate?)GetValue(HeaderTemplateProperty);
         set => SetValue(HeaderTemplateProperty, value);
     }
 
@@ -63,7 +64,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public object? PrimaryButtonContent
     {
-        get => (object?) GetValue(PrimaryButtonContentProperty);
+        get => (object?)GetValue(PrimaryButtonContentProperty);
         set => SetValue(PrimaryButtonContentProperty, value);
     }
 
@@ -76,7 +77,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public DataTemplate? PrimaryButtonTemplate
     {
-        get => (DataTemplate?) GetValue(PrimaryButtonTemplateProperty);
+        get => (DataTemplate?)GetValue(PrimaryButtonTemplateProperty);
         set => SetValue(PrimaryButtonTemplateProperty, value);
     }
 
@@ -89,7 +90,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public object? SecondaryButtonContent
     {
-        get => (object?) GetValue(SecondaryButtonContentProperty);
+        get => (object?)GetValue(SecondaryButtonContentProperty);
         set => SetValue(SecondaryButtonContentProperty, value);
     }
 
@@ -102,7 +103,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public DataTemplate? SecondaryButtonTemplate
     {
-        get => (DataTemplate?) GetValue(SecondaryButtonTemplateProperty);
+        get => (DataTemplate?)GetValue(SecondaryButtonTemplateProperty);
         set => SetValue(SecondaryButtonTemplateProperty, value);
     }
 
@@ -115,7 +116,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public object? CloseButtonContent
     {
-        get => (object?) GetValue(CloseButtonContentProperty);
+        get => (object?)GetValue(CloseButtonContentProperty);
         set => SetValue(CloseButtonContentProperty, value);
     }
 
@@ -128,7 +129,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public DataTemplate? CloseButtonTemplate
     {
-        get => (DataTemplate?) GetValue(CloseButtonTemplateProperty);
+        get => (DataTemplate?)GetValue(CloseButtonTemplateProperty);
         set => SetValue(CloseButtonTemplateProperty, value);
     }
 
@@ -138,10 +139,10 @@ public partial class ContentDialogView : ContentControl, IContentDialog
         typeof(ContentDialogView),
         new PropertyMetadata(default(DataTemplate))
     );
-    
+
     public ICommand? PrimaryButtonCommand
     {
-        get => (ICommand?) GetValue(PrimaryButtonCommandProperty);
+        get => (ICommand?)GetValue(PrimaryButtonCommandProperty);
         set => SetValue(PrimaryButtonCommandProperty, value);
     }
 
@@ -154,7 +155,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public ICommand? SecondaryButtonCommand
     {
-        get => (ICommand?) GetValue(SecondaryButtonCommandProperty);
+        get => (ICommand?)GetValue(SecondaryButtonCommandProperty);
         set => SetValue(SecondaryButtonCommandProperty, value);
     }
 
@@ -167,7 +168,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public ICommand? CloseButtonCommand
     {
-        get => (ICommand?) GetValue(CloseButtonCommandProperty);
+        get => (ICommand?)GetValue(CloseButtonCommandProperty);
         set => SetValue(CloseButtonCommandProperty, value);
     }
 
@@ -180,7 +181,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public bool IsPrimaryButtonEnabled
     {
-        get => (bool) GetValue(IsPrimaryButtonEnabledProperty);
+        get => (bool)GetValue(IsPrimaryButtonEnabledProperty);
         set => SetValue(IsPrimaryButtonEnabledProperty, value);
     }
 
@@ -193,7 +194,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public bool IsSecondaryButtonEnabled
     {
-        get => (bool) GetValue(IsSecondaryButtonEnabledProperty);
+        get => (bool)GetValue(IsSecondaryButtonEnabledProperty);
         set => SetValue(IsSecondaryButtonEnabledProperty, value);
     }
 
@@ -206,7 +207,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public Orientation ButtonOrientation
     {
-        get => (Orientation) GetValue(ButtonOrientationProperty);
+        get => (Orientation)GetValue(ButtonOrientationProperty);
         set => SetValue(ButtonOrientationProperty, value);
     }
 
@@ -219,7 +220,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public Style? PrimaryButtonStyle
     {
-        get => (Style) GetValue(PrimaryButtonStyleProperty);
+        get => (Style)GetValue(PrimaryButtonStyleProperty);
         set => SetValue(PrimaryButtonStyleProperty, value);
     }
 
@@ -232,7 +233,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public Style? SecondaryButtonStyle
     {
-        get => (Style) GetValue(SecondaryButtonStyleProperty);
+        get => (Style)GetValue(SecondaryButtonStyleProperty);
         set => SetValue(SecondaryButtonStyleProperty, value);
     }
 
@@ -245,7 +246,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public Style? CloseButtonStyle
     {
-        get => (Style) GetValue(CloseButtonStyleProperty);
+        get => (Style)GetValue(CloseButtonStyleProperty);
         set => SetValue(CloseButtonStyleProperty, value);
     }
 
@@ -258,7 +259,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public string? PrimaryButtonAccessKey
     {
-        get => (string?) GetValue(PrimaryButtonAccessKeyProperty);
+        get => (string?)GetValue(PrimaryButtonAccessKeyProperty);
         set => SetValue(PrimaryButtonAccessKeyProperty, value);
     }
 
@@ -271,7 +272,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public string? SecondaryButtonAccessKey
     {
-        get => (string?) GetValue(SecondaryButtonAccessKeyProperty);
+        get => (string?)GetValue(SecondaryButtonAccessKeyProperty);
         set => SetValue(SecondaryButtonAccessKeyProperty, value);
     }
 
@@ -284,7 +285,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public string? CloseButtonAccessKey
     {
-        get => (string?) GetValue(CloseButtonAccessKeyProperty);
+        get => (string?)GetValue(CloseButtonAccessKeyProperty);
         set => SetValue(CloseButtonAccessKeyProperty, value);
     }
 
@@ -297,7 +298,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     public ContentDialogButton DefaultButton
     {
-        get => (ContentDialogButton) GetValue(DefaultButtonProperty);
+        get => (ContentDialogButton)GetValue(DefaultButtonProperty);
         set => SetValue(DefaultButtonProperty, value);
     }
 
@@ -320,25 +321,25 @@ public partial class ContentDialogView : ContentControl, IContentDialog
     private Grid? DialogSpace;
     private Border? CommandSpace;
 
-    private Button? PrimaryButton;
-    private Button? SecondaryButton;
-    private Button? CloseButton;
+    private ButtonBase? PrimaryButton;
+    private ButtonBase? SecondaryButton;
+    private ButtonBase? CloseButton;
 
     protected override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
 
-        TitleArea = (UIElement) GetTemplateChild(nameof(TitleArea));
-        DialogSpace = (Grid) GetTemplateChild(nameof(DialogSpace));
-        CommandSpace = (Border) GetTemplateChild(nameof(CommandSpace));
+        TitleArea = GetTemplateChild(nameof(TitleArea)) as UIElement;
+        DialogSpace = GetTemplateChild(nameof(DialogSpace)) as Grid;
+        CommandSpace = GetTemplateChild(nameof(CommandSpace)) as Border;
 
-        PrimaryButton = (Button) GetTemplateChild(nameof(PrimaryButton));
-        SecondaryButton = (Button) GetTemplateChild(nameof(SecondaryButton));
-        CloseButton = (Button) GetTemplateChild(nameof(CloseButton));
+        PrimaryButton = GetTemplateChild(nameof(PrimaryButton)) as ButtonBase;
+        SecondaryButton = GetTemplateChild(nameof(SecondaryButton)) as ButtonBase;
+        CloseButton = GetTemplateChild(nameof(CloseButton)) as ButtonBase;
 
-        PrimaryButton.Click += OnPrimaryButtonClick;
-        SecondaryButton.Click += OnSecondaryButtonClick;
-        CloseButton.Click += OnCloseButtonClick;
+        PrimaryButton?.Click += OnPrimaryButtonClick;
+        SecondaryButton?.Click += OnSecondaryButtonClick;
+        CloseButton?.Click += OnCloseButtonClick;
     }
 
     private void OnPrimaryButtonClick(object sender, RoutedEventArgs e)
@@ -369,7 +370,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     private static void OnButtonContentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ContentDialogView self = (ContentDialogView) d;
+        ContentDialogView self = (ContentDialogView)d;
         if (self.IsLoaded)
         {
             self.DetermineButtonsVisibilityState();
@@ -378,7 +379,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     private static void OnDefaultButtonChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ContentDialogView self = (ContentDialogView) d;
+        ContentDialogView self = (ContentDialogView)d;
         if (self.IsLoaded)
         {
             self.DetermineDefaultButtonState();
@@ -387,7 +388,7 @@ public partial class ContentDialogView : ContentControl, IContentDialog
 
     private static void OnButtonOrientationChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ContentDialogView self = (ContentDialogView) d;
+        ContentDialogView self = (ContentDialogView)d;
         if (self.IsLoaded)
         {
             self.DetermineCommandSpacePlaceholderState();
@@ -457,20 +458,29 @@ public partial class ContentDialogView : ContentControl, IContentDialog
         switch (DefaultButton)
         {
             case ContentDialogButton.Primary:
-                PrimaryButton?.KeyboardAccelerators.Add(new KeyboardAccelerator { Key = VirtualKey.Enter });
-                PrimaryButton?.Focus(FocusState.Programmatic);
+                if (PrimaryButton is not null)
+                {
+                    PrimaryButton.KeyboardAccelerators.Add(new KeyboardAccelerator { Key = VirtualKey.Enter });
+                    PrimaryButton.Focus(FocusState.Programmatic);
+                }
                 DefaultButtonState = "PrimaryAsDefaultButton";
                 break;
 
             case ContentDialogButton.Secondary:
-                SecondaryButton?.KeyboardAccelerators.Add(new KeyboardAccelerator { Key = VirtualKey.Enter });
-                SecondaryButton?.Focus(FocusState.Programmatic);
+                if (SecondaryButton is not null)
+                {
+                    SecondaryButton.KeyboardAccelerators.Add(new KeyboardAccelerator { Key = VirtualKey.Enter });
+                    SecondaryButton.Focus(FocusState.Programmatic);
+                }
                 DefaultButtonState = "SecondaryAsDefaultButton";
                 break;
 
             case ContentDialogButton.Close:
-                CloseButton?.KeyboardAccelerators.Add(new KeyboardAccelerator { Key = VirtualKey.Enter });
-                CloseButton?.Focus(FocusState.Programmatic);
+                if (CloseButton is not null)
+                {
+                    CloseButton.KeyboardAccelerators.Add(new KeyboardAccelerator { Key = VirtualKey.Enter });
+                    CloseButton.Focus(FocusState.Programmatic);
+                }
                 DefaultButtonState = "CloseAsDefaultButton";
                 break;
 
