@@ -1,5 +1,7 @@
 ﻿// https://github.com/SuGar0218/SuGarToolkit.WinUI3
 
+using Microsoft.UI.Windowing;
+
 namespace DevWinUI;
 
 public partial class MessageBox
@@ -14,12 +16,12 @@ public partial class MessageBox
         return ShowAsync(null, message, title, MessageBoxButtons.OK, MessageBoxIcon.None, MessageBoxDefaultButton.Button1);
     }
 
-    public static Task<MessageBoxResult> ShowAsync(Window? owner, string message)
+    public static Task<MessageBoxResult> ShowAsync(AppWindow? owner, string message)
     {
         return ShowAsync(owner, message, null, MessageBoxButtons.OK, MessageBoxIcon.None, MessageBoxDefaultButton.Button1);
     }
 
-    public static Task<MessageBoxResult> ShowAsync(Window? owner, string? message, string? title)
+    public static Task<MessageBoxResult> ShowAsync(AppWindow? owner, string? message, string? title)
     {
         return ShowAsync(owner, message, title, MessageBoxButtons.OK, MessageBoxIcon.None, MessageBoxDefaultButton.Button1);
     }
@@ -35,7 +37,7 @@ public partial class MessageBox
     }
 
     public static Task<MessageBoxResult> ShowAsync(
-        Window? owner,
+        AppWindow? owner,
         string? message,
         string? title,
         MessageBoxButtons buttons,
@@ -44,7 +46,7 @@ public partial class MessageBox
     {
         return new MessageBox
         {
-            Owner = owner,
+            OwnerAppWindow = owner,
             Title = title,
             Message = message,
             Buttons = buttons,

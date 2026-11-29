@@ -1,5 +1,7 @@
 ﻿// https://github.com/SuGar0218/SuGarToolkit.WinUI3
 
+using Microsoft.UI.Windowing;
+
 namespace DevWinUI;
 
 public partial class MessageBox : DependencyObject
@@ -116,10 +118,10 @@ public partial class MessageBox : DependencyObject
 
     #endregion
 
-    public Window? Owner
+    public AppWindow? OwnerAppWindow
     {
-        get => _window.Owner;
-        set => _window.Owner = value;
+        get => _window.OwnerAppWindow;
+        set => _window.OwnerAppWindow = value;
     }
 
     private readonly DialogWindowBase _window;

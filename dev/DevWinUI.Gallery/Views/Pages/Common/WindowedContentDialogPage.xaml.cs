@@ -22,7 +22,7 @@ public sealed partial class WindowedContentDialogPage : Page
             PrimaryButtonContent = "PrimaryButtonText",
             SecondaryButtonContent = "SecondaryButtonText",
             CloseButtonContent = "CloseButtonText",
-            Owner = MainWindow.Instance,
+            OwnerAppWindow = MainWindow.Instance.AppWindow,
             HasTitleBar = TGHasTitleBar.IsOn,
             CanResize = TGIsResizable.IsOn,
             FlowDirection = flow,

@@ -1,4 +1,6 @@
-﻿namespace DevWinUI;
+﻿using Microsoft.UI.Windowing;
+
+namespace DevWinUI;
 
 public partial class MessageBox
 {
@@ -12,12 +14,12 @@ public partial class MessageBox
         return ShowAsync(null, message, title, MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
     }
 
-    public static Task<MessageBoxResult> ShowErrorAsync(Window? owner, string message)
+    public static Task<MessageBoxResult> ShowErrorAsync(AppWindow? owner, string message)
     {
         return ShowAsync(owner, message, null, MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
     }
 
-    public static Task<MessageBoxResult> ShowErrorAsync(Window? owner, string? message, string? title)
+    public static Task<MessageBoxResult> ShowErrorAsync(AppWindow? owner, string? message, string? title)
     {
         return ShowAsync(owner, message, title, MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
     }
@@ -26,7 +28,7 @@ public partial class MessageBox
     {
         return ShowAsync(null, message, title, buttons, MessageBoxIcon.Error, defaultButton);
     }
-    public static Task<MessageBoxResult> ShowErrorAsync(Window? owner, string? message, string? title, MessageBoxButtons buttons, MessageBoxDefaultButton defaultButton = default)
+    public static Task<MessageBoxResult> ShowErrorAsync(AppWindow? owner, string? message, string? title, MessageBoxButtons buttons, MessageBoxDefaultButton defaultButton = default)
     {
         return ShowAsync(owner, message, title, buttons, MessageBoxIcon.Error, defaultButton);
     }

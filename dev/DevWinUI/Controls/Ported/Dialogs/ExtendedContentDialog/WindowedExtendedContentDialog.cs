@@ -492,7 +492,7 @@ public partial class WindowedExtendedContentDialog : DependencyObject, IExtended
         {
             Content = _view,
             SystemBackdrop = SystemBackdrop,
-            Owner = Owner,
+            OwnerAppWindow = Owner?.AppWindow,
             CanResize = CanResize,
             FlowDirection = FlowDirection,
             HasTitleBar = HasTitleBar,

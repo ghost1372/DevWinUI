@@ -1,6 +1,7 @@
 ﻿// https://github.com/SuGar0218/SuGarToolkit.WinUI3
 
 using System.Windows.Input;
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml.Markup;
 
 namespace DevWinUI;
@@ -441,7 +442,7 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     #endregion
 
-    public Window? Owner { get; set; }
+    public AppWindow? OwnerAppWindow { get; set; }
 
     public ContentDialogResult Result => _view.Result;
 
@@ -458,7 +459,7 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
         {
             Content = _view,
             SystemBackdrop = SystemBackdrop,
-            Owner = Owner,
+            OwnerAppWindow = OwnerAppWindow,
             CanResize = CanResize,
             FlowDirection = FlowDirection,
             HasTitleBar = HasTitleBar,
