@@ -22,7 +22,7 @@ public sealed partial class MessageBoxPage : Page
         var flow = (FlowDirection)CmbFlow.Value!;
         var location = (WindowStartupLocation)CmbWindowStartupLocation.Value!;
 
-        var ownerWindow = TGHasOwnerWindow.IsOn ? MainWindow.Instance : null;
+        var ownerWindow = TGHasOwnerWindow.IsOn ? MainWindow.Instance.AppWindow : null;
 
         switch (underlayBackdrop)
         {
