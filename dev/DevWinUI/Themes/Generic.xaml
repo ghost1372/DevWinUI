@@ -225,6 +225,7 @@ Themes\Styles\Controls\Shortcut.xaml
 Themes\Styles\Controls\Shortcut2.xaml
 Themes\Styles\Controls\ShowMore.xaml
 Themes\Styles\Controls\ShyHeader.xaml
+Themes\Styles\Controls\SignalStrength.xaml
 Themes\Styles\Controls\SimpleSettingsGroup.xaml
 Themes\Styles\Controls\SnowFlakeEffect.xaml
 Themes\Styles\Controls\SpectrumAnalyzer.xaml
@@ -968,6 +969,12 @@ Themes\Styles\Controls\WorldMap.xaml
         <GradientStop Offset="0.8" Color="#E41C1C1C" />
         <GradientStop Offset="1" Color="#FF1C1C1C" />
       </LinearGradientBrush>
+      <StaticResource x:Key="SignalStrengthForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SignalStrengthNoneBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SignalStrengthWeakBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SignalStrengthFairBrush" ResourceKey="SystemFillColorCautionBrush" />
+      <StaticResource x:Key="SignalStrengthGoodBrush" ResourceKey="SystemFillColorSuccessBrush" />
+      <StaticResource x:Key="SignalStrengthOfflineIconBrush" ResourceKey="SystemFillColorCriticalBrush" />
       <SolidColorBrush x:Key="SpotlightOverlayDimBrush" Color="#AA000000" />
       <SolidColorBrush x:Key="SpotlightOverlayHighlightBrush" Color="#E6FFFFFF" />
       <SolidColorBrush x:Key="SpotlightOverlayBlockerBrush" Color="Transparent" />
@@ -1744,6 +1751,12 @@ Themes\Styles\Controls\WorldMap.xaml
         <GradientStop Offset="0.8" Color="#E4EEEEEE" />
         <GradientStop Offset="1" Color="#FFEEEEEE" />
       </LinearGradientBrush>
+      <StaticResource x:Key="SignalStrengthForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SignalStrengthNoneBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SignalStrengthWeakBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SignalStrengthFairBrush" ResourceKey="SystemFillColorCautionBrush" />
+      <StaticResource x:Key="SignalStrengthGoodBrush" ResourceKey="SystemFillColorSuccessBrush" />
+      <StaticResource x:Key="SignalStrengthOfflineIconBrush" ResourceKey="SystemFillColorCriticalBrush" />
       <SolidColorBrush x:Key="SpotlightOverlayDimBrush" Color="#80000000" />
       <SolidColorBrush x:Key="SpotlightOverlayHighlightBrush" Color="#E6FFFFFF" />
       <SolidColorBrush x:Key="SpotlightOverlayBlockerBrush" Color="Transparent" />
@@ -2428,6 +2441,12 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="ShowMoreRing" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="ShowMoreVeilBrush" Color="Transparent" />
       <SolidColorBrush x:Key="ShowMoreSecondaryVeilBrush" Color="Transparent" />
+      <StaticResource x:Key="SignalStrengthForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="SignalStrengthNoneBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="SignalStrengthWeakBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="SignalStrengthFairBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="SignalStrengthGoodBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="SignalStrengthOfflineIconBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <SolidColorBrush x:Key="SpotlightOverlayDimBrush" Opacity="0.85" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="SpotlightOverlayHighlightBrush" Color="{ThemeResource SystemColorHighlightColor}" />
       <SolidColorBrush x:Key="SpotlightOverlayBlockerBrush" Color="Transparent" />
@@ -9173,6 +9192,58 @@ Themes\Styles\Controls\WorldMap.xaml
                 <ContentPresenter x:Name="PART_Footer" Content="{TemplateBinding Footer}" />
               </StackPanel>
             </StackPanel>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultSignalStrengthStyle" TargetType="local:SignalStrength">
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Foreground" Value="{ThemeResource SignalStrengthForeground}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:SignalStrength">
+          <Grid x:Name="LayoutRoot" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="ConnectionStates">
+                <VisualState x:Name="Online" />
+                <VisualState x:Name="Offline">
+                  <VisualState.Setters>
+                    <Setter Target="PART_OfflineIcon.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ColorStates">
+                <VisualState x:Name="Default" />
+                <VisualState x:Name="None">
+                  <VisualState.Setters>
+                    <Setter Target="PART_BrushSource.Background" Value="{ThemeResource SignalStrengthNoneBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Weak">
+                  <VisualState.Setters>
+                    <Setter Target="PART_BrushSource.Background" Value="{ThemeResource SignalStrengthWeakBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Fair">
+                  <VisualState.Setters>
+                    <Setter Target="PART_BrushSource.Background" Value="{ThemeResource SignalStrengthFairBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Good">
+                  <VisualState.Setters>
+                    <Setter Target="PART_BrushSource.Background" Value="{ThemeResource SignalStrengthGoodBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border x:Name="PART_BrushSource" Background="{TemplateBinding Foreground}" IsHitTestVisible="False" Visibility="Collapsed" />
+            <Grid x:Name="PART_BarsGrid" />
+            <FontIcon x:Name="PART_OfflineIcon" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="9" Foreground="{ThemeResource SignalStrengthOfflineIconBrush}" Glyph="" IsHitTestVisible="False" Visibility="Collapsed" />
           </Grid>
         </ControlTemplate>
       </Setter.Value>
@@ -23838,6 +23909,7 @@ Themes\Styles\Controls\WorldMap.xaml
     </Setter>
   </Style>
   <Style BasedOn="{StaticResource DefaultShyHeaderStyle}" TargetType="local:ShyHeader" />
+  <Style BasedOn="{StaticResource DefaultSignalStrengthStyle}" TargetType="local:SignalStrength" />
   <Style x:Key="DefaultSimpleSettingsGroupStyle" TargetType="local:SimpleSettingsGroup">
     <Setter Property="ItemsPanel">
       <Setter.Value>
