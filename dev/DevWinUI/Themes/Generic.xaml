@@ -241,6 +241,7 @@ Themes\Styles\Controls\StepBar.xaml
 Themes\Styles\Controls\StorageBar.xaml
 Themes\Styles\Controls\StorageRing.xaml
 Themes\Styles\Controls\StoreCarousel.xaml
+Themes\Styles\Controls\SunburstChartHierarchy.xaml
 Themes\Styles\Controls\TableOfContents.xaml
 Themes\Styles\Controls\TextBlockStrokeView.xaml
 Themes\Styles\Controls\TextBox.xaml
@@ -1020,6 +1021,23 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="StoreCarouselTitleForegroundBrush" Color="{StaticResource StoreCarouselTitleForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselDescriptionForegroundBrush" Color="{StaticResource StoreCarouselDescriptionForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselNavButtonForegroundBrush" Color="{StaticResource StoreCarouselNavButtonForegroundColor}" />
+      <SolidColorBrush x:Key="SunburstPalette1Brush" Color="#0078D4" />
+      <SolidColorBrush x:Key="SunburstPalette2Brush" Color="#107C10" />
+      <SolidColorBrush x:Key="SunburstPalette3Brush" Color="#F7630C" />
+      <SolidColorBrush x:Key="SunburstPalette4Brush" Color="#881798" />
+      <SolidColorBrush x:Key="SunburstPalette5Brush" Color="#DA3B01" />
+      <SolidColorBrush x:Key="SunburstPalette6Brush" Color="#0099BC" />
+      <SolidColorBrush x:Key="SunburstPalette7Brush" Color="#C239B3" />
+      <SolidColorBrush x:Key="SunburstPalette8Brush" Color="#CA5010" />
+      <StaticResource x:Key="SunburstTintBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <SolidColorBrush x:Key="SunburstLabelDarkBrush" Color="Black" />
+      <SolidColorBrush x:Key="SunburstLabelLightBrush" Color="White" />
+      <SolidColorBrush x:Key="SunburstSegmentStrokeBrush" Color="Transparent" />
+      <StaticResource x:Key="SunburstSelectionStrokeBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SunburstForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <x:Double x:Key="SunburstLevelTintStep">0.16</x:Double>
+      <x:Double x:Key="SunburstSegmentStrokeThickness">0</x:Double>
+      <SolidColorBrush x:Key="SunburstTransparentBrush" Color="Transparent" />
       <StaticResource x:Key="TableOfContentsLinkForeground" ResourceKey="TextFillColorSecondaryBrush" />
       <StaticResource x:Key="TableOfContentsActiveLinkForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="TableOfContentsAccentBrush" ResourceKey="AccentFillColorDefaultBrush" />
@@ -1806,6 +1824,23 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="StoreCarouselTitleForegroundBrush" Color="{StaticResource StoreCarouselTitleForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselDescriptionForegroundBrush" Color="{StaticResource StoreCarouselDescriptionForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselNavButtonForegroundBrush" Color="{StaticResource StoreCarouselNavButtonForegroundColor}" />
+      <SolidColorBrush x:Key="SunburstPalette1Brush" Color="#0078D4" />
+      <SolidColorBrush x:Key="SunburstPalette2Brush" Color="#107C10" />
+      <SolidColorBrush x:Key="SunburstPalette3Brush" Color="#F7630C" />
+      <SolidColorBrush x:Key="SunburstPalette4Brush" Color="#881798" />
+      <SolidColorBrush x:Key="SunburstPalette5Brush" Color="#DA3B01" />
+      <SolidColorBrush x:Key="SunburstPalette6Brush" Color="#0099BC" />
+      <SolidColorBrush x:Key="SunburstPalette7Brush" Color="#C239B3" />
+      <SolidColorBrush x:Key="SunburstPalette8Brush" Color="#CA5010" />
+      <StaticResource x:Key="SunburstTintBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <SolidColorBrush x:Key="SunburstLabelDarkBrush" Color="Black" />
+      <SolidColorBrush x:Key="SunburstLabelLightBrush" Color="White" />
+      <SolidColorBrush x:Key="SunburstSegmentStrokeBrush" Color="Transparent" />
+      <StaticResource x:Key="SunburstSelectionStrokeBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SunburstForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <x:Double x:Key="SunburstLevelTintStep">0.16</x:Double>
+      <x:Double x:Key="SunburstSegmentStrokeThickness">0</x:Double>
+      <SolidColorBrush x:Key="SunburstTransparentBrush" Color="Transparent" />
       <StaticResource x:Key="TableOfContentsLinkForeground" ResourceKey="TextFillColorSecondaryBrush" />
       <StaticResource x:Key="TableOfContentsActiveLinkForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="TableOfContentsAccentBrush" ResourceKey="AccentFillColorDefaultBrush" />
@@ -2500,6 +2535,23 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="StoreCarouselTitleForegroundBrush" Color="{StaticResource StoreCarouselTitleForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselDescriptionForegroundBrush" Color="{StaticResource StoreCarouselDescriptionForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselNavButtonForegroundBrush" Color="{StaticResource StoreCarouselNavButtonForegroundColor}" />
+      <StaticResource x:Key="SunburstPalette1Brush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="SunburstPalette2Brush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="SunburstPalette3Brush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="SunburstPalette4Brush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="SunburstPalette5Brush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="SunburstPalette6Brush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="SunburstPalette7Brush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="SunburstPalette8Brush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="SunburstTintBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="SunburstLabelDarkBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="SunburstLabelLightBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="SunburstSegmentStrokeBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="SunburstSelectionStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="SunburstForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <x:Double x:Key="SunburstLevelTintStep">0</x:Double>
+      <x:Double x:Key="SunburstSegmentStrokeThickness">1.5</x:Double>
+      <SolidColorBrush x:Key="SunburstTransparentBrush" Color="Transparent" />
       <StaticResource x:Key="TableOfContentsLinkForeground" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="TableOfContentsActiveLinkForeground" ResourceKey="SystemColorHotlightColorBrush" />
       <StaticResource x:Key="TableOfContentsAccentBrush" ResourceKey="SystemColorHotlightColorBrush" />
@@ -9666,6 +9718,87 @@ Themes\Styles\Controls\WorldMap.xaml
             <Grid x:Name="PART_Container" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{ThemeResource StorageRingBackgroundBrush}" BackgroundSizing="OuterBorderEdge">
               <local:RingShape x:Name="PART_TrackRingShape" IsCircle="True" MaxAngle="{TemplateBinding MaxAngle}" MinAngle="{TemplateBinding MinAngle}" Stroke="{TemplateBinding Background}" StrokeEndLineCap="{ThemeResource StorageRingTrackEndCap}" StrokeStartLineCap="{ThemeResource StorageRingTrackStartCap}" StrokeThickness="{TemplateBinding TrackRingThickness}" SweepDirection="Clockwise" UseLayoutRounding="True" />
               <local:RingShape x:Name="PART_ValueRingShape" IsCircle="True" MaxAngle="{TemplateBinding MaxAngle}" MinAngle="{TemplateBinding MinAngle}" Stroke="{TemplateBinding Foreground}" StrokeEndLineCap="{ThemeResource StorageRingValueEndCap}" StrokeStartLineCap="{ThemeResource StorageRingValueStartCap}" StrokeThickness="{TemplateBinding ValueRingThickness}" SweepDirection="Clockwise" UseLayoutRounding="True" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultSunburstSegmentStyle" TargetType="local:SunburstSegment">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:SunburstSegment">
+          <Path x:Name="PART_Path" Data="{TemplateBinding Data}" Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="{TemplateBinding StrokeThickness}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Path.Opacity" Value="0.8" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SelectionStates">
+                <VisualState x:Name="Unselected" />
+                <VisualState x:Name="Selected">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Path.Stroke" Value="{ThemeResource SunburstSelectionStrokeBrush}" />
+                    <Setter Target="PART_Path.StrokeThickness" Value="2" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Path>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultSunburstChartHierarchyStyle" TargetType="local:SunburstChartHierarchy">
+    <Setter Property="MinWidth" Value="200" />
+    <Setter Property="MinHeight" Value="200" />
+    <Setter Property="IsTabStop" Value="True" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Foreground" Value="{ThemeResource SunburstForeground}" />
+    <Setter Property="CenterBrush" Value="{ThemeResource SunburstTransparentBrush}" />
+    <Setter Property="SegmentStroke" Value="{ThemeResource SunburstSegmentStrokeBrush}" />
+    <Setter Property="SegmentStrokeThickness" Value="{ThemeResource SunburstSegmentStrokeThickness}" />
+    <Setter Property="LevelTintStep" Value="{ThemeResource SunburstLevelTintStep}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:SunburstChartHierarchy">
+          <Border x:Name="LayoutRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="ZoomStates">
+                <VisualState x:Name="Overview" />
+                <VisualState x:Name="Zoomed">
+                  <VisualState.Setters>
+                    <Setter Target="PART_CenterHole.IsHitTestVisible" Value="True" />
+                    <Setter Target="PART_CenterHole.(ToolTipService.ToolTip)" Value="Zoom out" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid>
+              <Ellipse x:Name="PART_CenterHole" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{TemplateBinding CenterBrush}" IsHitTestVisible="False" />
+              <Canvas x:Name="PART_Canvas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+              <ContentPresenter x:Name="PART_CenterHost" HorizontalAlignment="Center" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontWeight="SemiBold" IsHitTestVisible="False" TextWrapping="Wrap" />
+              <Grid x:Name="PART_BrushSources" IsHitTestVisible="False" Visibility="Collapsed">
+                <Grid x:Name="PART_PaletteHost">
+                  <Border Background="{ThemeResource SunburstPalette1Brush}" />
+                  <Border Background="{ThemeResource SunburstPalette2Brush}" />
+                  <Border Background="{ThemeResource SunburstPalette3Brush}" />
+                  <Border Background="{ThemeResource SunburstPalette4Brush}" />
+                  <Border Background="{ThemeResource SunburstPalette5Brush}" />
+                  <Border Background="{ThemeResource SunburstPalette6Brush}" />
+                  <Border Background="{ThemeResource SunburstPalette7Brush}" />
+                  <Border Background="{ThemeResource SunburstPalette8Brush}" />
+                </Grid>
+                <Border x:Name="PART_TintSource" Background="{ThemeResource SunburstTintBrush}" />
+                <Border x:Name="PART_LabelDarkSource" Background="{ThemeResource SunburstLabelDarkBrush}" />
+                <Border x:Name="PART_LabelLightSource" Background="{ThemeResource SunburstLabelLightBrush}" />
+                <Border x:Name="PART_OutlineFillSource" Background="{ThemeResource SunburstTransparentBrush}" />
+              </Grid>
             </Grid>
           </Border>
         </ControlTemplate>
@@ -24490,6 +24623,8 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style BasedOn="{StaticResource DefaultSunburstSegmentStyle}" TargetType="local:SunburstSegment" />
+  <Style BasedOn="{StaticResource DefaultSunburstChartHierarchyStyle}" TargetType="local:SunburstChartHierarchy" />
   <Style x:Key="DefaultTableOfContentsStyle" TargetType="local:TableOfContents">
     <Setter Property="LinkForeground" Value="{ThemeResource TableOfContentsLinkForeground}" />
     <Setter Property="ActiveLinkForeground" Value="{ThemeResource TableOfContentsActiveLinkForeground}" />
