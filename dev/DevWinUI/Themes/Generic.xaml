@@ -90,6 +90,7 @@ Themes\Styles\Controls\ArcProgress.xaml
 Themes\Styles\Controls\AudioWave.xaml
 Themes\Styles\Controls\BankCard.xaml
 Themes\Styles\Controls\BannerView.xaml
+Themes\Styles\Controls\BatteryIndicator.xaml
 Themes\Styles\Controls\BetterLyric.xaml
 Themes\Styles\Controls\BlendedImage.xaml
 Themes\Styles\Controls\BlinkingSquares.xaml
@@ -507,6 +508,9 @@ Themes\Styles\Controls\WorldMap.xaml
       </LinearGradientBrush>
       <SolidColorBrush x:Key="BankCardForegroundBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="BankCardLabelBrush" Color="#A6FFFFFF" />
+      <SolidColorBrush x:Key="BatteryIndicatorLowBrush" Color="#E83B3B" />
+      <SolidColorBrush x:Key="BatteryIndicatorMediumBrush" Color="#F5A623" />
+      <SolidColorBrush x:Key="BatteryIndicatorGoodBrush" Color="#2EB872" />
       <SolidColorBrush x:Key="BottomSheetBackgroundBrush" Color="#202020" />
       <SolidColorBrush x:Key="BottomSheetBorderBrush" Color="#19FFFFFF" />
       <SolidColorBrush x:Key="BottomSheetForegroundBrush" Color="#FFFFFFFF" />
@@ -1294,6 +1298,9 @@ Themes\Styles\Controls\WorldMap.xaml
       </LinearGradientBrush>
       <SolidColorBrush x:Key="BankCardForegroundBrush" Color="#1B2238" />
       <SolidColorBrush x:Key="BankCardLabelBrush" Color="#991B2238" />
+      <SolidColorBrush x:Key="BatteryIndicatorLowBrush" Color="#E83B3B" />
+      <SolidColorBrush x:Key="BatteryIndicatorMediumBrush" Color="#F5A623" />
+      <SolidColorBrush x:Key="BatteryIndicatorGoodBrush" Color="#2EB872" />
       <SolidColorBrush x:Key="BottomSheetBackgroundBrush" Color="#F3F3F3" />
       <SolidColorBrush x:Key="BottomSheetBorderBrush" Color="#0F000000" />
       <SolidColorBrush x:Key="BottomSheetForegroundBrush" Color="#E4000000" />
@@ -2041,6 +2048,9 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="BankCardGlareBrush" Color="Transparent" />
       <SolidColorBrush x:Key="BankCardForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
       <SolidColorBrush x:Key="BankCardLabelBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+      <SolidColorBrush x:Key="BatteryIndicatorLowBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="BatteryIndicatorMediumBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="BatteryIndicatorGoodBrush" Color="{ThemeResource SystemColorHighlightColor}" />
       <SolidColorBrush x:Key="BottomSheetBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="BottomSheetBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="BottomSheetForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
@@ -19638,6 +19648,115 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style x:Key="DefaultBatteryIndicatorStyle" TargetType="local:BatteryIndicator">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="7" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="LowBrush" Value="{ThemeResource BatteryIndicatorLowBrush}" />
+    <Setter Property="MediumBrush" Value="{ThemeResource BatteryIndicatorMediumBrush}" />
+    <Setter Property="GoodBrush" Value="{ThemeResource BatteryIndicatorGoodBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:BatteryIndicator">
+          <StackPanel x:Name="PART_Root" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="OrientationStates">
+                <VisualState x:Name="Horizontal" />
+                <VisualState x:Name="Vertical">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Body.Width" Value="26" />
+                    <Setter Target="PART_Body.Height" Value="56" />
+                    <Setter Target="PART_BodyHost.(Grid.Row)" Value="1" />
+                    <Setter Target="PART_BodyHost.(Grid.Column)" Value="0" />
+                    <Setter Target="PART_Nub.(Grid.Row)" Value="0" />
+                    <Setter Target="PART_Nub.(Grid.Column)" Value="0" />
+                    <Setter Target="PART_Nub.Width" Value="10" />
+                    <Setter Target="PART_Nub.Height" Value="4" />
+                    <Setter Target="PART_Nub.Margin" Value="0,0,0,1" />
+                    <Setter Target="PART_Nub.CornerRadius" Value="2,2,0,0" />
+                    <Setter Target="PART_Nub.HorizontalAlignment" Value="Center" />
+                    <Setter Target="PART_TopBolt.HorizontalAlignment" Value="Right" />
+                    <Setter Target="PART_TopBolt.VerticalAlignment" Value="Center" />
+                    <Setter Target="PART_TopBolt.Margin" Value="0,0,-8,0" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DisplayModeStates">
+                <VisualState x:Name="Bar" />
+                <VisualState x:Name="Segments">
+                  <VisualState.Setters>
+                    <Setter Target="PART_FillBar.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_SegmentsHost.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ChargingStates">
+                <VisualState x:Name="NotCharging" />
+                <VisualState x:Name="ChargingBeside">
+                  <VisualState.Setters>
+                    <Setter Target="PART_BesideBolt.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="ChargingCenter">
+                  <VisualState.Setters>
+                    <Setter Target="PART_CenterBolt.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="ChargingTop">
+                  <VisualState.Setters>
+                    <Setter Target="PART_TopBolt.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="PercentageStates">
+                <VisualState x:Name="PercentageHidden" />
+                <VisualState x:Name="PercentageVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_PercentText.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid VerticalAlignment="Center">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid x:Name="PART_BodyHost" Grid.Row="0" Grid.Column="0">
+                <Border x:Name="PART_Body" Width="56" Height="26" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                  <Grid x:Name="PART_Track">
+                    <Border x:Name="PART_FillBar" Width="0" HorizontalAlignment="Left" CornerRadius="4" />
+                    <Grid x:Name="PART_SegmentsHost" Visibility="Collapsed" />
+                    <Grid x:Name="PART_CenterBolt" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed">
+                      <FontIcon FontSize="17" Foreground="{ThemeResource SolidBackgroundFillColorBaseBrush}" Glyph="" />
+                      <FontIcon FontSize="13" Foreground="{TemplateBinding Foreground}" Glyph="" />
+                    </Grid>
+                  </Grid>
+                </Border>
+                <Grid x:Name="PART_TopBolt" Margin="0,-8,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" IsHitTestVisible="False" Visibility="Collapsed">
+                  <FontIcon FontSize="17" Foreground="{ThemeResource SolidBackgroundFillColorBaseBrush}" Glyph="" />
+                  <FontIcon FontSize="12" Foreground="{TemplateBinding Foreground}" Glyph="" />
+                </Grid>
+              </Grid>
+              <Border x:Name="PART_Nub" Grid.Row="0" Grid.Column="1" Width="4" Height="10" Margin="1,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{TemplateBinding BorderBrush}" CornerRadius="0,2,2,0" />
+            </Grid>
+            <FontIcon x:Name="PART_BesideBolt" VerticalAlignment="Center" FontSize="14" Glyph="" Visibility="Collapsed" />
+            <TextBlock x:Name="PART_PercentText" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" Style="{StaticResource BodyStrongTextBlockStyle}" Visibility="Collapsed" />
+          </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultBatteryIndicatorStyle}" TargetType="local:BatteryIndicator" />
   <Style BasedOn="{StaticResource DefaultBetterLyricStyle}" TargetType="local:BetterLyric" />
   <Style BasedOn="{StaticResource DefaultBlendedImageStyle}" TargetType="local:BlendedImage" />
   <Style BasedOn="{StaticResource DefaultBlinkingSquaresStyle}" TargetType="local:BlinkingSquares" />
