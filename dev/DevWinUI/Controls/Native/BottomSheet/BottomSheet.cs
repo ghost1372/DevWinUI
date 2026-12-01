@@ -35,7 +35,7 @@ public partial class BottomSheet : Control
 
     private readonly TranslateTransform _translate = new();
     private readonly Stopwatch _clock = Stopwatch.StartNew();
-    private readonly List<TaskCompletionSource<bool>> _waiters = new();
+    private readonly List<TaskCompletionSource<bool>> _waiters = [];
 
     private Grid? _root;
     private Rectangle? _scrim;
@@ -44,7 +44,7 @@ public partial class BottomSheet : Control
     private ContentPresenter? _header;
     private ContentPresenter? _body;
 
-    private List<double> _snapPoints = new();
+    private List<double> _snapPoints = [];
     private double _maxSize;
     private double _size;
     private double _velocity;
@@ -59,7 +59,7 @@ public partial class BottomSheet : Control
     public BottomSheet()
     {
         DefaultStyleKey = typeof(BottomSheet);
-        SnapPoints = new DoubleCollection { 0.25, 0.5, 0.9 };
+        SnapPoints = [0.25, 0.5, 0.9];
         InitializeInteraction();
 
         SizeChanged += OnSizeChanged;
@@ -229,10 +229,7 @@ public partial class BottomSheet : Control
         _header = GetTemplateChild(PartHeader) as ContentPresenter;
         _body = GetTemplateChild(PartBody) as ContentPresenter;
 
-        if (_sheet != null)
-        {
-            _sheet.RenderTransform = _translate;
-        }
+        _sheet?.RenderTransform = _translate;
 
         AttachInteraction();
         UpdateClip(new Size(ActualWidth, ActualHeight));
@@ -313,8 +310,8 @@ public partial class BottomSheet : Control
 
     private void OnSnapIndexUpdated(int index)
     {
-        int upper = _snapPoints.Count > 0 ? _snapPoints.Count - 1 : int.MaxValue;
-        int clamped = Math.Clamp(index, -1, upper);
+        var upper = _snapPoints.Count > 0 ? _snapPoints.Count - 1 : int.MaxValue;
+        var clamped = Math.Clamp(index, -1, upper);
 
         if (clamped != index)
         {
@@ -341,10 +338,7 @@ public partial class BottomSheet : Control
 
     private void UpdateClip(Size size)
     {
-        if (_root != null)
-        {
-            _root.Clip = new RectangleGeometry { Rect = new Rect(0, 0, size.Width, size.Height) };
-        }
+        _root?.Clip = new RectangleGeometry { Rect = new Rect(0, 0, size.Width, size.Height) };
     }
 
     private void UpdateEdge()
@@ -360,7 +354,7 @@ public partial class BottomSheet : Control
             return;
         }
 
-        double radius = Math.Max(SheetCornerRadius, 0);
+        var radius = Math.Max(SheetCornerRadius, 0);
 
         _sheet.CornerRadius = Edge switch
         {
@@ -375,7 +369,7 @@ public partial class BottomSheet : Control
 
     private void ComputeSnaps()
     {
-        double length = AxisLength;
+        var length = AxisLength;
 
         if (length <= 0)
         {
@@ -383,24 +377,26 @@ public partial class BottomSheet : Control
             return;
         }
 
-        _snapPoints = (SnapPoints ?? new DoubleCollection())
-            .Where(double.IsFinite)
-            .Select(point => SnapUnit switch
-            {
-                BottomSheetSnapUnit.Ratio => point * length,
-                BottomSheetSnapUnit.Pixels => point,
-                _ => point <= 1 ? point * length : point
-            })
-            .Select(size => Math.Round(Math.Min(size, length), 2))
-            .Where(size => size >= 1)
-            .Distinct()
-            .OrderBy(size => size)
-            .ToList();
+        _snapPoints =
+        [
+            .. (SnapPoints ?? [])
+                .Where(double.IsFinite)
+                .Select(point => SnapUnit switch
+                {
+                    BottomSheetSnapUnit.Ratio => point * length,
+                    BottomSheetSnapUnit.Pixels => point,
+                    _ => point <= 1 ? point * length : point
+                })
+                .Select(size => Math.Round(Math.Min(size, length), 2))
+                .Where(size => size >= 1)
+                .Distinct()
+                .OrderBy(size => size)
+        ];
         _maxSize = _snapPoints.Count > 0 ? _snapPoints[^1] : 0;
 
         if (_sheet != null)
         {
-            double extent = _maxSize + Overscroll;
+            var extent = _maxSize + Overscroll;
             _sheet.Width = IsSide ? extent : double.NaN;
             _sheet.Height = IsSide ? double.NaN : extent;
         }
@@ -411,7 +407,7 @@ public partial class BottomSheet : Control
         }
 
         _target = SizeOf(SnapIndex);
-        bool isIdle = !_isDragging && !_isAnimating;
+        var isIdle = !_isDragging && !_isAnimating;
 
         if (isIdle)
         {
@@ -440,9 +436,9 @@ public partial class BottomSheet : Control
 
     private static int NearestIndex(List<double> values, double target)
     {
-        int nearest = 0;
+        var nearest = 0;
 
-        for (int i = 1; i < values.Count; i++)
+        for (var i = 1; i < values.Count; i++)
         {
             if (Math.Abs(values[i] - target) < Math.Abs(values[nearest] - target))
             {
@@ -479,7 +475,7 @@ public partial class BottomSheet : Control
             return;
         }
 
-        bool isAtTarget = Math.Abs(_target - _size) < 0.3 && Math.Abs(_velocity) < 5;
+        var isAtTarget = Math.Abs(_target - _size) < 0.3 && Math.Abs(_velocity) < 5;
 
         if (isAtTarget || !IsLoaded)
         {
@@ -515,22 +511,22 @@ public partial class BottomSheet : Control
             return;
         }
 
-        double now = _clock.Elapsed.TotalSeconds;
-        double elapsed = Math.Min(now - _lastFrame, 0.05);
+        var now = _clock.Elapsed.TotalSeconds;
+        var elapsed = Math.Min(now - _lastFrame, 0.05);
         _lastFrame = now;
 
-        double stiffness = Math.Clamp(SpringStiffness, 1, MaxStiffness);
-        double damping = 2 * Math.Clamp(SpringDamping, 0.1, MaxDamping) * Math.Sqrt(stiffness);
-        int steps = Math.Max((int)Math.Ceiling(elapsed / SpringStep), 1);
-        double step = elapsed / steps;
+        var stiffness = Math.Clamp(SpringStiffness, 1, MaxStiffness);
+        var damping = 2 * Math.Clamp(SpringDamping, 0.1, MaxDamping) * Math.Sqrt(stiffness);
+        var steps = Math.Max((int)Math.Ceiling(elapsed / SpringStep), 1);
+        var step = elapsed / steps;
 
-        for (int i = 0; i < steps; i++)
+        for (var i = 0; i < steps; i++)
         {
             _velocity += (stiffness * (_target - _size) - damping * _velocity) * step;
             _size += _velocity * step;
         }
 
-        double ceiling = _maxSize + Overscroll;
+        var ceiling = _maxSize + Overscroll;
 
         if (_size > ceiling)
         {
@@ -544,7 +540,7 @@ public partial class BottomSheet : Control
             _velocity = Math.Max(_velocity, 0);
         }
 
-        bool isSettled = Math.Abs(_target - _size) < 0.3 && Math.Abs(_velocity) < 5;
+        var isSettled = Math.Abs(_target - _size) < 0.3 && Math.Abs(_velocity) < 5;
 
         if (isSettled)
         {
@@ -570,10 +566,10 @@ public partial class BottomSheet : Control
 
     private void CompleteWaiters()
     {
-        TaskCompletionSource<bool>[] pending = _waiters.ToArray();
+        TaskCompletionSource<bool>[] pending = [.. _waiters];
         _waiters.Clear();
 
-        foreach (TaskCompletionSource<bool> waiter in pending)
+        foreach (var waiter in pending)
         {
             waiter.TrySetResult(true);
         }
@@ -581,7 +577,7 @@ public partial class BottomSheet : Control
 
     private void UpdateOpenState()
     {
-        bool isOpen = _target > 0.5;
+        var isOpen = _target > 0.5;
 
         if (isOpen == _isOpenNotified)
         {
@@ -607,7 +603,7 @@ public partial class BottomSheet : Control
             return;
         }
 
-        double offset = Math.Max(_maxSize + Overscroll - _size, 0);
+        var offset = Math.Max(_maxSize + Overscroll - _size, 0);
 
         _translate.X = Edge switch
         {
@@ -622,18 +618,15 @@ public partial class BottomSheet : Control
             _ => 0
         };
 
-        double lower = _snapPoints.Count > 1 ? _snapPoints[0] : 0;
+        var lower = _snapPoints.Count > 1 ? _snapPoints[0] : 0;
         _progress = _maxSize > lower ? Math.Clamp((_size - lower) / (_maxSize - lower), 0, 1) : 0;
 
-        bool isSheetVisible = (_size > 0.5 || _isDragging) && _snapPoints.Count > 0;
+        var isSheetVisible = (_size > 0.5 || _isDragging) && _snapPoints.Count > 0;
         VisualStateManager.GoToState(this, isSheetVisible ? "SheetVisible" : "SheetHidden", false);
 
-        double scrimOpacity = ShowScrim ? Math.Clamp(_progress * ScrimOpacity, 0, 1) : 0;
+        var scrimOpacity = ShowScrim ? Math.Clamp(_progress * ScrimOpacity, 0, 1) : 0;
 
-        if (_scrim != null)
-        {
-            _scrim.Opacity = scrimOpacity;
-        }
+        _scrim?.Opacity = scrimOpacity;
 
         VisualStateManager.GoToState(this, scrimOpacity > 0.01 ? "ScrimVisible" : "ScrimHidden", false);
 

@@ -1,0 +1,97 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="ChordDiagramPalette1Brush" Color="#FF60CDFF" />
+            <SolidColorBrush x:Key="ChordDiagramPalette2Brush" Color="#FF6CCB5F" />
+            <SolidColorBrush x:Key="ChordDiagramPalette3Brush" Color="#FFFF8C3A" />
+            <SolidColorBrush x:Key="ChordDiagramPalette4Brush" Color="#FFC27BD6" />
+            <SolidColorBrush x:Key="ChordDiagramPalette5Brush" Color="#FFFF99A4" />
+            <SolidColorBrush x:Key="ChordDiagramPalette6Brush" Color="#FF4CD1D6" />
+            <SolidColorBrush x:Key="ChordDiagramPalette7Brush" Color="#FFE98ADB" />
+            <SolidColorBrush x:Key="ChordDiagramPalette8Brush" Color="#FFE0A370" />
+            <SolidColorBrush x:Key="ChordDiagramRingLowBrush" Color="#FF4A90D9" />
+            <SolidColorBrush x:Key="ChordDiagramRingMidBrush" Color="#FF3B3B3B" />
+            <SolidColorBrush x:Key="ChordDiagramRingHighBrush" Color="#FFE5484D" />
+            <SolidColorBrush x:Key="ChordDiagramRingEmptyBrush" Color="#28FFFFFF" />
+            <x:Double x:Key="ChordDiagramDisabledOpacity">0.4</x:Double>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="ChordDiagramPalette1Brush" Color="#FF0078D4" />
+            <SolidColorBrush x:Key="ChordDiagramPalette2Brush" Color="#FF107C10" />
+            <SolidColorBrush x:Key="ChordDiagramPalette3Brush" Color="#FFF7630C" />
+            <SolidColorBrush x:Key="ChordDiagramPalette4Brush" Color="#FF881798" />
+            <SolidColorBrush x:Key="ChordDiagramPalette5Brush" Color="#FFDA3B01" />
+            <SolidColorBrush x:Key="ChordDiagramPalette6Brush" Color="#FF0099BC" />
+            <SolidColorBrush x:Key="ChordDiagramPalette7Brush" Color="#FFC239B3" />
+            <SolidColorBrush x:Key="ChordDiagramPalette8Brush" Color="#FFCA5010" />
+            <SolidColorBrush x:Key="ChordDiagramRingLowBrush" Color="#FF2166AC" />
+            <SolidColorBrush x:Key="ChordDiagramRingMidBrush" Color="#FFF7F7F7" />
+            <SolidColorBrush x:Key="ChordDiagramRingHighBrush" Color="#FFB2182B" />
+            <SolidColorBrush x:Key="ChordDiagramRingEmptyBrush" Color="#28808080" />
+            <x:Double x:Key="ChordDiagramDisabledOpacity">0.4</x:Double>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="ChordDiagramPalette1Brush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="ChordDiagramPalette2Brush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="ChordDiagramPalette3Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="ChordDiagramPalette4Brush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="ChordDiagramPalette5Brush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="ChordDiagramPalette6Brush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="ChordDiagramPalette7Brush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="ChordDiagramPalette8Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="ChordDiagramRingLowBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="ChordDiagramRingMidBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="ChordDiagramRingHighBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="ChordDiagramRingEmptyBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <x:Double x:Key="ChordDiagramDisabledOpacity">0.6</x:Double>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultChordDiagramGroupStyle" TargetType="local:ChordDiagramGroup">
+        <Setter Property="MinWidth" Value="280" />
+        <Setter Property="MinHeight" Value="280" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+        <Setter Property="PaletteBrush1" Value="{ThemeResource ChordDiagramPalette1Brush}" />
+        <Setter Property="PaletteBrush2" Value="{ThemeResource ChordDiagramPalette2Brush}" />
+        <Setter Property="PaletteBrush3" Value="{ThemeResource ChordDiagramPalette3Brush}" />
+        <Setter Property="PaletteBrush4" Value="{ThemeResource ChordDiagramPalette4Brush}" />
+        <Setter Property="PaletteBrush5" Value="{ThemeResource ChordDiagramPalette5Brush}" />
+        <Setter Property="PaletteBrush6" Value="{ThemeResource ChordDiagramPalette6Brush}" />
+        <Setter Property="PaletteBrush7" Value="{ThemeResource ChordDiagramPalette7Brush}" />
+        <Setter Property="PaletteBrush8" Value="{ThemeResource ChordDiagramPalette8Brush}" />
+        <Setter Property="RingLowBrush" Value="{ThemeResource ChordDiagramRingLowBrush}" />
+        <Setter Property="RingMidBrush" Value="{ThemeResource ChordDiagramRingMidBrush}" />
+        <Setter Property="RingHighBrush" Value="{ThemeResource ChordDiagramRingHighBrush}" />
+        <Setter Property="RingEmptyBrush" Value="{ThemeResource ChordDiagramRingEmptyBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:ChordDiagramGroup">
+                    <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Canvas.Opacity" Value="{ThemeResource ChordDiagramDisabledOpacity}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Canvas x:Name="PART_Canvas" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultChordDiagramGroupStyle}" TargetType="local:ChordDiagramGroup" />
+
+</ResourceDictionary>

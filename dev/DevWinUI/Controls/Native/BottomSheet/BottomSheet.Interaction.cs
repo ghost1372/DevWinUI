@@ -16,7 +16,7 @@ public partial class BottomSheet
     private const double StaleSampleAge = 0.08;
     private const double TapDuration = 0.4;
 
-    private readonly List<(double Time, double Position)> _samples = new();
+    private readonly List<(double Time, double Position)> _samples = [];
 
     private PointerEventHandler _bodyPressed;
     private PointerEventHandler _bodyMoved;
@@ -161,10 +161,7 @@ public partial class BottomSheet
     {
         _isBodyPending = false;
 
-        if (_handle != null)
-        {
-            _handle.IsEnabled = IsDraggable;
-        }
+        _handle?.IsEnabled = IsDraggable;
     }
 
     private void OnScrimPressed(object sender, PointerRoutedEventArgs e)
@@ -237,7 +234,7 @@ public partial class BottomSheet
                 return;
             }
 
-            double delta = GrowSign * (PointerPosition(e) - _pendingPosition);
+            var delta = GrowSign * (PointerPosition(e) - _pendingPosition);
 
             if (Math.Abs(delta) < BodyDragThreshold)
             {
@@ -289,8 +286,8 @@ public partial class BottomSheet
             return;
         }
 
-        double position = PointerPosition(e);
-        double delta = GrowSign * (position - _dragStartPosition);
+        var position = PointerPosition(e);
+        var delta = GrowSign * (position - _dragStartPosition);
 
         if (!_hasMoved && Math.Abs(delta) > DragThreshold)
         {
@@ -304,7 +301,7 @@ public partial class BottomSheet
             ApplySize();
         }
 
-        double now = _clock.Elapsed.TotalSeconds;
+        var now = _clock.Elapsed.TotalSeconds;
         _samples.Add((now, position));
         _samples.RemoveAll(sample => now - sample.Time > SampleWindow);
         e.Handled = true;
@@ -319,8 +316,8 @@ public partial class BottomSheet
             return;
         }
 
-        UIElement? source = _dragSource;
-        bool isTap = !_hasMoved && ReferenceEquals(source, _handle) && _clock.Elapsed.TotalSeconds - _dragStartTime < TapDuration;
+        var source = _dragSource;
+        var isTap = !_hasMoved && ReferenceEquals(source, _handle) && _clock.Elapsed.TotalSeconds - _dragStartTime < TapDuration;
 
         EndDrag(false, GrowVelocity(), isTap);
         source?.ReleasePointerCapture(e.Pointer);
@@ -353,7 +350,7 @@ public partial class BottomSheet
             return;
         }
 
-        UIElement? source = _dragSource;
+        var source = _dragSource;
         _isDragging = false;
         _dragSource = null;
         source?.ReleasePointerCaptures();
@@ -393,10 +390,10 @@ public partial class BottomSheet
             return;
         }
 
-        int nearest = NearestIndex(candidates, _size + velocity * VelocityProjection);
-        int start = NearestIndex(candidates, _dragStartSize);
-        double travelled = _size - _dragStartSize;
-        int direction = 0;
+        var nearest = NearestIndex(candidates, _size + velocity * VelocityProjection);
+        var start = NearestIndex(candidates, _dragStartSize);
+        var travelled = _size - _dragStartSize;
+        var direction = 0;
 
         if (!isCanceled)
         {
@@ -410,14 +407,14 @@ public partial class BottomSheet
             }
         }
 
-        int pick = direction switch
+        var pick = direction switch
         {
             > 0 => Math.Max(nearest, Math.Min(start + 1, candidates.Count - 1)),
             < 0 => Math.Min(nearest, Math.Max(start - 1, 0)),
             _ => nearest
         };
 
-        int index = _snapPoints.IndexOf(candidates[pick]);
+        var index = _snapPoints.IndexOf(candidates[pick]);
 
         if (index < 0 && SnapIndex >= 0 && !RaiseClosing())
         {
@@ -435,16 +432,16 @@ public partial class BottomSheet
             return 0;
         }
 
-        var first = _samples[0];
-        var last = _samples[^1];
-        double duration = last.Time - first.Time;
+        var (firstTime, firstPosition) = _samples[0];
+        var (lastTime, lastPosition) = _samples[^1];
+        var duration = lastTime - firstTime;
 
-        if (_clock.Elapsed.TotalSeconds - last.Time > StaleSampleAge || duration < 0.01)
+        if (_clock.Elapsed.TotalSeconds - lastTime > StaleSampleAge || duration < 0.01)
         {
             return 0;
         }
 
-        return GrowSign * (last.Position - first.Position) / duration;
+        return GrowSign * (lastPosition - firstPosition) / duration;
     }
 
     private double Rubber(double size)
@@ -459,7 +456,7 @@ public partial class BottomSheet
             return _maxSize + Overscroll * Math.Tanh((size - _maxSize) / Overscroll * 0.6);
         }
 
-        double lower = IsHideable ? 0 : _snapPoints[0];
+        var lower = IsHideable ? 0 : _snapPoints[0];
 
         if (size >= lower)
         {
@@ -476,7 +473,7 @@ public partial class BottomSheet
             return true;
         }
 
-        ScrollViewer? viewer = FindScrollViewer(SheetContent as DependencyObject);
+        var viewer = FindScrollViewer(SheetContent as DependencyObject);
 
         if (viewer == null || viewer.ScrollableHeight <= 0.5)
         {
@@ -495,11 +492,11 @@ public partial class BottomSheet
             return root as ScrollViewer;
         }
 
-        int count = VisualTreeHelper.GetChildrenCount(root);
+        var count = VisualTreeHelper.GetChildrenCount(root);
 
-        for (int i = 0; i < count; i++)
+        for (var i = 0; i < count; i++)
         {
-            ScrollViewer? viewer = FindScrollViewer(VisualTreeHelper.GetChild(root, i));
+            var viewer = FindScrollViewer(VisualTreeHelper.GetChild(root, i));
 
             if (viewer != null)
             {
@@ -517,7 +514,7 @@ public partial class BottomSheet
             return;
         }
 
-        (VirtualKey grow, VirtualKey shrink) = Edge switch
+        var (grow, shrink) = Edge switch
         {
             BottomSheetEdge.Bottom => (VirtualKey.Up, VirtualKey.Down),
             BottomSheetEdge.Top => (VirtualKey.Down, VirtualKey.Up),
