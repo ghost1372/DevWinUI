@@ -1,0 +1,123 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="SpotlightOverlayDimBrush" Color="#AA000000" />
+            <SolidColorBrush x:Key="SpotlightOverlayHighlightBrush" Color="#E6FFFFFF" />
+            <SolidColorBrush x:Key="SpotlightOverlayBlockerBrush" Color="Transparent" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="SpotlightOverlayDimBrush" Color="#80000000" />
+            <SolidColorBrush x:Key="SpotlightOverlayHighlightBrush" Color="#E6FFFFFF" />
+            <SolidColorBrush x:Key="SpotlightOverlayBlockerBrush" Color="Transparent" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="SpotlightOverlayDimBrush" Opacity="0.85" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SpotlightOverlayHighlightBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SpotlightOverlayBlockerBrush" Color="Transparent" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultSpotlightOverlayStyle" TargetType="local:SpotlightOverlay">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="TabFocusNavigation" Value="Cycle" />
+        <Setter Property="XYFocusKeyboardNavigation" Value="Disabled" />
+        <Setter Property="DimBrush" Value="{ThemeResource SpotlightOverlayDimBrush}" />
+        <Setter Property="HighlightStroke" Value="{ThemeResource SpotlightOverlayHighlightBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:SpotlightOverlay">
+                    <Canvas x:Name="PART_Root">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="OpenStates">
+                                <VisualStateGroup.Transitions>
+                                    <VisualTransition From="Closed" To="Open">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="PART_Root" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.2">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut" />
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </VisualTransition>
+                                    <VisualTransition From="Open" To="Closed">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="PART_Root" Storyboard.TargetProperty="Opacity" From="1" To="0" Duration="0:0:0.2">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut" />
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </VisualTransition>
+                                </VisualStateGroup.Transitions>
+                                <VisualState x:Name="Closed">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Root.Opacity" Value="0" />
+                                        <Setter Target="PART_Root.IsHitTestVisible" Value="False" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Open">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Root.Opacity" Value="1" />
+                                        <Setter Target="PART_Root.IsHitTestVisible" Value="True" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="TargetStates">
+                                <VisualState x:Name="NoTarget">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Blocker.Visibility" Value="Collapsed" />
+                                        <Setter Target="PART_Ring.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Blocking">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Blocker.Visibility" Value="Visible" />
+                                        <Setter Target="PART_Ring.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Interactive">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Blocker.Visibility" Value="Collapsed" />
+                                        <Setter Target="PART_Ring.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="PulseStates">
+                                <VisualState x:Name="Static" />
+                                <VisualState x:Name="Pulsing">
+                                    <Storyboard>
+                                        <DoubleAnimation AutoReverse="True" RepeatBehavior="Forever" Storyboard.TargetName="PART_Ring" Storyboard.TargetProperty="Opacity" From="1" To="0.3" Duration="0:0:0.8">
+                                            <DoubleAnimation.EasingFunction>
+                                                <SineEase EasingMode="EaseInOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Path x:Name="PART_Dim" Fill="{TemplateBinding DimBrush}" />
+
+                        <Path x:Name="PART_Blocker" Fill="{ThemeResource SpotlightOverlayBlockerBrush}" Visibility="Collapsed" />
+
+                        <Path x:Name="PART_Ring" IsHitTestVisible="False" Stroke="{TemplateBinding HighlightStroke}" StrokeThickness="{TemplateBinding HighlightThickness}" Visibility="Collapsed" />
+
+                        <ContentPresenter x:Name="PART_Callout" Content="{TemplateBinding CalloutContent}" />
+                    </Canvas>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultSpotlightOverlayStyle}" TargetType="local:SpotlightOverlay" />
+
+</ResourceDictionary>

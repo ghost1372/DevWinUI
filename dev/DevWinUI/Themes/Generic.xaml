@@ -231,6 +231,7 @@ Themes\Styles\Controls\SpectrumVisualizer.xaml
 Themes\Styles\Controls\SpeedGraph.xaml
 Themes\Styles\Controls\SplitCircle.xaml
 Themes\Styles\Controls\Spoiler.xaml
+Themes\Styles\Controls\SpotlightOverlay.xaml
 Themes\Styles\Controls\StarBorder.xaml
 Themes\Styles\Controls\Stars.xaml
 Themes\Styles\Controls\StatusMark.xaml
@@ -963,6 +964,9 @@ Themes\Styles\Controls\WorldMap.xaml
         <GradientStop Offset="0.8" Color="#E41C1C1C" />
         <GradientStop Offset="1" Color="#FF1C1C1C" />
       </LinearGradientBrush>
+      <SolidColorBrush x:Key="SpotlightOverlayDimBrush" Color="#AA000000" />
+      <SolidColorBrush x:Key="SpotlightOverlayHighlightBrush" Color="#E6FFFFFF" />
+      <SolidColorBrush x:Key="SpotlightOverlayBlockerBrush" Color="Transparent" />
       <StaticResource x:Key="StepBarItemInActiveBorderBrush" ResourceKey="ControlStrongStrokeColorDefault" />
       <StaticResource x:Key="StepBarItemActiveBorderBrush" ResourceKey="AccentFillColorDefaultBrush" />
       <StaticResource x:Key="StorageBarCornerRadius" ResourceKey="OverlayCornerRadius" />
@@ -1733,6 +1737,9 @@ Themes\Styles\Controls\WorldMap.xaml
         <GradientStop Offset="0.8" Color="#E4EEEEEE" />
         <GradientStop Offset="1" Color="#FFEEEEEE" />
       </LinearGradientBrush>
+      <SolidColorBrush x:Key="SpotlightOverlayDimBrush" Color="#80000000" />
+      <SolidColorBrush x:Key="SpotlightOverlayHighlightBrush" Color="#E6FFFFFF" />
+      <SolidColorBrush x:Key="SpotlightOverlayBlockerBrush" Color="Transparent" />
       <StaticResource x:Key="StepBarItemInActiveBorderBrush" ResourceKey="ControlStrongStrokeColorDefault" />
       <StaticResource x:Key="StepBarItemActiveBorderBrush" ResourceKey="AccentFillColorDefaultBrush" />
       <StaticResource x:Key="StorageBarCornerRadius" ResourceKey="OverlayCornerRadius" />
@@ -2411,6 +2418,9 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="ShowMoreRing" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="ShowMoreVeilBrush" Color="Transparent" />
       <SolidColorBrush x:Key="ShowMoreSecondaryVeilBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="SpotlightOverlayDimBrush" Opacity="0.85" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="SpotlightOverlayHighlightBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SpotlightOverlayBlockerBrush" Color="Transparent" />
       <StaticResource x:Key="StepBarItemInActiveBorderBrush" ResourceKey="SystemColorWindowColor" />
       <StaticResource x:Key="StepBarItemActiveBorderBrush" ResourceKey="SystemColorHighlightColor" />
       <StaticResource x:Key="StorageBarCornerRadius" ResourceKey="OverlayCornerRadius" />
@@ -9187,6 +9197,95 @@ Themes\Styles\Controls\WorldMap.xaml
     <GradientStop Offset="1" Color="#e08caeff" />
   </LinearGradientBrush>
   <Duration x:Key="SpeedGraphColorAnimationDuration">0:0:0.3</Duration>
+  <Style x:Key="DefaultSpotlightOverlayStyle" TargetType="local:SpotlightOverlay">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="TabFocusNavigation" Value="Cycle" />
+    <Setter Property="XYFocusKeyboardNavigation" Value="Disabled" />
+    <Setter Property="DimBrush" Value="{ThemeResource SpotlightOverlayDimBrush}" />
+    <Setter Property="HighlightStroke" Value="{ThemeResource SpotlightOverlayHighlightBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:SpotlightOverlay">
+          <Canvas x:Name="PART_Root">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="OpenStates">
+                <VisualStateGroup.Transitions>
+                  <VisualTransition From="Closed" To="Open">
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="PART_Root" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.2">
+                        <DoubleAnimation.EasingFunction>
+                          <CubicEase EasingMode="EaseOut" />
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                    </Storyboard>
+                  </VisualTransition>
+                  <VisualTransition From="Open" To="Closed">
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="PART_Root" Storyboard.TargetProperty="Opacity" From="1" To="0" Duration="0:0:0.2">
+                        <DoubleAnimation.EasingFunction>
+                          <CubicEase EasingMode="EaseOut" />
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                    </Storyboard>
+                  </VisualTransition>
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="Closed">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Root.Opacity" Value="0" />
+                    <Setter Target="PART_Root.IsHitTestVisible" Value="False" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Open">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Root.Opacity" Value="1" />
+                    <Setter Target="PART_Root.IsHitTestVisible" Value="True" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="TargetStates">
+                <VisualState x:Name="NoTarget">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Blocker.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_Ring.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Blocking">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Blocker.Visibility" Value="Visible" />
+                    <Setter Target="PART_Ring.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Interactive">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Blocker.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_Ring.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="PulseStates">
+                <VisualState x:Name="Static" />
+                <VisualState x:Name="Pulsing">
+                  <Storyboard>
+                    <DoubleAnimation AutoReverse="True" RepeatBehavior="Forever" Storyboard.TargetName="PART_Ring" Storyboard.TargetProperty="Opacity" From="1" To="0.3" Duration="0:0:0.8">
+                      <DoubleAnimation.EasingFunction>
+                        <SineEase EasingMode="EaseInOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Path x:Name="PART_Dim" Fill="{TemplateBinding DimBrush}" />
+            <Path x:Name="PART_Blocker" Fill="{ThemeResource SpotlightOverlayBlockerBrush}" Visibility="Collapsed" />
+            <Path x:Name="PART_Ring" IsHitTestVisible="False" Stroke="{TemplateBinding HighlightStroke}" StrokeThickness="{TemplateBinding HighlightThickness}" Visibility="Collapsed" />
+            <ContentPresenter x:Name="PART_Callout" Content="{TemplateBinding CalloutContent}" />
+          </Canvas>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <Style x:Key="DefaultStarBorderStyle" TargetType="local:StarBorder">
     <Setter Property="Padding" Value="16" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -23856,6 +23955,7 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style BasedOn="{StaticResource DefaultSpotlightOverlayStyle}" TargetType="local:SpotlightOverlay" />
   <Style BasedOn="{StaticResource DefaultStarBorderStyle}" TargetType="local:StarBorder" />
   <Style BasedOn="{StaticResource DefaultStarsStyle}" TargetType="local:Stars" />
   <Style BasedOn="{StaticResource DefaultStatusMarkStyle}" TargetType="local:StatusMark" />
