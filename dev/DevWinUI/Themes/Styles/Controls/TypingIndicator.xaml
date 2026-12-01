@@ -1,0 +1,103 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="TypingIndicatorBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="TypingIndicatorBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="TypingIndicatorDotBrush" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="TypingIndicatorTextBrush" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="TypingIndicatorBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="TypingIndicatorBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="TypingIndicatorDotBrush" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="TypingIndicatorTextBrush" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="TypingIndicatorBackground" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="TypingIndicatorBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="TypingIndicatorDotBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="TypingIndicatorTextBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultTypingIndicatorStyle" TargetType="local:TypingIndicator">
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Background" Value="{ThemeResource TypingIndicatorBackground}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource TypingIndicatorBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="DotBrush" Value="{ThemeResource TypingIndicatorDotBrush}" />
+        <Setter Property="TextBrush" Value="{ThemeResource TypingIndicatorTextBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:TypingIndicator">
+                    <Grid x:Name="LayoutRoot">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="ActivityStates">
+                                <VisualState x:Name="Active" />
+                                <VisualState x:Name="Inactive" />
+                                <VisualState x:Name="Hidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="LayoutRoot.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="BubbleStates">
+                                <VisualState x:Name="BubbleVisible" />
+                                <VisualState x:Name="BubbleHidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Bubble.Visibility" Value="Collapsed" />
+                                        <Setter Target="PART_Layout.Margin" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="TextStates">
+                                <VisualState x:Name="TextVisible" />
+                                <VisualState x:Name="TextHidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Label.Visibility" Value="Collapsed" />
+                                        <Setter Target="PART_Layout.ColumnSpacing" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="TextPlacementStates">
+                                <VisualState x:Name="TextRight" />
+                                <VisualState x:Name="TextLeft">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_DotsPanel.(Grid.Column)" Value="1" />
+                                        <Setter Target="PART_Label.(Grid.Column)" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Border x:Name="PART_Bubble" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" />
+
+                        <Grid x:Name="PART_Layout" Margin="{TemplateBinding BubblePadding}" VerticalAlignment="Center" ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel x:Name="PART_DotsPanel" Grid.Column="0" VerticalAlignment="Center" Orientation="Horizontal" Spacing="{TemplateBinding DotSpacing}" />
+
+                            <TextBlock x:Name="PART_Label" Grid.Column="1" VerticalAlignment="Center" FontSize="{TemplateBinding TextFontSize}" Foreground="{TemplateBinding TextBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="{TemplateBinding Text}" />
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultTypingIndicatorStyle}" TargetType="local:TypingIndicator" />
+
+</ResourceDictionary>

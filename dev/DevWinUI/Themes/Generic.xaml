@@ -252,6 +252,7 @@ Themes\Styles\Controls\Timeline.xaml
 Themes\Styles\Controls\Timeline2.xaml
 Themes\Styles\Controls\TransitioningContentControl.xaml
 Themes\Styles\Controls\TypeFlow.xaml
+Themes\Styles\Controls\TypingIndicator.xaml
 Themes\Styles\Controls\UnderlineAnimation.xaml
 Themes\Styles\Controls\Validation.xaml
 Themes\Styles\Controls\VisualStepper.xaml
@@ -1042,6 +1043,10 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="Timeline2DimmedBrush" ResourceKey="TextFillColorTertiaryBrush" />
       <StaticResource x:Key="TypeFlowForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="TypeFlowForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="TypingIndicatorBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
+      <StaticResource x:Key="TypingIndicatorBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <StaticResource x:Key="TypingIndicatorDotBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TypingIndicatorTextBrush" ResourceKey="TextFillColorSecondaryBrush" />
       <LinearGradientBrush x:Key="UnderlineAnimationGradientBrush" StartPoint="0,0.5" EndPoint="1,0.5">
         <GradientStop Offset="0" Color="#F43F5E" />
         <GradientStop Offset="1" Color="#8B5CF6" />
@@ -1824,6 +1829,10 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="Timeline2DimmedBrush" ResourceKey="TextFillColorTertiaryBrush" />
       <StaticResource x:Key="TypeFlowForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="TypeFlowForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="TypingIndicatorBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
+      <StaticResource x:Key="TypingIndicatorBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <StaticResource x:Key="TypingIndicatorDotBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TypingIndicatorTextBrush" ResourceKey="TextFillColorSecondaryBrush" />
       <LinearGradientBrush x:Key="UnderlineAnimationGradientBrush" StartPoint="0,0.5" EndPoint="1,0.5">
         <GradientStop Offset="0" Color="#F43F5E" />
         <GradientStop Offset="1" Color="#8B5CF6" />
@@ -2514,6 +2523,10 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="Timeline2DimmedBrush" ResourceKey="SystemColorGrayTextColorBrush" />
       <StaticResource x:Key="TypeFlowForeground" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="TypeFlowForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="TypingIndicatorBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="TypingIndicatorBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TypingIndicatorDotBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TypingIndicatorTextBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <SolidColorBrush x:Key="UnderlineAnimationGradientBrush" Color="{ThemeResource SystemColorHighlightColor}" />
       <StaticResource x:Key="VisualStepperTrackBrush" ResourceKey="SystemColorGrayTextColorBrush" />
       <StaticResource x:Key="VisualStepperProgressBrush" ResourceKey="SystemColorHighlightColorBrush" />
@@ -24709,6 +24722,72 @@ Themes\Styles\Controls\WorldMap.xaml
   <Style BasedOn="{StaticResource DefaultTimeline2Style}" TargetType="local:Timeline2" />
   <Style BasedOn="{StaticResource DefaultTimeline2ItemStyle}" TargetType="local:Timeline2Item" />
   <Style BasedOn="{StaticResource DefaultTypeFlowStyle}" TargetType="local:TypeFlow" />
+  <Style x:Key="DefaultTypingIndicatorStyle" TargetType="local:TypingIndicator">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Background" Value="{ThemeResource TypingIndicatorBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource TypingIndicatorBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="DotBrush" Value="{ThemeResource TypingIndicatorDotBrush}" />
+    <Setter Property="TextBrush" Value="{ThemeResource TypingIndicatorTextBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:TypingIndicator">
+          <Grid x:Name="LayoutRoot">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="ActivityStates">
+                <VisualState x:Name="Active" />
+                <VisualState x:Name="Inactive" />
+                <VisualState x:Name="Hidden">
+                  <VisualState.Setters>
+                    <Setter Target="LayoutRoot.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="BubbleStates">
+                <VisualState x:Name="BubbleVisible" />
+                <VisualState x:Name="BubbleHidden">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Bubble.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_Layout.Margin" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="TextStates">
+                <VisualState x:Name="TextVisible" />
+                <VisualState x:Name="TextHidden">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Label.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_Layout.ColumnSpacing" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="TextPlacementStates">
+                <VisualState x:Name="TextRight" />
+                <VisualState x:Name="TextLeft">
+                  <VisualState.Setters>
+                    <Setter Target="PART_DotsPanel.(Grid.Column)" Value="1" />
+                    <Setter Target="PART_Label.(Grid.Column)" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border x:Name="PART_Bubble" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" />
+            <Grid x:Name="PART_Layout" Margin="{TemplateBinding BubblePadding}" VerticalAlignment="Center" ColumnSpacing="8">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <StackPanel x:Name="PART_DotsPanel" Grid.Column="0" VerticalAlignment="Center" Orientation="Horizontal" Spacing="{TemplateBinding DotSpacing}" />
+              <TextBlock x:Name="PART_Label" Grid.Column="1" VerticalAlignment="Center" FontSize="{TemplateBinding TextFontSize}" Foreground="{TemplateBinding TextBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="{TemplateBinding Text}" />
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultTypingIndicatorStyle}" TargetType="local:TypingIndicator" />
   <Style BasedOn="{StaticResource DefaultUnderlineAnimationStyle}" TargetType="local:UnderlineAnimation" />
   <Style x:Key="ValidatingTextBoxStyle" BasedOn="{StaticResource DefaultTextBoxStyle}" TargetType="TextBox">
     <Setter Property="Template">
