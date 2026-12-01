@@ -94,6 +94,7 @@ Themes\Styles\Controls\BetterLyric.xaml
 Themes\Styles\Controls\BlendedImage.xaml
 Themes\Styles\Controls\BlinkingSquares.xaml
 Themes\Styles\Controls\BorderBeam.xaml
+Themes\Styles\Controls\BottomSheet.xaml
 Themes\Styles\Controls\BranchedMenu.xaml
 Themes\Styles\Controls\BreadcrumbNavigator.xaml
 Themes\Styles\Controls\BruteForce.xaml
@@ -501,6 +502,15 @@ Themes\Styles\Controls\WorldMap.xaml
       </LinearGradientBrush>
       <SolidColorBrush x:Key="BankCardForegroundBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="BankCardLabelBrush" Color="#A6FFFFFF" />
+      <SolidColorBrush x:Key="BottomSheetBackgroundBrush" Color="#202020" />
+      <SolidColorBrush x:Key="BottomSheetBorderBrush" Color="#19FFFFFF" />
+      <SolidColorBrush x:Key="BottomSheetForegroundBrush" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="BottomSheetHandleBrush" Color="#8BFFFFFF" />
+      <SolidColorBrush x:Key="BottomSheetScrimBrush" Color="#000000" />
+      <x:Double x:Key="BottomSheetHandleNormalOpacity">0.8</x:Double>
+      <x:Double x:Key="BottomSheetHandlePointerOverOpacity">1</x:Double>
+      <x:Double x:Key="BottomSheetHandlePressedOpacity">0.6</x:Double>
+      <x:Double x:Key="BottomSheetHandleDisabledOpacity">0.3</x:Double>
       <StaticResource x:Key="ProgressCompletedBackgroundBrush" ResourceKey="AccentAAFillColorDefaultBrush" />
       <StaticResource x:Key="TextOnAccentForegroundBrush" ResourceKey="TextOnAccentAAFillColorPrimary" />
       <StaticResource x:Key="ClockCircleBackgroundBrush" ResourceKey="ControlFillColorTertiaryBrush" />
@@ -1024,7 +1034,7 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="MessageBoxInformationalSeverityBackgroundBrush" ResourceKey="SystemFillColorAttentionBackgroundBrush" />
       <StaticResource x:Key="MessageBoxQuestionalSeverityBackgroundBrush" ResourceKey="SystemFillColorAttentionBackgroundBrush" />
       <StaticResource x:Key="MessageBoxErrorSeverityIconBackground" ResourceKey="SystemFillColorCriticalBrush" />
-      <SolidColorBrush x:Key="MessageBoxWarningSeverityIconBackground" Color="#FCE100" />
+      <SolidColorBrush x:Key="MessageBoxWarningSeverityIconBackground" Color="#FFCC00" />
       <StaticResource x:Key="MessageBoxSuccessSeverityIconBackground" ResourceKey="SystemFillColorSuccessBrush" />
       <StaticResource x:Key="MessageBoxInformationalSeverityIconBackground" ResourceKey="SystemFillColorAttentionBrush" />
       <StaticResource x:Key="MessageBoxQuestionalSeverityIconBackground" ResourceKey="SystemFillColorAttentionBrush" />
@@ -1259,6 +1269,15 @@ Themes\Styles\Controls\WorldMap.xaml
       </LinearGradientBrush>
       <SolidColorBrush x:Key="BankCardForegroundBrush" Color="#1B2238" />
       <SolidColorBrush x:Key="BankCardLabelBrush" Color="#991B2238" />
+      <SolidColorBrush x:Key="BottomSheetBackgroundBrush" Color="#F3F3F3" />
+      <SolidColorBrush x:Key="BottomSheetBorderBrush" Color="#0F000000" />
+      <SolidColorBrush x:Key="BottomSheetForegroundBrush" Color="#E4000000" />
+      <SolidColorBrush x:Key="BottomSheetHandleBrush" Color="#72000000" />
+      <SolidColorBrush x:Key="BottomSheetScrimBrush" Color="#000000" />
+      <x:Double x:Key="BottomSheetHandleNormalOpacity">0.8</x:Double>
+      <x:Double x:Key="BottomSheetHandlePointerOverOpacity">1</x:Double>
+      <x:Double x:Key="BottomSheetHandlePressedOpacity">0.6</x:Double>
+      <x:Double x:Key="BottomSheetHandleDisabledOpacity">0.3</x:Double>
       <StaticResource x:Key="ProgressCompletedBackgroundBrush" ResourceKey="AccentAAFillColorDefaultBrush" />
       <StaticResource x:Key="TextOnAccentForegroundBrush" ResourceKey="TextOnAccentAAFillColorPrimary" />
       <StaticResource x:Key="ClockCircleBackgroundBrush" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
@@ -1977,6 +1996,15 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="BankCardGlareBrush" Color="Transparent" />
       <SolidColorBrush x:Key="BankCardForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
       <SolidColorBrush x:Key="BankCardLabelBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+      <SolidColorBrush x:Key="BottomSheetBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="BottomSheetBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="BottomSheetForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="BottomSheetHandleBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="BottomSheetScrimBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <x:Double x:Key="BottomSheetHandleNormalOpacity">1</x:Double>
+      <x:Double x:Key="BottomSheetHandlePointerOverOpacity">1</x:Double>
+      <x:Double x:Key="BottomSheetHandlePressedOpacity">1</x:Double>
+      <x:Double x:Key="BottomSheetHandleDisabledOpacity">1</x:Double>
       <StaticResource x:Key="ProgressCompletedBackgroundBrush" ResourceKey="AccentAAFillColorDefaultBrush" />
       <Color x:Key="TextOnAccentForegroundBrush">Transparent</Color>
       <StaticResource x:Key="ClockCircleBackgroundBrush" ResourceKey="ControlFillColorTertiaryBrush" />
@@ -2629,13 +2657,13 @@ Themes\Styles\Controls\WorldMap.xaml
   </Style>
   <local:MessageBoxDefaultButtonToContentDialogButtonConverter x:Key="MessageBoxDefaultButtonToContentDialogButtonConverter" />
   <x:Double x:Key="MessageBoxIconFontSize">36</x:Double>
-  <Thickness x:Key="MessageBoxIconMargin">0,0,12,0</Thickness>
+  <Thickness x:Key="MessageBoxIconMargin">0,2,12,2</Thickness>
   <x:String x:Key="MessageBoxIconBackgroundGlyph"></x:String>
   <x:String x:Key="MessageBoxWarningBackgroundGlyph"></x:String>
   <x:String x:Key="MessageBoxInformationalIconGlyph"></x:String>
   <x:String x:Key="MessageBoxQuestionalIconGlyph"></x:String>
   <x:String x:Key="MessageBoxErrorIconGlyph"></x:String>
-  <x:String x:Key="MessageBoxWarningIconGlyph"></x:String>
+  <x:String x:Key="MessageBoxWarningIconGlyph"></x:String>
   <x:String x:Key="MessageBoxSuccessIconGlyph"></x:String>
   <x:Double x:Key="PagerControlNumberPanelButtonWidth">32</x:Double>
   <x:Double x:Key="SamplePanelSideContentWidth">360</x:Double>
@@ -3375,6 +3403,183 @@ Themes\Styles\Controls\WorldMap.xaml
       <Setter.Value>
         <ControlTemplate TargetType="local:BorderBeam">
           <Grid x:Name="PART_Host" IsHitTestVisible="False" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultBottomSheetHandleStyle" TargetType="local:BottomSheetHandle">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="IsTabStop" Value="True" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="GripBrush" Value="{ThemeResource BottomSheetHandleBrush}" />
+    <Setter Property="GripCornerRadius" Value="2" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:BottomSheetHandle">
+          <Grid x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="GripHost.Opacity" Value="{ThemeResource BottomSheetHandlePointerOverOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="GripHost.Opacity" Value="{ThemeResource BottomSheetHandlePressedOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="GripHost.Opacity" Value="{ThemeResource BottomSheetHandleDisabledOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="OrientationStates">
+                <VisualState x:Name="Horizontal" />
+                <VisualState x:Name="Vertical">
+                  <VisualState.Setters>
+                    <Setter Target="HorizontalGrip.Visibility" Value="Collapsed" />
+                    <Setter Target="VerticalGrip.Visibility" Value="Visible" />
+                    <Setter Target="Root.MinWidth" Value="32" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="GripStates">
+                <VisualState x:Name="GripVisible" />
+                <VisualState x:Name="GripHidden">
+                  <VisualState.Setters>
+                    <Setter Target="GripHost.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid x:Name="GripHost" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="{ThemeResource BottomSheetHandleNormalOpacity}">
+              <Border x:Name="HorizontalGrip" Width="{TemplateBinding GripLength}" Height="{TemplateBinding GripThickness}" Margin="0,10" Background="{TemplateBinding GripBrush}" CornerRadius="{TemplateBinding GripCornerRadius}" />
+              <Border x:Name="VerticalGrip" Width="{TemplateBinding GripThickness}" Height="{TemplateBinding GripLength}" Margin="12,0" Background="{TemplateBinding GripBrush}" CornerRadius="{TemplateBinding GripCornerRadius}" Visibility="Collapsed" />
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultBottomSheetStyle" TargetType="local:BottomSheet">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Foreground" Value="{ThemeResource BottomSheetForegroundBrush}" />
+    <Setter Property="SheetBackground" Value="{ThemeResource BottomSheetBackgroundBrush}" />
+    <Setter Property="SheetBorderBrush" Value="{ThemeResource BottomSheetBorderBrush}" />
+    <Setter Property="HandleBrush" Value="{ThemeResource BottomSheetHandleBrush}" />
+    <Setter Property="HandleCornerRadius" Value="2" />
+    <Setter Property="ScrimBrush" Value="{ThemeResource BottomSheetScrimBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:BottomSheet">
+          <Grid x:Name="PART_Root">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="EdgeStates">
+                <VisualState x:Name="BottomEdge" />
+                <VisualState x:Name="TopEdge">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Row0.Height" Value="*" />
+                    <Setter Target="PART_Row1.Height" Value="Auto" />
+                    <Setter Target="PART_Row2.Height" Value="Auto" />
+                    <Setter Target="PART_Column0.Width" Value="*" />
+                    <Setter Target="PART_Column1.Width" Value="Auto" />
+                    <Setter Target="PART_Handle.(Grid.Row)" Value="2" />
+                    <Setter Target="PART_Handle.(Grid.Column)" Value="0" />
+                    <Setter Target="PART_Header.(Grid.Row)" Value="1" />
+                    <Setter Target="PART_Header.(Grid.Column)" Value="0" />
+                    <Setter Target="PART_Body.(Grid.Row)" Value="0" />
+                    <Setter Target="PART_Body.(Grid.Column)" Value="0" />
+                    <Setter Target="PART_Handle.(Grid.RowSpan)" Value="1" />
+                    <Setter Target="PART_Handle.Orientation" Value="Horizontal" />
+                    <Setter Target="PART_Layout.Margin" Value="0,48,0,0" />
+                    <Setter Target="PART_Sheet.BorderThickness" Value="1,0,1,1" />
+                    <Setter Target="PART_Sheet.HorizontalAlignment" Value="Stretch" />
+                    <Setter Target="PART_Sheet.VerticalAlignment" Value="Top" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="LeftEdge">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Row0.Height" Value="Auto" />
+                    <Setter Target="PART_Row1.Height" Value="*" />
+                    <Setter Target="PART_Row2.Height" Value="Auto" />
+                    <Setter Target="PART_Column0.Width" Value="*" />
+                    <Setter Target="PART_Column1.Width" Value="Auto" />
+                    <Setter Target="PART_Handle.(Grid.Row)" Value="0" />
+                    <Setter Target="PART_Handle.(Grid.Column)" Value="1" />
+                    <Setter Target="PART_Header.(Grid.Row)" Value="0" />
+                    <Setter Target="PART_Header.(Grid.Column)" Value="0" />
+                    <Setter Target="PART_Body.(Grid.Row)" Value="1" />
+                    <Setter Target="PART_Body.(Grid.Column)" Value="0" />
+                    <Setter Target="PART_Handle.(Grid.RowSpan)" Value="3" />
+                    <Setter Target="PART_Handle.Orientation" Value="Vertical" />
+                    <Setter Target="PART_Layout.Margin" Value="48,0,0,0" />
+                    <Setter Target="PART_Sheet.BorderThickness" Value="0,1,1,1" />
+                    <Setter Target="PART_Sheet.HorizontalAlignment" Value="Left" />
+                    <Setter Target="PART_Sheet.VerticalAlignment" Value="Stretch" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="RightEdge">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Row0.Height" Value="Auto" />
+                    <Setter Target="PART_Row1.Height" Value="*" />
+                    <Setter Target="PART_Row2.Height" Value="Auto" />
+                    <Setter Target="PART_Column0.Width" Value="Auto" />
+                    <Setter Target="PART_Column1.Width" Value="*" />
+                    <Setter Target="PART_Handle.(Grid.Row)" Value="0" />
+                    <Setter Target="PART_Handle.(Grid.Column)" Value="0" />
+                    <Setter Target="PART_Header.(Grid.Row)" Value="0" />
+                    <Setter Target="PART_Header.(Grid.Column)" Value="1" />
+                    <Setter Target="PART_Body.(Grid.Row)" Value="1" />
+                    <Setter Target="PART_Body.(Grid.Column)" Value="1" />
+                    <Setter Target="PART_Handle.(Grid.RowSpan)" Value="3" />
+                    <Setter Target="PART_Handle.Orientation" Value="Vertical" />
+                    <Setter Target="PART_Layout.Margin" Value="0,0,48,0" />
+                    <Setter Target="PART_Sheet.BorderThickness" Value="1,1,0,1" />
+                    <Setter Target="PART_Sheet.HorizontalAlignment" Value="Right" />
+                    <Setter Target="PART_Sheet.VerticalAlignment" Value="Stretch" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SheetStates">
+                <VisualState x:Name="SheetHidden" />
+                <VisualState x:Name="SheetVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Sheet.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ScrimStates">
+                <VisualState x:Name="ScrimHidden" />
+                <VisualState x:Name="ScrimVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Scrim.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Rectangle x:Name="PART_Scrim" Fill="{TemplateBinding ScrimBrush}" Opacity="0" Visibility="Collapsed" />
+            <Border x:Name="PART_Sheet" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Background="{TemplateBinding SheetBackground}" BorderBrush="{TemplateBinding SheetBorderBrush}" BorderThickness="1,1,1,0" Visibility="Collapsed">
+              <Grid x:Name="PART_Layout" Margin="0,0,0,48">
+                <Grid.RowDefinitions>
+                  <RowDefinition x:Name="PART_Row0" Height="Auto" />
+                  <RowDefinition x:Name="PART_Row1" Height="Auto" />
+                  <RowDefinition x:Name="PART_Row2" Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition x:Name="PART_Column0" Width="*" />
+                  <ColumnDefinition x:Name="PART_Column1" Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <local:BottomSheetHandle x:Name="PART_Handle" AutomationProperties.HelpText="Drag, or use the arrow keys, to resize the sheet. Escape collapses it." AutomationProperties.Name="Sheet handle" GripBrush="{TemplateBinding HandleBrush}" GripCornerRadius="{TemplateBinding HandleCornerRadius}" GripLength="{TemplateBinding HandleWidth}" GripThickness="{TemplateBinding HandleHeight}" IsGripVisible="{TemplateBinding HandleVisible}" />
+                <ContentPresenter x:Name="PART_Header" Grid.Row="1" HorizontalContentAlignment="Stretch" Background="Transparent" Content="{TemplateBinding HeaderContent}" />
+                <ContentPresenter x:Name="PART_Body" Grid.Row="2" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" Content="{TemplateBinding SheetContent}" />
+              </Grid>
+            </Border>
+          </Grid>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -9791,8 +9996,8 @@ Themes\Styles\Controls\WorldMap.xaml
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="local:MessageBoxView">
-          <local:UacStyleDialogView x:Name="PART_UacStyleDialogView" MaxWidth="{ThemeResource ContentDialogMaxWidth}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" DefaultButton="{Binding DefaultButton, RelativeSource={RelativeSource Mode=TemplatedParent}, Converter={ThemeResource MessageBoxDefaultButtonToContentDialogButtonConverter}}" ExtendedHeader="{TemplateBinding Title}">
-            <local:UacStyleDialogView.Resources>
+          <local:ContentDialogView x:Name="PART_ContentDialogView" MaxWidth="{ThemeResource ContentDialogMaxWidth}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" DefaultButton="{Binding DefaultButton, RelativeSource={RelativeSource Mode=TemplatedParent}, Converter={ThemeResource MessageBoxDefaultButtonToContentDialogButtonConverter}}">
+            <local:ContentDialogView.Resources>
               <SolidColorBrush x:Key="TextBoxBackgroundThemeBrush" Color="Transparent" />
               <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
               <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
@@ -9814,12 +10019,20 @@ Themes\Styles\Controls\WorldMap.xaml
                 <Setter Property="MinHeight" Value="0" />
                 <Setter Property="TextWrapping" Value="Wrap" />
               </Style>
-            </local:UacStyleDialogView.Resources>
-            <local:UacStyleDialogView.ExtendedHeaderTemplate>
-              <DataTemplate>
-                <TextBlock Margin="0,8,0,0" HorizontalAlignment="Stretch" FontSize="20" FontWeight="SemiBold" Text="{Binding}" TextWrapping="Wrap" />
-              </DataTemplate>
-            </local:UacStyleDialogView.ExtendedHeaderTemplate>
+            </local:ContentDialogView.Resources>
+            <local:ContentDialogView.Header>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid x:Name="IconArea" Grid.Column="0" Margin="{ThemeResource MessageBoxIconMargin}" VerticalAlignment="Top">
+                  <FontIcon x:Name="IconBackground" AutomationProperties.AccessibilityView="Raw" FontSize="{ThemeResource MessageBoxIconFontSize}" Foreground="{ThemeResource MessageBoxInformationalSeverityIconBackground}" Glyph="{ThemeResource MessageBoxIconBackgroundGlyph}" />
+                  <FontIcon x:Name="StandardIcon" FontSize="{ThemeResource MessageBoxIconFontSize}" Foreground="{ThemeResource MessageBoxInformationalSeverityIconForeground}" Glyph="{ThemeResource MessageBoxInformationalIconGlyph}" />
+                </Grid>
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="20" FontWeight="SemiBold" Text="{TemplateBinding Title}" TextWrapping="Wrap" />
+              </Grid>
+            </local:ContentDialogView.Header>
             <VisualStateManager.VisualStateGroups>
               <VisualStateGroup x:Name="IconStates">
                 <VisualState x:Name="None">
@@ -9830,42 +10043,37 @@ Themes\Styles\Controls\WorldMap.xaml
                 <VisualState x:Name="Information">
                   <VisualState.Setters>
                     <Setter Target="IconBackground.Foreground" Value="{ThemeResource MessageBoxInformationalSeverityIconBackground}" />
-                    <Setter Target="StandardIcon.Text" Value="{ThemeResource MessageBoxInformationalIconGlyph}" />
+                    <Setter Target="StandardIcon.Glyph" Value="{ThemeResource MessageBoxInformationalIconGlyph}" />
                     <Setter Target="StandardIcon.Foreground" Value="{ThemeResource MessageBoxInformationalSeverityIconForeground}" />
-                    <Setter Target="PART_UacStyleDialogView.Style" Value="{ThemeResource UacStyleDialogViewInformationalSeverityStyle}" />
                   </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="Question">
                   <VisualState.Setters>
                     <Setter Target="IconBackground.Foreground" Value="{ThemeResource MessageBoxQuestionalSeverityIconBackground}" />
-                    <Setter Target="StandardIcon.Text" Value="{ThemeResource MessageBoxQuestionalIconGlyph}" />
+                    <Setter Target="StandardIcon.Glyph" Value="{ThemeResource MessageBoxQuestionalIconGlyph}" />
                     <Setter Target="StandardIcon.Foreground" Value="{ThemeResource MessageBoxQuestionalSeverityIconForeground}" />
-                    <Setter Target="PART_UacStyleDialogView.Style" Value="{ThemeResource UacStyleDialogViewInformationalSeverityStyle}" />
                   </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="Error">
                   <VisualState.Setters>
                     <Setter Target="IconBackground.Foreground" Value="{ThemeResource MessageBoxErrorSeverityIconBackground}" />
-                    <Setter Target="StandardIcon.Text" Value="{ThemeResource MessageBoxErrorIconGlyph}" />
+                    <Setter Target="StandardIcon.Glyph" Value="{ThemeResource MessageBoxErrorIconGlyph}" />
                     <Setter Target="StandardIcon.Foreground" Value="{ThemeResource MessageBoxErrorSeverityIconForeground}" />
-                    <Setter Target="PART_UacStyleDialogView.Style" Value="{ThemeResource UacStyleDialogViewErrorSeverityStyle}" />
                   </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="Warning">
                   <VisualState.Setters>
-                    <Setter Target="IconBackground.Text" Value="{ThemeResource MessageBoxWarningBackgroundGlyph}" />
+                    <Setter Target="IconBackground.Glyph" Value="{ThemeResource MessageBoxWarningBackgroundGlyph}" />
                     <Setter Target="IconBackground.Foreground" Value="{ThemeResource MessageBoxWarningSeverityIconBackground}" />
-                    <Setter Target="StandardIcon.Text" Value="{ThemeResource MessageBoxWarningIconGlyph}" />
+                    <Setter Target="StandardIcon.Glyph" Value="{ThemeResource MessageBoxWarningIconGlyph}" />
                     <Setter Target="StandardIcon.Foreground" Value="{ThemeResource MessageBoxWarningSeverityIconForeground}" />
-                    <Setter Target="PART_UacStyleDialogView.Style" Value="{ThemeResource UacStyleDialogViewWarningSeverityStyle}" />
                   </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="Success">
                   <VisualState.Setters>
                     <Setter Target="IconBackground.Foreground" Value="{ThemeResource MessageBoxSuccessSeverityIconBackground}" />
-                    <Setter Target="StandardIcon.Text" Value="{ThemeResource MessageBoxSuccessIconGlyph}" />
+                    <Setter Target="StandardIcon.Glyph" Value="{ThemeResource MessageBoxSuccessIconGlyph}" />
                     <Setter Target="StandardIcon.Foreground" Value="{ThemeResource MessageBoxSuccessSeverityIconForeground}" />
-                    <Setter Target="PART_UacStyleDialogView.Style" Value="{ThemeResource UacStyleDialogViewSuccessSeverityStyle}" />
                   </VisualState.Setters>
                 </VisualState>
               </VisualStateGroup>
@@ -9875,13 +10083,9 @@ Themes\Styles\Controls\WorldMap.xaml
                 <ColumnDefinition Width="auto" />
                 <ColumnDefinition Width="*" />
               </Grid.ColumnDefinitions>
-              <Grid x:Name="IconArea" Grid.Column="0" VerticalAlignment="Top">
-                <TextBlock x:Name="IconBackground" Margin="{ThemeResource MessageBoxIconMargin}" AutomationProperties.AccessibilityView="Raw" FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="{ThemeResource MessageBoxIconFontSize}" Foreground="{ThemeResource MessageBoxInformationalSeverityIconBackground}" Text="{ThemeResource MessageBoxIconBackgroundGlyph}" />
-                <TextBlock x:Name="StandardIcon" Margin="{ThemeResource MessageBoxIconMargin}" FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="{ThemeResource MessageBoxIconFontSize}" Foreground="{ThemeResource MessageBoxInformationalSeverityIconForeground}" Text="{ThemeResource MessageBoxInformationalIconGlyph}" />
-              </Grid>
               <TextBox Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" AcceptsReturn="True" IsReadOnly="True" Style="{StaticResource MinimalTextBoxStyle}" Text="{TemplateBinding Message}" />
             </Grid>
-          </local:UacStyleDialogView>
+          </local:ContentDialogView>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -19124,6 +19328,8 @@ Themes\Styles\Controls\WorldMap.xaml
   <Style BasedOn="{StaticResource DefaultBlendedImageStyle}" TargetType="local:BlendedImage" />
   <Style BasedOn="{StaticResource DefaultBlinkingSquaresStyle}" TargetType="local:BlinkingSquares" />
   <Style BasedOn="{StaticResource DefaultBorderBeamStyle}" TargetType="local:BorderBeam" />
+  <Style BasedOn="{StaticResource DefaultBottomSheetHandleStyle}" TargetType="local:BottomSheetHandle" />
+  <Style BasedOn="{StaticResource DefaultBottomSheetStyle}" TargetType="local:BottomSheet" />
   <Style BasedOn="{StaticResource DefaultBranchedMenuStyle}" TargetType="local:BranchedMenu" />
   <Style x:Key="DefaultBreadcrumbNavigatorStyle" TargetType="local:BreadcrumbNavigator">
     <Setter Property="FontSize" Value="48" />
