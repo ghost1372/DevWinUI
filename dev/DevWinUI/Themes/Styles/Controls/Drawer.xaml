@@ -1,0 +1,104 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="DrawerScrimBrush" Color="#FF000000" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="DrawerScrimBrush" Color="#FF000000" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="DrawerScrimBrush" Color="{ThemeResource SystemColorWindowColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultDrawerStyle" TargetType="local:Drawer">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorBaseBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SurfaceStrokeColorDefaultBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:Drawer">
+                    <Grid x:Name="PART_Root" FlowDirection="LeftToRight">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="PlacementStates">
+                                <VisualState x:Name="Left">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Panel.HorizontalAlignment" Value="Left" />
+                                        <Setter Target="PART_Panel.VerticalAlignment" Value="Stretch" />
+                                        <Setter Target="PART_Panel.BorderThickness" Value="0,0,1,0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Right">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Panel.HorizontalAlignment" Value="Right" />
+                                        <Setter Target="PART_Panel.VerticalAlignment" Value="Stretch" />
+                                        <Setter Target="PART_Panel.BorderThickness" Value="1,0,0,0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Top">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Panel.HorizontalAlignment" Value="Stretch" />
+                                        <Setter Target="PART_Panel.VerticalAlignment" Value="Top" />
+                                        <Setter Target="PART_Panel.BorderThickness" Value="0,0,0,1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Bottom">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Panel.HorizontalAlignment" Value="Stretch" />
+                                        <Setter Target="PART_Panel.VerticalAlignment" Value="Bottom" />
+                                        <Setter Target="PART_Panel.BorderThickness" Value="0,1,0,0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="ModalStates">
+                                <VisualState x:Name="Modal">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Panel.TabFocusNavigation" Value="Cycle" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="NonModal">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Panel.TabFocusNavigation" Value="Local" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <ContentPresenter x:Name="PART_MainPresenter" Content="{TemplateBinding MainContent}" FlowDirection="{TemplateBinding FlowDirection}" RenderTransformOrigin="0.5,0.5">
+                            <ContentPresenter.RenderTransform>
+                                <CompositeTransform x:Name="PART_MainTransform" />
+                            </ContentPresenter.RenderTransform>
+                        </ContentPresenter>
+
+                        <Grid x:Name="PART_Scrim" AutomationProperties.AccessibilityView="Raw" Background="{ThemeResource DrawerScrimBrush}" Opacity="0" Visibility="Collapsed" />
+
+                        <Border x:Name="PART_Panel" AutomationProperties.Name="Drawer" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" Translation="0,0,32" Visibility="Collapsed">
+                            <Border.Shadow>
+                                <ThemeShadow x:Name="PART_PanelShadow" />
+                            </Border.Shadow>
+                            <Border.RenderTransform>
+                                <TranslateTransform x:Name="PART_PanelTransform" />
+                            </Border.RenderTransform>
+
+                            <ContentPresenter x:Name="PART_DrawerPresenter" Content="{TemplateBinding DrawerContent}" FlowDirection="{TemplateBinding FlowDirection}" Opacity="0">
+                                <ContentPresenter.RenderTransform>
+                                    <TranslateTransform x:Name="PART_ContentTransform" />
+                                </ContentPresenter.RenderTransform>
+                            </ContentPresenter>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultDrawerStyle}" TargetType="local:Drawer" />
+</ResourceDictionary>

@@ -130,6 +130,7 @@ Themes\Styles\Controls\DiffView.xaml
 Themes\Styles\Controls\DigitalSegment.xaml
 Themes\Styles\Controls\Divider.xaml
 Themes\Styles\Controls\DonutChart.xaml
+Themes\Styles\Controls\Drawer.xaml
 Themes\Styles\Controls\DropdownColorPicker.xaml
 Themes\Styles\Controls\EdgeLighting.xaml
 Themes\Styles\Controls\Empty.xaml
@@ -553,6 +554,7 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="FileDiffHighlightForegroundBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="FileDiffSelectionBackgroundBrush" Color="#CC0A5AD7" />
       <SolidColorBrush x:Key="FileDiffSelectionForegroundBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="DrawerScrimBrush" Color="#FF000000" />
       <StaticResource x:Key="DropdownColorPickerHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <LinearGradientBrush x:Key="ExpandingCardsScrimBrush" StartPoint="0,0.45" EndPoint="0,1">
@@ -1333,6 +1335,7 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="FileDiffHighlightForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
       <SolidColorBrush x:Key="FileDiffSelectionBackgroundBrush" Color="#CC0A5AD7" />
       <SolidColorBrush x:Key="FileDiffSelectionForegroundBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="DrawerScrimBrush" Color="#FF000000" />
       <StaticResource x:Key="DropdownColorPickerHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <LinearGradientBrush x:Key="ExpandingCardsScrimBrush" StartPoint="0,0.45" EndPoint="0,1">
@@ -2073,6 +2076,7 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="FileDiffHighlightForegroundBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
       <StaticResource x:Key="FileDiffSelectionBackgroundBrush" ResourceKey="SystemColorHotlightColorBrush" />
       <StaticResource x:Key="FileDiffSelectionForegroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <SolidColorBrush x:Key="DrawerScrimBrush" Color="{ThemeResource SystemColorWindowColor}" />
       <StaticResource x:Key="DropdownColorPickerHeaderForeground" ResourceKey="SystemControlForegroundBaseHighBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForegroundDisabled" ResourceKey="SystemControlDisabledBaseMediumLowBrush" />
       <SolidColorBrush x:Key="ExpandingCardsScrimBrush" Color="{ThemeResource SystemColorWindowColor}" />
@@ -4347,6 +4351,84 @@ Themes\Styles\Controls\WorldMap.xaml
             </Grid>
             <StackPanel x:Name="PART_Legend" Margin="16,0,0,0" VerticalAlignment="Center" Spacing="4" />
           </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultDrawerStyle" TargetType="local:Drawer">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorBaseBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SurfaceStrokeColorDefaultBrush}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:Drawer">
+          <Grid x:Name="PART_Root" FlowDirection="LeftToRight">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="PlacementStates">
+                <VisualState x:Name="Left">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Panel.HorizontalAlignment" Value="Left" />
+                    <Setter Target="PART_Panel.VerticalAlignment" Value="Stretch" />
+                    <Setter Target="PART_Panel.BorderThickness" Value="0,0,1,0" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Right">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Panel.HorizontalAlignment" Value="Right" />
+                    <Setter Target="PART_Panel.VerticalAlignment" Value="Stretch" />
+                    <Setter Target="PART_Panel.BorderThickness" Value="1,0,0,0" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Top">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Panel.HorizontalAlignment" Value="Stretch" />
+                    <Setter Target="PART_Panel.VerticalAlignment" Value="Top" />
+                    <Setter Target="PART_Panel.BorderThickness" Value="0,0,0,1" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Bottom">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Panel.HorizontalAlignment" Value="Stretch" />
+                    <Setter Target="PART_Panel.VerticalAlignment" Value="Bottom" />
+                    <Setter Target="PART_Panel.BorderThickness" Value="0,1,0,0" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ModalStates">
+                <VisualState x:Name="Modal">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Panel.TabFocusNavigation" Value="Cycle" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="NonModal">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Panel.TabFocusNavigation" Value="Local" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter x:Name="PART_MainPresenter" Content="{TemplateBinding MainContent}" FlowDirection="{TemplateBinding FlowDirection}" RenderTransformOrigin="0.5,0.5">
+              <ContentPresenter.RenderTransform>
+                <CompositeTransform x:Name="PART_MainTransform" />
+              </ContentPresenter.RenderTransform>
+            </ContentPresenter>
+            <Grid x:Name="PART_Scrim" AutomationProperties.AccessibilityView="Raw" Background="{ThemeResource DrawerScrimBrush}" Opacity="0" Visibility="Collapsed" />
+            <Border x:Name="PART_Panel" AutomationProperties.Name="Drawer" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" Translation="0,0,32" Visibility="Collapsed">
+              <Border.Shadow>
+                <ThemeShadow x:Name="PART_PanelShadow" />
+              </Border.Shadow>
+              <Border.RenderTransform>
+                <TranslateTransform x:Name="PART_PanelTransform" />
+              </Border.RenderTransform>
+              <ContentPresenter x:Name="PART_DrawerPresenter" Content="{TemplateBinding DrawerContent}" FlowDirection="{TemplateBinding FlowDirection}" Opacity="0">
+                <ContentPresenter.RenderTransform>
+                  <TranslateTransform x:Name="PART_ContentTransform" />
+                </ContentPresenter.RenderTransform>
+              </ContentPresenter>
+            </Border>
+          </Grid>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -20676,6 +20758,7 @@ Themes\Styles\Controls\WorldMap.xaml
     </Setter>
   </Style>
   <Style BasedOn="{StaticResource DefaultDonutChartStyle}" TargetType="local:DonutChart" />
+  <Style BasedOn="{StaticResource DefaultDrawerStyle}" TargetType="local:Drawer" />
   <Style x:Key="DefaultDropdownColorPickerStyle" TargetType="local:DropdownColorPicker">
     <Setter Property="Background" Value="Gray" />
     <Setter Property="Foreground" Value="LightGray" />
