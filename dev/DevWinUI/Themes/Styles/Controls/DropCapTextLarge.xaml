@@ -1,0 +1,68 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="DropCapTextLargeCapForeground" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="DropCapTextLargeDisabledForeground" ResourceKey="TextFillColorDisabledBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="DropCapTextLargeCapForeground" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="DropCapTextLargeDisabledForeground" ResourceKey="TextFillColorDisabledBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="DropCapTextLargeCapForeground" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="DropCapTextLargeDisabledForeground" Color="{ThemeResource SystemColorGrayTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultDropCapTextLargeStyle" TargetType="local:DropCapTextLarge">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+        <Setter Property="DropCapForeground" Value="{ThemeResource DropCapTextLargeCapForeground}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:DropCapTextLarge">
+                    <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_CapBlock.Foreground" Value="{ThemeResource DropCapTextLargeDisabledForeground}" />
+                                        <Setter Target="PART_HeadBlock.Foreground" Value="{ThemeResource DropCapTextLargeDisabledForeground}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock x:Name="PART_CapBlock" Grid.Column="0" VerticalAlignment="Top" FontWeight="{TemplateBinding DropCapFontWeight}" Foreground="{TemplateBinding DropCapForeground}" OpticalMarginAlignment="TrimSideBearings" TextLineBounds="TrimToCapHeight" />
+
+                                <RichTextBlock x:Name="PART_HeadBlock" Grid.Column="1" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" IsTextSelectionEnabled="{TemplateBinding IsTextSelectionEnabled}" LineStackingStrategy="BlockLineHeight" TextAlignment="{TemplateBinding TextAlignment}" TextWrapping="Wrap" />
+                            </Grid>
+
+                            <RichTextBlockOverflow x:Name="PART_TailBlock" Grid.Row="1" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultDropCapTextLargeStyle}" TargetType="local:DropCapTextLarge" />
+
+</ResourceDictionary>

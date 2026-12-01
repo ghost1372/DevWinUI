@@ -131,6 +131,7 @@ Themes\Styles\Controls\DigitalSegment.xaml
 Themes\Styles\Controls\Divider.xaml
 Themes\Styles\Controls\DonutChart.xaml
 Themes\Styles\Controls\Drawer.xaml
+Themes\Styles\Controls\DropCapTextLarge.xaml
 Themes\Styles\Controls\DropdownColorPicker.xaml
 Themes\Styles\Controls\EdgeLighting.xaml
 Themes\Styles\Controls\Empty.xaml
@@ -555,6 +556,8 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="FileDiffSelectionBackgroundBrush" Color="#CC0A5AD7" />
       <SolidColorBrush x:Key="FileDiffSelectionForegroundBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="DrawerScrimBrush" Color="#FF000000" />
+      <StaticResource x:Key="DropCapTextLargeCapForeground" ResourceKey="AccentTextFillColorPrimaryBrush" />
+      <StaticResource x:Key="DropCapTextLargeDisabledForeground" ResourceKey="TextFillColorDisabledBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <LinearGradientBrush x:Key="ExpandingCardsScrimBrush" StartPoint="0,0.45" EndPoint="0,1">
@@ -1336,6 +1339,8 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="FileDiffSelectionBackgroundBrush" Color="#CC0A5AD7" />
       <SolidColorBrush x:Key="FileDiffSelectionForegroundBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="DrawerScrimBrush" Color="#FF000000" />
+      <StaticResource x:Key="DropCapTextLargeCapForeground" ResourceKey="AccentTextFillColorPrimaryBrush" />
+      <StaticResource x:Key="DropCapTextLargeDisabledForeground" ResourceKey="TextFillColorDisabledBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <LinearGradientBrush x:Key="ExpandingCardsScrimBrush" StartPoint="0,0.45" EndPoint="0,1">
@@ -2077,6 +2082,8 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="FileDiffSelectionBackgroundBrush" ResourceKey="SystemColorHotlightColorBrush" />
       <StaticResource x:Key="FileDiffSelectionForegroundBrush" ResourceKey="SystemColorWindowColorBrush" />
       <SolidColorBrush x:Key="DrawerScrimBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="DropCapTextLargeCapForeground" Color="{ThemeResource SystemColorHotlightColor}" />
+      <SolidColorBrush x:Key="DropCapTextLargeDisabledForeground" Color="{ThemeResource SystemColorGrayTextColor}" />
       <StaticResource x:Key="DropdownColorPickerHeaderForeground" ResourceKey="SystemControlForegroundBaseHighBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForegroundDisabled" ResourceKey="SystemControlDisabledBaseMediumLowBrush" />
       <SolidColorBrush x:Key="ExpandingCardsScrimBrush" Color="{ThemeResource SystemColorWindowColor}" />
@@ -4429,6 +4436,45 @@ Themes\Styles\Controls\WorldMap.xaml
               </ContentPresenter>
             </Border>
           </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultDropCapTextLargeStyle" TargetType="local:DropCapTextLarge">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+    <Setter Property="DropCapForeground" Value="{ThemeResource DropCapTextLargeCapForeground}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:DropCapTextLarge">
+          <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="PART_CapBlock.Foreground" Value="{ThemeResource DropCapTextLargeDisabledForeground}" />
+                    <Setter Target="PART_HeadBlock.Foreground" Value="{ThemeResource DropCapTextLargeDisabledForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PART_CapBlock" Grid.Column="0" VerticalAlignment="Top" FontWeight="{TemplateBinding DropCapFontWeight}" Foreground="{TemplateBinding DropCapForeground}" OpticalMarginAlignment="TrimSideBearings" TextLineBounds="TrimToCapHeight" />
+                <RichTextBlock x:Name="PART_HeadBlock" Grid.Column="1" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" IsTextSelectionEnabled="{TemplateBinding IsTextSelectionEnabled}" LineStackingStrategy="BlockLineHeight" TextAlignment="{TemplateBinding TextAlignment}" TextWrapping="Wrap" />
+              </Grid>
+              <RichTextBlockOverflow x:Name="PART_TailBlock" Grid.Row="1" />
+            </Grid>
+          </Border>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -20759,6 +20805,7 @@ Themes\Styles\Controls\WorldMap.xaml
   </Style>
   <Style BasedOn="{StaticResource DefaultDonutChartStyle}" TargetType="local:DonutChart" />
   <Style BasedOn="{StaticResource DefaultDrawerStyle}" TargetType="local:Drawer" />
+  <Style BasedOn="{StaticResource DefaultDropCapTextLargeStyle}" TargetType="local:DropCapTextLarge" />
   <Style x:Key="DefaultDropdownColorPickerStyle" TargetType="local:DropdownColorPicker">
     <Setter Property="Background" Value="Gray" />
     <Setter Property="Foreground" Value="LightGray" />
