@@ -144,6 +144,7 @@ Themes\Styles\Controls\FlipBlock.xaml
 Themes\Styles\Controls\FlipSide.xaml
 Themes\Styles\Controls\FlipToReveal.xaml
 Themes\Styles\Controls\FlyoutMenuButton.xaml
+Themes\Styles\Controls\FontPicker.xaml
 Themes\Styles\Controls\ForegroundFocusEffects.xaml
 Themes\Styles\Controls\FrostedGlass.xaml
 Themes\Styles\Controls\GifImage.xaml
@@ -614,6 +615,7 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="FlightCardBadgeBrush" Color="#40FFFFFF" />
       <SolidColorBrush x:Key="FlightCardBadgeGlyphBrush" Color="#F2FFFFFF" />
       <SolidColorBrush x:Key="FlightCardGlowBrush" Color="#FFB5F000" />
+      <StaticResource x:Key="FontPickerSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
       <SolidColorBrush x:Key="ActivityGridLevel0Brush" Color="#262A30" />
       <SolidColorBrush x:Key="ActivityGridLevel1Brush" Color="#064E3B" />
       <SolidColorBrush x:Key="ActivityGridLevel2Brush" Color="#047857" />
@@ -1397,6 +1399,7 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="FlightCardBadgeBrush" Color="#55FFFFFF" />
       <SolidColorBrush x:Key="FlightCardBadgeGlyphBrush" Color="#FF1F2E00" />
       <SolidColorBrush x:Key="FlightCardGlowBrush" Color="#FF9BD200" />
+      <StaticResource x:Key="FontPickerSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
       <SolidColorBrush x:Key="ActivityGridLevel0Brush" Color="#EEF0F2" />
       <SolidColorBrush x:Key="ActivityGridLevel1Brush" Color="#A7F3D0" />
       <SolidColorBrush x:Key="ActivityGridLevel2Brush" Color="#34D399" />
@@ -2125,6 +2128,7 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="FlightCardBadgeBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
       <SolidColorBrush x:Key="FlightCardBadgeGlyphBrush" Color="{ThemeResource SystemColorHighlightColor}" />
       <SolidColorBrush x:Key="FlightCardGlowBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="FontPickerSecondaryForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="ActivityGridLevel0Brush" Color="#262A30" />
       <SolidColorBrush x:Key="ActivityGridLevel1Brush" Color="#064E3B" />
       <SolidColorBrush x:Key="ActivityGridLevel2Brush" Color="#047857" />
@@ -4724,6 +4728,10 @@ Themes\Styles\Controls\WorldMap.xaml
         </ControlTemplate>
       </Setter.Value>
     </Setter>
+  </Style>
+  <Style x:Key="DefaultFontPickerFlyoutPresenterStyle" TargetType="FlyoutPresenter">
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="MaxWidth" Value="Infinity" />
   </Style>
   <Style x:Key="DefaultForegroundFocusEffectsStyle" TargetType="local:ForegroundFocusEffects">
     <Setter Property="Template">
@@ -21129,6 +21137,47 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style x:Key="DefaultFontPickerItemStyle" BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style x:Key="DefaultFontPickerStyle" TargetType="local:FontPicker">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:FontPicker">
+          <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="SelectionStates">
+                <VisualState x:Name="HasSelection" />
+                <VisualState x:Name="NoSelection">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Label.Foreground" Value="{ThemeResource FontPickerSecondaryForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <DropDownButton x:Name="PART_Button" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+              <TextBlock x:Name="PART_Label" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+              <DropDownButton.Flyout>
+                <Flyout FlyoutPresenterStyle="{StaticResource DefaultFontPickerFlyoutPresenterStyle}" Placement="BottomEdgeAlignedLeft">
+                  <Grid x:Name="PART_DropDown" MinWidth="260" RowSpacing="4">
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="320" />
+                    </Grid.RowDefinitions>
+                    <TextBox x:Name="PART_Search" AutomationProperties.Name="Search fonts" IsSpellCheckEnabled="False" PlaceholderText="Search fonts" />
+                    <ListView x:Name="PART_List" Grid.Row="1" AutomationProperties.Name="Fonts" IsItemClickEnabled="True" ItemContainerStyle="{StaticResource DefaultFontPickerItemStyle}" ItemTemplate="{TemplateBinding FontItemTemplate}" SelectionMode="Single" />
+                    <TextBlock x:Name="PART_EmptyText" Grid.Row="1" Margin="12" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="{ThemeResource FontPickerSecondaryForeground}" Text="No fonts found" Visibility="Collapsed" />
+                  </Grid>
+                </Flyout>
+              </DropDownButton.Flyout>
+            </DropDownButton>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultFontPickerStyle}" TargetType="local:FontPicker" />
   <Style BasedOn="{StaticResource DefaultForegroundFocusEffectsStyle}" TargetType="local:ForegroundFocusEffects" />
   <Style BasedOn="{StaticResource DefaultFrostedGlassStyle}" TargetType="local:FrostedGlass" />
   <Style BasedOn="{StaticResource DefaultGifImageStyle}" TargetType="local:GifImage" />

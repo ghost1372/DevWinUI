@@ -1,0 +1,72 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="FontPickerSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="FontPickerSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="FontPickerSecondaryForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultFontPickerFlyoutPresenterStyle" TargetType="FlyoutPresenter">
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="MaxWidth" Value="Infinity" />
+    </Style>
+
+    <Style x:Key="DefaultFontPickerItemStyle" BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+
+    <Style x:Key="DefaultFontPickerStyle" TargetType="local:FontPicker">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:FontPicker">
+                    <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="SelectionStates">
+                                <VisualState x:Name="HasSelection" />
+                                <VisualState x:Name="NoSelection">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Label.Foreground" Value="{ThemeResource FontPickerSecondaryForeground}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <DropDownButton x:Name="PART_Button" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                            <TextBlock x:Name="PART_Label" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                            <DropDownButton.Flyout>
+                                <Flyout FlyoutPresenterStyle="{StaticResource DefaultFontPickerFlyoutPresenterStyle}" Placement="BottomEdgeAlignedLeft">
+                                    <Grid x:Name="PART_DropDown" MinWidth="260" RowSpacing="4">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="320" />
+                                        </Grid.RowDefinitions>
+
+                                        <TextBox x:Name="PART_Search" AutomationProperties.Name="Search fonts" IsSpellCheckEnabled="False" PlaceholderText="Search fonts" />
+
+                                        <ListView x:Name="PART_List" Grid.Row="1" AutomationProperties.Name="Fonts" IsItemClickEnabled="True" ItemContainerStyle="{StaticResource DefaultFontPickerItemStyle}" ItemTemplate="{TemplateBinding FontItemTemplate}" SelectionMode="Single" />
+
+                                        <TextBlock x:Name="PART_EmptyText" Grid.Row="1" Margin="12" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="{ThemeResource FontPickerSecondaryForeground}" Text="No fonts found" Visibility="Collapsed" />
+                                    </Grid>
+                                </Flyout>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultFontPickerStyle}" TargetType="local:FontPicker" />
+
+</ResourceDictionary>
