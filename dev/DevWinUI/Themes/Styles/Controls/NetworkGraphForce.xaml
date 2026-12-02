@@ -1,0 +1,202 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="NetworkGraphForceGroup0Brush" Color="#4CC2FF" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup1Brush" Color="#6CCB5F" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup2Brush" Color="#FF9E5E" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup3Brush" Color="#C98BDB" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup4Brush" Color="#FF8A6B" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup5Brush" Color="#3DD5D5" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup6Brush" Color="#E58AD9" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup7Brush" Color="#F0B27A" />
+            <SolidColorBrush x:Key="NetworkGraphForceNodeStrokeBrush" Color="{ThemeResource SolidBackgroundFillColorBase}" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="NetworkGraphForceGroup0Brush" Color="#0078D4" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup1Brush" Color="#107C10" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup2Brush" Color="#F7630C" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup3Brush" Color="#881798" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup4Brush" Color="#DA3B01" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup5Brush" Color="#0099BC" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup6Brush" Color="#C239B3" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup7Brush" Color="#CA5010" />
+            <SolidColorBrush x:Key="NetworkGraphForceNodeStrokeBrush" Color="{ThemeResource SolidBackgroundFillColorBase}" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="NetworkGraphForceGroup0Brush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup1Brush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup2Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup3Brush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup4Brush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup5Brush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup6Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="NetworkGraphForceGroup7Brush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="NetworkGraphForceNodeStrokeBrush" Color="{ThemeResource SystemColorWindowColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultNetworkGraphNodeItemStyle" TargetType="local:NetworkGraphNodeItem">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:NetworkGraphNodeItem">
+                    <Grid x:Name="PART_Root">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="HighlightStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Highlighted" />
+                                <VisualState x:Name="Dimmed">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Root.Opacity" Value="0.3" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="SelectionStates">
+                                <VisualState x:Name="Unselected" />
+                                <VisualState x:Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_SelectionRing.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="PinStates">
+                                <VisualState x:Name="Unpinned" />
+                                <VisualState x:Name="Pinned">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_PinRing.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="GroupStates">
+                                <VisualState x:Name="GroupCustom" />
+                                <VisualState x:Name="Group0">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Fill.Fill" Value="{ThemeResource NetworkGraphForceGroup0Brush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Group1">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Fill.Fill" Value="{ThemeResource NetworkGraphForceGroup1Brush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Group2">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Fill.Fill" Value="{ThemeResource NetworkGraphForceGroup2Brush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Group3">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Fill.Fill" Value="{ThemeResource NetworkGraphForceGroup3Brush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Group4">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Fill.Fill" Value="{ThemeResource NetworkGraphForceGroup4Brush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Group5">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Fill.Fill" Value="{ThemeResource NetworkGraphForceGroup5Brush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Group6">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Fill.Fill" Value="{ThemeResource NetworkGraphForceGroup6Brush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Group7">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Fill.Fill" Value="{ThemeResource NetworkGraphForceGroup7Brush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="LabelStates">
+                                <VisualState x:Name="LabelCollapsed" />
+                                <VisualState x:Name="LabelVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Label.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid Width="{TemplateBinding Diameter}" Height="{TemplateBinding Diameter}" HorizontalAlignment="Center">
+                            <Ellipse x:Name="PART_Fill" Fill="{TemplateBinding Background}" Stroke="{ThemeResource NetworkGraphForceNodeStrokeBrush}" StrokeThickness="1.5" />
+                            <Ellipse x:Name="PART_PinRing" Opacity="0" Stroke="{TemplateBinding Foreground}" StrokeThickness="3" />
+                            <Ellipse x:Name="PART_SelectionRing" Opacity="0" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="4" />
+                        </Grid>
+
+                        <TextBlock x:Name="PART_Label" Grid.Row="1" Margin="0,2,0,0" HorizontalAlignment="Center" FontSize="11" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" Text="{TemplateBinding Label}" TextWrapping="NoWrap" Visibility="Collapsed" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultNetworkGraphNodeItemStyle}" TargetType="local:NetworkGraphNodeItem" />
+
+    <Style x:Key="DefaultNetworkGraphForceStyle" TargetType="local:NetworkGraphForce">
+        <Setter Property="MinWidth" Value="240" />
+        <Setter Property="MinHeight" Value="240" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+        <Setter Property="SelectionBrush" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:NetworkGraphForce">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <Canvas x:Name="PART_Canvas" Background="Transparent" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultNetworkGraphForceStyle}" TargetType="local:NetworkGraphForce" />
+
+    <Style x:Key="DefaultNetworkGraphEdgeItemStyle" TargetType="local:NetworkGraphEdgeItem">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:NetworkGraphEdgeItem">
+                    <Grid x:Name="PART_Root" Opacity="0.5">
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="HighlightStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Highlighted">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Root.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Dimmed">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Root.Opacity" Value="0.1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Line x:Name="PART_Line" Stroke="{TemplateBinding Foreground}" StrokeThickness="{TemplateBinding StrokeThickness}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultNetworkGraphEdgeItemStyle}" TargetType="local:NetworkGraphEdgeItem" />
+</ResourceDictionary>
