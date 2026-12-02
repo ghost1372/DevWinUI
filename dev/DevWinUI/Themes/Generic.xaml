@@ -233,6 +233,7 @@ Themes\Styles\Controls\SimpleSettingsGroup.xaml
 Themes\Styles\Controls\SnowFlakeEffect.xaml
 Themes\Styles\Controls\SpectrumAnalyzer.xaml
 Themes\Styles\Controls\SpectrumVisualizer.xaml
+Themes\Styles\Controls\SpeedDial.xaml
 Themes\Styles\Controls\SpeedGraph.xaml
 Themes\Styles\Controls\SplitCircle.xaml
 Themes\Styles\Controls\Spoiler.xaml
@@ -1047,6 +1048,8 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="SignalStrengthFairBrush" ResourceKey="SystemFillColorCautionBrush" />
       <StaticResource x:Key="SignalStrengthGoodBrush" ResourceKey="SystemFillColorSuccessBrush" />
       <StaticResource x:Key="SignalStrengthOfflineIconBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SpeedDialLabelBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+      <StaticResource x:Key="SpeedDialLabelBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
       <SolidColorBrush x:Key="SpotlightOverlayDimBrush" Color="#AA000000" />
       <SolidColorBrush x:Key="SpotlightOverlayHighlightBrush" Color="#E6FFFFFF" />
       <SolidColorBrush x:Key="SpotlightOverlayBlockerBrush" Color="Transparent" />
@@ -1957,6 +1960,8 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="SignalStrengthFairBrush" ResourceKey="SystemFillColorCautionBrush" />
       <StaticResource x:Key="SignalStrengthGoodBrush" ResourceKey="SystemFillColorSuccessBrush" />
       <StaticResource x:Key="SignalStrengthOfflineIconBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SpeedDialLabelBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+      <StaticResource x:Key="SpeedDialLabelBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
       <SolidColorBrush x:Key="SpotlightOverlayDimBrush" Color="#80000000" />
       <SolidColorBrush x:Key="SpotlightOverlayHighlightBrush" Color="#E6FFFFFF" />
       <SolidColorBrush x:Key="SpotlightOverlayBlockerBrush" Color="Transparent" />
@@ -2755,6 +2760,8 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="SignalStrengthFairBrush" ResourceKey="SystemColorHighlightColorBrush" />
       <StaticResource x:Key="SignalStrengthGoodBrush" ResourceKey="SystemColorHighlightColorBrush" />
       <StaticResource x:Key="SignalStrengthOfflineIconBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <SolidColorBrush x:Key="SpeedDialLabelBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="SpeedDialLabelBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="SpotlightOverlayDimBrush" Opacity="0.85" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="SpotlightOverlayHighlightBrush" Color="{ThemeResource SystemColorHighlightColor}" />
       <SolidColorBrush x:Key="SpotlightOverlayBlockerBrush" Color="Transparent" />
@@ -24944,6 +24951,27 @@ Themes\Styles\Controls\WorldMap.xaml
     </Setter>
   </Style>
   <Style BasedOn="{StaticResource DefaultSpectrumVisualizerStyle}" TargetType="local:SpectrumVisualizer" />
+  <Style x:Key="DefaultSpeedDialStyle" TargetType="local:SpeedDial">
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+    <Setter Property="LabelBackground" Value="{ThemeResource SpeedDialLabelBackgroundBrush}" />
+    <Setter Property="LabelBorderBrush" Value="{ThemeResource SpeedDialLabelBorderBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:SpeedDial">
+          <Grid x:Name="PART_Root">
+            <Canvas x:Name="PART_ItemsCanvas" />
+            <Button x:Name="PART_MainButton" Width="56" Height="56" Margin="12" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" CornerRadius="28" Style="{StaticResource AccentButtonStyle}">
+              <FontIcon x:Name="PART_MainIcon" FontSize="22" Glyph="" RenderTransformOrigin="0.5,0.5" />
+            </Button>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultSpeedDialStyle}" TargetType="local:SpeedDial" />
   <Style x:Key="DefaultSpeedGraphStyle" TargetType="local:SpeedGraph">
     <Setter Property="Template">
       <Setter.Value>

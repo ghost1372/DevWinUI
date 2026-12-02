@@ -1,0 +1,43 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="SpeedDialLabelBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+            <StaticResource x:Key="SpeedDialLabelBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="SpeedDialLabelBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+            <StaticResource x:Key="SpeedDialLabelBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="SpeedDialLabelBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SpeedDialLabelBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultSpeedDialStyle" TargetType="local:SpeedDial">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+        <Setter Property="LabelBackground" Value="{ThemeResource SpeedDialLabelBackgroundBrush}" />
+        <Setter Property="LabelBorderBrush" Value="{ThemeResource SpeedDialLabelBorderBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:SpeedDial">
+                    <Grid x:Name="PART_Root">
+                        <Canvas x:Name="PART_ItemsCanvas" />
+
+                        <Button x:Name="PART_MainButton" Width="56" Height="56" Margin="12" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" CornerRadius="28" Style="{StaticResource AccentButtonStyle}">
+                            <FontIcon x:Name="PART_MainIcon" FontSize="22" Glyph="&#xE710;" RenderTransformOrigin="0.5,0.5" />
+                        </Button>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultSpeedDialStyle}" TargetType="local:SpeedDial" />
+</ResourceDictionary>
