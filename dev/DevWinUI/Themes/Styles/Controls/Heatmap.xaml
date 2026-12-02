@@ -1,0 +1,359 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="HeatmapSelectionBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="HeatmapHoverBrush" Color="#99FFFFFF" />
+            <SolidColorBrush x:Key="HeatmapNoDataBrush" Color="#28FFFFFF" />
+            <SolidColorBrush x:Key="HeatmapNoDataHatchBrush" Color="#50FFFFFF" />
+            <SolidColorBrush x:Key="HeatmapLightCellForegroundBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="HeatmapDarkCellForegroundBrush" Color="#FF000000" />
+
+            <LinearGradientBrush x:Key="HeatmapViridisScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF440154" />
+                <GradientStop Offset="0.25" Color="#FF3B528B" />
+                <GradientStop Offset="0.5" Color="#FF21918C" />
+                <GradientStop Offset="0.75" Color="#FF5EC962" />
+                <GradientStop Offset="1" Color="#FFFDE725" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapHeatScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FFFFFFB2" />
+                <GradientStop Offset="0.25" Color="#FFFECC5C" />
+                <GradientStop Offset="0.5" Color="#FFFD8D3C" />
+                <GradientStop Offset="0.75" Color="#FFF03B20" />
+                <GradientStop Offset="1" Color="#FFBD0026" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapMagmaScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF000004" />
+                <GradientStop Offset="0.25" Color="#FF51127C" />
+                <GradientStop Offset="0.5" Color="#FFB73779" />
+                <GradientStop Offset="0.75" Color="#FFFC8961" />
+                <GradientStop Offset="1" Color="#FFFCFDBF" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapPlasmaScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF0D0887" />
+                <GradientStop Offset="0.25" Color="#FF7E03A7" />
+                <GradientStop Offset="0.5" Color="#FFCC4778" />
+                <GradientStop Offset="0.75" Color="#FFF89540" />
+                <GradientStop Offset="1" Color="#FFF0F921" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapInfernoScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF000004" />
+                <GradientStop Offset="0.25" Color="#FF57106E" />
+                <GradientStop Offset="0.5" Color="#FFBC3754" />
+                <GradientStop Offset="0.75" Color="#FFF98E09" />
+                <GradientStop Offset="1" Color="#FFFCFFA4" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapTurboScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF30123B" />
+                <GradientStop Offset="0.142857" Color="#FF417DF5" />
+                <GradientStop Offset="0.285714" Color="#FF1BCFD4" />
+                <GradientStop Offset="0.428571" Color="#FF62FC6C" />
+                <GradientStop Offset="0.571429" Color="#FFD1E834" />
+                <GradientStop Offset="0.714286" Color="#FFFB9628" />
+                <GradientStop Offset="0.857143" Color="#FFD53A0A" />
+                <GradientStop Offset="1" Color="#FF7A0403" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapBluesScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FFEFF3FF" />
+                <GradientStop Offset="0.25" Color="#FFBDD7E7" />
+                <GradientStop Offset="0.5" Color="#FF6BAED6" />
+                <GradientStop Offset="0.75" Color="#FF3182BD" />
+                <GradientStop Offset="1" Color="#FF08519C" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapGraysScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FFF5F5F5" />
+                <GradientStop Offset="0.25" Color="#FFBDBDBD" />
+                <GradientStop Offset="0.5" Color="#FF787878" />
+                <GradientStop Offset="0.75" Color="#FF3C3C3C" />
+                <GradientStop Offset="1" Color="#FF000000" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapBlueWhiteRedScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF2166AC" />
+                <GradientStop Offset="0.25" Color="#FF92C5DE" />
+                <GradientStop Offset="0.5" Color="#FFF7F7F7" />
+                <GradientStop Offset="0.75" Color="#FFF4A582" />
+                <GradientStop Offset="1" Color="#FFB2182B" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapRedYellowGreenScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FFD73027" />
+                <GradientStop Offset="0.25" Color="#FFFC8D59" />
+                <GradientStop Offset="0.5" Color="#FFFFFFBF" />
+                <GradientStop Offset="0.75" Color="#FF91CF60" />
+                <GradientStop Offset="1" Color="#FF1A9850" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapContributionScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF161B22" />
+                <GradientStop Offset="0.25" Color="#FF0E4429" />
+                <GradientStop Offset="0.5" Color="#FF006D32" />
+                <GradientStop Offset="0.75" Color="#FF26A641" />
+                <GradientStop Offset="1" Color="#FF39D353" />
+            </LinearGradientBrush>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="HeatmapSelectionBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="HeatmapHoverBrush" Color="#99000000" />
+            <SolidColorBrush x:Key="HeatmapNoDataBrush" Color="#28808080" />
+            <SolidColorBrush x:Key="HeatmapNoDataHatchBrush" Color="#50000000" />
+            <SolidColorBrush x:Key="HeatmapLightCellForegroundBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="HeatmapDarkCellForegroundBrush" Color="#FF000000" />
+
+            <LinearGradientBrush x:Key="HeatmapViridisScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF440154" />
+                <GradientStop Offset="0.25" Color="#FF3B528B" />
+                <GradientStop Offset="0.5" Color="#FF21918C" />
+                <GradientStop Offset="0.75" Color="#FF5EC962" />
+                <GradientStop Offset="1" Color="#FFFDE725" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapHeatScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FFFFFFB2" />
+                <GradientStop Offset="0.25" Color="#FFFECC5C" />
+                <GradientStop Offset="0.5" Color="#FFFD8D3C" />
+                <GradientStop Offset="0.75" Color="#FFF03B20" />
+                <GradientStop Offset="1" Color="#FFBD0026" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapMagmaScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF000004" />
+                <GradientStop Offset="0.25" Color="#FF51127C" />
+                <GradientStop Offset="0.5" Color="#FFB73779" />
+                <GradientStop Offset="0.75" Color="#FFFC8961" />
+                <GradientStop Offset="1" Color="#FFFCFDBF" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapPlasmaScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF0D0887" />
+                <GradientStop Offset="0.25" Color="#FF7E03A7" />
+                <GradientStop Offset="0.5" Color="#FFCC4778" />
+                <GradientStop Offset="0.75" Color="#FFF89540" />
+                <GradientStop Offset="1" Color="#FFF0F921" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapInfernoScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF000004" />
+                <GradientStop Offset="0.25" Color="#FF57106E" />
+                <GradientStop Offset="0.5" Color="#FFBC3754" />
+                <GradientStop Offset="0.75" Color="#FFF98E09" />
+                <GradientStop Offset="1" Color="#FFFCFFA4" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapTurboScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF30123B" />
+                <GradientStop Offset="0.142857" Color="#FF417DF5" />
+                <GradientStop Offset="0.285714" Color="#FF1BCFD4" />
+                <GradientStop Offset="0.428571" Color="#FF62FC6C" />
+                <GradientStop Offset="0.571429" Color="#FFD1E834" />
+                <GradientStop Offset="0.714286" Color="#FFFB9628" />
+                <GradientStop Offset="0.857143" Color="#FFD53A0A" />
+                <GradientStop Offset="1" Color="#FF7A0403" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapBluesScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FFEFF3FF" />
+                <GradientStop Offset="0.25" Color="#FFBDD7E7" />
+                <GradientStop Offset="0.5" Color="#FF6BAED6" />
+                <GradientStop Offset="0.75" Color="#FF3182BD" />
+                <GradientStop Offset="1" Color="#FF08519C" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapGraysScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FFF5F5F5" />
+                <GradientStop Offset="0.25" Color="#FFBDBDBD" />
+                <GradientStop Offset="0.5" Color="#FF787878" />
+                <GradientStop Offset="0.75" Color="#FF3C3C3C" />
+                <GradientStop Offset="1" Color="#FF000000" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapBlueWhiteRedScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FF2166AC" />
+                <GradientStop Offset="0.25" Color="#FF92C5DE" />
+                <GradientStop Offset="0.5" Color="#FFF7F7F7" />
+                <GradientStop Offset="0.75" Color="#FFF4A582" />
+                <GradientStop Offset="1" Color="#FFB2182B" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapRedYellowGreenScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FFD73027" />
+                <GradientStop Offset="0.25" Color="#FFFC8D59" />
+                <GradientStop Offset="0.5" Color="#FFFFFFBF" />
+                <GradientStop Offset="0.75" Color="#FF91CF60" />
+                <GradientStop Offset="1" Color="#FF1A9850" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeatmapContributionScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="#FFEBEDF0" />
+                <GradientStop Offset="0.25" Color="#FF9BE9A8" />
+                <GradientStop Offset="0.5" Color="#FF40C463" />
+                <GradientStop Offset="0.75" Color="#FF30A14E" />
+                <GradientStop Offset="1" Color="#FF216E39" />
+            </LinearGradientBrush>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="HeatmapSelectionBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="HeatmapHoverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="HeatmapNoDataBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="HeatmapNoDataHatchBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="HeatmapLightCellForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="HeatmapDarkCellForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+
+            <LinearGradientBrush x:Key="HeatmapHighContrastScaleBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Offset="0" Color="{ThemeResource SystemColorWindowColor}" />
+                <GradientStop Offset="1" Color="{ThemeResource SystemColorHighlightColor}" />
+            </LinearGradientBrush>
+            <StaticResource x:Key="HeatmapViridisScaleBrush" ResourceKey="HeatmapHighContrastScaleBrush" />
+            <StaticResource x:Key="HeatmapHeatScaleBrush" ResourceKey="HeatmapHighContrastScaleBrush" />
+            <StaticResource x:Key="HeatmapMagmaScaleBrush" ResourceKey="HeatmapHighContrastScaleBrush" />
+            <StaticResource x:Key="HeatmapPlasmaScaleBrush" ResourceKey="HeatmapHighContrastScaleBrush" />
+            <StaticResource x:Key="HeatmapInfernoScaleBrush" ResourceKey="HeatmapHighContrastScaleBrush" />
+            <StaticResource x:Key="HeatmapTurboScaleBrush" ResourceKey="HeatmapHighContrastScaleBrush" />
+            <StaticResource x:Key="HeatmapBluesScaleBrush" ResourceKey="HeatmapHighContrastScaleBrush" />
+            <StaticResource x:Key="HeatmapGraysScaleBrush" ResourceKey="HeatmapHighContrastScaleBrush" />
+            <StaticResource x:Key="HeatmapBlueWhiteRedScaleBrush" ResourceKey="HeatmapHighContrastScaleBrush" />
+            <StaticResource x:Key="HeatmapRedYellowGreenScaleBrush" ResourceKey="HeatmapHighContrastScaleBrush" />
+            <StaticResource x:Key="HeatmapContributionScaleBrush" ResourceKey="HeatmapHighContrastScaleBrush" />
+        </ResourceDictionary>
+
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultHeatmapCellStyle" TargetType="local:HeatmapCell">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:HeatmapCell">
+                    <Grid x:Name="PART_Root" Background="Transparent">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="DataStates">
+                                <VisualState x:Name="HasData" />
+                                <VisualState x:Name="NoData">
+                                    <VisualState.Setters>
+                                        <Setter Target="NoDataFill.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="NoDataHatched">
+                                    <VisualState.Setters>
+                                        <Setter Target="NoDataFill.Visibility" Value="Visible" />
+                                        <Setter Target="PART_Hatch.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="ContentStates">
+                                <VisualState x:Name="ValueContent" />
+                                <VisualState x:Name="TemplatedContent">
+                                    <VisualState.Setters>
+                                        <Setter Target="ValueText.Visibility" Value="Collapsed" />
+                                        <Setter Target="ContentHost.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="SelectionStates">
+                                <VisualState x:Name="Unselected" />
+                                <VisualState x:Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Target="SelectionBorder.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="PointerStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverBorder.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Border x:Name="Fill" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" />
+                        <Border x:Name="NoDataFill" Background="{TemplateBinding NoDataBrush}" CornerRadius="{TemplateBinding CornerRadius}" Visibility="Collapsed" />
+                        <Path x:Name="PART_Hatch" IsHitTestVisible="False" Stroke="{TemplateBinding HatchBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                        <TextBlock x:Name="ValueText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" Text="{TemplateBinding Text}" TextTrimming="CharacterEllipsis" />
+                        <ContentPresenter x:Name="ContentHost" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Foreground="{TemplateBinding Foreground}" Visibility="Collapsed" />
+                        <Border x:Name="HoverBorder" BorderBrush="{ThemeResource HeatmapHoverBrush}" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Visibility="Collapsed" />
+                        <Border x:Name="SelectionBorder" BorderBrush="{TemplateBinding SelectionBrush}" BorderThickness="2" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Visibility="Collapsed" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultHeatmapCellStyle}" TargetType="local:HeatmapCell" />
+
+    <Style x:Key="DefaultHeatmapStyle" TargetType="local:Heatmap">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="HeaderForeground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        <Setter Property="ColorScale" Value="{ThemeResource HeatmapViridisScaleBrush}" />
+        <Setter Property="SelectionBrush" Value="{ThemeResource HeatmapSelectionBrush}" />
+        <Setter Property="NoDataFallbackBrush" Value="{ThemeResource HeatmapNoDataBrush}" />
+        <Setter Property="NoDataHatchBrush" Value="{ThemeResource HeatmapNoDataHatchBrush}" />
+        <Setter Property="LightCellForeground" Value="{ThemeResource HeatmapLightCellForegroundBrush}" />
+        <Setter Property="DarkCellForeground" Value="{ThemeResource HeatmapDarkCellForegroundBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:Heatmap">
+                    <Border x:Name="PART_Root" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="LegendStates">
+                                <VisualState x:Name="LegendVisible" />
+                                <VisualState x:Name="LegendHidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="LegendHost.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="ColumnTitleStates">
+                                <VisualState x:Name="ColumnTitleVisible" />
+                                <VisualState x:Name="ColumnTitleHidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="ColumnTitle.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="RowTitleStates">
+                                <VisualState x:Name="RowTitleVisible" />
+                                <VisualState x:Name="RowTitleHidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="RowTitle.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid RowSpacing="12">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Grid HorizontalAlignment="Left" VerticalAlignment="Top">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock x:Name="ColumnTitle" Grid.Column="1" Margin="0,0,0,4" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="{TemplateBinding HeaderForeground}" Text="{TemplateBinding ColumnAxisTitle}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock x:Name="RowTitle" Grid.Row="1" Margin="0,0,8,4" VerticalAlignment="Bottom" FontWeight="SemiBold" Foreground="{TemplateBinding HeaderForeground}" Text="{TemplateBinding RowAxisTitle}" TextTrimming="CharacterEllipsis" />
+                                <Canvas x:Name="PART_ColumnHeaders" Grid.Row="1" Grid.Column="1" />
+                                <Canvas x:Name="PART_RowHeaders" Grid.Row="2" />
+
+                                <ScrollViewer x:Name="PART_Scroll" Grid.Row="2" Grid.Column="1" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" IsTabStop="False" VerticalScrollBarVisibility="Auto" VerticalScrollMode="Auto" ZoomMode="Disabled">
+                                    <Canvas x:Name="PART_Cells" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                                </ScrollViewer>
+                            </Grid>
+
+                            <StackPanel x:Name="LegendHost" Grid.Row="1" Width="{TemplateBinding LegendWidth}" HorizontalAlignment="Left" Spacing="4">
+                                <Border x:Name="PART_LegendBar" Height="12" CornerRadius="2" />
+                                <Canvas x:Name="PART_LegendTicks" Height="22" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultHeatmapStyle}" TargetType="local:Heatmap" />
+</ResourceDictionary>
