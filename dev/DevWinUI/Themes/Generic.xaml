@@ -247,6 +247,7 @@ Themes\Styles\Controls\StepBar.xaml
 Themes\Styles\Controls\StorageBar.xaml
 Themes\Styles\Controls\StorageRing.xaml
 Themes\Styles\Controls\StoreCarousel.xaml
+Themes\Styles\Controls\StoriesViewer.xaml
 Themes\Styles\Controls\StreamGraph.xaml
 Themes\Styles\Controls\SunburstChartHierarchy.xaml
 Themes\Styles\Controls\TableOfContents.xaml
@@ -1192,6 +1193,22 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="StoreCarouselTitleForegroundBrush" Color="{StaticResource StoreCarouselTitleForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselDescriptionForegroundBrush" Color="{StaticResource StoreCarouselDescriptionForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselNavButtonForegroundBrush" Color="{StaticResource StoreCarouselNavButtonForegroundColor}" />
+      <SolidColorBrush x:Key="StoriesViewerBackground" Color="#FF000000" />
+      <SolidColorBrush x:Key="StoriesViewerForeground" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="StoriesViewerProgressBrush" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="StoriesViewerTrackBrush" Color="#66FFFFFF" />
+      <SolidColorBrush x:Key="StoriesViewerCloseButtonForeground" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="StoriesViewerCloseButtonForegroundPointerOver" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="StoriesViewerCloseButtonBackgroundPointerOver" Color="#33FFFFFF" />
+      <SolidColorBrush x:Key="StoriesViewerCloseButtonBackgroundPressed" Color="#1AFFFFFF" />
+      <LinearGradientBrush x:Key="StoriesViewerTopScrimBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="#99000000" />
+        <GradientStop Offset="1" Color="#00000000" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="StoriesViewerBottomScrimBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="#00000000" />
+        <GradientStop Offset="1" Color="#99000000" />
+      </LinearGradientBrush>
       <StaticResource x:Key="StreamGraphAxisForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
       <StaticResource x:Key="StreamGraphGridStrokeBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
       <StaticResource x:Key="StreamGraphGuideStrokeBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
@@ -2226,6 +2243,22 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="StoreCarouselTitleForegroundBrush" Color="{StaticResource StoreCarouselTitleForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselDescriptionForegroundBrush" Color="{StaticResource StoreCarouselDescriptionForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselNavButtonForegroundBrush" Color="{StaticResource StoreCarouselNavButtonForegroundColor}" />
+      <SolidColorBrush x:Key="StoriesViewerBackground" Color="#FF000000" />
+      <SolidColorBrush x:Key="StoriesViewerForeground" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="StoriesViewerProgressBrush" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="StoriesViewerTrackBrush" Color="#66FFFFFF" />
+      <SolidColorBrush x:Key="StoriesViewerCloseButtonForeground" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="StoriesViewerCloseButtonForegroundPointerOver" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="StoriesViewerCloseButtonBackgroundPointerOver" Color="#33FFFFFF" />
+      <SolidColorBrush x:Key="StoriesViewerCloseButtonBackgroundPressed" Color="#1AFFFFFF" />
+      <LinearGradientBrush x:Key="StoriesViewerTopScrimBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="#99000000" />
+        <GradientStop Offset="1" Color="#00000000" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="StoriesViewerBottomScrimBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="#00000000" />
+        <GradientStop Offset="1" Color="#99000000" />
+      </LinearGradientBrush>
       <StaticResource x:Key="StreamGraphAxisForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
       <StaticResource x:Key="StreamGraphGridStrokeBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
       <StaticResource x:Key="StreamGraphGuideStrokeBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
@@ -3083,6 +3116,16 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="StoreCarouselTitleForegroundBrush" Color="{StaticResource StoreCarouselTitleForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselDescriptionForegroundBrush" Color="{StaticResource StoreCarouselDescriptionForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselNavButtonForegroundBrush" Color="{StaticResource StoreCarouselNavButtonForegroundColor}" />
+      <SolidColorBrush x:Key="StoriesViewerBackground" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="StoriesViewerForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="StoriesViewerProgressBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="StoriesViewerTrackBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="StoriesViewerCloseButtonForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="StoriesViewerCloseButtonForegroundPointerOver" Color="{ThemeResource SystemColorHighlightTextColor}" />
+      <SolidColorBrush x:Key="StoriesViewerCloseButtonBackgroundPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="StoriesViewerCloseButtonBackgroundPressed" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="StoriesViewerTopScrimBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="StoriesViewerBottomScrimBrush" Color="Transparent" />
       <StaticResource x:Key="StreamGraphAxisForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="StreamGraphGridStrokeBrush" ResourceKey="SystemColorGrayTextColorBrush" />
       <StaticResource x:Key="StreamGraphGuideStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
@@ -10822,6 +10865,41 @@ Themes\Styles\Controls\WorldMap.xaml
               <local:RingShape x:Name="PART_ValueRingShape" IsCircle="True" MaxAngle="{TemplateBinding MaxAngle}" MinAngle="{TemplateBinding MinAngle}" Stroke="{TemplateBinding Foreground}" StrokeEndLineCap="{ThemeResource StorageRingValueEndCap}" StrokeStartLineCap="{ThemeResource StorageRingValueStartCap}" StrokeThickness="{TemplateBinding ValueRingThickness}" SweepDirection="Clockwise" UseLayoutRounding="True" />
             </Grid>
           </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="StoriesViewerCloseButtonStyle" TargetType="Button">
+    <Setter Property="Width" Value="32" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{ThemeResource StoriesViewerCloseButtonForeground}" />
+    <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid x:Name="RootGrid" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource StoriesViewerCloseButtonBackgroundPointerOver}" />
+                    <Setter Target="Icon.Foreground" Value="{ThemeResource StoriesViewerCloseButtonForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource StoriesViewerCloseButtonBackgroundPressed}" />
+                    <Setter Target="Icon.Foreground" Value="{ThemeResource StoriesViewerCloseButtonForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <FontIcon x:Name="Icon" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" Foreground="{TemplateBinding Foreground}" Glyph="" />
+          </Grid>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -26172,6 +26250,124 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style x:Key="DefaultStoriesViewerStyle" TargetType="local:StoriesViewer">
+    <Setter Property="Background" Value="{ThemeResource StoriesViewerBackground}" />
+    <Setter Property="Foreground" Value="{ThemeResource StoriesViewerForeground}" />
+    <Setter Property="ProgressBrush" Value="{ThemeResource StoriesViewerProgressBrush}" />
+    <Setter Property="TrackBrush" Value="{ThemeResource StoriesViewerTrackBrush}" />
+    <Setter Property="IsTabStop" Value="True" />
+    <Setter Property="UseSystemFocusVisuals" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:StoriesViewer">
+          <Grid x:Name="PART_Root" Background="{TemplateBinding Background}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="InteractionStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Holding">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Chrome.Opacity" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SourceStates">
+                <VisualState x:Name="SourceEmpty" />
+                <VisualState x:Name="SourceImage">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Image.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SourceMedia">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Media.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SourceCustom">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Custom.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CaptionStates">
+                <VisualState x:Name="CaptionHidden" />
+                <VisualState x:Name="CaptionVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Caption.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ScrimStates">
+                <VisualState x:Name="BottomScrimHidden" />
+                <VisualState x:Name="BottomScrimVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_BottomScrim.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CloseButtonStates">
+                <VisualState x:Name="CloseButtonVisible" />
+                <VisualState x:Name="CloseButtonCollapsed">
+                  <VisualState.Setters>
+                    <Setter Target="PART_CloseButton.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="StageStates">
+                <VisualState x:Name="StageReset">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Stage.Opacity" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="StageShown">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="PART_Stage" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.22">
+                      <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid x:Name="PART_Stage">
+              <Image x:Name="PART_Image" Stretch="{TemplateBinding ImageStretch}" Visibility="Collapsed" />
+              <MediaPlayerElement x:Name="PART_Media" AreTransportControlsEnabled="False" Stretch="{TemplateBinding ImageStretch}" Visibility="Collapsed" />
+              <ContentPresenter x:Name="PART_Custom" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Visibility="Collapsed" />
+            </Grid>
+            <Grid x:Name="PART_Gesture" Background="Transparent" />
+            <Grid x:Name="PART_Chrome">
+              <Grid.OpacityTransition>
+                <ScalarTransition Duration="0:0:0.18" />
+              </Grid.OpacityTransition>
+              <Rectangle x:Name="PART_TopScrim" Height="140" VerticalAlignment="Top" Fill="{ThemeResource StoriesViewerTopScrimBrush}" IsHitTestVisible="False" />
+              <Rectangle x:Name="PART_BottomScrim" Height="200" VerticalAlignment="Bottom" Fill="{ThemeResource StoriesViewerBottomScrimBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+              <Grid Padding="{TemplateBinding ChromePadding}">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid x:Name="PART_SegmentHost" IsHitTestVisible="False" />
+                <Grid Grid.Row="1" Margin="0,8,0,0" ColumnSpacing="8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <ContentPresenter x:Name="PART_Header" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" Content="{TemplateBinding HeaderContent}" />
+                  <Button x:Name="PART_CloseButton" Grid.Column="1" VerticalAlignment="Center" AutomationProperties.Name="Close" Style="{StaticResource StoriesViewerCloseButtonStyle}" />
+                </Grid>
+                <TextBlock x:Name="PART_Caption" Grid.Row="3" Margin="4,0,4,8" FontSize="16" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" TextWrapping="Wrap" Visibility="Collapsed" />
+                <ContentPresenter x:Name="PART_Footer" Grid.Row="4" Content="{TemplateBinding FooterContent}" />
+              </Grid>
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultStoriesViewerStyle}" TargetType="local:StoriesViewer" />
   <Style BasedOn="{StaticResource DefaultStreamGraphStyle}" TargetType="local:StreamGraph" />
   <Style BasedOn="{StaticResource DefaultSunburstSegmentStyle}" TargetType="local:SunburstSegment" />
   <Style BasedOn="{StaticResource DefaultSunburstChartHierarchyStyle}" TargetType="local:SunburstChartHierarchy" />
