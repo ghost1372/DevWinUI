@@ -1,0 +1,218 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="SankeyDiagramFocusBrush" Color="{ThemeResource SystemAccentColorLight2}" />
+            <SolidColorBrush x:Key="SankeyDiagramSelectionBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="SankeyDiagramNodeStrokeBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="SankeyDiagramFlowShimmerBrush" Color="#96FFFFFF" />
+            <SolidColorBrush x:Key="SankeyDiagramLightForegroundBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="SankeyDiagramDarkForegroundBrush" Color="#FF000000" />
+
+            <Color x:Key="SankeyDiagramDefaultPalette0">#FF4E79A7</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette1">#FFF28E2B</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette2">#FFE15759</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette3">#FF76B7B2</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette4">#FF59A14F</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette5">#FFEDC948</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette6">#FFB07AA1</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette7">#FFFF9DA7</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette8">#FF9C755F</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette9">#FFBAB0AC</Color>
+            <Color x:Key="SankeyDiagramSoftPalette0">#FF6E93BB</Color>
+            <Color x:Key="SankeyDiagramSoftPalette1">#FFD49A5E</Color>
+            <Color x:Key="SankeyDiagramSoftPalette2">#FFCC7A7C</Color>
+            <Color x:Key="SankeyDiagramSoftPalette3">#FF86B3AE</Color>
+            <Color x:Key="SankeyDiagramSoftPalette4">#FF76A96D</Color>
+            <Color x:Key="SankeyDiagramSoftPalette5">#FFD4C06A</Color>
+            <Color x:Key="SankeyDiagramSoftPalette6">#FFAE88A3</Color>
+            <Color x:Key="SankeyDiagramSoftPalette7">#FFDDA3A9</Color>
+            <Color x:Key="SankeyDiagramSoftPalette8">#FFA3866F</Color>
+            <Color x:Key="SankeyDiagramSoftPalette9">#FFA9A3A1</Color>
+            <Color x:Key="SankeyDiagramVividPalette0">#FF60A5FA</Color>
+            <Color x:Key="SankeyDiagramVividPalette1">#FFFB923C</Color>
+            <Color x:Key="SankeyDiagramVividPalette2">#FFF87171</Color>
+            <Color x:Key="SankeyDiagramVividPalette3">#FF2DD4BF</Color>
+            <Color x:Key="SankeyDiagramVividPalette4">#FF4ADE80</Color>
+            <Color x:Key="SankeyDiagramVividPalette5">#FFFACC15</Color>
+            <Color x:Key="SankeyDiagramVividPalette6">#FFC084FC</Color>
+            <Color x:Key="SankeyDiagramVividPalette7">#FFF472B6</Color>
+            <Color x:Key="SankeyDiagramVividPalette8">#FFD97706</Color>
+            <Color x:Key="SankeyDiagramVividPalette9">#FF94A3B8</Color>
+            <Color x:Key="SankeyDiagramDarkPalette0">#FF38BDF8</Color>
+            <Color x:Key="SankeyDiagramDarkPalette1">#FFFB7185</Color>
+            <Color x:Key="SankeyDiagramDarkPalette2">#FFA3E635</Color>
+            <Color x:Key="SankeyDiagramDarkPalette3">#FFFBBF24</Color>
+            <Color x:Key="SankeyDiagramDarkPalette4">#FFC084FC</Color>
+            <Color x:Key="SankeyDiagramDarkPalette5">#FF34D399</Color>
+            <Color x:Key="SankeyDiagramDarkPalette6">#FFF472B6</Color>
+            <Color x:Key="SankeyDiagramDarkPalette7">#FF818CF8</Color>
+            <Color x:Key="SankeyDiagramDarkPalette8">#FFFB923C</Color>
+            <Color x:Key="SankeyDiagramDarkPalette9">#FF22D3EE</Color>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="SankeyDiagramFocusBrush" Color="{ThemeResource SystemAccentColorDark1}" />
+            <SolidColorBrush x:Key="SankeyDiagramSelectionBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="SankeyDiagramNodeStrokeBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="SankeyDiagramFlowShimmerBrush" Color="#96FFFFFF" />
+            <SolidColorBrush x:Key="SankeyDiagramLightForegroundBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="SankeyDiagramDarkForegroundBrush" Color="#FF000000" />
+
+            <Color x:Key="SankeyDiagramDefaultPalette0">#FF4E79A7</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette1">#FFF28E2B</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette2">#FFE15759</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette3">#FF76B7B2</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette4">#FF59A14F</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette5">#FFEDC948</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette6">#FFB07AA1</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette7">#FFFF9DA7</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette8">#FF9C755F</Color>
+            <Color x:Key="SankeyDiagramDefaultPalette9">#FFBAB0AC</Color>
+            <Color x:Key="SankeyDiagramSoftPalette0">#FF8FB4D9</Color>
+            <Color x:Key="SankeyDiagramSoftPalette1">#FFF5B97F</Color>
+            <Color x:Key="SankeyDiagramSoftPalette2">#FFEE9A9C</Color>
+            <Color x:Key="SankeyDiagramSoftPalette3">#FFA9D3CF</Color>
+            <Color x:Key="SankeyDiagramSoftPalette4">#FF95C98C</Color>
+            <Color x:Key="SankeyDiagramSoftPalette5">#FFF2DE8A</Color>
+            <Color x:Key="SankeyDiagramSoftPalette6">#FFCDA9C3</Color>
+            <Color x:Key="SankeyDiagramSoftPalette7">#FFFFC4CA</Color>
+            <Color x:Key="SankeyDiagramSoftPalette8">#FFC3A590</Color>
+            <Color x:Key="SankeyDiagramSoftPalette9">#FFD3CDCB</Color>
+            <Color x:Key="SankeyDiagramVividPalette0">#FF2563EB</Color>
+            <Color x:Key="SankeyDiagramVividPalette1">#FFF97316</Color>
+            <Color x:Key="SankeyDiagramVividPalette2">#FFDC2626</Color>
+            <Color x:Key="SankeyDiagramVividPalette3">#FF0D9488</Color>
+            <Color x:Key="SankeyDiagramVividPalette4">#FF16A34A</Color>
+            <Color x:Key="SankeyDiagramVividPalette5">#FFEAB308</Color>
+            <Color x:Key="SankeyDiagramVividPalette6">#FF9333EA</Color>
+            <Color x:Key="SankeyDiagramVividPalette7">#FFEC4899</Color>
+            <Color x:Key="SankeyDiagramVividPalette8">#FF92400E</Color>
+            <Color x:Key="SankeyDiagramVividPalette9">#FF64748B</Color>
+            <Color x:Key="SankeyDiagramDarkPalette0">#FF38BDF8</Color>
+            <Color x:Key="SankeyDiagramDarkPalette1">#FFFB7185</Color>
+            <Color x:Key="SankeyDiagramDarkPalette2">#FFA3E635</Color>
+            <Color x:Key="SankeyDiagramDarkPalette3">#FFFBBF24</Color>
+            <Color x:Key="SankeyDiagramDarkPalette4">#FFC084FC</Color>
+            <Color x:Key="SankeyDiagramDarkPalette5">#FF34D399</Color>
+            <Color x:Key="SankeyDiagramDarkPalette6">#FFF472B6</Color>
+            <Color x:Key="SankeyDiagramDarkPalette7">#FF818CF8</Color>
+            <Color x:Key="SankeyDiagramDarkPalette8">#FFFB923C</Color>
+            <Color x:Key="SankeyDiagramDarkPalette9">#FF22D3EE</Color>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="SankeyDiagramFocusBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SankeyDiagramSelectionBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SankeyDiagramNodeStrokeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SankeyDiagramFlowShimmerBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="SankeyDiagramLightForegroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SankeyDiagramDarkForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+
+            <StaticResource x:Key="SankeyDiagramDefaultPalette0" ResourceKey="SystemColorHighlightColor" />
+            <StaticResource x:Key="SankeyDiagramDefaultPalette1" ResourceKey="SystemColorHotlightColor" />
+            <StaticResource x:Key="SankeyDiagramDefaultPalette2" ResourceKey="SystemColorWindowTextColor" />
+            <StaticResource x:Key="SankeyDiagramDefaultPalette3" ResourceKey="SystemColorGrayTextColor" />
+            <StaticResource x:Key="SankeyDiagramDefaultPalette4" ResourceKey="SystemColorButtonTextColor" />
+
+            <StaticResource x:Key="SankeyDiagramSoftPalette0" ResourceKey="SystemColorHighlightColor" />
+            <StaticResource x:Key="SankeyDiagramSoftPalette1" ResourceKey="SystemColorHotlightColor" />
+            <StaticResource x:Key="SankeyDiagramSoftPalette2" ResourceKey="SystemColorWindowTextColor" />
+            <StaticResource x:Key="SankeyDiagramSoftPalette3" ResourceKey="SystemColorGrayTextColor" />
+            <StaticResource x:Key="SankeyDiagramSoftPalette4" ResourceKey="SystemColorButtonTextColor" />
+
+            <StaticResource x:Key="SankeyDiagramVividPalette0" ResourceKey="SystemColorHighlightColor" />
+            <StaticResource x:Key="SankeyDiagramVividPalette1" ResourceKey="SystemColorHotlightColor" />
+            <StaticResource x:Key="SankeyDiagramVividPalette2" ResourceKey="SystemColorWindowTextColor" />
+            <StaticResource x:Key="SankeyDiagramVividPalette3" ResourceKey="SystemColorGrayTextColor" />
+            <StaticResource x:Key="SankeyDiagramVividPalette4" ResourceKey="SystemColorButtonTextColor" />
+
+            <StaticResource x:Key="SankeyDiagramDarkPalette0" ResourceKey="SystemColorHighlightColor" />
+            <StaticResource x:Key="SankeyDiagramDarkPalette1" ResourceKey="SystemColorHotlightColor" />
+            <StaticResource x:Key="SankeyDiagramDarkPalette2" ResourceKey="SystemColorWindowTextColor" />
+            <StaticResource x:Key="SankeyDiagramDarkPalette3" ResourceKey="SystemColorGrayTextColor" />
+            <StaticResource x:Key="SankeyDiagramDarkPalette4" ResourceKey="SystemColorButtonTextColor" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultSankeyDiagramStyle" TargetType="local:SankeyDiagram">
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="UseSystemFocusVisuals" Value="False" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+        <Setter Property="FocusBrush" Value="{ThemeResource SankeyDiagramFocusBrush}" />
+        <Setter Property="SelectionBrush" Value="{ThemeResource SankeyDiagramSelectionBrush}" />
+        <Setter Property="NodeStroke" Value="{ThemeResource SankeyDiagramNodeStrokeBrush}" />
+        <Setter Property="FlowShimmerBrush" Value="{ThemeResource SankeyDiagramFlowShimmerBrush}" />
+        <Setter Property="LightForegroundBrush" Value="{ThemeResource SankeyDiagramLightForegroundBrush}" />
+        <Setter Property="DarkForegroundBrush" Value="{ThemeResource SankeyDiagramDarkForegroundBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:SankeyDiagram">
+                    <Grid x:Name="PART_Root" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Root.Opacity" Value="0.4" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Unfocused" />
+                                <VisualState x:Name="PointerFocused" />
+                                <VisualState x:Name="Focused">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_FocusRing.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="TitleStates">
+                                <VisualState x:Name="TitleCollapsed" />
+                                <VisualState x:Name="TitleVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_TitleText.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="LegendStates">
+                                <VisualState x:Name="LegendCollapsed" />
+                                <VisualState x:Name="LegendVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_LegendScroller.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <TextBlock x:Name="PART_TitleText" Margin="8,4" HorizontalAlignment="Center" FontSize="18" FontWeight="SemiBold" Text="{TemplateBinding Title}" TextWrapping="Wrap" Visibility="Collapsed" />
+
+                        <Grid Grid.Row="1">
+                            <Canvas x:Name="PART_Canvas" Background="Transparent" />
+                            <Canvas IsHitTestVisible="False">
+                                <Rectangle x:Name="PART_FocusRing" Opacity="0" RadiusX="4" RadiusY="4" Stroke="{TemplateBinding FocusBrush}" StrokeThickness="2" Visibility="Collapsed" />
+                            </Canvas>
+                        </Grid>
+
+                        <ScrollViewer x:Name="PART_LegendScroller" Grid.Row="2" MaxHeight="96" Margin="8,8,8,0" Visibility="Collapsed">
+                            <VariableSizedWrapGrid x:Name="PART_LegendPanel" ItemHeight="24" ItemWidth="140" Orientation="Horizontal" />
+                        </ScrollViewer>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultSankeyDiagramStyle}" TargetType="local:SankeyDiagram" />
+</ResourceDictionary>
