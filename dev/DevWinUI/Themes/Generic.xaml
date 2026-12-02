@@ -247,6 +247,7 @@ Themes\Styles\Controls\StepBar.xaml
 Themes\Styles\Controls\StorageBar.xaml
 Themes\Styles\Controls\StorageRing.xaml
 Themes\Styles\Controls\StoreCarousel.xaml
+Themes\Styles\Controls\StreamGraph.xaml
 Themes\Styles\Controls\SunburstChartHierarchy.xaml
 Themes\Styles\Controls\TableOfContents.xaml
 Themes\Styles\Controls\TextBlockStrokeView.xaml
@@ -1191,6 +1192,25 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="StoreCarouselTitleForegroundBrush" Color="{StaticResource StoreCarouselTitleForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselDescriptionForegroundBrush" Color="{StaticResource StoreCarouselDescriptionForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselNavButtonForegroundBrush" Color="{StaticResource StoreCarouselNavButtonForegroundColor}" />
+      <StaticResource x:Key="StreamGraphAxisForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="StreamGraphGridStrokeBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="StreamGraphGuideStrokeBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+      <StaticResource x:Key="StreamGraphTooltipBackgroundBrush" ResourceKey="ToolTipBackground" />
+      <StaticResource x:Key="StreamGraphTooltipBorderBrush" ResourceKey="ToolTipBorderBrush" />
+      <StaticResource x:Key="StreamGraphTooltipForegroundBrush" ResourceKey="ToolTipForeground" />
+      <StaticResource x:Key="StreamGraphTooltipSecondaryForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <SolidColorBrush x:Key="StreamGraphLayerStrokeBrush" Color="#46FFFFFF" />
+      <SolidColorBrush x:Key="StreamGraphLabelDarkBrush" Color="#D7000000" />
+      <SolidColorBrush x:Key="StreamGraphLabelLightBrush" Color="#F0FFFFFF" />
+      <SolidColorBrush x:Key="StreamGraphGradientHighlightBrush" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="StreamGraphGradientShadeBrush" Color="#FF000000" />
+      <StaticResource x:Key="StreamGraphDefaultPalette" ResourceKey="StreamGraphVividPalette" />
+      <x:Double x:Key="StreamGraphLayerStrokeThickness">0.75</x:Double>
+      <x:Double x:Key="StreamGraphDisabledOpacity">0.4</x:Double>
+      <x:Double x:Key="StreamGraphGradientHighlightAmount">0.22</x:Double>
+      <x:Double x:Key="StreamGraphGradientShadeAmount">0.18</x:Double>
+      <x:Double x:Key="StreamGraphGradientBottomOpacity">0.5</x:Double>
+      <x:Boolean x:Key="StreamGraphGradientFill">True</x:Boolean>
       <SolidColorBrush x:Key="SunburstPalette1Brush" Color="#0078D4" />
       <SolidColorBrush x:Key="SunburstPalette2Brush" Color="#107C10" />
       <SolidColorBrush x:Key="SunburstPalette3Brush" Color="#F7630C" />
@@ -2206,6 +2226,25 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="StoreCarouselTitleForegroundBrush" Color="{StaticResource StoreCarouselTitleForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselDescriptionForegroundBrush" Color="{StaticResource StoreCarouselDescriptionForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselNavButtonForegroundBrush" Color="{StaticResource StoreCarouselNavButtonForegroundColor}" />
+      <StaticResource x:Key="StreamGraphAxisForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="StreamGraphGridStrokeBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="StreamGraphGuideStrokeBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+      <StaticResource x:Key="StreamGraphTooltipBackgroundBrush" ResourceKey="ToolTipBackground" />
+      <StaticResource x:Key="StreamGraphTooltipBorderBrush" ResourceKey="ToolTipBorderBrush" />
+      <StaticResource x:Key="StreamGraphTooltipForegroundBrush" ResourceKey="ToolTipForeground" />
+      <StaticResource x:Key="StreamGraphTooltipSecondaryForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <SolidColorBrush x:Key="StreamGraphLayerStrokeBrush" Color="#46FFFFFF" />
+      <SolidColorBrush x:Key="StreamGraphLabelDarkBrush" Color="#D7000000" />
+      <SolidColorBrush x:Key="StreamGraphLabelLightBrush" Color="#F0FFFFFF" />
+      <SolidColorBrush x:Key="StreamGraphGradientHighlightBrush" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="StreamGraphGradientShadeBrush" Color="#FF000000" />
+      <StaticResource x:Key="StreamGraphDefaultPalette" ResourceKey="StreamGraphVividPalette" />
+      <x:Double x:Key="StreamGraphLayerStrokeThickness">0.75</x:Double>
+      <x:Double x:Key="StreamGraphDisabledOpacity">0.4</x:Double>
+      <x:Double x:Key="StreamGraphGradientHighlightAmount">0.22</x:Double>
+      <x:Double x:Key="StreamGraphGradientShadeAmount">0.18</x:Double>
+      <x:Double x:Key="StreamGraphGradientBottomOpacity">0.5</x:Double>
+      <x:Boolean x:Key="StreamGraphGradientFill">True</x:Boolean>
       <SolidColorBrush x:Key="SunburstPalette1Brush" Color="#0078D4" />
       <SolidColorBrush x:Key="SunburstPalette2Brush" Color="#107C10" />
       <SolidColorBrush x:Key="SunburstPalette3Brush" Color="#F7630C" />
@@ -3044,6 +3083,31 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="StoreCarouselTitleForegroundBrush" Color="{StaticResource StoreCarouselTitleForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselDescriptionForegroundBrush" Color="{StaticResource StoreCarouselDescriptionForegroundColor}" />
       <SolidColorBrush x:Key="StoreCarouselNavButtonForegroundBrush" Color="{StaticResource StoreCarouselNavButtonForegroundColor}" />
+      <StaticResource x:Key="StreamGraphAxisForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="StreamGraphGridStrokeBrush" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="StreamGraphGuideStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="StreamGraphTooltipBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="StreamGraphTooltipBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="StreamGraphTooltipForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="StreamGraphTooltipSecondaryForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="StreamGraphLayerStrokeBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="StreamGraphLabelDarkBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="StreamGraphLabelLightBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="StreamGraphGradientHighlightBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="StreamGraphGradientShadeBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <local:StreamGraphPalette x:Key="StreamGraphDefaultPalette" DisplayName="High contrast">
+        <SolidColorBrush Color="{ThemeResource SystemColorHighlightColor}" />
+        <SolidColorBrush Color="{ThemeResource SystemColorWindowTextColor}" />
+        <SolidColorBrush Color="{ThemeResource SystemColorHotlightColor}" />
+        <SolidColorBrush Color="{ThemeResource SystemColorGrayTextColor}" />
+        <SolidColorBrush Color="{ThemeResource SystemColorButtonTextColor}" />
+      </local:StreamGraphPalette>
+      <x:Double x:Key="StreamGraphLayerStrokeThickness">1.5</x:Double>
+      <x:Double x:Key="StreamGraphDisabledOpacity">0.4</x:Double>
+      <x:Double x:Key="StreamGraphGradientHighlightAmount">0</x:Double>
+      <x:Double x:Key="StreamGraphGradientShadeAmount">0</x:Double>
+      <x:Double x:Key="StreamGraphGradientBottomOpacity">1</x:Double>
+      <x:Boolean x:Key="StreamGraphGradientFill">False</x:Boolean>
       <StaticResource x:Key="SunburstPalette1Brush" ResourceKey="SystemColorHighlightColorBrush" />
       <StaticResource x:Key="SunburstPalette2Brush" ResourceKey="SystemColorHighlightColorBrush" />
       <StaticResource x:Key="SunburstPalette3Brush" ResourceKey="SystemColorHighlightColorBrush" />
@@ -10758,6 +10822,141 @@ Themes\Styles\Controls\WorldMap.xaml
               <local:RingShape x:Name="PART_ValueRingShape" IsCircle="True" MaxAngle="{TemplateBinding MaxAngle}" MinAngle="{TemplateBinding MinAngle}" Stroke="{TemplateBinding Foreground}" StrokeEndLineCap="{ThemeResource StorageRingValueEndCap}" StrokeStartLineCap="{ThemeResource StorageRingValueStartCap}" StrokeThickness="{TemplateBinding ValueRingThickness}" SweepDirection="Clockwise" UseLayoutRounding="True" />
             </Grid>
           </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <local:StreamGraphPalette x:Key="StreamGraphVividPalette" DisplayName="Vivid">
+    <SolidColorBrush Color="#FF4E79A7" />
+    <SolidColorBrush Color="#FFF28E2B" />
+    <SolidColorBrush Color="#FFE15759" />
+    <SolidColorBrush Color="#FF76B7B2" />
+    <SolidColorBrush Color="#FF59A14F" />
+    <SolidColorBrush Color="#FFEDC948" />
+    <SolidColorBrush Color="#FFB07AA1" />
+    <SolidColorBrush Color="#FFFF9DA7" />
+    <SolidColorBrush Color="#FF9C755F" />
+    <SolidColorBrush Color="#FFBAB0AC" />
+  </local:StreamGraphPalette>
+  <local:StreamGraphPalette x:Key="StreamGraphPastelPalette" DisplayName="Pastel">
+    <SolidColorBrush Color="#FF8ECAE6" />
+    <SolidColorBrush Color="#FFB5E48C" />
+    <SolidColorBrush Color="#FFFFB5A7" />
+    <SolidColorBrush Color="#FFFFD6A5" />
+    <SolidColorBrush Color="#FFCDB4DB" />
+    <SolidColorBrush Color="#FFFDFFB6" />
+    <SolidColorBrush Color="#FFA0E7E5" />
+    <SolidColorBrush Color="#FFFFC8DD" />
+    <SolidColorBrush Color="#FFBDE0FE" />
+    <SolidColorBrush Color="#FFD8E2DC" />
+  </local:StreamGraphPalette>
+  <local:StreamGraphPalette x:Key="StreamGraphOceanPalette" DisplayName="Ocean">
+    <SolidColorBrush Color="#FF0B3C5D" />
+    <SolidColorBrush Color="#FF1D6A96" />
+    <SolidColorBrush Color="#FF2E9CCA" />
+    <SolidColorBrush Color="#FF5FC8E7" />
+    <SolidColorBrush Color="#FF0E7C7B" />
+    <SolidColorBrush Color="#FF17BEBB" />
+    <SolidColorBrush Color="#FF7FDBDA" />
+    <SolidColorBrush Color="#FF305F72" />
+    <SolidColorBrush Color="#FF6FA8DC" />
+    <SolidColorBrush Color="#FFA9D6E5" />
+  </local:StreamGraphPalette>
+  <local:StreamGraphPalette x:Key="StreamGraphSunsetPalette" DisplayName="Sunset">
+    <SolidColorBrush Color="#FF7F1D1D" />
+    <SolidColorBrush Color="#FFB91C1C" />
+    <SolidColorBrush Color="#FFEA580C" />
+    <SolidColorBrush Color="#FFF59E0B" />
+    <SolidColorBrush Color="#FFFACC15" />
+    <SolidColorBrush Color="#FFFB7185" />
+    <SolidColorBrush Color="#FFE11D48" />
+    <SolidColorBrush Color="#FF9D174D" />
+    <SolidColorBrush Color="#FF7E22CE" />
+    <SolidColorBrush Color="#FF4C1D95" />
+  </local:StreamGraphPalette>
+  <local:StreamGraphPalette x:Key="StreamGraphAuroraPalette" DisplayName="Aurora">
+    <SolidColorBrush Color="#FF0EA5E9" />
+    <SolidColorBrush Color="#FF2DD4BF" />
+    <SolidColorBrush Color="#FF34D399" />
+    <SolidColorBrush Color="#FFA3E635" />
+    <SolidColorBrush Color="#FFA78BFA" />
+    <SolidColorBrush Color="#FFF472B6" />
+    <SolidColorBrush Color="#FFFB923C" />
+    <SolidColorBrush Color="#FF60A5FA" />
+    <SolidColorBrush Color="#FF22D3EE" />
+    <SolidColorBrush Color="#FF818CF8" />
+  </local:StreamGraphPalette>
+  <local:StreamGraphPalette x:Key="StreamGraphMonoPalette" DisplayName="Mono">
+    <SolidColorBrush Color="#FF1E3A8A" />
+    <SolidColorBrush Color="#FF3B82F6" />
+    <SolidColorBrush Color="#FF93C5FD" />
+    <SolidColorBrush Color="#FF1D4ED8" />
+    <SolidColorBrush Color="#FF60A5FA" />
+    <SolidColorBrush Color="#FF312E81" />
+    <SolidColorBrush Color="#FF6366F1" />
+    <SolidColorBrush Color="#FFBFDBFE" />
+    <SolidColorBrush Color="#FF2563EB" />
+    <SolidColorBrush Color="#FF818CF8" />
+  </local:StreamGraphPalette>
+  <Style x:Key="DefaultStreamGraphStyle" TargetType="local:StreamGraph">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{ThemeResource StreamGraphAxisForegroundBrush}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="GridStroke" Value="{ThemeResource StreamGraphGridStrokeBrush}" />
+    <Setter Property="LayerStroke" Value="{ThemeResource StreamGraphLayerStrokeBrush}" />
+    <Setter Property="LayerStrokeThickness" Value="{ThemeResource StreamGraphLayerStrokeThickness}" />
+    <Setter Property="LabelDarkForeground" Value="{ThemeResource StreamGraphLabelDarkBrush}" />
+    <Setter Property="LabelLightForeground" Value="{ThemeResource StreamGraphLabelLightBrush}" />
+    <Setter Property="GradientHighlight" Value="{ThemeResource StreamGraphGradientHighlightBrush}" />
+    <Setter Property="GradientShade" Value="{ThemeResource StreamGraphGradientShadeBrush}" />
+    <Setter Property="GradientFill" Value="{ThemeResource StreamGraphGradientFill}" />
+    <Setter Property="GradientHighlightAmount" Value="{ThemeResource StreamGraphGradientHighlightAmount}" />
+    <Setter Property="GradientShadeAmount" Value="{ThemeResource StreamGraphGradientShadeAmount}" />
+    <Setter Property="GradientBottomOpacity" Value="{ThemeResource StreamGraphGradientBottomOpacity}" />
+    <Setter Property="Palette" Value="{ThemeResource StreamGraphDefaultPalette}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:StreamGraph">
+          <Grid x:Name="PART_Root" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Root.Opacity" Value="{ThemeResource StreamGraphDisabledOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="TooltipStates">
+                <VisualStateGroup.Transitions>
+                  <VisualTransition GeneratedDuration="0:0:0.12" />
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="TooltipHidden" />
+                <VisualState x:Name="TooltipVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Guide.Opacity" Value="1" />
+                    <Setter Target="PART_Tooltip.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Canvas x:Name="PART_AxisCanvas" IsHitTestVisible="False" />
+            <Canvas x:Name="PART_LayerCanvas" IsHitTestVisible="False" />
+            <Canvas x:Name="PART_OverlayCanvas" Background="Transparent">
+              <Line x:Name="PART_Guide" IsHitTestVisible="False" Opacity="0" Stroke="{ThemeResource StreamGraphGuideStrokeBrush}" StrokeThickness="1" />
+              <Border x:Name="PART_Tooltip" Padding="10,7,12,8" Background="{ThemeResource StreamGraphTooltipBackgroundBrush}" BorderBrush="{ThemeResource StreamGraphTooltipBorderBrush}" BorderThickness="1" CornerRadius="{ThemeResource OverlayCornerRadius}" IsHitTestVisible="False" Opacity="0">
+                <StackPanel Spacing="1">
+                  <StackPanel Orientation="Horizontal" Spacing="7">
+                    <Ellipse x:Name="PART_TooltipDot" Width="10" Height="10" VerticalAlignment="Center" />
+                    <TextBlock x:Name="PART_TooltipName" FontWeight="SemiBold" Foreground="{ThemeResource StreamGraphTooltipForegroundBrush}" />
+                  </StackPanel>
+                  <TextBlock x:Name="PART_TooltipValue" Foreground="{ThemeResource StreamGraphTooltipForegroundBrush}" />
+                  <TextBlock x:Name="PART_TooltipShare" FontSize="11" Foreground="{ThemeResource StreamGraphTooltipSecondaryForegroundBrush}" />
+                </StackPanel>
+              </Border>
+            </Canvas>
+          </Grid>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -25973,6 +26172,7 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style BasedOn="{StaticResource DefaultStreamGraphStyle}" TargetType="local:StreamGraph" />
   <Style BasedOn="{StaticResource DefaultSunburstSegmentStyle}" TargetType="local:SunburstSegment" />
   <Style BasedOn="{StaticResource DefaultSunburstChartHierarchyStyle}" TargetType="local:SunburstChartHierarchy" />
   <Style x:Key="DefaultTableOfContentsStyle" TargetType="local:TableOfContents">
