@@ -188,6 +188,7 @@ Themes\Styles\Controls\LongShadowTextBlock.xaml
 Themes\Styles\Controls\LoopingList.xaml
 Themes\Styles\Controls\MagicKeyboard.xaml
 Themes\Styles\Controls\Magnifier.xaml
+Themes\Styles\Controls\MinimapScrollViewer.xaml
 Themes\Styles\Controls\MorphingAnimation.xaml
 Themes\Styles\Controls\MorphingWizard.xaml
 Themes\Styles\Controls\MotionWall.xaml
@@ -836,6 +837,17 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="MagicKeyboardPreviewBackground" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
       <StaticResource x:Key="MagicKeyboardPreviewBorderBrush" ResourceKey="SurfaceStrokeColorFlyoutBrush" />
       <StaticResource x:Key="MagicKeyboardPreviewForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSliderBrush" Color="#40909090" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSliderActiveBrush" Color="#58909090" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSliderIdleBrush" Color="#38909090" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSliderStrokeBrush" Color="#90A0A0A0" />
+      <SolidColorBrush x:Key="MinimapScrollViewerHoverBandBrush" Color="#30808080" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxTagBrush" Color="#569CD6" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxAttributeBrush" Color="#9CDCFE" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxStringBrush" Color="#CE9178" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxPunctuationBrush" Color="#808080" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxNumberBrush" Color="#B5CEA8" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxCommentBrush" Color="#6A9955" />
       <StaticResource x:Key="MultiStepWizardCardBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
       <StaticResource x:Key="MultiStepWizardCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
       <StaticResource x:Key="MultiStepWizardForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
@@ -1697,6 +1709,17 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="MagicKeyboardPreviewBackground" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
       <StaticResource x:Key="MagicKeyboardPreviewBorderBrush" ResourceKey="SurfaceStrokeColorFlyoutBrush" />
       <StaticResource x:Key="MagicKeyboardPreviewForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSliderBrush" Color="#40909090" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSliderActiveBrush" Color="#58909090" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSliderIdleBrush" Color="#38909090" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSliderStrokeBrush" Color="#90A0A0A0" />
+      <SolidColorBrush x:Key="MinimapScrollViewerHoverBandBrush" Color="#30808080" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxTagBrush" Color="#0000FF" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxAttributeBrush" Color="#E50000" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxStringBrush" Color="#A31515" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxPunctuationBrush" Color="#808080" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxNumberBrush" Color="#098658" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxCommentBrush" Color="#008000" />
       <StaticResource x:Key="MultiStepWizardCardBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
       <StaticResource x:Key="MultiStepWizardCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
       <StaticResource x:Key="MultiStepWizardForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
@@ -2446,6 +2469,17 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="MagicKeyboardPreviewBackground" ResourceKey="SystemColorWindowColorBrush" />
       <StaticResource x:Key="MagicKeyboardPreviewBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="MagicKeyboardPreviewForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSliderBrush" Opacity="0.4" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSliderActiveBrush" Opacity="0.7" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSliderIdleBrush" Opacity="0.4" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSliderStrokeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="MinimapScrollViewerHoverBandBrush" Opacity="0.4" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxTagBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxAttributeBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxStringBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxPunctuationBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxNumberBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="MinimapScrollViewerSyntaxCommentBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
       <StaticResource x:Key="MultiStepWizardCardBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
       <StaticResource x:Key="MultiStepWizardCardBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="MultiStepWizardForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
@@ -8227,6 +8261,139 @@ Themes\Styles\Controls\WorldMap.xaml
           <Grid Width="{TemplateBinding Width}" Height="{TemplateBinding Height}">
             <Border x:Name="PART_MagnifierHost" Background="Transparent" />
             <Border Background="Transparent" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultMinimapScrollViewerStyle" TargetType="local:MinimapScrollViewer">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+    <Setter Property="MarkerBrush" Value="{ThemeResource SystemFillColorCriticalBrush}" />
+    <Setter Property="SyntaxTagBrush" Value="{ThemeResource MinimapScrollViewerSyntaxTagBrush}" />
+    <Setter Property="SyntaxAttributeBrush" Value="{ThemeResource MinimapScrollViewerSyntaxAttributeBrush}" />
+    <Setter Property="SyntaxStringBrush" Value="{ThemeResource MinimapScrollViewerSyntaxStringBrush}" />
+    <Setter Property="SyntaxPunctuationBrush" Value="{ThemeResource MinimapScrollViewerSyntaxPunctuationBrush}" />
+    <Setter Property="SyntaxNumberBrush" Value="{ThemeResource MinimapScrollViewerSyntaxNumberBrush}" />
+    <Setter Property="SyntaxCommentBrush" Value="{ThemeResource MinimapScrollViewerSyntaxCommentBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:MinimapScrollViewer">
+          <Grid x:Name="PART_Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="SliderStates">
+                <VisualState x:Name="VisualStudioNormal">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Slider.Fill" Value="{ThemeResource MinimapScrollViewerSliderBrush}" />
+                    <Setter Target="PART_Slider.Stroke" Value="{ThemeResource MinimapScrollViewerSliderStrokeBrush}" />
+                    <Setter Target="PART_Slider.StrokeThickness" Value="1" />
+                    <Setter Target="PART_Slider.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="VisualStudioPointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Slider.Fill" Value="{ThemeResource MinimapScrollViewerSliderActiveBrush}" />
+                    <Setter Target="PART_Slider.Stroke" Value="{ThemeResource MinimapScrollViewerSliderStrokeBrush}" />
+                    <Setter Target="PART_Slider.StrokeThickness" Value="1" />
+                    <Setter Target="PART_Slider.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="VisualStudioDragging">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Slider.Fill" Value="{ThemeResource MinimapScrollViewerSliderActiveBrush}" />
+                    <Setter Target="PART_Slider.Stroke" Value="{ThemeResource MinimapScrollViewerSliderStrokeBrush}" />
+                    <Setter Target="PART_Slider.StrokeThickness" Value="1" />
+                    <Setter Target="PART_Slider.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="VSCodeNormal">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Slider.Fill" Value="{ThemeResource MinimapScrollViewerSliderIdleBrush}" />
+                    <Setter Target="PART_Slider.Opacity" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="VSCodePointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Slider.Fill" Value="{ThemeResource MinimapScrollViewerSliderIdleBrush}" />
+                    <Setter Target="PART_Slider.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="VSCodeDragging">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Slider.Fill" Value="{ThemeResource MinimapScrollViewerSliderActiveBrush}" />
+                    <Setter Target="PART_Slider.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="PreviewStates">
+                <VisualState x:Name="PreviewHidden" />
+                <VisualState x:Name="PreviewVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Popup.Opacity" Value="1" />
+                    <Setter Target="PART_HoverBand.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="BadgeStates">
+                <VisualState x:Name="BadgeCollapsed" />
+                <VisualState x:Name="BadgeVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Badge.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="MapStates">
+                <VisualState x:Name="ComposedMap" />
+                <VisualState x:Name="RenderedMap">
+                  <VisualState.Setters>
+                    <Setter Target="PART_MapImage.Visibility" Value="Visible" />
+                    <Setter Target="PART_MapSurface.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ScrollViewer x:Name="PART_ScrollViewer" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" VerticalScrollBarVisibility="Hidden" VerticalScrollMode="Auto">
+              <ContentPresenter x:Name="PART_Content" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTransitions="{TemplateBinding ContentTransitions}" />
+            </ScrollViewer>
+            <Rectangle Grid.Column="1" Width="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+            <Grid x:Name="PART_MapHost" Grid.Column="2" Width="{TemplateBinding MapWidth}" Margin="0,4,4,4" Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="6">
+              <Border x:Name="PART_MapSurface" IsHitTestVisible="False" />
+              <Image x:Name="PART_MapImage" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False" Stretch="Fill" Visibility="Collapsed" />
+              <Canvas x:Name="PART_MarkerCanvas" IsHitTestVisible="False" />
+              <Canvas x:Name="PART_OverlayCanvas" IsHitTestVisible="False">
+                <Rectangle x:Name="PART_HoverBand" Width="{TemplateBinding MapWidth}" Fill="{ThemeResource MinimapScrollViewerHoverBandBrush}" Opacity="0" RadiusX="3" RadiusY="3">
+                  <Rectangle.OpacityTransition>
+                    <ScalarTransition Duration="0:0:0.12" />
+                  </Rectangle.OpacityTransition>
+                </Rectangle>
+                <Rectangle x:Name="PART_Slider" Width="{TemplateBinding MapWidth}" Fill="{ThemeResource MinimapScrollViewerSliderBrush}" RadiusX="3" RadiusY="3">
+                  <Rectangle.OpacityTransition>
+                    <ScalarTransition Duration="0:0:0.15" />
+                  </Rectangle.OpacityTransition>
+                </Rectangle>
+              </Canvas>
+            </Grid>
+            <Border x:Name="PART_Popup" Grid.ColumnSpan="3" HorizontalAlignment="Right" VerticalAlignment="Top" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{ThemeResource ControlStrongStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" IsHitTestVisible="False" Opacity="0" Translation="0,0,32">
+              <Border.Shadow>
+                <ThemeShadow />
+              </Border.Shadow>
+              <Border.OpacityTransition>
+                <ScalarTransition Duration="0:0:0.12" />
+              </Border.OpacityTransition>
+              <Grid>
+                <Border x:Name="PART_PreviewSurface" CornerRadius="11" />
+                <Border x:Name="PART_Badge" Margin="0,8,10,0" Padding="8,2,8,3" HorizontalAlignment="Right" VerticalAlignment="Top" Background="{ThemeResource SolidBackgroundFillColorSecondaryBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="10" Opacity="0.92" Visibility="Collapsed">
+                  <TextBlock x:Name="PART_BadgeText" FontFamily="Cascadia Mono, Consolas" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Border>
+              </Grid>
+            </Border>
           </Grid>
         </ControlTemplate>
       </Setter.Value>
@@ -22708,6 +22875,7 @@ Themes\Styles\Controls\WorldMap.xaml
   </Style>
   <Style BasedOn="{StaticResource DefaultMagicKeyboardStyle}" TargetType="local:MagicKeyboard" />
   <Style BasedOn="{StaticResource DefaultMagnifierStyle}" TargetType="local:Magnifier" />
+  <Style BasedOn="{StaticResource DefaultMinimapScrollViewerStyle}" TargetType="local:MinimapScrollViewer" />
   <Style BasedOn="{StaticResource DefaultMorphingAnimationStyle}" TargetType="local:MorphingAnimation" />
   <Style x:Key="DefaultMorphingWizardStyle" TargetType="local:MorphingWizard">
     <Setter Property="HorizontalAlignment" Value="Stretch" />
