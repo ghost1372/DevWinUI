@@ -157,6 +157,7 @@ Themes\Styles\Controls\GooeyEffect.xaml
 Themes\Styles\Controls\GooeyFooterEffect.xaml
 Themes\Styles\Controls\GoToCard.xaml
 Themes\Styles\Controls\GoToTop.xaml
+Themes\Styles\Controls\GradientEditor.xaml
 Themes\Styles\Controls\Gravatar.xaml
 Themes\Styles\Controls\Growl.xaml
 Themes\Styles\Controls\GrowlResources.xaml
@@ -642,6 +643,14 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="GooeyButtonForegroundBrush" ResourceKey="SystemControlForegroundAltHighBrush" />
       <StaticResource x:Key="GooeyButtonItemBackgroundBrush" ResourceKey="SystemControlForegroundBaseHighBrush" />
       <StaticResource x:Key="GooeyButtonItemForegroundBrush" ResourceKey="SystemControlForegroundAltHighBrush" />
+      <SolidColorBrush x:Key="GradientEditorCheckerLightBrush" Color="#FF5A5A5A" />
+      <SolidColorBrush x:Key="GradientEditorCheckerDarkBrush" Color="#FF3A3A3A" />
+      <StaticResource x:Key="GradientEditorBarStrokeBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+      <StaticResource x:Key="GradientEditorHandleBackground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="GradientEditorHandleBorderBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="GradientEditorHandleBorderBrushPointerOver" ResourceKey="AccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="GradientEditorHandleBorderBrushPressed" ResourceKey="AccentFillColorTertiaryBrush" />
+      <StaticResource x:Key="GradientEditorHandleBorderBrushSelected" ResourceKey="AccentFillColorDefaultBrush" />
       <StaticResource x:Key="GrowlCardBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
       <StaticResource x:Key="GrowlCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
       <StaticResource x:Key="GrowlCardTitleForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
@@ -1568,6 +1577,14 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="GooeyButtonForegroundBrush" ResourceKey="SystemControlForegroundAltHighBrush" />
       <StaticResource x:Key="GooeyButtonItemBackgroundBrush" ResourceKey="SystemControlForegroundBaseHighBrush" />
       <StaticResource x:Key="GooeyButtonItemForegroundBrush" ResourceKey="SystemControlForegroundAltHighBrush" />
+      <SolidColorBrush x:Key="GradientEditorCheckerLightBrush" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="GradientEditorCheckerDarkBrush" Color="#FFCCCCCC" />
+      <StaticResource x:Key="GradientEditorBarStrokeBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+      <StaticResource x:Key="GradientEditorHandleBackground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="GradientEditorHandleBorderBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="GradientEditorHandleBorderBrushPointerOver" ResourceKey="AccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="GradientEditorHandleBorderBrushPressed" ResourceKey="AccentFillColorTertiaryBrush" />
+      <StaticResource x:Key="GradientEditorHandleBorderBrushSelected" ResourceKey="AccentFillColorDefaultBrush" />
       <StaticResource x:Key="GrowlCardBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
       <StaticResource x:Key="GrowlCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
       <StaticResource x:Key="GrowlCardTitleForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
@@ -2439,6 +2456,14 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="GooeyButtonForegroundBrush" ResourceKey="SystemControlForegroundAltHighBrush" />
       <StaticResource x:Key="GooeyButtonItemBackgroundBrush" ResourceKey="SystemControlForegroundBaseHighBrush" />
       <StaticResource x:Key="GooeyButtonItemForegroundBrush" ResourceKey="SystemControlForegroundAltHighBrush" />
+      <StaticResource x:Key="GradientEditorCheckerLightBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="GradientEditorCheckerDarkBrush" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="GradientEditorBarStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="GradientEditorHandleBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="GradientEditorHandleBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="GradientEditorHandleBorderBrushPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="GradientEditorHandleBorderBrushPressed" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="GradientEditorHandleBorderBrushSelected" ResourceKey="SystemColorHighlightColorBrush" />
       <StaticResource x:Key="GrowlCardBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
       <StaticResource x:Key="GrowlCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
       <StaticResource x:Key="GrowlCardTitleForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
@@ -5278,6 +5303,8 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <x:Double x:Key="GradientEditorDisabledOpacity">0.5</x:Double>
+  <x:Double x:Key="GradientEditorHandleRemovingOpacity">0.3</x:Double>
   <Style x:Key="DefaultGravatarStyle" TargetType="local:Gravatar">
     <Setter Property="Width" Value="72" />
     <Setter Property="Height" Value="72" />
@@ -22616,6 +22643,101 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style x:Key="DefaultGradientEditorHandleStyle" TargetType="local:GradientEditorHandle">
+    <Setter Property="Background" Value="{ThemeResource GradientEditorHandleBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource GradientEditorHandleBorderBrush}" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:GradientEditorHandle">
+          <Grid x:Name="RootGrid" Background="Transparent">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Diamond.Stroke" Value="{ThemeResource GradientEditorHandleBorderBrushPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Diamond.Stroke" Value="{ThemeResource GradientEditorHandleBorderBrushPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Opacity" Value="{StaticResource GradientEditorDisabledOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SelectionStates">
+                <VisualState x:Name="Unselected" />
+                <VisualState x:Name="Selected">
+                  <VisualState.Setters>
+                    <Setter Target="Diamond.Stroke" Value="{ThemeResource GradientEditorHandleBorderBrushSelected}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="RemoveStates">
+                <VisualState x:Name="Keep" />
+                <VisualState x:Name="Removing">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Opacity" Value="{StaticResource GradientEditorHandleRemovingOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Polygon x:Name="Diamond" Margin="1.5" Fill="{TemplateBinding Background}" Points="8,0 16,8 8,16 0,8" Stretch="Fill" Stroke="{TemplateBinding BorderBrush}" StrokeLineJoin="Round" StrokeThickness="2" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultGradientEditorHandleStyle}" TargetType="local:GradientEditorHandle" />
+  <Style x:Key="DefaultGradientEditorStyle" TargetType="local:GradientEditor">
+    <Setter Property="MinWidth" Value="160" />
+    <Setter Property="IsTabStop" Value="True" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:GradientEditor">
+          <Border x:Name="RootBorder" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Track.Opacity" Value="{StaticResource GradientEditorDisabledOpacity}" />
+                    <Setter Target="PART_Caption.Foreground" Value="{ThemeResource TextFillColorDisabledBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid x:Name="PART_Track" Height="{TemplateBinding BarHeight}">
+                <Grid x:Name="PART_CheckerHost" IsHitTestVisible="False">
+                  <Rectangle Fill="{ThemeResource GradientEditorCheckerLightBrush}" />
+                  <Canvas>
+                    <Path x:Name="PART_Checker" Fill="{ThemeResource GradientEditorCheckerDarkBrush}" />
+                  </Canvas>
+                </Grid>
+                <Rectangle x:Name="PART_Bar" RadiusX="{TemplateBinding BarCornerRadius}" RadiusY="{TemplateBinding BarCornerRadius}" />
+                <Rectangle x:Name="PART_Outline" IsHitTestVisible="False" RadiusX="{TemplateBinding BarCornerRadius}" RadiusY="{TemplateBinding BarCornerRadius}" Stroke="{ThemeResource GradientEditorBarStrokeBrush}" StrokeThickness="1" />
+              </Grid>
+              <Canvas x:Name="PART_HandleCanvas" Grid.Row="1" Margin="0,4,0,0" />
+              <TextBlock x:Name="PART_Caption" Grid.Row="2" Margin="0,6,0,0" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultGradientEditorStyle}" TargetType="local:GradientEditor" />
   <Style BasedOn="{StaticResource DefaultGravatarStyle}" TargetType="local:Gravatar" />
   <Style BasedOn="{StaticResource DefaultGrowlCardStyle}" TargetType="local:GrowlCard" />
   <Style x:Key="DefaultGrowlHostStyle" TargetType="local:GrowlHost">
