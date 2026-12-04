@@ -1,0 +1,141 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="ScratchCardCoverBrush" Color="#FFC0C0C8" />
+            <SolidColorBrush x:Key="ScratchCardHintOnLightForeground" Color="#CC282834" />
+            <SolidColorBrush x:Key="ScratchCardHintOnDarkForeground" Color="#E6FFFFFF" />
+            <LinearGradientBrush x:Key="ScratchCardConfettiBrush">
+                <GradientStop Offset="0" Color="#FFFF6384" />
+                <GradientStop Offset="0.2" Color="#FFFFCD56" />
+                <GradientStop Offset="0.4" Color="#FF4BC0C0" />
+                <GradientStop Offset="0.6" Color="#FF36A2EB" />
+                <GradientStop Offset="0.8" Color="#FF9966FF" />
+                <GradientStop Offset="1" Color="#FFFF9F40" />
+            </LinearGradientBrush>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="ScratchCardCoverBrush" Color="#FFB8B8C2" />
+            <SolidColorBrush x:Key="ScratchCardHintOnLightForeground" Color="#CC282834" />
+            <SolidColorBrush x:Key="ScratchCardHintOnDarkForeground" Color="#E6FFFFFF" />
+            <LinearGradientBrush x:Key="ScratchCardConfettiBrush">
+                <GradientStop Offset="0" Color="#FFE5486B" />
+                <GradientStop Offset="0.2" Color="#FFE0A800" />
+                <GradientStop Offset="0.4" Color="#FF1F9E9E" />
+                <GradientStop Offset="0.6" Color="#FF1E88D6" />
+                <GradientStop Offset="0.8" Color="#FF7B4DE0" />
+                <GradientStop Offset="1" Color="#FFE8801A" />
+            </LinearGradientBrush>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="ScratchCardCoverBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="ScratchCardHintOnLightForeground" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="ScratchCardHintOnDarkForeground" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <LinearGradientBrush x:Key="ScratchCardConfettiBrush">
+                <GradientStop Offset="0" Color="{ThemeResource SystemColorHighlightColor}" />
+                <GradientStop Offset="0.5" Color="{ThemeResource SystemColorHotlightColor}" />
+                <GradientStop Offset="1" Color="{ThemeResource SystemColorWindowTextColor}" />
+            </LinearGradientBrush>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultScratchCardStyle" TargetType="local:ScratchCard">
+        <Setter Property="CoverBrush" Value="{ThemeResource ScratchCardCoverBrush}" />
+        <Setter Property="ConfettiBrush" Value="{ThemeResource ScratchCardConfettiBrush}" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:ScratchCard">
+                    <Grid x:Name="PART_RootGrid" Background="Transparent" RenderTransformOrigin="0.5,0.5">
+                        <Grid.RenderTransform>
+                            <ScaleTransform x:Name="RootScale" ScaleX="1" ScaleY="1" />
+                        </Grid.RenderTransform>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_RootGrid.Opacity" Value="0.6" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="RevealStates">
+                                <VisualState x:Name="Covered">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_ContentHost.IsEnabled" Value="False" />
+                                        <Setter Target="PART_ContentHost.IsHitTestVisible" Value="False" />
+                                        <Setter Target="PART_ContentHost.(AutomationProperties.AccessibilityView)" Value="Raw" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Revealed">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PART_CoverImage" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.35" />
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PART_CoverImage" Storyboard.TargetProperty="Visibility">
+                                            <DiscreteObjectKeyFrame KeyTime="0:0:0.35" Value="Collapsed" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="RevealEffectStates">
+                                <VisualState x:Name="NoEffect" />
+                                <VisualState x:Name="Bounce">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="RootScale" Storyboard.TargetProperty="ScaleX" From="0.86" To="1" Duration="0:0:0.7">
+                                            <DoubleAnimation.EasingFunction>
+                                                <BounceEase Bounces="3" Bounciness="2.5" EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="RootScale" Storyboard.TargetProperty="ScaleY" From="0.86" To="1" Duration="0:0:0.7">
+                                            <DoubleAnimation.EasingFunction>
+                                                <BounceEase Bounces="3" Bounciness="2.5" EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="HintStates">
+                                <VisualState x:Name="HintVisible" />
+                                <VisualState x:Name="HintHidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_HintBlock.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="HintToneStates">
+                                <VisualState x:Name="LightCover">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_HintBlock.Foreground" Value="{ThemeResource ScratchCardHintOnLightForeground}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="DarkCover">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_HintBlock.Foreground" Value="{ThemeResource ScratchCardHintOnDarkForeground}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <ContentControl x:Name="PART_ContentHost" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Content="{TemplateBinding RevealContent}" IsTabStop="False" />
+
+                        <Image x:Name="PART_CoverImage" IsHitTestVisible="False" Stretch="Fill" />
+
+                        <TextBlock x:Name="PART_HintBlock" Margin="12" HorizontalAlignment="Center" VerticalAlignment="Center" CharacterSpacing="150" FontSize="20" FontWeight="Bold" IsHitTestVisible="False" Text="{TemplateBinding HintText}" TextAlignment="Center" TextWrapping="Wrap" />
+
+                        <Canvas x:Name="PART_ConfettiCanvas" IsHitTestVisible="False" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultScratchCardStyle}" TargetType="local:ScratchCard" />
+</ResourceDictionary>
