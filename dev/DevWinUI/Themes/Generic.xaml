@@ -133,6 +133,7 @@ Themes\Styles\Controls\DiffView.xaml
 Themes\Styles\Controls\DigitalSegment.xaml
 Themes\Styles\Controls\Divider.xaml
 Themes\Styles\Controls\DonutChart.xaml
+Themes\Styles\Controls\DotMatrixDisplay.xaml
 Themes\Styles\Controls\Drawer.xaml
 Themes\Styles\Controls\DropCapTextLarge.xaml
 Themes\Styles\Controls\DropdownColorPicker.xaml
@@ -666,6 +667,12 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="FileDiffHighlightForegroundBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="FileDiffSelectionBackgroundBrush" Color="#CC0A5AD7" />
       <SolidColorBrush x:Key="FileDiffSelectionForegroundBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingBackground" Color="#FF0B0B0B" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingBorderBrush" Color="#33FFFFFF" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingBorderBrushPointerOver" Color="#66FFFFFF" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingBorderBrushPressed" Color="#99FFFFFF" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingOnBrush" Color="#FFFF7800" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingOffBrush" Color="#30808080" />
       <SolidColorBrush x:Key="DrawerScrimBrush" Color="#FF000000" />
       <StaticResource x:Key="DropCapTextLargeCapForeground" ResourceKey="AccentTextFillColorPrimaryBrush" />
       <StaticResource x:Key="DropCapTextLargeDisabledForeground" ResourceKey="TextFillColorDisabledBrush" />
@@ -2049,6 +2056,12 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="FileDiffHighlightForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
       <SolidColorBrush x:Key="FileDiffSelectionBackgroundBrush" Color="#CC0A5AD7" />
       <SolidColorBrush x:Key="FileDiffSelectionForegroundBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingBackground" Color="#FF0B0B0B" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingBorderBrush" Color="#33000000" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingBorderBrushPointerOver" Color="#66000000" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingBorderBrushPressed" Color="#99000000" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingOnBrush" Color="#FFFF7800" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingOffBrush" Color="#30808080" />
       <SolidColorBrush x:Key="DrawerScrimBrush" Color="#FF000000" />
       <StaticResource x:Key="DropCapTextLargeCapForeground" ResourceKey="AccentTextFillColorPrimaryBrush" />
       <StaticResource x:Key="DropCapTextLargeDisabledForeground" ResourceKey="TextFillColorDisabledBrush" />
@@ -3388,6 +3401,12 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="FileDiffHighlightForegroundBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
       <StaticResource x:Key="FileDiffSelectionBackgroundBrush" ResourceKey="SystemColorHotlightColorBrush" />
       <StaticResource x:Key="FileDiffSelectionForegroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingBackground" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingBorderBrushPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingBorderBrushPressed" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingOnBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="DotMatrixDisplayScrollingOffBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
       <SolidColorBrush x:Key="DrawerScrimBrush" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="DropCapTextLargeCapForeground" Color="{ThemeResource SystemColorHotlightColor}" />
       <SolidColorBrush x:Key="DropCapTextLargeDisabledForeground" Color="{ThemeResource SystemColorGrayTextColor}" />
@@ -6273,6 +6292,44 @@ Themes\Styles\Controls\WorldMap.xaml
             </Grid>
             <StackPanel x:Name="PART_Legend" Margin="16,0,0,0" VerticalAlignment="Center" Spacing="4" />
           </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultDotMatrixDisplayStyle" TargetType="local:DotMatrixDisplay">
+    <Setter Property="Background" Value="{ThemeResource DotMatrixDisplayScrollingBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource DotMatrixDisplayScrollingBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    <Setter Property="Padding" Value="12" />
+    <Setter Property="OnBrush" Value="{ThemeResource DotMatrixDisplayScrollingOnBrush}" />
+    <Setter Property="OffBrush" Value="{ThemeResource DotMatrixDisplayScrollingOffBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:DotMatrixDisplay">
+          <Border x:Name="RootBorder" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource DotMatrixDisplayScrollingBorderBrushPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource DotMatrixDisplayScrollingBorderBrushPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Host.Opacity" Value="0.4" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid x:Name="PART_Host" />
+          </Border>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -24801,6 +24858,7 @@ Themes\Styles\Controls\WorldMap.xaml
     </Setter>
   </Style>
   <Style BasedOn="{StaticResource DefaultDonutChartStyle}" TargetType="local:DonutChart" />
+  <Style BasedOn="{StaticResource DefaultDotMatrixDisplayStyle}" TargetType="local:DotMatrixDisplay" />
   <Style BasedOn="{StaticResource DefaultDrawerStyle}" TargetType="local:Drawer" />
   <Style BasedOn="{StaticResource DefaultDropCapTextLargeStyle}" TargetType="local:DropCapTextLarge" />
   <Style x:Key="DefaultDropdownColorPickerStyle" TargetType="local:DropdownColorPicker">
