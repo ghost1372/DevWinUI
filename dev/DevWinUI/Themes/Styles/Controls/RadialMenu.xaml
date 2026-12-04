@@ -1,0 +1,383 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="RadialMenuPieForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="RadialMenuPieSliceBrush" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="RadialMenuPieSubmenuBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
+            <StaticResource x:Key="RadialMenuPieHoverBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="RadialMenuPieSelectionBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="RadialMenuPieCenterBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <SolidColorBrush x:Key="RadialMenuPieSliceStrokeBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="RadialMenuPieCenterStrokeBrush" Color="Transparent" />
+            <StaticResource x:Key="RadialMenuPieNodeStrokeBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="RadialMenuPieLabelPillBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
+            <StaticResource x:Key="RadialMenuPieLabelPillForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="RadialMenuPieBadgeBrush" ResourceKey="ControlAltFillColorQuarternaryBrush" />
+            <SolidColorBrush x:Key="RadialMenuPieContrastLightBrush" Color="White" />
+            <SolidColorBrush x:Key="RadialMenuPieContrastDarkBrush" Color="Black" />
+            <StaticResource x:Key="RadialMenuPieFocusBrush" ResourceKey="FocusStrokeColorOuterBrush" />
+
+            <SolidColorBrush x:Key="DemoWhiteBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="DiscBackgroundBrush" Color="#FFF7F7F7" />
+            <SolidColorBrush x:Key="DiscAccentBrush" Color="#FF0A9BC4" />
+            <SolidColorBrush x:Key="DiscOnAccentBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="DiscForegroundBrush" Color="#FF333333" />
+            <SolidColorBrush x:Key="DiscSliceBrush" Color="#FFF0F0F0" />
+            <SolidColorBrush x:Key="GlyphGoldBrush" Color="#FFE6B800" />
+            <SolidColorBrush x:Key="GlyphRedBrush" Color="#FFE5534B" />
+            <SolidColorBrush x:Key="GlyphBlueBrush" Color="#FF1068B8" />
+            <SolidColorBrush x:Key="GlyphLavenderBrush" Color="#FF8E8EF0" />
+            <SolidColorBrush x:Key="GlyphPurpleBrush" Color="#FFA21CAF" />
+            <SolidColorBrush x:Key="GlyphSkyBrush" Color="#FF1E90FF" />
+            <SolidColorBrush x:Key="GlyphLimeBrush" Color="#FF6AA800" />
+            <SolidColorBrush x:Key="GlyphGreenBrush" Color="#FF2E9D4B" />
+            <SolidColorBrush x:Key="GalleryBackgroundBrush" Color="#FFF4F4F4" />
+            <SolidColorBrush x:Key="GalleryCenterBrush" Color="#FFE9E9E9" />
+            <SolidColorBrush x:Key="GalleryForegroundBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="GalleryHoverBrush" Color="#FFB79CF2" />
+            <SolidColorBrush x:Key="GalleryStrokeBrush" Color="#FFBEBEBE" />
+            <SolidColorBrush x:Key="GalleryItemFillBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="CenterToolGreenBrush" Color="#FF4CAF50" />
+            <SolidColorBrush x:Key="CenterToolRedBrush" Color="#FFE53935" />
+            <SolidColorBrush x:Key="CenterToolAmberBrush" Color="#FFF5C518" />
+            <SolidColorBrush x:Key="CenterToolGrayBrush" Color="#FF787878" />
+            <SolidColorBrush x:Key="OfficeBackgroundBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="OfficeSurfaceBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="OfficeAccentBrush" Color="#FF2B88D8" />
+            <SolidColorBrush x:Key="OfficeForegroundBrush" Color="#FF333333" />
+            <SolidColorBrush x:Key="UndoFillBrush" Color="#FFC9CADB" />
+            <SolidColorBrush x:Key="UndoRimBrush" Color="#FFBDBDC2" />
+            <SolidColorBrush x:Key="UndoForegroundBrush" Color="#FF787882" />
+            <SolidColorBrush x:Key="SwatchRedBrush" Color="#FFD64541" />
+            <SolidColorBrush x:Key="SwatchBlueBrush" Color="#FF2B88D8" />
+            <SolidColorBrush x:Key="SwatchGreenBrush" Color="#FF2E9D4B" />
+            <SolidColorBrush x:Key="SwatchBlackBrush" Color="#FF262626" />
+            <SolidColorBrush x:Key="RingBackgroundBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="RingForegroundBrush" Color="#FFEDEDED" />
+            <SolidColorBrush x:Key="RingHoverBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="RingSelectionBrush" Color="#FF0078D4" />
+            <SolidColorBrush x:Key="RingSliceBrush" Color="#FF3C3C40" />
+            <SolidColorBrush x:Key="ThemeASliceBrush" Color="#FF5E5E5E" />
+            <SolidColorBrush x:Key="ThemeAStrokeBrush" Color="#FFD0D0D0" />
+            <SolidColorBrush x:Key="ThemeARimBrush" Color="#FF454545" />
+            <SolidColorBrush x:Key="ThemeSelectionBrush" Color="#FFC9CADB" />
+            <SolidColorBrush x:Key="ThemeBForegroundBrush" Color="#FF444444" />
+            <SolidColorBrush x:Key="ThemeBStrokeBrush" Color="#FF555555" />
+            <SolidColorBrush x:Key="ThemeBRimBrush" Color="#FFE0E0E0" />
+            <SolidColorBrush x:Key="ThemeCSliceBrush" Color="#FF262626" />
+            <SolidColorBrush x:Key="ThemeCStrokeBrush" Color="#FFBDBDBD" />
+            <SolidColorBrush x:Key="ThemeCRimBrush" Color="#FF424242" />
+            <SolidColorBrush x:Key="ToolBackgroundBrush" Color="#FFF7F8FA" />
+            <SolidColorBrush x:Key="ToolAccentBrush" Color="#FF1E7CF8" />
+            <SolidColorBrush x:Key="ToolForegroundBrush" Color="#FF222222" />
+            <SolidColorBrush x:Key="ToolPillBrush" Color="#FFEAEAEA" />
+            <SolidColorBrush x:Key="ToolNodeStrokeBrush" Color="#FFE3E3E3" />
+            <SolidColorBrush x:Key="ToolTrackBrush" Color="#FFEFEFEF" />
+            <SolidColorBrush x:Key="SystemsBackgroundBrush" Color="#FF07121A" />
+            <SolidColorBrush x:Key="SystemsSurfaceBrush" Color="#FF0A1D25" />
+            <SolidColorBrush x:Key="SystemsForegroundBrush" Color="#FF2FF3E0" />
+            <SolidColorBrush x:Key="SystemsCenterStrokeBrush" Color="#FF0F6B70" />
+            <SolidColorBrush x:Key="SystemsAccentBrush" Color="#FF22E5D6" />
+            <SolidColorBrush x:Key="SystemsOnAccentBrush" Color="#FF031014" />
+            <SolidColorBrush x:Key="SystemsStrokeBrush" Color="#FF14727A" />
+            <SolidColorBrush x:Key="BrowseBackgroundBrush" Color="#FF171112" />
+            <SolidColorBrush x:Key="BrowseSurfaceBrush" Color="#FF211819" />
+            <SolidColorBrush x:Key="BrowseTitleBrush" Color="#FFF2EAEA" />
+            <SolidColorBrush x:Key="BrowseCenterStrokeBrush" Color="#FF2E2223" />
+            <SolidColorBrush x:Key="BrowseForegroundBrush" Color="#FFD9CFCF" />
+            <SolidColorBrush x:Key="BrowseAccentBrush" Color="#FFFF6F61" />
+            <SolidColorBrush x:Key="BrowseOnAccentBrush" Color="#FF2B0F0C" />
+            <SolidColorBrush x:Key="BrowseStrokeBrush" Color="#FF3A2A2B" />
+            <SolidColorBrush x:Key="GameSubtitleBrush" Color="#FFD6E6F5" />
+            <SolidColorBrush x:Key="GameCenterBrush" Color="#8C0F2A4A" />
+            <SolidColorBrush x:Key="GameCenterStrokeBrush" Color="#FF1E6AA3" />
+            <SolidColorBrush x:Key="GameForegroundBrush" Color="#FFDCEAF7" />
+            <SolidColorBrush x:Key="ToolIndicatorBrush" Color="#4D1E7CF8" />
+            <SolidColorBrush x:Key="SystemsIndicatorBrush" Color="#5522E5D6" />
+            <LinearGradientBrush x:Key="GallerySliceBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#FF1B1060" />
+                <GradientStop Offset="1" Color="#FF2F5BD0" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GameBackgroundBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#FF0A4A94" />
+                <GradientStop Offset="1" Color="#FF2A86B8" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GameSliceBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#660C2A4D" />
+                <GradientStop Offset="1" Color="#8C0E2F55" />
+            </LinearGradientBrush>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="RadialMenuPieForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="RadialMenuPieSliceBrush" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="RadialMenuPieSubmenuBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
+            <StaticResource x:Key="RadialMenuPieHoverBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="RadialMenuPieSelectionBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="RadialMenuPieCenterBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <SolidColorBrush x:Key="RadialMenuPieSliceStrokeBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="RadialMenuPieCenterStrokeBrush" Color="Transparent" />
+            <StaticResource x:Key="RadialMenuPieNodeStrokeBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="RadialMenuPieLabelPillBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
+            <StaticResource x:Key="RadialMenuPieLabelPillForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="RadialMenuPieBadgeBrush" ResourceKey="ControlAltFillColorQuarternaryBrush" />
+            <SolidColorBrush x:Key="RadialMenuPieContrastLightBrush" Color="White" />
+            <SolidColorBrush x:Key="RadialMenuPieContrastDarkBrush" Color="Black" />
+            <StaticResource x:Key="RadialMenuPieFocusBrush" ResourceKey="FocusStrokeColorOuterBrush" />
+            <SolidColorBrush x:Key="DemoWhiteBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="DiscBackgroundBrush" Color="#FFF7F7F7" />
+            <SolidColorBrush x:Key="DiscAccentBrush" Color="#FF0A9BC4" />
+            <SolidColorBrush x:Key="DiscOnAccentBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="DiscForegroundBrush" Color="#FF333333" />
+            <SolidColorBrush x:Key="DiscSliceBrush" Color="#FFF0F0F0" />
+            <SolidColorBrush x:Key="GlyphGoldBrush" Color="#FFE6B800" />
+            <SolidColorBrush x:Key="GlyphRedBrush" Color="#FFE5534B" />
+            <SolidColorBrush x:Key="GlyphBlueBrush" Color="#FF1068B8" />
+            <SolidColorBrush x:Key="GlyphLavenderBrush" Color="#FF8E8EF0" />
+            <SolidColorBrush x:Key="GlyphPurpleBrush" Color="#FFA21CAF" />
+            <SolidColorBrush x:Key="GlyphSkyBrush" Color="#FF1E90FF" />
+            <SolidColorBrush x:Key="GlyphLimeBrush" Color="#FF6AA800" />
+            <SolidColorBrush x:Key="GlyphGreenBrush" Color="#FF2E9D4B" />
+            <SolidColorBrush x:Key="GalleryBackgroundBrush" Color="#FFF4F4F4" />
+            <SolidColorBrush x:Key="GalleryCenterBrush" Color="#FFE9E9E9" />
+            <SolidColorBrush x:Key="GalleryForegroundBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="GalleryHoverBrush" Color="#FFB79CF2" />
+            <SolidColorBrush x:Key="GalleryStrokeBrush" Color="#FFBEBEBE" />
+            <SolidColorBrush x:Key="GalleryItemFillBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="CenterToolGreenBrush" Color="#FF4CAF50" />
+            <SolidColorBrush x:Key="CenterToolRedBrush" Color="#FFE53935" />
+            <SolidColorBrush x:Key="CenterToolAmberBrush" Color="#FFF5C518" />
+            <SolidColorBrush x:Key="CenterToolGrayBrush" Color="#FF787878" />
+            <SolidColorBrush x:Key="OfficeBackgroundBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="OfficeSurfaceBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="OfficeAccentBrush" Color="#FF2B88D8" />
+            <SolidColorBrush x:Key="OfficeForegroundBrush" Color="#FF333333" />
+            <SolidColorBrush x:Key="UndoFillBrush" Color="#FFC9CADB" />
+            <SolidColorBrush x:Key="UndoRimBrush" Color="#FFBDBDC2" />
+            <SolidColorBrush x:Key="UndoForegroundBrush" Color="#FF787882" />
+            <SolidColorBrush x:Key="SwatchRedBrush" Color="#FFD64541" />
+            <SolidColorBrush x:Key="SwatchBlueBrush" Color="#FF2B88D8" />
+            <SolidColorBrush x:Key="SwatchGreenBrush" Color="#FF2E9D4B" />
+            <SolidColorBrush x:Key="SwatchBlackBrush" Color="#FF262626" />
+            <SolidColorBrush x:Key="RingBackgroundBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="RingForegroundBrush" Color="#FFEDEDED" />
+            <SolidColorBrush x:Key="RingHoverBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="RingSelectionBrush" Color="#FF0078D4" />
+            <SolidColorBrush x:Key="RingSliceBrush" Color="#FF3C3C40" />
+            <SolidColorBrush x:Key="ThemeASliceBrush" Color="#FF5E5E5E" />
+            <SolidColorBrush x:Key="ThemeAStrokeBrush" Color="#FFD0D0D0" />
+            <SolidColorBrush x:Key="ThemeARimBrush" Color="#FF454545" />
+            <SolidColorBrush x:Key="ThemeSelectionBrush" Color="#FFC9CADB" />
+            <SolidColorBrush x:Key="ThemeBForegroundBrush" Color="#FF444444" />
+            <SolidColorBrush x:Key="ThemeBStrokeBrush" Color="#FF555555" />
+            <SolidColorBrush x:Key="ThemeBRimBrush" Color="#FFE0E0E0" />
+            <SolidColorBrush x:Key="ThemeCSliceBrush" Color="#FF262626" />
+            <SolidColorBrush x:Key="ThemeCStrokeBrush" Color="#FFBDBDBD" />
+            <SolidColorBrush x:Key="ThemeCRimBrush" Color="#FF424242" />
+            <SolidColorBrush x:Key="ToolBackgroundBrush" Color="#FFF7F8FA" />
+            <SolidColorBrush x:Key="ToolAccentBrush" Color="#FF1E7CF8" />
+            <SolidColorBrush x:Key="ToolForegroundBrush" Color="#FF222222" />
+            <SolidColorBrush x:Key="ToolPillBrush" Color="#FFEAEAEA" />
+            <SolidColorBrush x:Key="ToolNodeStrokeBrush" Color="#FFE3E3E3" />
+            <SolidColorBrush x:Key="ToolTrackBrush" Color="#FFEFEFEF" />
+            <SolidColorBrush x:Key="SystemsBackgroundBrush" Color="#FF07121A" />
+            <SolidColorBrush x:Key="SystemsSurfaceBrush" Color="#FF0A1D25" />
+            <SolidColorBrush x:Key="SystemsForegroundBrush" Color="#FF2FF3E0" />
+            <SolidColorBrush x:Key="SystemsCenterStrokeBrush" Color="#FF0F6B70" />
+            <SolidColorBrush x:Key="SystemsAccentBrush" Color="#FF22E5D6" />
+            <SolidColorBrush x:Key="SystemsOnAccentBrush" Color="#FF031014" />
+            <SolidColorBrush x:Key="SystemsStrokeBrush" Color="#FF14727A" />
+            <SolidColorBrush x:Key="BrowseBackgroundBrush" Color="#FF171112" />
+            <SolidColorBrush x:Key="BrowseSurfaceBrush" Color="#FF211819" />
+            <SolidColorBrush x:Key="BrowseTitleBrush" Color="#FFF2EAEA" />
+            <SolidColorBrush x:Key="BrowseCenterStrokeBrush" Color="#FF2E2223" />
+            <SolidColorBrush x:Key="BrowseForegroundBrush" Color="#FFD9CFCF" />
+            <SolidColorBrush x:Key="BrowseAccentBrush" Color="#FFFF6F61" />
+            <SolidColorBrush x:Key="BrowseOnAccentBrush" Color="#FF2B0F0C" />
+            <SolidColorBrush x:Key="BrowseStrokeBrush" Color="#FF3A2A2B" />
+            <SolidColorBrush x:Key="GameSubtitleBrush" Color="#FFD6E6F5" />
+            <SolidColorBrush x:Key="GameCenterBrush" Color="#8C0F2A4A" />
+            <SolidColorBrush x:Key="GameCenterStrokeBrush" Color="#FF1E6AA3" />
+            <SolidColorBrush x:Key="GameForegroundBrush" Color="#FFDCEAF7" />
+            <SolidColorBrush x:Key="ToolIndicatorBrush" Color="#4D1E7CF8" />
+            <SolidColorBrush x:Key="SystemsIndicatorBrush" Color="#5522E5D6" />
+            <LinearGradientBrush x:Key="GallerySliceBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#FF1B1060" />
+                <GradientStop Offset="1" Color="#FF2F5BD0" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GameBackgroundBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#FF0A4A94" />
+                <GradientStop Offset="1" Color="#FF2A86B8" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GameSliceBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#660C2A4D" />
+                <GradientStop Offset="1" Color="#8C0E2F55" />
+            </LinearGradientBrush>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="RadialMenuPieForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuPieSliceBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="RadialMenuPieSubmenuBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="RadialMenuPieHoverBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="RadialMenuPieSelectionBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="RadialMenuPieCenterBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="RadialMenuPieSliceStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuPieCenterStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuPieNodeStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuPieLabelPillBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="RadialMenuPieLabelPillForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuPieBadgeBrush" ResourceKey="SystemColorButtonFaceColorBrush" />
+            <StaticResource x:Key="RadialMenuPieContrastLightBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuPieContrastDarkBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuPieFocusBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="DemoWhiteBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="DiscBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="DiscAccentBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="DiscOnAccentBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="DiscForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="DiscSliceBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="GlyphGoldBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GlyphRedBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GlyphBlueBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GlyphLavenderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GlyphPurpleBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GlyphSkyBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GlyphLimeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GlyphGreenBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GalleryBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="GalleryCenterBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="GalleryForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GalleryHoverBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="GalleryStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GalleryItemFillBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="CenterToolGreenBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="CenterToolRedBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="CenterToolAmberBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="CenterToolGrayBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="OfficeBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="OfficeSurfaceBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="OfficeAccentBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="OfficeForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="UndoFillBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="UndoRimBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="UndoForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="SwatchRedBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="SwatchBlueBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="SwatchGreenBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="SwatchBlackBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="RingBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="RingForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RingHoverBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="RingSelectionBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="RingSliceBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="ThemeASliceBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="ThemeAStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="ThemeARimBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="ThemeSelectionBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="ThemeBForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="ThemeBStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="ThemeBRimBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="ThemeCSliceBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="ThemeCStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="ThemeCRimBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="ToolBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="ToolAccentBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="ToolForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="ToolPillBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="ToolNodeStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="ToolTrackBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="SystemsBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="SystemsSurfaceBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="SystemsForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="SystemsCenterStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="SystemsAccentBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="SystemsOnAccentBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="SystemsStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="BrowseBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="BrowseSurfaceBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="BrowseTitleBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="BrowseCenterStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="BrowseForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="BrowseAccentBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="BrowseOnAccentBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="BrowseStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GameSubtitleBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GameCenterBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="GameCenterStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="GameForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <SolidColorBrush x:Key="ToolIndicatorBrush" Opacity="0.3" Color="{StaticResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SystemsIndicatorBrush" Opacity="0.3" Color="{StaticResource SystemColorHighlightColor}" />
+            <StaticResource x:Key="GallerySliceBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="GameBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="GameSliceBrush" ResourceKey="SystemColorWindowColorBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultRadialMenuPieStyle" TargetType="local:RadialMenuPie">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="UseSystemFocusVisuals" Value="False" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Foreground" Value="{ThemeResource RadialMenuPieForegroundBrush}" />
+        <Setter Property="SliceBrush" Value="{ThemeResource RadialMenuPieSliceBrush}" />
+        <Setter Property="SubmenuBrush" Value="{ThemeResource RadialMenuPieSubmenuBrush}" />
+        <Setter Property="HoverBrush" Value="{ThemeResource RadialMenuPieHoverBrush}" />
+        <Setter Property="SelectionBrush" Value="{ThemeResource RadialMenuPieSelectionBrush}" />
+        <Setter Property="CenterBrush" Value="{ThemeResource RadialMenuPieCenterBrush}" />
+        <Setter Property="SliceStroke" Value="{ThemeResource RadialMenuPieSliceStrokeBrush}" />
+        <Setter Property="CenterStroke" Value="{ThemeResource RadialMenuPieCenterStrokeBrush}" />
+        <Setter Property="NodeStroke" Value="{ThemeResource RadialMenuPieNodeStrokeBrush}" />
+        <Setter Property="LabelPillBrush" Value="{ThemeResource RadialMenuPieLabelPillBrush}" />
+        <Setter Property="LabelPillForeground" Value="{ThemeResource RadialMenuPieLabelPillForegroundBrush}" />
+        <Setter Property="BadgeBrush" Value="{ThemeResource RadialMenuPieBadgeBrush}" />
+        <Setter Property="ContrastLightBrush" Value="{ThemeResource RadialMenuPieContrastLightBrush}" />
+        <Setter Property="ContrastDarkBrush" Value="{ThemeResource RadialMenuPieContrastDarkBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:RadialMenuPie">
+                    <Grid x:Name="RootGrid" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TextFillColorDisabledBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Unfocused" />
+                                <VisualState x:Name="PointerFocused" />
+                                <VisualState x:Name="Focused">
+                                    <VisualState.Setters>
+                                        <Setter Target="FocusVisual.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="MenuStates">
+                                <VisualState x:Name="Closed" />
+                                <VisualState x:Name="Open">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Canvas.IsHitTestVisible" Value="True" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <ContentPresenter x:Name="ContentPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                        <Canvas x:Name="PART_Canvas" Background="Transparent" IsHitTestVisible="False" />
+                        <Border x:Name="FocusVisual" BorderBrush="{ThemeResource RadialMenuPieFocusBrush}" BorderThickness="2" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Opacity="0" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultRadialMenuPieStyle}" TargetType="local:RadialMenuPie" />
+
+</ResourceDictionary>
