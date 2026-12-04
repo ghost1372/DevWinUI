@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="SplitFlapDisplayFlapBrush" Color="#FF1C1C1C" />
+            <SolidColorBrush x:Key="SplitFlapDisplayCharacterBrush" Color="#FFF5EBC8" />
+            <SolidColorBrush x:Key="SplitFlapDisplayFlapShadeBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="SplitFlapDisplayHingeBrush" Color="#E6000000" />
+            <SolidColorBrush x:Key="SplitFlapDisplayHingeHighlightBrush" Color="#14FFFFFF" />
+            <SolidColorBrush x:Key="SplitFlapDisplayPinBrush" Color="#FF4A4A4A" />
+            <SolidColorBrush x:Key="SplitFlapDisplayPinStrokeBrush" Color="#FF000000" />
+            <LinearGradientBrush x:Key="SplitFlapDisplayTopFaceShadeBrush" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0" Color="#14FFFFFF" />
+                <GradientStop Offset="1" Color="#38000000" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="SplitFlapDisplayBottomFaceShadeBrush" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0" Color="#38000000" />
+                <GradientStop Offset="1" Color="#0AFFFFFF" />
+            </LinearGradientBrush>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="SplitFlapDisplayFlapBrush" Color="#FF1C1C1C" />
+            <SolidColorBrush x:Key="SplitFlapDisplayCharacterBrush" Color="#FFF5EBC8" />
+            <SolidColorBrush x:Key="SplitFlapDisplayFlapShadeBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="SplitFlapDisplayHingeBrush" Color="#E6000000" />
+            <SolidColorBrush x:Key="SplitFlapDisplayHingeHighlightBrush" Color="#14FFFFFF" />
+            <SolidColorBrush x:Key="SplitFlapDisplayPinBrush" Color="#FF4A4A4A" />
+            <SolidColorBrush x:Key="SplitFlapDisplayPinStrokeBrush" Color="#FF000000" />
+            <LinearGradientBrush x:Key="SplitFlapDisplayTopFaceShadeBrush" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0" Color="#14FFFFFF" />
+                <GradientStop Offset="1" Color="#38000000" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="SplitFlapDisplayBottomFaceShadeBrush" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0" Color="#38000000" />
+                <GradientStop Offset="1" Color="#0AFFFFFF" />
+            </LinearGradientBrush>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="SplitFlapDisplayFlapBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SplitFlapDisplayCharacterBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SplitFlapDisplayFlapShadeBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="SplitFlapDisplayHingeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SplitFlapDisplayHingeHighlightBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="SplitFlapDisplayPinBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SplitFlapDisplayPinStrokeBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SplitFlapDisplayTopFaceShadeBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="SplitFlapDisplayBottomFaceShadeBrush" Color="Transparent" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultSplitFlapDisplayCharacterStyle" TargetType="local:SplitFlapDisplayCharacter">
+        <Setter Property="FlapBrush" Value="{ThemeResource SplitFlapDisplayFlapBrush}" />
+        <Setter Property="CharacterBrush" Value="{ThemeResource SplitFlapDisplayCharacterBrush}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="AutomationProperties.AccessibilityView" Value="Raw" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:SplitFlapDisplayCharacter">
+                    <Grid x:Name="RootGrid" Width="60" Height="88">
+
+                        <Grid.Resources>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontFamily" Value="Segoe UI" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                                <Setter Property="FontSize" Value="64" />
+                                <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+                                <Setter Property="HorizontalAlignment" Value="Center" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                            </Style>
+                        </Grid.Resources>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="FlipModeStates">
+                                <VisualState x:Name="Flip2D" />
+                                <VisualState x:Name="Flip3D">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_BottomScale.ScaleY" Value="1" />
+                                        <Setter Target="PART_BottomProjection.RotationX" Value="90" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid Height="44" VerticalAlignment="Top" Background="{TemplateBinding FlapBrush}" CornerRadius="6,6,0,0">
+                            <Grid.Clip>
+                                <RectangleGeometry Rect="0,0,60,44" />
+                            </Grid.Clip>
+                            <Grid Height="88" VerticalAlignment="Top">
+                                <TextBlock x:Name="PART_TopBackText" Foreground="{TemplateBinding CharacterBrush}" Text=" " />
+                            </Grid>
+                            <Grid Background="{ThemeResource SplitFlapDisplayTopFaceShadeBrush}" CornerRadius="6,6,0,0" IsHitTestVisible="False" />
+                        </Grid>
+
+                        <Grid Height="44" VerticalAlignment="Bottom" Background="{TemplateBinding FlapBrush}" CornerRadius="0,0,6,6">
+                            <Grid.Clip>
+                                <RectangleGeometry Rect="0,0,60,44" />
+                            </Grid.Clip>
+                            <Grid Height="88" Margin="0,-44,0,0" VerticalAlignment="Top">
+                                <TextBlock x:Name="PART_BottomBackText" Foreground="{TemplateBinding CharacterBrush}" Text=" " />
+                            </Grid>
+                            <Grid Background="{ThemeResource SplitFlapDisplayBottomFaceShadeBrush}" CornerRadius="0,0,6,6" IsHitTestVisible="False" />
+                        </Grid>
+
+                        <Grid Height="44" VerticalAlignment="Bottom" Background="{TemplateBinding FlapBrush}" CornerRadius="0,0,6,6" RenderTransformOrigin="0.5,0">
+                            <Grid.RenderTransform>
+                                <ScaleTransform x:Name="PART_BottomScale" ScaleY="0" />
+                            </Grid.RenderTransform>
+                            <Grid.Projection>
+                                <PlaneProjection x:Name="PART_BottomProjection" CenterOfRotationY="0" />
+                            </Grid.Projection>
+                            <Grid.Clip>
+                                <RectangleGeometry Rect="0,0,60,44" />
+                            </Grid.Clip>
+                            <Grid Height="88" Margin="0,-44,0,0" VerticalAlignment="Top">
+                                <TextBlock x:Name="PART_BottomFlapText" Foreground="{TemplateBinding CharacterBrush}" Text=" " />
+                            </Grid>
+                            <Grid Background="{ThemeResource SplitFlapDisplayBottomFaceShadeBrush}" CornerRadius="0,0,6,6" IsHitTestVisible="False" />
+                            <Grid x:Name="PART_BottomShade" Background="{ThemeResource SplitFlapDisplayFlapShadeBrush}" CornerRadius="0,0,6,6" IsHitTestVisible="False" Opacity="0" />
+                        </Grid>
+
+                        <Grid Height="44" VerticalAlignment="Top" Background="{TemplateBinding FlapBrush}" CornerRadius="6,6,0,0" RenderTransformOrigin="0.5,1">
+                            <Grid.RenderTransform>
+                                <ScaleTransform x:Name="PART_TopScale" ScaleY="1" />
+                            </Grid.RenderTransform>
+                            <Grid.Projection>
+                                <PlaneProjection x:Name="PART_TopProjection" CenterOfRotationY="1" />
+                            </Grid.Projection>
+                            <Grid.Clip>
+                                <RectangleGeometry Rect="0,0,60,44" />
+                            </Grid.Clip>
+                            <Grid Height="88" VerticalAlignment="Top">
+                                <TextBlock x:Name="PART_TopFlapText" Foreground="{TemplateBinding CharacterBrush}" Text=" " />
+                            </Grid>
+                            <Grid Background="{ThemeResource SplitFlapDisplayTopFaceShadeBrush}" CornerRadius="6,6,0,0" IsHitTestVisible="False" />
+                            <Grid x:Name="PART_TopShade" Background="{ThemeResource SplitFlapDisplayFlapShadeBrush}" CornerRadius="6,6,0,0" IsHitTestVisible="False" Opacity="0" />
+                        </Grid>
+
+                        <Rectangle Height="2" VerticalAlignment="Center" Fill="{ThemeResource SplitFlapDisplayHingeBrush}" />
+                        <Rectangle Height="1" Margin="0,3,0,0" VerticalAlignment="Center" Fill="{ThemeResource SplitFlapDisplayHingeHighlightBrush}" IsHitTestVisible="False" />
+                        <Ellipse Width="6" Height="6" Margin="2,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{ThemeResource SplitFlapDisplayPinBrush}" IsHitTestVisible="False" Stroke="{ThemeResource SplitFlapDisplayPinStrokeBrush}" StrokeThickness="1" />
+                        <Ellipse Width="6" Height="6" Margin="0,0,2,0" HorizontalAlignment="Right" VerticalAlignment="Center" Fill="{ThemeResource SplitFlapDisplayPinBrush}" IsHitTestVisible="False" Stroke="{ThemeResource SplitFlapDisplayPinStrokeBrush}" StrokeThickness="1" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultSplitFlapDisplayCharacterStyle}" TargetType="local:SplitFlapDisplayCharacter" />
+
+
+    <Style x:Key="DefaultSplitFlapDisplayStyle" TargetType="local:SplitFlapDisplay">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:SplitFlapDisplay">
+                    <Viewbox Stretch="Uniform">
+                        <StackPanel x:Name="PART_Panel" Orientation="Horizontal" Spacing="{TemplateBinding CellSpacing}" />
+                    </Viewbox>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultSplitFlapDisplayStyle}" TargetType="local:SplitFlapDisplay" />
+
+</ResourceDictionary>
