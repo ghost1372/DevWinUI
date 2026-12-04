@@ -1,16 +1,24 @@
-﻿using Windows.Win32;
+﻿using System.Runtime.InteropServices;
+using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.Graphics.Dwm;
-using Windows.Win32.UI.WindowsAndMessaging;
 using Point = System.Drawing.Point;
-
+using Windows.Win32.UI.WindowsAndMessaging;
 namespace DevWinUI;
 
 internal static partial class MdiNativeMethods
 {
+    [LibraryImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]
+    internal static partial IntPtr SetWindowLong64(IntPtr hWnd, int nIndex, IntPtr dwNewLong);
+
+    [LibraryImport("user32.dll", EntryPoint = "SetWindowLongW")]
+    internal static partial IntPtr SetWindowLong32(IntPtr hWnd, int nIndex, IntPtr dwNewLong);
+    public static IntPtr SetWindowLong(IntPtr hWnd, int nIndex, IntPtr dwNewLong) => IntPtr.Size == 4
+        ? SetWindowLong32(hWnd, nIndex, dwNewLong)
+        : SetWindowLong64(hWnd, nIndex, dwNewLong);
     internal static unsafe void SetOwner(HWND window, HWND owner)
     {
-        PInvoke.SetWindowLongPtr(window, WINDOW_LONG_PTR_INDEX.GWLP_HWNDPARENT, (nint)owner.Value);
+        SetWindowLong(new HWND(window), (int)WINDOW_LONG_PTR_INDEX.GWLP_HWNDPARENT, (nint)owner.Value);
     }
 
     internal static Point GetPoint(LPARAM lParam)
