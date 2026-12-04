@@ -234,6 +234,7 @@ Themes\Styles\Controls\SegmentedMeter.xaml
 Themes\Styles\Controls\SegmentedSlider.xaml
 Themes\Styles\Controls\SelectorBarSegmented.xaml
 Themes\Styles\Controls\SettingsGroup.xaml
+Themes\Styles\Controls\SevenSegmentDisplay.xaml
 Themes\Styles\Controls\Shield.xaml
 Themes\Styles\Controls\Shimmer.xaml
 Themes\Styles\Controls\ShimmerTextBlock.xaml
@@ -1432,6 +1433,10 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="SelectorBarSegmentedItemBorderBrushPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
       <StaticResource x:Key="SelectorBarSegmentedItemBorderBrushDisabled" ResourceKey="ControlAltFillColorSecondaryBrush" />
       <Thickness x:Key="SelectorBarSegmentedBorderThickness">1</Thickness>
+      <SolidColorBrush x:Key="SevenSegmentDisplayBackground" Color="#FF0E0E0E" />
+      <StaticResource x:Key="SevenSegmentDisplayBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <SolidColorBrush x:Key="SevenSegmentDisplaySegmentOnBrush" Color="#FFFF2828" />
+      <SolidColorBrush x:Key="SevenSegmentDisplaySegmentOffBrush" Color="#1FFFFFFF" />
       <StaticResource x:Key="ShimmerBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
       <SolidColorBrush x:Key="ShowMoreRing" Color="#737373" />
       <LinearGradientBrush x:Key="ShowMoreVeilBrush" StartPoint="0,0" EndPoint="0,1">
@@ -2807,6 +2812,10 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="SelectorBarSegmentedItemBorderBrushPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
       <StaticResource x:Key="SelectorBarSegmentedItemBorderBrushDisabled" ResourceKey="ControlAltFillColorSecondaryBrush" />
       <Thickness x:Key="SelectorBarSegmentedBorderThickness">1</Thickness>
+      <SolidColorBrush x:Key="SevenSegmentDisplayBackground" Color="#FFEDEDED" />
+      <StaticResource x:Key="SevenSegmentDisplayBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <SolidColorBrush x:Key="SevenSegmentDisplaySegmentOnBrush" Color="#FFC42B1C" />
+      <SolidColorBrush x:Key="SevenSegmentDisplaySegmentOffBrush" Color="#14000000" />
       <StaticResource x:Key="ShimmerBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
       <SolidColorBrush x:Key="ShowMoreRing" Color="#A1A1A1" />
       <LinearGradientBrush x:Key="ShowMoreVeilBrush" StartPoint="0,0" EndPoint="0,1">
@@ -4003,6 +4012,10 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="SelectorBarSegmentedItemBorderBrushPressed" ResourceKey="ControlAltFillColorSecondaryBrush" />
       <StaticResource x:Key="SelectorBarSegmentedItemBorderBrushDisabled" ResourceKey="ControlAltFillColorSecondaryBrush" />
       <Thickness x:Key="SelectorBarSegmentedBorderThickness">1</Thickness>
+      <StaticResource x:Key="SevenSegmentDisplayBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="SevenSegmentDisplayBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="SevenSegmentDisplaySegmentOnBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="SevenSegmentDisplaySegmentOffBrush" ResourceKey="SystemColorWindowColorBrush" />
       <StaticResource x:Key="ShimmerBackground" ResourceKey="SystemColorWindowColor" />
       <SolidColorBrush x:Key="ShowMoreRing" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="ShowMoreVeilBrush" Color="Transparent" />
@@ -12124,6 +12137,145 @@ Themes\Styles\Controls\WorldMap.xaml
   <DataTemplate x:Key="DescriptionTextBlockTemplate">
     <TextBlock FontFamily="{ThemeResource ContentControlThemeFontFamily}" Style="{ThemeResource BodyTextBlockStyle}" Text="{Binding}" />
   </DataTemplate>
+  <Style x:Key="DefaultSevenSegmentDisplayDigitStyle" TargetType="local:SevenSegmentDisplayDigit">
+    <Setter Property="OnBrush" Value="{ThemeResource SevenSegmentDisplaySegmentOnBrush}" />
+    <Setter Property="OffBrush" Value="{ThemeResource SevenSegmentDisplaySegmentOffBrush}" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:SevenSegmentDisplayDigit">
+          <Grid Background="{TemplateBinding Background}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="SegmentAStates">
+                <VisualState x:Name="SegmentAOff" />
+                <VisualState x:Name="SegmentAOn">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SegmentA.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SegmentBStates">
+                <VisualState x:Name="SegmentBOff" />
+                <VisualState x:Name="SegmentBOn">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SegmentB.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SegmentCStates">
+                <VisualState x:Name="SegmentCOff" />
+                <VisualState x:Name="SegmentCOn">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SegmentC.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SegmentDStates">
+                <VisualState x:Name="SegmentDOff" />
+                <VisualState x:Name="SegmentDOn">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SegmentD.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SegmentEStates">
+                <VisualState x:Name="SegmentEOff" />
+                <VisualState x:Name="SegmentEOn">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SegmentE.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SegmentFStates">
+                <VisualState x:Name="SegmentFOff" />
+                <VisualState x:Name="SegmentFOn">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SegmentF.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SegmentGStates">
+                <VisualState x:Name="SegmentGOff" />
+                <VisualState x:Name="SegmentGOn">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SegmentG.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DecimalPointStates">
+                <VisualState x:Name="DecimalPointOff" />
+                <VisualState x:Name="DecimalPointOn">
+                  <VisualState.Setters>
+                    <Setter Target="PART_DecimalPoint.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ColonStates">
+                <VisualState x:Name="ColonOff" />
+                <VisualState x:Name="ColonOn">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ColonTop.Opacity" Value="1" />
+                    <Setter Target="PART_ColonBottom.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Viewbox Stretch="Uniform">
+              <Canvas Width="100" Height="180">
+                <Canvas.RenderTransform>
+                  <SkewTransform x:Name="PART_Skew" CenterY="90" />
+                </Canvas.RenderTransform>
+                <Polygon Fill="{TemplateBinding OffBrush}" Points="12,15 19,8 73,8 80,15 73,22 19,22" />
+                <Polygon Fill="{TemplateBinding OffBrush}" Points="77,21 84,28 84,78 77,85 70,78 70,28" />
+                <Polygon Fill="{TemplateBinding OffBrush}" Points="77,95 84,102 84,152 77,159 70,152 70,102" />
+                <Polygon Fill="{TemplateBinding OffBrush}" Points="12,165 19,158 73,158 80,165 73,172 19,172" />
+                <Polygon Fill="{TemplateBinding OffBrush}" Points="15,95 22,102 22,152 15,159 8,152 8,102" />
+                <Polygon Fill="{TemplateBinding OffBrush}" Points="15,21 22,28 22,78 15,85 8,78 8,28" />
+                <Polygon Fill="{TemplateBinding OffBrush}" Points="13,90 20,83 72,83 79,90 72,97 20,97" />
+                <Ellipse Canvas.Left="88" Canvas.Top="160" Width="12" Height="12" Fill="{TemplateBinding OffBrush}" />
+                <Ellipse Canvas.Left="88" Canvas.Top="49" Width="12" Height="12" Fill="{TemplateBinding OffBrush}" />
+                <Ellipse Canvas.Left="88" Canvas.Top="119" Width="12" Height="12" Fill="{TemplateBinding OffBrush}" />
+                <Polygon x:Name="PART_SegmentA" Fill="{TemplateBinding OnBrush}" Opacity="0" Points="12,15 19,8 73,8 80,15 73,22 19,22" />
+                <Polygon x:Name="PART_SegmentB" Fill="{TemplateBinding OnBrush}" Opacity="0" Points="77,21 84,28 84,78 77,85 70,78 70,28" />
+                <Polygon x:Name="PART_SegmentC" Fill="{TemplateBinding OnBrush}" Opacity="0" Points="77,95 84,102 84,152 77,159 70,152 70,102" />
+                <Polygon x:Name="PART_SegmentD" Fill="{TemplateBinding OnBrush}" Opacity="0" Points="12,165 19,158 73,158 80,165 73,172 19,172" />
+                <Polygon x:Name="PART_SegmentE" Fill="{TemplateBinding OnBrush}" Opacity="0" Points="15,95 22,102 22,152 15,159 8,152 8,102" />
+                <Polygon x:Name="PART_SegmentF" Fill="{TemplateBinding OnBrush}" Opacity="0" Points="15,21 22,28 22,78 15,85 8,78 8,28" />
+                <Polygon x:Name="PART_SegmentG" Fill="{TemplateBinding OnBrush}" Opacity="0" Points="13,90 20,83 72,83 79,90 72,97 20,97" />
+                <Ellipse x:Name="PART_DecimalPoint" Canvas.Left="88" Canvas.Top="160" Width="12" Height="12" Fill="{TemplateBinding OnBrush}" Opacity="0" />
+                <Ellipse x:Name="PART_ColonTop" Canvas.Left="88" Canvas.Top="49" Width="12" Height="12" Fill="{TemplateBinding OnBrush}" Opacity="0" />
+                <Ellipse x:Name="PART_ColonBottom" Canvas.Left="88" Canvas.Top="119" Width="12" Height="12" Fill="{TemplateBinding OnBrush}" Opacity="0" />
+              </Canvas>
+            </Viewbox>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultSevenSegmentDisplayStyle" TargetType="local:SevenSegmentDisplay">
+    <Setter Property="Background" Value="{ThemeResource SevenSegmentDisplayBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SevenSegmentDisplayBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="OnBrush" Value="{ThemeResource SevenSegmentDisplaySegmentOnBrush}" />
+    <Setter Property="OffBrush" Value="{ThemeResource SevenSegmentDisplaySegmentOffBrush}" />
+    <Setter Property="DigitSpacing" Value="8" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:SevenSegmentDisplay">
+          <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <Viewbox HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Stretch="Uniform">
+              <StackPanel x:Name="PART_DigitPanel" Orientation="Horizontal" Spacing="{TemplateBinding DigitSpacing}" />
+            </Viewbox>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <SolidColorBrush x:Key="ShieldBorderBrush" Color="{ThemeResource CardStrokeColorDefaultBrush}" />
   <Style x:Key="DefaultShimmerStyle" TargetType="local:Shimmer">
     <Setter Property="Background" Value="{ThemeResource ShimmerBackground}" />
@@ -27990,6 +28142,8 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style BasedOn="{StaticResource DefaultSevenSegmentDisplayDigitStyle}" TargetType="local:SevenSegmentDisplayDigit" />
+  <Style BasedOn="{StaticResource DefaultSevenSegmentDisplayStyle}" TargetType="local:SevenSegmentDisplay" />
   <Style x:Key="DefaultShieldStyle" TargetType="local:Shield">
     <Setter Property="BorderBrush" Value="{ThemeResource ShieldBorderBrush}" />
     <Setter Property="Height" Value="20" />
