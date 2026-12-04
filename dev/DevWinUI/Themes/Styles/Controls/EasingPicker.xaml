@@ -1,0 +1,193 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="EasingPickerBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="EasingPickerGraphBackground" ResourceKey="LayerFillColorDefaultBrush" />
+            <StaticResource x:Key="EasingPickerReferenceLineStroke" ResourceKey="TextFillColorTertiaryBrush" />
+            <StaticResource x:Key="EasingPickerCurveStroke" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="EasingPickerIndicatorFill" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="EasingPickerTrackFill" ResourceKey="ControlStrongFillColorDefaultBrush" />
+            <StaticResource x:Key="EasingPickerTickFill" ResourceKey="TextFillColorTertiaryBrush" />
+            <StaticResource x:Key="EasingPickerSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="EasingPickerBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="EasingPickerGraphBackground" ResourceKey="LayerFillColorDefaultBrush" />
+            <StaticResource x:Key="EasingPickerReferenceLineStroke" ResourceKey="TextFillColorTertiaryBrush" />
+            <StaticResource x:Key="EasingPickerCurveStroke" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="EasingPickerIndicatorFill" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="EasingPickerTrackFill" ResourceKey="ControlStrongFillColorDefaultBrush" />
+            <StaticResource x:Key="EasingPickerTickFill" ResourceKey="TextFillColorTertiaryBrush" />
+            <StaticResource x:Key="EasingPickerSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="EasingPickerBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="EasingPickerGraphBackground" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="EasingPickerReferenceLineStroke" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="EasingPickerCurveStroke" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="EasingPickerIndicatorFill" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="EasingPickerTrackFill" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="EasingPickerTickFill" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="EasingPickerSecondaryForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <FontFamily x:Key="EasingPickerCodeFontFamily">Cascadia Mono, Consolas</FontFamily>
+
+    <Style x:Key="DefaultEasingPickerStyle" TargetType="local:EasingPicker">
+        <Setter Property="BorderBrush" Value="{ThemeResource EasingPickerBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:EasingPicker">
+                    <Grid x:Name="RootGrid" ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="TickStates">
+                                <VisualState x:Name="TicksHidden" />
+                                <VisualState x:Name="TicksVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_StartTick.Visibility" Value="Visible" />
+                                        <Setter Target="PART_EndTick.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="ValueTextStates">
+                                <VisualState x:Name="ValueTextVisible" />
+                                <VisualState x:Name="ValueTextCollapsed">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_ValueText.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="SnippetStates">
+                                <VisualState x:Name="SnippetVisible" />
+                                <VisualState x:Name="SnippetCollapsed">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_SnippetText.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="PresetListStates">
+                                <VisualState x:Name="PresetListVisible" />
+                                <VisualState x:Name="PresetListCollapsed">
+                                    <VisualState.Setters>
+                                        <Setter Target="PresetPane.Visibility" Value="Collapsed" />
+                                        <Setter Target="RootGrid.ColumnSpacing" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="SearchBoxStates">
+                                <VisualState x:Name="SearchBoxVisible" />
+                                <VisualState x:Name="SearchBoxCollapsed">
+                                    <VisualState.Setters>
+                                        <Setter Target="SearchBox.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="SearchResultStates">
+                                <VisualState x:Name="HasResults" />
+                                <VisualState x:Name="NoResults">
+                                    <VisualState.Setters>
+                                        <Setter Target="NoResultsText.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="GraphWidthStates">
+                                <VisualState x:Name="GraphWidthAuto" />
+                                <VisualState x:Name="GraphWidthFixed">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPane.HorizontalAlignment" Value="Left" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="GraphHeightStates">
+                                <VisualState x:Name="GraphHeightAuto" />
+                                <VisualState x:Name="GraphHeightFixed">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPane.VerticalAlignment" Value="Top" />
+                                        <Setter Target="GraphRow.Height" Value="Auto" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Border x:Name="PresetPane" Width="200" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <AutoSuggestBox x:Name="SearchBox" Margin="8,8,8,4" AutomationProperties.Name="Search easing presets" PlaceholderText="{TemplateBinding SearchPlaceholderText}" QueryIcon="Find" Text="{Binding SearchText, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                                <ListView x:Name="PART_PresetList" Grid.Row="1" AutomationProperties.Name="Easing presets" SelectionMode="Single" />
+
+                                <TextBlock x:Name="NoResultsText" Grid.Row="1" Margin="12" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="{ThemeResource EasingPickerSecondaryForeground}" Style="{ThemeResource CaptionTextBlockStyle}" Text="{TemplateBinding NoResultsText}" TextAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+
+                        <Grid x:Name="ContentPane" Grid.Column="1" Width="{TemplateBinding GraphWidth}" RowSpacing="12">
+                            <Grid.RowDefinitions>
+                                <RowDefinition x:Name="GraphRow" Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Border x:Name="GraphBox" Height="{TemplateBinding GraphHeight}" Background="{ThemeResource EasingPickerGraphBackground}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                                <Canvas x:Name="PART_GraphCanvas" AutomationProperties.AccessibilityView="Raw">
+                                    <Line x:Name="PART_ZeroLine" Stroke="{ThemeResource EasingPickerReferenceLineStroke}" StrokeDashArray="3,3" StrokeThickness="1" />
+                                    <Line x:Name="PART_OneLine" Stroke="{ThemeResource EasingPickerReferenceLineStroke}" StrokeDashArray="3,3" StrokeThickness="1" />
+                                    <Polyline x:Name="PART_CurveLine" Stroke="{ThemeResource EasingPickerCurveStroke}" StrokeLineJoin="Round" StrokeThickness="2" />
+                                    <Ellipse x:Name="PART_CurveDot" Width="10" Height="10" Fill="{ThemeResource EasingPickerIndicatorFill}">
+                                        <Ellipse.RenderTransform>
+                                            <TranslateTransform />
+                                        </Ellipse.RenderTransform>
+                                    </Ellipse>
+                                </Canvas>
+                            </Border>
+
+                            <StackPanel Grid.Row="1" Spacing="12">
+                                <Grid Height="28" Margin="{TemplateBinding BorderThickness}" AutomationProperties.AccessibilityView="Raw">
+                                    <Rectangle Height="4" Margin="20,0" VerticalAlignment="Center" Fill="{ThemeResource EasingPickerTrackFill}" RadiusX="2" RadiusY="2" />
+                                    <Canvas>
+                                        <Rectangle x:Name="PART_StartTick" Canvas.Top="2" Width="2" Height="24" Fill="{ThemeResource EasingPickerTickFill}" Visibility="Collapsed" />
+                                        <Rectangle x:Name="PART_EndTick" Canvas.Top="2" Width="2" Height="24" Fill="{ThemeResource EasingPickerTickFill}" Visibility="Collapsed" />
+                                        <Ellipse x:Name="PART_Ball" Canvas.Top="4" Width="20" Height="20" Fill="{ThemeResource EasingPickerIndicatorFill}">
+                                            <Ellipse.RenderTransform>
+                                                <TranslateTransform />
+                                            </Ellipse.RenderTransform>
+                                        </Ellipse>
+                                    </Canvas>
+                                </Grid>
+
+                                <TextBlock x:Name="PART_ValueText" FontFamily="{ThemeResource EasingPickerCodeFontFamily}" Foreground="{ThemeResource EasingPickerSecondaryForeground}" Style="{ThemeResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+
+                                <TextBlock x:Name="PART_SnippetText" MinHeight="32" FontFamily="{ThemeResource EasingPickerCodeFontFamily}" IsTextSelectionEnabled="True" Style="{ThemeResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultEasingPickerStyle}" TargetType="local:EasingPicker" />
+</ResourceDictionary>
