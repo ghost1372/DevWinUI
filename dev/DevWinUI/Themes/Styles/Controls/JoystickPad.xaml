@@ -1,0 +1,120 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="JoystickPadBaseBackground" ResourceKey="ControlFillColorSecondaryBrush" />
+            <StaticResource x:Key="JoystickPadBaseBackgroundDisabled" ResourceKey="ControlFillColorDisabledBrush" />
+            <StaticResource x:Key="JoystickPadBaseBorderBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+            <StaticResource x:Key="JoystickPadBaseBorderBrushFocused" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="JoystickPadBaseBorderBrushDisabled" ResourceKey="ControlStrongStrokeColorDisabledBrush" />
+            <StaticResource x:Key="JoystickPadAxisBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+            <StaticResource x:Key="JoystickPadAxisBrushDisabled" ResourceKey="DividerStrokeColorDefaultBrush" />
+            <StaticResource x:Key="JoystickPadDeadZoneBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+            <StaticResource x:Key="JoystickPadDeadZoneBrushDisabled" ResourceKey="ControlStrongStrokeColorDisabledBrush" />
+            <StaticResource x:Key="JoystickPadThumbBackground" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="JoystickPadThumbBackgroundDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+            <StaticResource x:Key="JoystickPadThumbBorderBrush" ResourceKey="ControlStrokeColorOnAccentDefaultBrush" />
+            <StaticResource x:Key="JoystickPadThumbBorderBrushDisabled" ResourceKey="ControlStrokeColorOnAccentDisabledBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="JoystickPadBaseBackground" ResourceKey="ControlFillColorSecondaryBrush" />
+            <StaticResource x:Key="JoystickPadBaseBackgroundDisabled" ResourceKey="ControlFillColorDisabledBrush" />
+            <StaticResource x:Key="JoystickPadBaseBorderBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+            <StaticResource x:Key="JoystickPadBaseBorderBrushFocused" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="JoystickPadBaseBorderBrushDisabled" ResourceKey="ControlStrongStrokeColorDisabledBrush" />
+            <StaticResource x:Key="JoystickPadAxisBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+            <StaticResource x:Key="JoystickPadAxisBrushDisabled" ResourceKey="DividerStrokeColorDefaultBrush" />
+            <StaticResource x:Key="JoystickPadDeadZoneBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+            <StaticResource x:Key="JoystickPadDeadZoneBrushDisabled" ResourceKey="ControlStrongStrokeColorDisabledBrush" />
+            <StaticResource x:Key="JoystickPadThumbBackground" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="JoystickPadThumbBackgroundDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+            <StaticResource x:Key="JoystickPadThumbBorderBrush" ResourceKey="ControlStrokeColorOnAccentDefaultBrush" />
+            <StaticResource x:Key="JoystickPadThumbBorderBrushDisabled" ResourceKey="ControlStrokeColorOnAccentDisabledBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="JoystickPadBaseBackground" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="JoystickPadBaseBackgroundDisabled" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="JoystickPadBaseBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="JoystickPadBaseBorderBrushFocused" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="JoystickPadBaseBorderBrushDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="JoystickPadAxisBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="JoystickPadAxisBrushDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="JoystickPadDeadZoneBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="JoystickPadDeadZoneBrushDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="JoystickPadThumbBackground" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="JoystickPadThumbBackgroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="JoystickPadThumbBorderBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="JoystickPadThumbBorderBrushDisabled" ResourceKey="SystemColorWindowColorBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultJoystickPadStyle" TargetType="local:JoystickPad">
+        <Setter Property="MinWidth" Value="96" />
+        <Setter Property="MinHeight" Value="96" />
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="UseSystemFocusVisuals" Value="False" />
+        <Setter Property="ThumbBrush" Value="{ThemeResource JoystickPadThumbBackground}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:JoystickPad">
+                    <Grid x:Name="PART_Root" Background="Transparent" FlowDirection="LeftToRight">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Thumb.StrokeThickness" Value="2" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Active">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Thumb.StrokeThickness" Value="3" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="BaseRing.Fill" Value="{ThemeResource JoystickPadBaseBackgroundDisabled}" />
+                                        <Setter Target="BaseRing.Stroke" Value="{ThemeResource JoystickPadBaseBorderBrushDisabled}" />
+                                        <Setter Target="HorizontalAxis.Fill" Value="{ThemeResource JoystickPadAxisBrushDisabled}" />
+                                        <Setter Target="VerticalAxis.Fill" Value="{ThemeResource JoystickPadAxisBrushDisabled}" />
+                                        <Setter Target="PART_DeadZoneRing.Stroke" Value="{ThemeResource JoystickPadDeadZoneBrushDisabled}" />
+                                        <Setter Target="PART_Thumb.Fill" Value="{ThemeResource JoystickPadThumbBackgroundDisabled}" />
+                                        <Setter Target="PART_Thumb.Stroke" Value="{ThemeResource JoystickPadThumbBorderBrushDisabled}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Unfocused" />
+                                <VisualState x:Name="Focused">
+                                    <VisualState.Setters>
+                                        <Setter Target="BaseRing.Stroke" Value="{ThemeResource JoystickPadBaseBorderBrushFocused}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid x:Name="PART_Container" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Ellipse x:Name="BaseRing" Fill="{ThemeResource JoystickPadBaseBackground}" IsHitTestVisible="False" Stroke="{ThemeResource JoystickPadBaseBorderBrush}" StrokeThickness="2" />
+                            <Grid x:Name="PART_Axes" IsHitTestVisible="False">
+                                <Rectangle x:Name="HorizontalAxis" Height="1" Margin="8,0" HorizontalAlignment="Stretch" VerticalAlignment="Center" Fill="{ThemeResource JoystickPadAxisBrush}" IsHitTestVisible="False" />
+                                <Rectangle x:Name="VerticalAxis" Width="1" Margin="0,8" HorizontalAlignment="Center" VerticalAlignment="Stretch" Fill="{ThemeResource JoystickPadAxisBrush}" IsHitTestVisible="False" />
+                            </Grid>
+                            <Ellipse x:Name="PART_DeadZoneRing" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Stroke="{ThemeResource JoystickPadDeadZoneBrush}" StrokeDashArray="3,3" StrokeThickness="1" />
+                            <Ellipse x:Name="PART_Thumb" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{TemplateBinding ThumbBrush}" IsHitTestVisible="False" Stroke="{ThemeResource JoystickPadThumbBorderBrush}" StrokeThickness="1">
+                                <Ellipse.RenderTransform>
+                                    <TranslateTransform x:Name="PART_ThumbTransform" />
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultJoystickPadStyle}" TargetType="local:JoystickPad" />
+</ResourceDictionary>
