@@ -80,6 +80,8 @@ Themes\Styles\CommonStyles\ToggleButton.xaml
 Themes\Styles\CommonStyles\ToggleSwitch.xaml
 Themes\Styles\Controls\Accordion.xaml
 Themes\Styles\Controls\AccordionItem.xaml
+Themes\Styles\Controls\AlignmentPicker.xaml
+Themes\Styles\Controls\AnalogClock.xaml
 Themes\Styles\Controls\AnimatedGradient.xaml
 Themes\Styles\Controls\AnimatedImage.xaml
 Themes\Styles\Controls\AnimatedTextBlock.xaml
@@ -134,6 +136,7 @@ Themes\Styles\Controls\DonutChart.xaml
 Themes\Styles\Controls\Drawer.xaml
 Themes\Styles\Controls\DropCapTextLarge.xaml
 Themes\Styles\Controls\DropdownColorPicker.xaml
+Themes\Styles\Controls\EasingPicker.xaml
 Themes\Styles\Controls\EdgeLighting.xaml
 Themes\Styles\Controls\Empty.xaml
 Themes\Styles\Controls\ExpandingCards.xaml
@@ -493,6 +496,86 @@ Themes\Styles\Controls\WorldMap.xaml
       <x:Double x:Key="PillRadioButtonCornerRadius">16</x:Double>
       <Thickness x:Key="PillRadioButtonBorderThickness">1</Thickness>
       <x:Double x:Key="PillRadioButtonBorderSize">1</x:Double>
+      <StaticResource x:Key="AlignmentPickerBackground" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="AlignmentPickerBorderBrush" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackground" ResourceKey="ControlFillColorDefaultBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundPointerOver" ResourceKey="ControlFillColorSecondaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundPressed" ResourceKey="ControlFillColorTertiaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundDisabled" ResourceKey="ControlFillColorDisabledBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundChecked" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundCheckedPointerOver" ResourceKey="AccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundCheckedPressed" ResourceKey="AccentFillColorTertiaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundCheckedDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForeground" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundPointerOver" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundPressed" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundChecked" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundCheckedPointerOver" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundCheckedPressed" ResourceKey="TextOnAccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundCheckedDisabled" ResourceKey="TextOnAccentFillColorDisabledBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrush" ResourceKey="ControlElevationBorderBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushPointerOver" ResourceKey="ControlElevationBorderBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushPressed" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushDisabled" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushChecked" ResourceKey="AccentControlElevationBorderBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushCheckedPointerOver" ResourceKey="AccentControlElevationBorderBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushCheckedPressed" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushCheckedDisabled" ResourceKey="ControlFillColorTransparentBrush" />
+      <SolidColorBrush x:Key="AnalogClockFaceBrush" Color="#1C1E24" />
+      <SolidColorBrush x:Key="AnalogClockRimBrush" Color="#5A5F6E" />
+      <SolidColorBrush x:Key="AnalogClockTickBrush" Color="#E1E1E6" />
+      <SolidColorBrush x:Key="AnalogClockHandBrush" Color="#EBEBF0" />
+      <SolidColorBrush x:Key="AnalogClockSecondHandBrush" Color="#FF8C00" />
+      <SolidColorBrush x:Key="AnalogClockBezelTextBrush" Color="#F0F0F5" />
+      <SolidColorBrush x:Key="AnalogClockInfoBrush" Color="#E1E1E6" />
+      <LinearGradientBrush x:Key="AnalogClockGlareBrush" StartPoint="0.15,0" EndPoint="0.85,1">
+        <GradientStop Offset="0" Color="#66FFFFFF" />
+        <GradientStop Offset="0.45" Color="#00FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="AnalogClockClassicFaceBrush" Color="#FAFAFA" />
+      <SolidColorBrush x:Key="AnalogClockClassicRimBrush" Color="#282828" />
+      <SolidColorBrush x:Key="AnalogClockClassicTickBrush" Color="#1E1E1E" />
+      <SolidColorBrush x:Key="AnalogClockClassicHandBrush" Color="#1E1E1E" />
+      <SolidColorBrush x:Key="AnalogClockClassicSecondBrush" Color="#D22828" />
+      <SolidColorBrush x:Key="AnalogClockDarkFaceBrush" Color="#1C1E24" />
+      <SolidColorBrush x:Key="AnalogClockDarkRimBrush" Color="#5A5F6E" />
+      <SolidColorBrush x:Key="AnalogClockDarkTickBrush" Color="#E1E1E6" />
+      <SolidColorBrush x:Key="AnalogClockDarkHandBrush" Color="#EBEBF0" />
+      <SolidColorBrush x:Key="AnalogClockDarkSecondBrush" Color="#FF8C00" />
+      <SolidColorBrush x:Key="AnalogClockOceanFaceBrush" Color="#E1F0FA" />
+      <SolidColorBrush x:Key="AnalogClockOceanRimBrush" Color="#144678" />
+      <SolidColorBrush x:Key="AnalogClockOceanTickBrush" Color="#0F325A" />
+      <SolidColorBrush x:Key="AnalogClockOceanHandBrush" Color="#0F325A" />
+      <SolidColorBrush x:Key="AnalogClockOceanSecondBrush" Color="#0096AA" />
+      <SolidColorBrush x:Key="AnalogClockGoldFaceBrush" Color="#FCF6E1" />
+      <SolidColorBrush x:Key="AnalogClockGoldRimBrush" Color="#B08628" />
+      <SolidColorBrush x:Key="AnalogClockGoldTickBrush" Color="#6E5014" />
+      <SolidColorBrush x:Key="AnalogClockGoldHandBrush" Color="#50370A" />
+      <SolidColorBrush x:Key="AnalogClockGoldSecondBrush" Color="#961E1E" />
+      <SolidColorBrush x:Key="AnalogClockWallFaceBrush" Color="#FCFCFC" />
+      <SolidColorBrush x:Key="AnalogClockWallRimBrush" Color="#161618" />
+      <SolidColorBrush x:Key="AnalogClockWallTickBrush" Color="#232323" />
+      <SolidColorBrush x:Key="AnalogClockWallHandBrush" Color="#232323" />
+      <SolidColorBrush x:Key="AnalogClockWallSecondBrush" Color="#CD2D23" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingFaceBrush" Color="#FAFCFF" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingRimBrush" Color="#2878EB" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingTickBrush" Color="#143C78" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingHandBrush" Color="#14468C" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingSecondBrush" Color="#E11E1E" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingBezelTextBrush" Color="#EBF4FF" />
+      <SolidColorBrush x:Key="AnalogClockKidsFaceBrush" Color="#26282C" />
+      <SolidColorBrush x:Key="AnalogClockKidsRimBrush" Color="#F5F5F7" />
+      <SolidColorBrush x:Key="AnalogClockKidsTickBrush" Color="#F0F0F5" />
+      <SolidColorBrush x:Key="AnalogClockKidsHandBrush" Color="#F5F5F8" />
+      <SolidColorBrush x:Key="AnalogClockKidsSecondBrush" Color="#3C64F5" />
+      <SolidColorBrush x:Key="AnalogClockKidsBezelTextBrush" Color="#3C64F5" />
+      <SolidColorBrush x:Key="AnalogClockCalendarFaceBrush" Color="#FAFAFC" />
+      <SolidColorBrush x:Key="AnalogClockCalendarRimBrush" Color="#302C48" />
+      <SolidColorBrush x:Key="AnalogClockCalendarTickBrush" Color="#282832" />
+      <SolidColorBrush x:Key="AnalogClockCalendarHandBrush" Color="#28283C" />
+      <SolidColorBrush x:Key="AnalogClockCalendarSecondBrush" Color="#D72323" />
       <StaticResource x:Key="AnimatedTocForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="AnimatedTocRailBrush" ResourceKey="TextFillColorTertiaryBrush" />
       <StaticResource x:Key="AnimatedTocProgressBrush" ResourceKey="TextFillColorPrimaryBrush" />
@@ -579,6 +662,14 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="DropCapTextLargeDisabledForeground" ResourceKey="TextFillColorDisabledBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="EasingPickerBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="EasingPickerGraphBackground" ResourceKey="LayerFillColorDefaultBrush" />
+      <StaticResource x:Key="EasingPickerReferenceLineStroke" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="EasingPickerCurveStroke" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="EasingPickerIndicatorFill" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="EasingPickerTrackFill" ResourceKey="ControlStrongFillColorDefaultBrush" />
+      <StaticResource x:Key="EasingPickerTickFill" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="EasingPickerSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
       <LinearGradientBrush x:Key="ExpandingCardsScrimBrush" StartPoint="0,0.45" EndPoint="0,1">
         <GradientStop Offset="0" Color="#00000000" />
         <GradientStop Offset="1" Color="#B3000000" />
@@ -1557,6 +1648,86 @@ Themes\Styles\Controls\WorldMap.xaml
       <x:Double x:Key="PillRadioButtonCornerRadius">16</x:Double>
       <Thickness x:Key="PillRadioButtonBorderThickness">1</Thickness>
       <x:Double x:Key="PillRadioButtonBorderSize">1</x:Double>
+      <StaticResource x:Key="AlignmentPickerBackground" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="AlignmentPickerBorderBrush" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackground" ResourceKey="ControlFillColorDefaultBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundPointerOver" ResourceKey="ControlFillColorSecondaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundPressed" ResourceKey="ControlFillColorTertiaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundDisabled" ResourceKey="ControlFillColorDisabledBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundChecked" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundCheckedPointerOver" ResourceKey="AccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundCheckedPressed" ResourceKey="AccentFillColorTertiaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundCheckedDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForeground" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundPointerOver" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundPressed" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundChecked" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundCheckedPointerOver" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundCheckedPressed" ResourceKey="TextOnAccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundCheckedDisabled" ResourceKey="TextOnAccentFillColorDisabledBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrush" ResourceKey="ControlElevationBorderBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushPointerOver" ResourceKey="ControlElevationBorderBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushPressed" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushDisabled" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushChecked" ResourceKey="AccentControlElevationBorderBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushCheckedPointerOver" ResourceKey="AccentControlElevationBorderBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushCheckedPressed" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushCheckedDisabled" ResourceKey="ControlFillColorTransparentBrush" />
+      <SolidColorBrush x:Key="AnalogClockFaceBrush" Color="#FAFAFA" />
+      <SolidColorBrush x:Key="AnalogClockRimBrush" Color="#282828" />
+      <SolidColorBrush x:Key="AnalogClockTickBrush" Color="#1E1E1E" />
+      <SolidColorBrush x:Key="AnalogClockHandBrush" Color="#1E1E1E" />
+      <SolidColorBrush x:Key="AnalogClockSecondHandBrush" Color="#D22828" />
+      <SolidColorBrush x:Key="AnalogClockBezelTextBrush" Color="#DCDCDC" />
+      <SolidColorBrush x:Key="AnalogClockInfoBrush" Color="#1E1E1E" />
+      <LinearGradientBrush x:Key="AnalogClockGlareBrush" StartPoint="0.15,0" EndPoint="0.85,1">
+        <GradientStop Offset="0" Color="#66FFFFFF" />
+        <GradientStop Offset="0.45" Color="#00FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="AnalogClockClassicFaceBrush" Color="#FAFAFA" />
+      <SolidColorBrush x:Key="AnalogClockClassicRimBrush" Color="#282828" />
+      <SolidColorBrush x:Key="AnalogClockClassicTickBrush" Color="#1E1E1E" />
+      <SolidColorBrush x:Key="AnalogClockClassicHandBrush" Color="#1E1E1E" />
+      <SolidColorBrush x:Key="AnalogClockClassicSecondBrush" Color="#D22828" />
+      <SolidColorBrush x:Key="AnalogClockDarkFaceBrush" Color="#1C1E24" />
+      <SolidColorBrush x:Key="AnalogClockDarkRimBrush" Color="#5A5F6E" />
+      <SolidColorBrush x:Key="AnalogClockDarkTickBrush" Color="#E1E1E6" />
+      <SolidColorBrush x:Key="AnalogClockDarkHandBrush" Color="#EBEBF0" />
+      <SolidColorBrush x:Key="AnalogClockDarkSecondBrush" Color="#FF8C00" />
+      <SolidColorBrush x:Key="AnalogClockOceanFaceBrush" Color="#E1F0FA" />
+      <SolidColorBrush x:Key="AnalogClockOceanRimBrush" Color="#144678" />
+      <SolidColorBrush x:Key="AnalogClockOceanTickBrush" Color="#0F325A" />
+      <SolidColorBrush x:Key="AnalogClockOceanHandBrush" Color="#0F325A" />
+      <SolidColorBrush x:Key="AnalogClockOceanSecondBrush" Color="#0096AA" />
+      <SolidColorBrush x:Key="AnalogClockGoldFaceBrush" Color="#FCF6E1" />
+      <SolidColorBrush x:Key="AnalogClockGoldRimBrush" Color="#B08628" />
+      <SolidColorBrush x:Key="AnalogClockGoldTickBrush" Color="#6E5014" />
+      <SolidColorBrush x:Key="AnalogClockGoldHandBrush" Color="#50370A" />
+      <SolidColorBrush x:Key="AnalogClockGoldSecondBrush" Color="#961E1E" />
+      <SolidColorBrush x:Key="AnalogClockWallFaceBrush" Color="#FCFCFC" />
+      <SolidColorBrush x:Key="AnalogClockWallRimBrush" Color="#161618" />
+      <SolidColorBrush x:Key="AnalogClockWallTickBrush" Color="#232323" />
+      <SolidColorBrush x:Key="AnalogClockWallHandBrush" Color="#232323" />
+      <SolidColorBrush x:Key="AnalogClockWallSecondBrush" Color="#CD2D23" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingFaceBrush" Color="#FAFCFF" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingRimBrush" Color="#2878EB" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingTickBrush" Color="#143C78" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingHandBrush" Color="#14468C" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingSecondBrush" Color="#E11E1E" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingBezelTextBrush" Color="#EBF4FF" />
+      <SolidColorBrush x:Key="AnalogClockKidsFaceBrush" Color="#26282C" />
+      <SolidColorBrush x:Key="AnalogClockKidsRimBrush" Color="#F5F5F7" />
+      <SolidColorBrush x:Key="AnalogClockKidsTickBrush" Color="#F0F0F5" />
+      <SolidColorBrush x:Key="AnalogClockKidsHandBrush" Color="#F5F5F8" />
+      <SolidColorBrush x:Key="AnalogClockKidsSecondBrush" Color="#3C64F5" />
+      <SolidColorBrush x:Key="AnalogClockKidsBezelTextBrush" Color="#3C64F5" />
+      <SolidColorBrush x:Key="AnalogClockCalendarFaceBrush" Color="#FAFAFC" />
+      <SolidColorBrush x:Key="AnalogClockCalendarRimBrush" Color="#302C48" />
+      <SolidColorBrush x:Key="AnalogClockCalendarTickBrush" Color="#282832" />
+      <SolidColorBrush x:Key="AnalogClockCalendarHandBrush" Color="#28283C" />
+      <SolidColorBrush x:Key="AnalogClockCalendarSecondBrush" Color="#D72323" />
       <StaticResource x:Key="AnimatedTocForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="AnimatedTocRailBrush" ResourceKey="TextFillColorTertiaryBrush" />
       <StaticResource x:Key="AnimatedTocProgressBrush" ResourceKey="TextFillColorPrimaryBrush" />
@@ -1643,6 +1814,14 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="DropCapTextLargeDisabledForeground" ResourceKey="TextFillColorDisabledBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="EasingPickerBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="EasingPickerGraphBackground" ResourceKey="LayerFillColorDefaultBrush" />
+      <StaticResource x:Key="EasingPickerReferenceLineStroke" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="EasingPickerCurveStroke" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="EasingPickerIndicatorFill" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="EasingPickerTrackFill" ResourceKey="ControlStrongFillColorDefaultBrush" />
+      <StaticResource x:Key="EasingPickerTickFill" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="EasingPickerSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
       <LinearGradientBrush x:Key="ExpandingCardsScrimBrush" StartPoint="0,0.45" EndPoint="0,1">
         <GradientStop Offset="0" Color="#00000000" />
         <GradientStop Offset="1" Color="#B3000000" />
@@ -2592,6 +2771,82 @@ Themes\Styles\Controls\WorldMap.xaml
       <x:Double x:Key="PillRadioButtonCornerRadius">16</x:Double>
       <Thickness x:Key="PillRadioButtonBorderThickness">1</Thickness>
       <x:Double x:Key="PillRadioButtonBorderSize">1</x:Double>
+      <StaticResource x:Key="AlignmentPickerBackground" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="AlignmentPickerBorderBrush" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundPressed" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundDisabled" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundChecked" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundCheckedPointerOver" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundCheckedPressed" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBackgroundCheckedDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundPressed" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundChecked" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundCheckedPointerOver" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundCheckedPressed" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellForegroundCheckedDisabled" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushPressed" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushChecked" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushCheckedPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushCheckedPressed" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="AlignmentPickerCellBorderBrushCheckedDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <SolidColorBrush x:Key="AnalogClockFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="AnalogClockRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockSecondHandBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="AnalogClockBezelTextBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="AnalogClockInfoBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockGlareBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="AnalogClockClassicFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="AnalogClockClassicRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockClassicTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockClassicHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockClassicSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="AnalogClockDarkFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="AnalogClockDarkRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockDarkTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockDarkHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockDarkSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="AnalogClockOceanFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="AnalogClockOceanRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockOceanTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockOceanHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockOceanSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="AnalogClockGoldFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="AnalogClockGoldRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockGoldTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockGoldHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockGoldSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="AnalogClockWallFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="AnalogClockWallRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockWallTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockWallHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockWallSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="AnalogClockBlueRingBezelTextBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="AnalogClockKidsFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="AnalogClockKidsRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockKidsTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockKidsHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockKidsSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="AnalogClockKidsBezelTextBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="AnalogClockCalendarFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="AnalogClockCalendarRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockCalendarTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockCalendarHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="AnalogClockCalendarSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
       <StaticResource x:Key="AnimatedTocForeground" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="AnimatedTocRailBrush" ResourceKey="SystemColorGrayTextColorBrush" />
       <StaticResource x:Key="AnimatedTocProgressBrush" ResourceKey="SystemColorHighlightColorBrush" />
@@ -2667,6 +2922,14 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="DropCapTextLargeDisabledForeground" Color="{ThemeResource SystemColorGrayTextColor}" />
       <StaticResource x:Key="DropdownColorPickerHeaderForeground" ResourceKey="SystemControlForegroundBaseHighBrush" />
       <StaticResource x:Key="DropdownColorPickerHeaderForegroundDisabled" ResourceKey="SystemControlDisabledBaseMediumLowBrush" />
+      <StaticResource x:Key="EasingPickerBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="EasingPickerGraphBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="EasingPickerReferenceLineStroke" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="EasingPickerCurveStroke" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="EasingPickerIndicatorFill" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="EasingPickerTrackFill" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="EasingPickerTickFill" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="EasingPickerSecondaryForeground" ResourceKey="SystemColorWindowTextColorBrush" />
       <SolidColorBrush x:Key="ExpandingCardsScrimBrush" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="ExpandingCardsTitleBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="ExpandingCardsFocusBrush" Color="{ThemeResource SystemColorHighlightColor}" />
@@ -4010,6 +4273,203 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Thickness x:Key="AlignmentPickerCellBorderThemeThickness">1</Thickness>
+  <x:String x:Key="AlignmentPickerTopLeftName">Top left</x:String>
+  <x:String x:Key="AlignmentPickerTopCenterName">Top center</x:String>
+  <x:String x:Key="AlignmentPickerTopRightName">Top right</x:String>
+  <x:String x:Key="AlignmentPickerMiddleLeftName">Middle left</x:String>
+  <x:String x:Key="AlignmentPickerCenterName">Center</x:String>
+  <x:String x:Key="AlignmentPickerMiddleRightName">Middle right</x:String>
+  <x:String x:Key="AlignmentPickerBottomLeftName">Bottom left</x:String>
+  <x:String x:Key="AlignmentPickerBottomCenterName">Bottom center</x:String>
+  <x:String x:Key="AlignmentPickerBottomRightName">Bottom right</x:String>
+  <x:String x:Key="AlignmentPickerRowNameFormat">Row {0}</x:String>
+  <x:String x:Key="AlignmentPickerColumnNameFormat">Column {0}</x:String>
+  <x:String x:Key="AlignmentPickerCellNameFormat">Row {0}, column {1}</x:String>
+  <Style x:Key="DefaultAlignmentPickerStyle" TargetType="local:AlignmentPicker">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Background" Value="{ThemeResource AlignmentPickerBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource AlignmentPickerBorderBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="CellSize" Value="32" />
+    <Setter Property="CellSpacing" Value="4" />
+    <Setter Property="CellCornerRadius" Value="6" />
+    <Setter Property="TopLeftName" Value="{ThemeResource AlignmentPickerTopLeftName}" />
+    <Setter Property="TopCenterName" Value="{ThemeResource AlignmentPickerTopCenterName}" />
+    <Setter Property="TopRightName" Value="{ThemeResource AlignmentPickerTopRightName}" />
+    <Setter Property="MiddleLeftName" Value="{ThemeResource AlignmentPickerMiddleLeftName}" />
+    <Setter Property="CenterName" Value="{ThemeResource AlignmentPickerCenterName}" />
+    <Setter Property="MiddleRightName" Value="{ThemeResource AlignmentPickerMiddleRightName}" />
+    <Setter Property="BottomLeftName" Value="{ThemeResource AlignmentPickerBottomLeftName}" />
+    <Setter Property="BottomCenterName" Value="{ThemeResource AlignmentPickerBottomCenterName}" />
+    <Setter Property="BottomRightName" Value="{ThemeResource AlignmentPickerBottomRightName}" />
+    <Setter Property="RowNameFormat" Value="{ThemeResource AlignmentPickerRowNameFormat}" />
+    <Setter Property="ColumnNameFormat" Value="{ThemeResource AlignmentPickerColumnNameFormat}" />
+    <Setter Property="CellNameFormat" Value="{ThemeResource AlignmentPickerCellNameFormat}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:AlignmentPicker">
+          <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid x:Name="PART_CellGrid" ColumnSpacing="{TemplateBinding CellSpacing}" RowSpacing="{TemplateBinding CellSpacing}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultAnalogClockStyle" TargetType="local:AnalogClock">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockFaceBrush}" />
+    <Setter Property="RimBrush" Value="{ThemeResource AnalogClockRimBrush}" />
+    <Setter Property="TickBrush" Value="{ThemeResource AnalogClockTickBrush}" />
+    <Setter Property="HandBrush" Value="{ThemeResource AnalogClockHandBrush}" />
+    <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockSecondHandBrush}" />
+    <Setter Property="BezelTextBrush" Value="{ThemeResource AnalogClockBezelTextBrush}" />
+    <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockInfoBrush}" />
+    <Setter Property="GlareBrush" Value="{ThemeResource AnalogClockGlareBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:AnalogClock">
+          <Grid x:Name="Root" AutomationProperties.AccessibilityView="Raw" IsHitTestVisible="False">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Root.Opacity" Value="0.5" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SecondHandStates">
+                <VisualState x:Name="SecondHandVisible" />
+                <VisualState x:Name="SecondHandHidden">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SecondHand.Visibility" Value="Collapsed" />
+                    <Setter Target="SecondCap.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="GlareStates">
+                <VisualState x:Name="GlareHidden" />
+                <VisualState x:Name="GlareVisible">
+                  <VisualState.Setters>
+                    <Setter Target="Glare.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="LabelStates">
+                <VisualState x:Name="LabelHidden" />
+                <VisualState x:Name="LabelVisible">
+                  <VisualState.Setters>
+                    <Setter Target="LabelText.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="LabelPlacementStates">
+                <VisualState x:Name="LabelTop" />
+                <VisualState x:Name="LabelBottom">
+                  <VisualState.Setters>
+                    <Setter Target="LabelText.(Canvas.Top)" Value="128" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="HandStyleStates">
+                <VisualState x:Name="RoundedHands" />
+                <VisualState x:Name="TaperedHands">
+                  <VisualState.Setters>
+                    <Setter Target="PART_HourShape.StrokeThickness" Value="0" />
+                    <Setter Target="PART_MinuteShape.StrokeThickness" Value="0" />
+                    <Setter Target="PART_SecondShape.StrokeThickness" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="LeftInfoStates">
+                <VisualState x:Name="LeftInfoHidden" />
+                <VisualState x:Name="LeftInfoVisible">
+                  <VisualState.Setters>
+                    <Setter Target="LeftInfo.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="RightInfoStates">
+                <VisualState x:Name="RightInfoHidden" />
+                <VisualState x:Name="RightInfoVisible">
+                  <VisualState.Setters>
+                    <Setter Target="RightInfo.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="BottomInfoStates">
+                <VisualState x:Name="BottomInfoHidden" />
+                <VisualState x:Name="BottomInfoVisible">
+                  <VisualState.Setters>
+                    <Setter Target="BottomInfo.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="InfoBorderStates">
+                <VisualState x:Name="InfoBordersVisible" />
+                <VisualState x:Name="InfoBordersHidden">
+                  <VisualState.Setters>
+                    <Setter Target="LeftInfo.BorderThickness" Value="0" />
+                    <Setter Target="RightInfo.BorderThickness" Value="0" />
+                    <Setter Target="BottomInfo.BorderThickness" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Viewbox Stretch="Uniform">
+              <Canvas Width="200" Height="200">
+                <Ellipse Width="200" Height="200" Fill="{TemplateBinding RimBrush}" />
+                <Canvas x:Name="PART_BezelMarks" Width="200" Height="200" />
+                <Canvas x:Name="PART_Dial" Width="200" Height="200">
+                  <Canvas.RenderTransform>
+                    <ScaleTransform CenterX="100" CenterY="100" />
+                  </Canvas.RenderTransform>
+                  <Ellipse Canvas.Left="6" Canvas.Top="6" Width="188" Height="188" Fill="{TemplateBinding FaceBrush}" />
+                  <Canvas x:Name="PART_FaceMarks" Width="200" Height="200" />
+                  <TextBlock x:Name="LabelText" Canvas.Left="0" Canvas.Top="58" Width="200" FontSize="12" FontWeight="SemiBold" Foreground="{TemplateBinding TickBrush}" Opacity="0.75" Text="{TemplateBinding Label}" TextAlignment="Center" TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
+                  <Border x:Name="LeftInfo" Canvas.Left="50" Canvas.Top="91" Width="40" Height="18" BorderBrush="{TemplateBinding InfoBrush}" BorderThickness="1" CornerRadius="3" Visibility="Collapsed">
+                    <TextBlock x:Name="PART_LeftInfoText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="10" FontWeight="SemiBold" Foreground="{TemplateBinding InfoBrush}" TextTrimming="CharacterEllipsis" />
+                  </Border>
+                  <Border x:Name="RightInfo" Canvas.Left="110" Canvas.Top="91" Width="40" Height="18" BorderBrush="{TemplateBinding InfoBrush}" BorderThickness="1" CornerRadius="3" Visibility="Collapsed">
+                    <TextBlock x:Name="PART_RightInfoText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="10" FontWeight="SemiBold" Foreground="{TemplateBinding InfoBrush}" TextTrimming="CharacterEllipsis" />
+                  </Border>
+                  <Border x:Name="BottomInfo" Canvas.Left="70" Canvas.Top="125" Width="60" Height="18" BorderBrush="{TemplateBinding InfoBrush}" BorderThickness="1" CornerRadius="3" Visibility="Collapsed">
+                    <TextBlock x:Name="PART_BottomInfoText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="10" FontWeight="SemiBold" Foreground="{TemplateBinding InfoBrush}" TextTrimming="CharacterEllipsis" />
+                  </Border>
+                  <Canvas x:Name="PART_HourHand" Width="200" Height="200">
+                    <Canvas.RenderTransform>
+                      <RotateTransform CenterX="100" CenterY="100" />
+                    </Canvas.RenderTransform>
+                    <Polygon x:Name="PART_HourShape" Fill="{TemplateBinding HandBrush}" Stroke="{TemplateBinding HandBrush}" StrokeLineJoin="Round" StrokeThickness="2" />
+                  </Canvas>
+                  <Canvas x:Name="PART_MinuteHand" Width="200" Height="200">
+                    <Canvas.RenderTransform>
+                      <RotateTransform CenterX="100" CenterY="100" />
+                    </Canvas.RenderTransform>
+                    <Polygon x:Name="PART_MinuteShape" Fill="{TemplateBinding HandBrush}" Stroke="{TemplateBinding HandBrush}" StrokeLineJoin="Round" StrokeThickness="2" />
+                  </Canvas>
+                  <Ellipse Canvas.Left="94" Canvas.Top="94" Width="12" Height="12" Fill="{TemplateBinding HandBrush}" />
+                  <Canvas x:Name="PART_SecondHand" Width="200" Height="200">
+                    <Canvas.RenderTransform>
+                      <RotateTransform CenterX="100" CenterY="100" />
+                    </Canvas.RenderTransform>
+                    <Polygon x:Name="PART_SecondShape" Fill="{TemplateBinding SecondHandBrush}" Stroke="{TemplateBinding SecondHandBrush}" StrokeLineJoin="Round" StrokeThickness="2" />
+                  </Canvas>
+                  <Ellipse x:Name="SecondCap" Canvas.Left="97" Canvas.Top="97" Width="6" Height="6" Fill="{TemplateBinding SecondHandBrush}" />
+                  <Ellipse x:Name="Glare" Canvas.Left="6" Canvas.Top="6" Width="188" Height="188" Fill="{TemplateBinding GlareBrush}" Visibility="Collapsed" />
+                </Canvas>
+              </Canvas>
+            </Viewbox>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <Style x:Key="DefaultAnimatedGradientStyle" TargetType="local:AnimatedGradient">
     <Setter Property="Template">
       <Setter.Value>
@@ -5252,6 +5712,139 @@ Themes\Styles\Controls\WorldMap.xaml
   </Style>
   <Thickness x:Key="DropdownColorPickerTopHeaderMargin">0,0,0,4</Thickness>
   <FontWeight x:Key="DropdownColorPickerHeaderThemeFontWeight">Normal</FontWeight>
+  <FontFamily x:Key="EasingPickerCodeFontFamily">Cascadia Mono, Consolas</FontFamily>
+  <Style x:Key="DefaultEasingPickerStyle" TargetType="local:EasingPicker">
+    <Setter Property="BorderBrush" Value="{ThemeResource EasingPickerBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:EasingPicker">
+          <Grid x:Name="RootGrid" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="TickStates">
+                <VisualState x:Name="TicksHidden" />
+                <VisualState x:Name="TicksVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_StartTick.Visibility" Value="Visible" />
+                    <Setter Target="PART_EndTick.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ValueTextStates">
+                <VisualState x:Name="ValueTextVisible" />
+                <VisualState x:Name="ValueTextCollapsed">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ValueText.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SnippetStates">
+                <VisualState x:Name="SnippetVisible" />
+                <VisualState x:Name="SnippetCollapsed">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SnippetText.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="PresetListStates">
+                <VisualState x:Name="PresetListVisible" />
+                <VisualState x:Name="PresetListCollapsed">
+                  <VisualState.Setters>
+                    <Setter Target="PresetPane.Visibility" Value="Collapsed" />
+                    <Setter Target="RootGrid.ColumnSpacing" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SearchBoxStates">
+                <VisualState x:Name="SearchBoxVisible" />
+                <VisualState x:Name="SearchBoxCollapsed">
+                  <VisualState.Setters>
+                    <Setter Target="SearchBox.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SearchResultStates">
+                <VisualState x:Name="HasResults" />
+                <VisualState x:Name="NoResults">
+                  <VisualState.Setters>
+                    <Setter Target="NoResultsText.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="GraphWidthStates">
+                <VisualState x:Name="GraphWidthAuto" />
+                <VisualState x:Name="GraphWidthFixed">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPane.HorizontalAlignment" Value="Left" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="GraphHeightStates">
+                <VisualState x:Name="GraphHeightAuto" />
+                <VisualState x:Name="GraphHeightFixed">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPane.VerticalAlignment" Value="Top" />
+                    <Setter Target="GraphRow.Height" Value="Auto" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border x:Name="PresetPane" Width="200" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <AutoSuggestBox x:Name="SearchBox" Margin="8,8,8,4" AutomationProperties.Name="Search easing presets" PlaceholderText="{TemplateBinding SearchPlaceholderText}" QueryIcon="Find" Text="{Binding SearchText, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <ListView x:Name="PART_PresetList" Grid.Row="1" AutomationProperties.Name="Easing presets" SelectionMode="Single" />
+                <TextBlock x:Name="NoResultsText" Grid.Row="1" Margin="12" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="{ThemeResource EasingPickerSecondaryForeground}" Style="{ThemeResource CaptionTextBlockStyle}" Text="{TemplateBinding NoResultsText}" TextAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed" />
+              </Grid>
+            </Border>
+            <Grid x:Name="ContentPane" Grid.Column="1" Width="{TemplateBinding GraphWidth}" RowSpacing="12">
+              <Grid.RowDefinitions>
+                <RowDefinition x:Name="GraphRow" Height="*" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Border x:Name="GraphBox" Height="{TemplateBinding GraphHeight}" Background="{ThemeResource EasingPickerGraphBackground}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                <Canvas x:Name="PART_GraphCanvas" AutomationProperties.AccessibilityView="Raw">
+                  <Line x:Name="PART_ZeroLine" Stroke="{ThemeResource EasingPickerReferenceLineStroke}" StrokeDashArray="3,3" StrokeThickness="1" />
+                  <Line x:Name="PART_OneLine" Stroke="{ThemeResource EasingPickerReferenceLineStroke}" StrokeDashArray="3,3" StrokeThickness="1" />
+                  <Polyline x:Name="PART_CurveLine" Stroke="{ThemeResource EasingPickerCurveStroke}" StrokeLineJoin="Round" StrokeThickness="2" />
+                  <Ellipse x:Name="PART_CurveDot" Width="10" Height="10" Fill="{ThemeResource EasingPickerIndicatorFill}">
+                    <Ellipse.RenderTransform>
+                      <TranslateTransform />
+                    </Ellipse.RenderTransform>
+                  </Ellipse>
+                </Canvas>
+              </Border>
+              <StackPanel Grid.Row="1" Spacing="12">
+                <Grid Height="28" Margin="{TemplateBinding BorderThickness}" AutomationProperties.AccessibilityView="Raw">
+                  <Rectangle Height="4" Margin="20,0" VerticalAlignment="Center" Fill="{ThemeResource EasingPickerTrackFill}" RadiusX="2" RadiusY="2" />
+                  <Canvas>
+                    <Rectangle x:Name="PART_StartTick" Canvas.Top="2" Width="2" Height="24" Fill="{ThemeResource EasingPickerTickFill}" Visibility="Collapsed" />
+                    <Rectangle x:Name="PART_EndTick" Canvas.Top="2" Width="2" Height="24" Fill="{ThemeResource EasingPickerTickFill}" Visibility="Collapsed" />
+                    <Ellipse x:Name="PART_Ball" Canvas.Top="4" Width="20" Height="20" Fill="{ThemeResource EasingPickerIndicatorFill}">
+                      <Ellipse.RenderTransform>
+                        <TranslateTransform />
+                      </Ellipse.RenderTransform>
+                    </Ellipse>
+                  </Canvas>
+                </Grid>
+                <TextBlock x:Name="PART_ValueText" FontFamily="{ThemeResource EasingPickerCodeFontFamily}" Foreground="{ThemeResource EasingPickerSecondaryForeground}" Style="{ThemeResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                <TextBlock x:Name="PART_SnippetText" MinHeight="32" FontFamily="{ThemeResource EasingPickerCodeFontFamily}" IsTextSelectionEnabled="True" Style="{ThemeResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+              </StackPanel>
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <Style x:Key="DefaultEdgeLightingStyle" TargetType="local:EdgeLighting">
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="Template">
@@ -21239,6 +21832,186 @@ Themes\Styles\Controls\WorldMap.xaml
   </Style>
   <Style BasedOn="{StaticResource DefaultAccordionStyle}" TargetType="local:Accordion" />
   <Style BasedOn="{StaticResource DefaultAccordionItemStyle}" TargetType="local:AccordionItem" />
+  <Style x:Key="DefaultAlignmentPickerCellStyle" TargetType="local:AlignmentPickerCell">
+    <Setter Property="Background" Value="{ThemeResource AlignmentPickerCellBackground}" />
+    <Setter Property="BackgroundSizing" Value="InnerBorderEdge" />
+    <Setter Property="Foreground" Value="{ThemeResource AlignmentPickerCellForeground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource AlignmentPickerCellBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{ThemeResource AlignmentPickerCellBorderThemeThickness}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+    <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+    <Setter Property="FocusVisualMargin" Value="-3" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:AlignmentPickerCell">
+          <ContentPresenter x:Name="ContentPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" AutomationProperties.AccessibilityView="Raw" Background="{TemplateBinding Background}" BackgroundSizing="{TemplateBinding BackgroundSizing}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTransitions="{TemplateBinding ContentTransitions}" CornerRadius="{TemplateBinding CornerRadius}" Foreground="{TemplateBinding Foreground}">
+            <ContentPresenter.BackgroundTransition>
+              <BrushTransition Duration="0:0:0.083" />
+            </ContentPresenter.BackgroundTransition>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Background" Value="{ThemeResource AlignmentPickerCellBackgroundPointerOver}" />
+                    <Setter Target="ContentPresenter.BorderBrush" Value="{ThemeResource AlignmentPickerCellBorderBrushPointerOver}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource AlignmentPickerCellForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Background" Value="{ThemeResource AlignmentPickerCellBackgroundPressed}" />
+                    <Setter Target="ContentPresenter.BorderBrush" Value="{ThemeResource AlignmentPickerCellBorderBrushPressed}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource AlignmentPickerCellForegroundPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Background" Value="{ThemeResource AlignmentPickerCellBackgroundDisabled}" />
+                    <Setter Target="ContentPresenter.BorderBrush" Value="{ThemeResource AlignmentPickerCellBorderBrushDisabled}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource AlignmentPickerCellForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Background" Value="{ThemeResource AlignmentPickerCellBackgroundChecked}" />
+                    <Setter Target="ContentPresenter.BorderBrush" Value="{ThemeResource AlignmentPickerCellBorderBrushChecked}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource AlignmentPickerCellForegroundChecked}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedPointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Background" Value="{ThemeResource AlignmentPickerCellBackgroundCheckedPointerOver}" />
+                    <Setter Target="ContentPresenter.BorderBrush" Value="{ThemeResource AlignmentPickerCellBorderBrushCheckedPointerOver}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource AlignmentPickerCellForegroundCheckedPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedPressed">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Background" Value="{ThemeResource AlignmentPickerCellBackgroundCheckedPressed}" />
+                    <Setter Target="ContentPresenter.BorderBrush" Value="{ThemeResource AlignmentPickerCellBorderBrushCheckedPressed}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource AlignmentPickerCellForegroundCheckedPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedDisabled">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Background" Value="{ThemeResource AlignmentPickerCellBackgroundCheckedDisabled}" />
+                    <Setter Target="ContentPresenter.BorderBrush" Value="{ThemeResource AlignmentPickerCellBorderBrushCheckedDisabled}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource AlignmentPickerCellForegroundCheckedDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </ContentPresenter>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultAlignmentPickerCellStyle}" TargetType="local:AlignmentPickerCell" />
+  <Style BasedOn="{StaticResource DefaultAlignmentPickerStyle}" TargetType="local:AlignmentPicker" />
+  <Style BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock" />
+  <Style x:Key="ClassicAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+    <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockClassicFaceBrush}" />
+    <Setter Property="RimBrush" Value="{ThemeResource AnalogClockClassicRimBrush}" />
+    <Setter Property="TickBrush" Value="{ThemeResource AnalogClockClassicTickBrush}" />
+    <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockClassicTickBrush}" />
+    <Setter Property="HandBrush" Value="{ThemeResource AnalogClockClassicHandBrush}" />
+    <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockClassicSecondBrush}" />
+    <Setter Property="Label" Value="WINUI" />
+  </Style>
+  <Style x:Key="DarkAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+    <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockDarkFaceBrush}" />
+    <Setter Property="RimBrush" Value="{ThemeResource AnalogClockDarkRimBrush}" />
+    <Setter Property="TickBrush" Value="{ThemeResource AnalogClockDarkTickBrush}" />
+    <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockDarkTickBrush}" />
+    <Setter Property="HandBrush" Value="{ThemeResource AnalogClockDarkHandBrush}" />
+    <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockDarkSecondBrush}" />
+    <Setter Property="Label" Value="WINUI" />
+  </Style>
+  <Style x:Key="OceanAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+    <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockOceanFaceBrush}" />
+    <Setter Property="RimBrush" Value="{ThemeResource AnalogClockOceanRimBrush}" />
+    <Setter Property="TickBrush" Value="{ThemeResource AnalogClockOceanTickBrush}" />
+    <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockOceanTickBrush}" />
+    <Setter Property="HandBrush" Value="{ThemeResource AnalogClockOceanHandBrush}" />
+    <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockOceanSecondBrush}" />
+    <Setter Property="Label" Value="WINUI" />
+  </Style>
+  <Style x:Key="GoldAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+    <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockGoldFaceBrush}" />
+    <Setter Property="RimBrush" Value="{ThemeResource AnalogClockGoldRimBrush}" />
+    <Setter Property="TickBrush" Value="{ThemeResource AnalogClockGoldTickBrush}" />
+    <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockGoldTickBrush}" />
+    <Setter Property="HandBrush" Value="{ThemeResource AnalogClockGoldHandBrush}" />
+    <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockGoldSecondBrush}" />
+    <Setter Property="Label" Value="WINUI" />
+  </Style>
+  <Style x:Key="WallAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+    <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockWallFaceBrush}" />
+    <Setter Property="RimBrush" Value="{ThemeResource AnalogClockWallRimBrush}" />
+    <Setter Property="TickBrush" Value="{ThemeResource AnalogClockWallTickBrush}" />
+    <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockWallTickBrush}" />
+    <Setter Property="HandBrush" Value="{ThemeResource AnalogClockWallHandBrush}" />
+    <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockWallSecondBrush}" />
+    <Setter Property="BezelThickness" Value="10" />
+    <Setter Property="NumeralPlacement" Value="Outside" />
+    <Setter Property="HandStyle" Value="Tapered" />
+    <Setter Property="NumeralFontWeight" Value="Normal" />
+    <Setter Property="ShowGlare" Value="True" />
+    <Setter Property="Label" Value="WINUI" />
+  </Style>
+  <Style x:Key="BlueRingAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+    <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockBlueRingFaceBrush}" />
+    <Setter Property="RimBrush" Value="{ThemeResource AnalogClockBlueRingRimBrush}" />
+    <Setter Property="TickBrush" Value="{ThemeResource AnalogClockBlueRingTickBrush}" />
+    <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockBlueRingTickBrush}" />
+    <Setter Property="HandBrush" Value="{ThemeResource AnalogClockBlueRingHandBrush}" />
+    <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockBlueRingSecondBrush}" />
+    <Setter Property="BezelTextBrush" Value="{ThemeResource AnalogClockBlueRingBezelTextBrush}" />
+    <Setter Property="BezelThickness" Value="16" />
+    <Setter Property="NumeralStyle" Value="Even" />
+    <Setter Property="HandStyle" Value="Tapered" />
+    <Setter Property="NumeralFontWeight" Value="Bold" />
+    <Setter Property="ShowMinuteNumerals" Value="True" />
+    <Setter Property="Label" Value="STYLE 7" />
+    <Setter Property="RightInfoFormat" Value="dd" />
+    <Setter Property="BottomInfoFormat" Value="yyyy" />
+  </Style>
+  <Style x:Key="KidsAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+    <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockKidsFaceBrush}" />
+    <Setter Property="RimBrush" Value="{ThemeResource AnalogClockKidsRimBrush}" />
+    <Setter Property="TickBrush" Value="{ThemeResource AnalogClockKidsTickBrush}" />
+    <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockKidsTickBrush}" />
+    <Setter Property="HandBrush" Value="{ThemeResource AnalogClockKidsHandBrush}" />
+    <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockKidsSecondBrush}" />
+    <Setter Property="BezelTextBrush" Value="{ThemeResource AnalogClockKidsBezelTextBrush}" />
+    <Setter Property="BezelThickness" Value="18" />
+    <Setter Property="NumeralFontWeight" Value="Light" />
+    <Setter Property="RotateNumerals" Value="True" />
+    <Setter Property="ShowMinuteNumerals" Value="True" />
+    <Setter Property="ShowHourTicks" Value="False" />
+    <Setter Property="ShowMinuteTicks" Value="False" />
+  </Style>
+  <Style x:Key="CalendarAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+    <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockCalendarFaceBrush}" />
+    <Setter Property="RimBrush" Value="{ThemeResource AnalogClockCalendarRimBrush}" />
+    <Setter Property="TickBrush" Value="{ThemeResource AnalogClockCalendarTickBrush}" />
+    <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockCalendarTickBrush}" />
+    <Setter Property="HandBrush" Value="{ThemeResource AnalogClockCalendarHandBrush}" />
+    <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockCalendarSecondBrush}" />
+    <Setter Property="BezelThickness" Value="10" />
+    <Setter Property="HandStyle" Value="Tapered" />
+    <Setter Property="NumeralFontWeight" Value="Normal" />
+    <Setter Property="Label" Value="WINUI" />
+    <Setter Property="LeftInfoFormat" Value="MMM" />
+    <Setter Property="RightInfoFormat" Value="ddd d" />
+    <Setter Property="BottomInfoFormat" Value="h:mm tt" />
+  </Style>
   <Style BasedOn="{StaticResource DefaultAnimatedGradientStyle}" TargetType="local:AnimatedGradient" />
   <Style BasedOn="{StaticResource DefaultAnimatedImageStyle}" TargetType="local:AnimatedImage" />
   <Style x:Key="DefaultAnimatedTextBlockStyle" TargetType="local:AnimatedTextBlock">
@@ -22812,6 +23585,7 @@ Themes\Styles\Controls\WorldMap.xaml
     </Setter>
   </Style>
   <Style BasedOn="{StaticResource DefaultDropdownColorPickerStyle}" TargetType="local:DropdownColorPicker" />
+  <Style BasedOn="{StaticResource DefaultEasingPickerStyle}" TargetType="local:EasingPicker" />
   <Style BasedOn="{StaticResource DefaultEdgeLightingStyle}" TargetType="local:EdgeLighting" />
   <Style x:Key="DefaultEmptyStyle" TargetType="local:Empty">
     <Setter Property="HorizontalAlignment" Value="Center" />

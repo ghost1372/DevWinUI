@@ -1,0 +1,461 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="AnalogClockFaceBrush" Color="#1C1E24" />
+            <SolidColorBrush x:Key="AnalogClockRimBrush" Color="#5A5F6E" />
+            <SolidColorBrush x:Key="AnalogClockTickBrush" Color="#E1E1E6" />
+            <SolidColorBrush x:Key="AnalogClockHandBrush" Color="#EBEBF0" />
+            <SolidColorBrush x:Key="AnalogClockSecondHandBrush" Color="#FF8C00" />
+            <SolidColorBrush x:Key="AnalogClockBezelTextBrush" Color="#F0F0F5" />
+            <SolidColorBrush x:Key="AnalogClockInfoBrush" Color="#E1E1E6" />
+            <LinearGradientBrush x:Key="AnalogClockGlareBrush" StartPoint="0.15,0" EndPoint="0.85,1">
+                <GradientStop Offset="0" Color="#66FFFFFF" />
+                <GradientStop Offset="0.45" Color="#00FFFFFF" />
+                <GradientStop Offset="1" Color="#00FFFFFF" />
+            </LinearGradientBrush>
+
+            <SolidColorBrush x:Key="AnalogClockClassicFaceBrush" Color="#FAFAFA" />
+            <SolidColorBrush x:Key="AnalogClockClassicRimBrush" Color="#282828" />
+            <SolidColorBrush x:Key="AnalogClockClassicTickBrush" Color="#1E1E1E" />
+            <SolidColorBrush x:Key="AnalogClockClassicHandBrush" Color="#1E1E1E" />
+            <SolidColorBrush x:Key="AnalogClockClassicSecondBrush" Color="#D22828" />
+            <SolidColorBrush x:Key="AnalogClockDarkFaceBrush" Color="#1C1E24" />
+            <SolidColorBrush x:Key="AnalogClockDarkRimBrush" Color="#5A5F6E" />
+            <SolidColorBrush x:Key="AnalogClockDarkTickBrush" Color="#E1E1E6" />
+            <SolidColorBrush x:Key="AnalogClockDarkHandBrush" Color="#EBEBF0" />
+            <SolidColorBrush x:Key="AnalogClockDarkSecondBrush" Color="#FF8C00" />
+            <SolidColorBrush x:Key="AnalogClockOceanFaceBrush" Color="#E1F0FA" />
+            <SolidColorBrush x:Key="AnalogClockOceanRimBrush" Color="#144678" />
+            <SolidColorBrush x:Key="AnalogClockOceanTickBrush" Color="#0F325A" />
+            <SolidColorBrush x:Key="AnalogClockOceanHandBrush" Color="#0F325A" />
+            <SolidColorBrush x:Key="AnalogClockOceanSecondBrush" Color="#0096AA" />
+            <SolidColorBrush x:Key="AnalogClockGoldFaceBrush" Color="#FCF6E1" />
+            <SolidColorBrush x:Key="AnalogClockGoldRimBrush" Color="#B08628" />
+            <SolidColorBrush x:Key="AnalogClockGoldTickBrush" Color="#6E5014" />
+            <SolidColorBrush x:Key="AnalogClockGoldHandBrush" Color="#50370A" />
+            <SolidColorBrush x:Key="AnalogClockGoldSecondBrush" Color="#961E1E" />
+            <SolidColorBrush x:Key="AnalogClockWallFaceBrush" Color="#FCFCFC" />
+            <SolidColorBrush x:Key="AnalogClockWallRimBrush" Color="#161618" />
+            <SolidColorBrush x:Key="AnalogClockWallTickBrush" Color="#232323" />
+            <SolidColorBrush x:Key="AnalogClockWallHandBrush" Color="#232323" />
+            <SolidColorBrush x:Key="AnalogClockWallSecondBrush" Color="#CD2D23" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingFaceBrush" Color="#FAFCFF" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingRimBrush" Color="#2878EB" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingTickBrush" Color="#143C78" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingHandBrush" Color="#14468C" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingSecondBrush" Color="#E11E1E" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingBezelTextBrush" Color="#EBF4FF" />
+            <SolidColorBrush x:Key="AnalogClockKidsFaceBrush" Color="#26282C" />
+            <SolidColorBrush x:Key="AnalogClockKidsRimBrush" Color="#F5F5F7" />
+            <SolidColorBrush x:Key="AnalogClockKidsTickBrush" Color="#F0F0F5" />
+            <SolidColorBrush x:Key="AnalogClockKidsHandBrush" Color="#F5F5F8" />
+            <SolidColorBrush x:Key="AnalogClockKidsSecondBrush" Color="#3C64F5" />
+            <SolidColorBrush x:Key="AnalogClockKidsBezelTextBrush" Color="#3C64F5" />
+            <SolidColorBrush x:Key="AnalogClockCalendarFaceBrush" Color="#FAFAFC" />
+            <SolidColorBrush x:Key="AnalogClockCalendarRimBrush" Color="#302C48" />
+            <SolidColorBrush x:Key="AnalogClockCalendarTickBrush" Color="#282832" />
+            <SolidColorBrush x:Key="AnalogClockCalendarHandBrush" Color="#28283C" />
+            <SolidColorBrush x:Key="AnalogClockCalendarSecondBrush" Color="#D72323" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="AnalogClockFaceBrush" Color="#FAFAFA" />
+            <SolidColorBrush x:Key="AnalogClockRimBrush" Color="#282828" />
+            <SolidColorBrush x:Key="AnalogClockTickBrush" Color="#1E1E1E" />
+            <SolidColorBrush x:Key="AnalogClockHandBrush" Color="#1E1E1E" />
+            <SolidColorBrush x:Key="AnalogClockSecondHandBrush" Color="#D22828" />
+            <SolidColorBrush x:Key="AnalogClockBezelTextBrush" Color="#DCDCDC" />
+            <SolidColorBrush x:Key="AnalogClockInfoBrush" Color="#1E1E1E" />
+            <LinearGradientBrush x:Key="AnalogClockGlareBrush" StartPoint="0.15,0" EndPoint="0.85,1">
+                <GradientStop Offset="0" Color="#66FFFFFF" />
+                <GradientStop Offset="0.45" Color="#00FFFFFF" />
+                <GradientStop Offset="1" Color="#00FFFFFF" />
+            </LinearGradientBrush>
+
+            <SolidColorBrush x:Key="AnalogClockClassicFaceBrush" Color="#FAFAFA" />
+            <SolidColorBrush x:Key="AnalogClockClassicRimBrush" Color="#282828" />
+            <SolidColorBrush x:Key="AnalogClockClassicTickBrush" Color="#1E1E1E" />
+            <SolidColorBrush x:Key="AnalogClockClassicHandBrush" Color="#1E1E1E" />
+            <SolidColorBrush x:Key="AnalogClockClassicSecondBrush" Color="#D22828" />
+            <SolidColorBrush x:Key="AnalogClockDarkFaceBrush" Color="#1C1E24" />
+            <SolidColorBrush x:Key="AnalogClockDarkRimBrush" Color="#5A5F6E" />
+            <SolidColorBrush x:Key="AnalogClockDarkTickBrush" Color="#E1E1E6" />
+            <SolidColorBrush x:Key="AnalogClockDarkHandBrush" Color="#EBEBF0" />
+            <SolidColorBrush x:Key="AnalogClockDarkSecondBrush" Color="#FF8C00" />
+            <SolidColorBrush x:Key="AnalogClockOceanFaceBrush" Color="#E1F0FA" />
+            <SolidColorBrush x:Key="AnalogClockOceanRimBrush" Color="#144678" />
+            <SolidColorBrush x:Key="AnalogClockOceanTickBrush" Color="#0F325A" />
+            <SolidColorBrush x:Key="AnalogClockOceanHandBrush" Color="#0F325A" />
+            <SolidColorBrush x:Key="AnalogClockOceanSecondBrush" Color="#0096AA" />
+            <SolidColorBrush x:Key="AnalogClockGoldFaceBrush" Color="#FCF6E1" />
+            <SolidColorBrush x:Key="AnalogClockGoldRimBrush" Color="#B08628" />
+            <SolidColorBrush x:Key="AnalogClockGoldTickBrush" Color="#6E5014" />
+            <SolidColorBrush x:Key="AnalogClockGoldHandBrush" Color="#50370A" />
+            <SolidColorBrush x:Key="AnalogClockGoldSecondBrush" Color="#961E1E" />
+            <SolidColorBrush x:Key="AnalogClockWallFaceBrush" Color="#FCFCFC" />
+            <SolidColorBrush x:Key="AnalogClockWallRimBrush" Color="#161618" />
+            <SolidColorBrush x:Key="AnalogClockWallTickBrush" Color="#232323" />
+            <SolidColorBrush x:Key="AnalogClockWallHandBrush" Color="#232323" />
+            <SolidColorBrush x:Key="AnalogClockWallSecondBrush" Color="#CD2D23" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingFaceBrush" Color="#FAFCFF" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingRimBrush" Color="#2878EB" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingTickBrush" Color="#143C78" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingHandBrush" Color="#14468C" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingSecondBrush" Color="#E11E1E" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingBezelTextBrush" Color="#EBF4FF" />
+            <SolidColorBrush x:Key="AnalogClockKidsFaceBrush" Color="#26282C" />
+            <SolidColorBrush x:Key="AnalogClockKidsRimBrush" Color="#F5F5F7" />
+            <SolidColorBrush x:Key="AnalogClockKidsTickBrush" Color="#F0F0F5" />
+            <SolidColorBrush x:Key="AnalogClockKidsHandBrush" Color="#F5F5F8" />
+            <SolidColorBrush x:Key="AnalogClockKidsSecondBrush" Color="#3C64F5" />
+            <SolidColorBrush x:Key="AnalogClockKidsBezelTextBrush" Color="#3C64F5" />
+            <SolidColorBrush x:Key="AnalogClockCalendarFaceBrush" Color="#FAFAFC" />
+            <SolidColorBrush x:Key="AnalogClockCalendarRimBrush" Color="#302C48" />
+            <SolidColorBrush x:Key="AnalogClockCalendarTickBrush" Color="#282832" />
+            <SolidColorBrush x:Key="AnalogClockCalendarHandBrush" Color="#28283C" />
+            <SolidColorBrush x:Key="AnalogClockCalendarSecondBrush" Color="#D72323" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="AnalogClockFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AnalogClockRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockSecondHandBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AnalogClockBezelTextBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AnalogClockInfoBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockGlareBrush" Color="Transparent" />
+
+            <SolidColorBrush x:Key="AnalogClockClassicFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AnalogClockClassicRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockClassicTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockClassicHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockClassicSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AnalogClockDarkFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AnalogClockDarkRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockDarkTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockDarkHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockDarkSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AnalogClockOceanFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AnalogClockOceanRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockOceanTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockOceanHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockOceanSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AnalogClockGoldFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AnalogClockGoldRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockGoldTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockGoldHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockGoldSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AnalogClockWallFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AnalogClockWallRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockWallTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockWallHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockWallSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AnalogClockBlueRingBezelTextBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AnalogClockKidsFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AnalogClockKidsRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockKidsTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockKidsHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockKidsSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AnalogClockKidsBezelTextBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AnalogClockCalendarFaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AnalogClockCalendarRimBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockCalendarTickBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockCalendarHandBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AnalogClockCalendarSecondBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultAnalogClockStyle" TargetType="local:AnalogClock">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockFaceBrush}" />
+        <Setter Property="RimBrush" Value="{ThemeResource AnalogClockRimBrush}" />
+        <Setter Property="TickBrush" Value="{ThemeResource AnalogClockTickBrush}" />
+        <Setter Property="HandBrush" Value="{ThemeResource AnalogClockHandBrush}" />
+        <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockSecondHandBrush}" />
+        <Setter Property="BezelTextBrush" Value="{ThemeResource AnalogClockBezelTextBrush}" />
+        <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockInfoBrush}" />
+        <Setter Property="GlareBrush" Value="{ThemeResource AnalogClockGlareBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:AnalogClock">
+                    <Grid x:Name="Root" AutomationProperties.AccessibilityView="Raw" IsHitTestVisible="False">
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="Root.Opacity" Value="0.5" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="SecondHandStates">
+                                <VisualState x:Name="SecondHandVisible" />
+                                <VisualState x:Name="SecondHandHidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_SecondHand.Visibility" Value="Collapsed" />
+                                        <Setter Target="SecondCap.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="GlareStates">
+                                <VisualState x:Name="GlareHidden" />
+                                <VisualState x:Name="GlareVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="Glare.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="LabelStates">
+                                <VisualState x:Name="LabelHidden" />
+                                <VisualState x:Name="LabelVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="LabelText.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="LabelPlacementStates">
+                                <VisualState x:Name="LabelTop" />
+                                <VisualState x:Name="LabelBottom">
+                                    <VisualState.Setters>
+                                        <Setter Target="LabelText.(Canvas.Top)" Value="128" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="HandStyleStates">
+                                <VisualState x:Name="RoundedHands" />
+                                <VisualState x:Name="TaperedHands">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_HourShape.StrokeThickness" Value="0" />
+                                        <Setter Target="PART_MinuteShape.StrokeThickness" Value="0" />
+                                        <Setter Target="PART_SecondShape.StrokeThickness" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="LeftInfoStates">
+                                <VisualState x:Name="LeftInfoHidden" />
+                                <VisualState x:Name="LeftInfoVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="LeftInfo.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="RightInfoStates">
+                                <VisualState x:Name="RightInfoHidden" />
+                                <VisualState x:Name="RightInfoVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="RightInfo.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="BottomInfoStates">
+                                <VisualState x:Name="BottomInfoHidden" />
+                                <VisualState x:Name="BottomInfoVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="BottomInfo.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="InfoBorderStates">
+                                <VisualState x:Name="InfoBordersVisible" />
+                                <VisualState x:Name="InfoBordersHidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="LeftInfo.BorderThickness" Value="0" />
+                                        <Setter Target="RightInfo.BorderThickness" Value="0" />
+                                        <Setter Target="BottomInfo.BorderThickness" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Viewbox Stretch="Uniform">
+                            <Canvas Width="200" Height="200">
+
+                                <Ellipse Width="200" Height="200" Fill="{TemplateBinding RimBrush}" />
+
+                                <Canvas x:Name="PART_BezelMarks" Width="200" Height="200" />
+
+                                <Canvas x:Name="PART_Dial" Width="200" Height="200">
+                                    <Canvas.RenderTransform>
+                                        <ScaleTransform CenterX="100" CenterY="100" />
+                                    </Canvas.RenderTransform>
+
+                                    <Ellipse Canvas.Left="6" Canvas.Top="6" Width="188" Height="188" Fill="{TemplateBinding FaceBrush}" />
+
+                                    <Canvas x:Name="PART_FaceMarks" Width="200" Height="200" />
+
+                                    <TextBlock x:Name="LabelText" Canvas.Left="0" Canvas.Top="58" Width="200" FontSize="12" FontWeight="SemiBold" Foreground="{TemplateBinding TickBrush}" Opacity="0.75" Text="{TemplateBinding Label}" TextAlignment="Center" TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
+
+                                    <Border x:Name="LeftInfo" Canvas.Left="50" Canvas.Top="91" Width="40" Height="18" BorderBrush="{TemplateBinding InfoBrush}" BorderThickness="1" CornerRadius="3" Visibility="Collapsed">
+                                        <TextBlock x:Name="PART_LeftInfoText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="10" FontWeight="SemiBold" Foreground="{TemplateBinding InfoBrush}" TextTrimming="CharacterEllipsis" />
+                                    </Border>
+
+                                    <Border x:Name="RightInfo" Canvas.Left="110" Canvas.Top="91" Width="40" Height="18" BorderBrush="{TemplateBinding InfoBrush}" BorderThickness="1" CornerRadius="3" Visibility="Collapsed">
+                                        <TextBlock x:Name="PART_RightInfoText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="10" FontWeight="SemiBold" Foreground="{TemplateBinding InfoBrush}" TextTrimming="CharacterEllipsis" />
+                                    </Border>
+
+                                    <Border x:Name="BottomInfo" Canvas.Left="70" Canvas.Top="125" Width="60" Height="18" BorderBrush="{TemplateBinding InfoBrush}" BorderThickness="1" CornerRadius="3" Visibility="Collapsed">
+                                        <TextBlock x:Name="PART_BottomInfoText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="10" FontWeight="SemiBold" Foreground="{TemplateBinding InfoBrush}" TextTrimming="CharacterEllipsis" />
+                                    </Border>
+
+                                    <Canvas x:Name="PART_HourHand" Width="200" Height="200">
+                                        <Canvas.RenderTransform>
+                                            <RotateTransform CenterX="100" CenterY="100" />
+                                        </Canvas.RenderTransform>
+                                        <Polygon x:Name="PART_HourShape" Fill="{TemplateBinding HandBrush}" Stroke="{TemplateBinding HandBrush}" StrokeLineJoin="Round" StrokeThickness="2" />
+                                    </Canvas>
+
+                                    <Canvas x:Name="PART_MinuteHand" Width="200" Height="200">
+                                        <Canvas.RenderTransform>
+                                            <RotateTransform CenterX="100" CenterY="100" />
+                                        </Canvas.RenderTransform>
+                                        <Polygon x:Name="PART_MinuteShape" Fill="{TemplateBinding HandBrush}" Stroke="{TemplateBinding HandBrush}" StrokeLineJoin="Round" StrokeThickness="2" />
+                                    </Canvas>
+
+                                    <Ellipse Canvas.Left="94" Canvas.Top="94" Width="12" Height="12" Fill="{TemplateBinding HandBrush}" />
+
+                                    <Canvas x:Name="PART_SecondHand" Width="200" Height="200">
+                                        <Canvas.RenderTransform>
+                                            <RotateTransform CenterX="100" CenterY="100" />
+                                        </Canvas.RenderTransform>
+                                        <Polygon x:Name="PART_SecondShape" Fill="{TemplateBinding SecondHandBrush}" Stroke="{TemplateBinding SecondHandBrush}" StrokeLineJoin="Round" StrokeThickness="2" />
+                                    </Canvas>
+
+                                    <Ellipse x:Name="SecondCap" Canvas.Left="97" Canvas.Top="97" Width="6" Height="6" Fill="{TemplateBinding SecondHandBrush}" />
+
+                                    <Ellipse x:Name="Glare" Canvas.Left="6" Canvas.Top="6" Width="188" Height="188" Fill="{TemplateBinding GlareBrush}" Visibility="Collapsed" />
+                                </Canvas>
+                            </Canvas>
+                        </Viewbox>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock" />
+
+    <Style x:Key="ClassicAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+        <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockClassicFaceBrush}" />
+        <Setter Property="RimBrush" Value="{ThemeResource AnalogClockClassicRimBrush}" />
+        <Setter Property="TickBrush" Value="{ThemeResource AnalogClockClassicTickBrush}" />
+        <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockClassicTickBrush}" />
+        <Setter Property="HandBrush" Value="{ThemeResource AnalogClockClassicHandBrush}" />
+        <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockClassicSecondBrush}" />
+        <Setter Property="Label" Value="WINUI" />
+    </Style>
+
+    <Style x:Key="DarkAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+        <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockDarkFaceBrush}" />
+        <Setter Property="RimBrush" Value="{ThemeResource AnalogClockDarkRimBrush}" />
+        <Setter Property="TickBrush" Value="{ThemeResource AnalogClockDarkTickBrush}" />
+        <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockDarkTickBrush}" />
+        <Setter Property="HandBrush" Value="{ThemeResource AnalogClockDarkHandBrush}" />
+        <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockDarkSecondBrush}" />
+        <Setter Property="Label" Value="WINUI" />
+    </Style>
+
+    <Style x:Key="OceanAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+        <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockOceanFaceBrush}" />
+        <Setter Property="RimBrush" Value="{ThemeResource AnalogClockOceanRimBrush}" />
+        <Setter Property="TickBrush" Value="{ThemeResource AnalogClockOceanTickBrush}" />
+        <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockOceanTickBrush}" />
+        <Setter Property="HandBrush" Value="{ThemeResource AnalogClockOceanHandBrush}" />
+        <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockOceanSecondBrush}" />
+        <Setter Property="Label" Value="WINUI" />
+    </Style>
+
+    <Style x:Key="GoldAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+        <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockGoldFaceBrush}" />
+        <Setter Property="RimBrush" Value="{ThemeResource AnalogClockGoldRimBrush}" />
+        <Setter Property="TickBrush" Value="{ThemeResource AnalogClockGoldTickBrush}" />
+        <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockGoldTickBrush}" />
+        <Setter Property="HandBrush" Value="{ThemeResource AnalogClockGoldHandBrush}" />
+        <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockGoldSecondBrush}" />
+        <Setter Property="Label" Value="WINUI" />
+    </Style>
+
+    <Style x:Key="WallAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+        <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockWallFaceBrush}" />
+        <Setter Property="RimBrush" Value="{ThemeResource AnalogClockWallRimBrush}" />
+        <Setter Property="TickBrush" Value="{ThemeResource AnalogClockWallTickBrush}" />
+        <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockWallTickBrush}" />
+        <Setter Property="HandBrush" Value="{ThemeResource AnalogClockWallHandBrush}" />
+        <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockWallSecondBrush}" />
+        <Setter Property="BezelThickness" Value="10" />
+        <Setter Property="NumeralPlacement" Value="Outside" />
+        <Setter Property="HandStyle" Value="Tapered" />
+        <Setter Property="NumeralFontWeight" Value="Normal" />
+        <Setter Property="ShowGlare" Value="True" />
+        <Setter Property="Label" Value="WINUI" />
+    </Style>
+
+    <Style x:Key="BlueRingAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+        <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockBlueRingFaceBrush}" />
+        <Setter Property="RimBrush" Value="{ThemeResource AnalogClockBlueRingRimBrush}" />
+        <Setter Property="TickBrush" Value="{ThemeResource AnalogClockBlueRingTickBrush}" />
+        <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockBlueRingTickBrush}" />
+        <Setter Property="HandBrush" Value="{ThemeResource AnalogClockBlueRingHandBrush}" />
+        <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockBlueRingSecondBrush}" />
+        <Setter Property="BezelTextBrush" Value="{ThemeResource AnalogClockBlueRingBezelTextBrush}" />
+        <Setter Property="BezelThickness" Value="16" />
+        <Setter Property="NumeralStyle" Value="Even" />
+        <Setter Property="HandStyle" Value="Tapered" />
+        <Setter Property="NumeralFontWeight" Value="Bold" />
+        <Setter Property="ShowMinuteNumerals" Value="True" />
+        <Setter Property="Label" Value="STYLE 7" />
+        <Setter Property="RightInfoFormat" Value="dd" />
+        <Setter Property="BottomInfoFormat" Value="yyyy" />
+    </Style>
+
+    <Style x:Key="KidsAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+        <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockKidsFaceBrush}" />
+        <Setter Property="RimBrush" Value="{ThemeResource AnalogClockKidsRimBrush}" />
+        <Setter Property="TickBrush" Value="{ThemeResource AnalogClockKidsTickBrush}" />
+        <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockKidsTickBrush}" />
+        <Setter Property="HandBrush" Value="{ThemeResource AnalogClockKidsHandBrush}" />
+        <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockKidsSecondBrush}" />
+        <Setter Property="BezelTextBrush" Value="{ThemeResource AnalogClockKidsBezelTextBrush}" />
+        <Setter Property="BezelThickness" Value="18" />
+        <Setter Property="NumeralFontWeight" Value="Light" />
+        <Setter Property="RotateNumerals" Value="True" />
+        <Setter Property="ShowMinuteNumerals" Value="True" />
+        <Setter Property="ShowHourTicks" Value="False" />
+        <Setter Property="ShowMinuteTicks" Value="False" />
+    </Style>
+
+    <Style x:Key="CalendarAnalogClockStyle" BasedOn="{StaticResource DefaultAnalogClockStyle}" TargetType="local:AnalogClock">
+        <Setter Property="FaceBrush" Value="{ThemeResource AnalogClockCalendarFaceBrush}" />
+        <Setter Property="RimBrush" Value="{ThemeResource AnalogClockCalendarRimBrush}" />
+        <Setter Property="TickBrush" Value="{ThemeResource AnalogClockCalendarTickBrush}" />
+        <Setter Property="InfoBrush" Value="{ThemeResource AnalogClockCalendarTickBrush}" />
+        <Setter Property="HandBrush" Value="{ThemeResource AnalogClockCalendarHandBrush}" />
+        <Setter Property="SecondHandBrush" Value="{ThemeResource AnalogClockCalendarSecondBrush}" />
+        <Setter Property="BezelThickness" Value="10" />
+        <Setter Property="HandStyle" Value="Tapered" />
+        <Setter Property="NumeralFontWeight" Value="Normal" />
+        <Setter Property="Label" Value="WINUI" />
+        <Setter Property="LeftInfoFormat" Value="MMM" />
+        <Setter Property="RightInfoFormat" Value="ddd d" />
+        <Setter Property="BottomInfoFormat" Value="h:mm tt" />
+    </Style>
+
+</ResourceDictionary>
