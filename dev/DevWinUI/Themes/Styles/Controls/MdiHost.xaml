@@ -1,0 +1,312 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="MdiHostBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiHostBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="MdiHostEmptyTextForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiHostTaskbarBackground" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiHostTaskbarBorderBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+
+            <StaticResource x:Key="MdiTaskbarItemBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="MdiTaskbarItemOverlayBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="MdiTaskbarItemOverlayBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiTaskbarItemOverlayBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="MdiTaskbarItemActiveBackground" ResourceKey="ControlFillColorDefaultBrush" />
+            <StaticResource x:Key="MdiTaskbarItemActiveBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="MdiTaskbarItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="MdiTaskbarItemForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="MdiTaskbarItemForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiTaskbarItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="MdiTaskbarItemIndicatorBackground" ResourceKey="ControlStrongFillColorDefaultBrush" />
+            <StaticResource x:Key="MdiTaskbarItemIndicatorBackgroundActive" ResourceKey="AccentFillColorDefaultBrush" />
+
+            <StaticResource x:Key="MdiDockedItemBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+            <StaticResource x:Key="MdiDockedItemBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="MdiDockedItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="MdiHostBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiHostBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="MdiHostEmptyTextForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiHostTaskbarBackground" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiHostTaskbarBorderBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+
+            <StaticResource x:Key="MdiTaskbarItemBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="MdiTaskbarItemOverlayBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="MdiTaskbarItemOverlayBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiTaskbarItemOverlayBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="MdiTaskbarItemActiveBackground" ResourceKey="ControlFillColorDefaultBrush" />
+            <StaticResource x:Key="MdiTaskbarItemActiveBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="MdiTaskbarItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="MdiTaskbarItemForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="MdiTaskbarItemForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiTaskbarItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="MdiTaskbarItemIndicatorBackground" ResourceKey="ControlStrongFillColorDefaultBrush" />
+            <StaticResource x:Key="MdiTaskbarItemIndicatorBackgroundActive" ResourceKey="AccentFillColorDefaultBrush" />
+
+            <StaticResource x:Key="MdiDockedItemBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+            <StaticResource x:Key="MdiDockedItemBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="MdiDockedItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="MdiHostBackground" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="MdiHostBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="MdiHostEmptyTextForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="MdiHostTaskbarBackground" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="MdiHostTaskbarBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+
+            <StaticResource x:Key="MdiTaskbarItemBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+            <StaticResource x:Key="MdiTaskbarItemOverlayBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+            <StaticResource x:Key="MdiTaskbarItemOverlayBackgroundPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="MdiTaskbarItemOverlayBackgroundPressed" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="MdiTaskbarItemActiveBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+            <StaticResource x:Key="MdiTaskbarItemActiveBorderBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="MdiTaskbarItemForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+            <StaticResource x:Key="MdiTaskbarItemForegroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="MdiTaskbarItemForegroundPressed" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="MdiTaskbarItemForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="MdiTaskbarItemIndicatorBackground" ResourceKey="SystemColorButtonTextColorBrush" />
+            <StaticResource x:Key="MdiTaskbarItemIndicatorBackgroundActive" ResourceKey="SystemColorHighlightColorBrush" />
+
+            <StaticResource x:Key="MdiDockedItemBackground" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="MdiDockedItemBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="MdiDockedItemForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonBackgroundPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonBackgroundPressed" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonForegroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonForegroundPressed" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="MdiDockedItemButtonForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="MdiDockedItemButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource MdiDockedItemButtonBackground}" />
+        <Setter Property="Foreground" Value="{ThemeResource MdiDockedItemButtonForeground}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinWidth" Value="30" />
+        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+        <Setter Property="FocusVisualMargin" Value="-3" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ContentPresenter x:Name="ContentPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" AutomationProperties.AccessibilityView="Raw" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTransitions="{TemplateBinding ContentTransitions}" CornerRadius="{TemplateBinding CornerRadius}" Foreground="{TemplateBinding Foreground}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource MdiDockedItemButtonBackgroundPointerOver}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource MdiDockedItemButtonForegroundPointerOver}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource MdiDockedItemButtonBackgroundPressed}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource MdiDockedItemButtonForegroundPressed}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource MdiDockedItemButtonForegroundDisabled}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </ContentPresenter>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DefaultMdiTaskbarItemStyle" TargetType="local:MdiTaskbarItem">
+        <Setter Property="Background" Value="{ThemeResource MdiTaskbarItemBackground}" />
+        <Setter Property="Foreground" Value="{ThemeResource MdiTaskbarItemForeground}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="12,4,12,8" />
+        <Setter Property="MinWidth" Value="96" />
+        <Setter Property="MaxWidth" Value="200" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+        <Setter Property="FocusVisualMargin" Value="-3" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:MdiTaskbarItem">
+                    <Grid x:Name="RootGrid" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="StateOverlay.Background" Value="{ThemeResource MdiTaskbarItemOverlayBackgroundPointerOver}" />
+                                        <Setter Target="TitleText.Foreground" Value="{ThemeResource MdiTaskbarItemForegroundPointerOver}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="StateOverlay.Background" Value="{ThemeResource MdiTaskbarItemOverlayBackgroundPressed}" />
+                                        <Setter Target="TitleText.Foreground" Value="{ThemeResource MdiTaskbarItemForegroundPressed}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="TitleText.Foreground" Value="{ThemeResource MdiTaskbarItemForegroundDisabled}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="ActivationStates">
+                                <VisualState x:Name="Inactive" />
+                                <VisualState x:Name="Active">
+                                    <VisualState.Setters>
+                                        <Setter Target="ActiveBackground.Opacity" Value="1" />
+                                        <Setter Target="Indicator.Width" Value="16" />
+                                        <Setter Target="Indicator.Background" Value="{ThemeResource MdiTaskbarItemIndicatorBackgroundActive}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="WindowStates">
+                                <VisualState x:Name="Restored" />
+                                <VisualState x:Name="Minimized">
+                                    <VisualState.Setters>
+                                        <Setter Target="TitleText.Opacity" Value="0.6" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border x:Name="ActiveBackground" Background="{ThemeResource MdiTaskbarItemActiveBackground}" BorderBrush="{ThemeResource MdiTaskbarItemActiveBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Opacity="0" />
+                        <Border x:Name="StateOverlay" Background="{ThemeResource MdiTaskbarItemOverlayBackground}" CornerRadius="{TemplateBinding CornerRadius}" />
+                        <TextBlock x:Name="TitleText" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" MaxLines="1" Text="{TemplateBinding Title}" TextTrimming="CharacterEllipsis" />
+                        <Border x:Name="Indicator" Width="6" Height="3" Margin="0,0,0,3" HorizontalAlignment="Center" VerticalAlignment="Bottom" Background="{ThemeResource MdiTaskbarItemIndicatorBackground}" CornerRadius="1.5" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultMdiTaskbarItemStyle}" TargetType="local:MdiTaskbarItem" />
+
+    <Style x:Key="DefaultMdiDockedItemStyle" TargetType="local:MdiDockedItem">
+        <Setter Property="Background" Value="{ThemeResource MdiDockedItemBackground}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource MdiDockedItemBorderBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource MdiDockedItemForeground}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:MdiDockedItem">
+                    <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <StackPanel Orientation="Horizontal" Spacing="2">
+                            <Button x:Name="PART_TitleButton" Padding="10,4" AutomationProperties.Name="{TemplateBinding Title}" Style="{StaticResource MdiDockedItemButtonStyle}">
+                                <TextBlock MaxWidth="140" MaxLines="1" Text="{TemplateBinding Title}" TextTrimming="CharacterEllipsis" />
+                            </Button>
+                            <Button x:Name="PART_RestoreButton" AutomationProperties.Name="Restore" Style="{StaticResource MdiDockedItemButtonStyle}" ToolTipService.ToolTip="Restore">
+                                <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="10" Glyph="&#xE923;" />
+                            </Button>
+                            <Button x:Name="PART_MaximizeButton" AutomationProperties.Name="Maximize" Style="{StaticResource MdiDockedItemButtonStyle}" ToolTipService.ToolTip="Maximize">
+                                <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="10" Glyph="&#xE922;" />
+                            </Button>
+                            <Button x:Name="PART_CloseButton" AutomationProperties.Name="Close" Style="{StaticResource MdiDockedItemButtonStyle}" ToolTipService.ToolTip="Close">
+                                <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="10" Glyph="&#xE8BB;" />
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultMdiDockedItemStyle}" TargetType="local:MdiDockedItem" />
+
+    <Style x:Key="DefaultMdiHostStyle" TargetType="local:MdiHost">
+        <Setter Property="Background" Value="{ThemeResource MdiHostBackground}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource MdiHostBorderBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:MdiHost">
+                    <Grid BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="EmptyStates">
+                                <VisualState x:Name="Empty" />
+                                <VisualState x:Name="NotEmpty">
+                                    <VisualState.Setters>
+                                        <Setter Target="EmptyTextBlock.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="TaskbarStates">
+                                <VisualState x:Name="TaskbarVisible" />
+                                <VisualState x:Name="TaskbarHidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="TaskbarBorder.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Border x:Name="PART_Desktop" Background="{TemplateBinding Background}">
+                            <Grid>
+                                <TextBlock x:Name="EmptyTextBlock" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource MdiHostEmptyTextForeground}" Text="{TemplateBinding EmptyText}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <StackPanel x:Name="PART_DockedPanel" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Bottom" Orientation="Horizontal" Spacing="4" />
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="TaskbarBorder" Grid.Row="1" MinHeight="44" Padding="6,4" Background="{ThemeResource MdiHostTaskbarBackground}" BorderBrush="{ThemeResource MdiHostTaskbarBorderBrush}" BorderThickness="0,1,0,0">
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+                                <StackPanel x:Name="PART_TaskbarPanel" Orientation="Horizontal" Spacing="4" />
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultMdiHostStyle}" TargetType="local:MdiHost" />
+</ResourceDictionary>

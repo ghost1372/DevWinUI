@@ -184,6 +184,7 @@ Themes\Styles\Controls\IsEnabledTextBlock.xaml
 Themes\Styles\Controls\IssueLabel.xaml
 Themes\Styles\Controls\JoystickPad.xaml
 Themes\Styles\Controls\KeyCharPresenter.xaml
+Themes\Styles\Controls\KeyframeTimeline.xaml
 Themes\Styles\Controls\KeyVisual.xaml
 Themes\Styles\Controls\KeyVisual2.xaml
 Themes\Styles\Controls\LayoutTransformer.xaml
@@ -195,6 +196,7 @@ Themes\Styles\Controls\LongShadowTextBlock.xaml
 Themes\Styles\Controls\LoopingList.xaml
 Themes\Styles\Controls\MagicKeyboard.xaml
 Themes\Styles\Controls\Magnifier.xaml
+Themes\Styles\Controls\MdiHost.xaml
 Themes\Styles\Controls\MinimapScrollViewer.xaml
 Themes\Styles\Controls\MorphingAnimation.xaml
 Themes\Styles\Controls\MorphingWizard.xaml
@@ -279,6 +281,7 @@ Themes\Styles\Controls\WanderingParticles.xaml
 Themes\Styles\Controls\Watermark.xaml
 Themes\Styles\Controls\WaveformTimeline.xaml
 Themes\Styles\Controls\WaveProgressBar.xaml
+Themes\Styles\Controls\WeekStrip.xaml
 Themes\Styles\Controls\WelcomeHero.xaml
 Themes\Styles\Controls\WordCloud.xaml
 Themes\Styles\Controls\WorldMap.xaml
@@ -1023,6 +1026,28 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="JoystickPadThumbBackgroundDisabled" ResourceKey="AccentFillColorDisabledBrush" />
       <StaticResource x:Key="JoystickPadThumbBorderBrush" ResourceKey="ControlStrokeColorOnAccentDefaultBrush" />
       <StaticResource x:Key="JoystickPadThumbBorderBrushDisabled" ResourceKey="ControlStrokeColorOnAccentDisabledBrush" />
+      <StaticResource x:Key="KeyframeTimelineBackground" ResourceKey="LayerFillColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="KeyframeTimelineRulerBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineAlternateRowBackground" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="KeyframeTimelineDividerBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineTickBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="KeyframeTimelinePlayheadBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="KeyframeTimelineSelectionFillBrush" ResourceKey="ControlFillColorSecondaryBrush" />
+      <StaticResource x:Key="KeyframeTimelineSelectionStrokeBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineSnapGuideBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineSpanBrush" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="KeyframeTimelineWorkAreaBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineWorkAreaShadeBrush" ResourceKey="SmokeFillColorDefaultBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundPressed" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundSelected" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundSelectedPointerOver" ResourceKey="AccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundSelectedPressed" ResourceKey="AccentFillColorTertiaryBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBorderBrush" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="LoopingListSpacerFill" ResourceKey="ControlStrokeColorDefaultBrush" />
       <StaticResource x:Key="LoopingListSpacerFillDisabled" ResourceKey="ControlStrokeColorDefaultBrush" />
       <StaticResource x:Key="LoopingListHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
@@ -1071,6 +1096,33 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="MagicKeyboardPreviewBackground" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
       <StaticResource x:Key="MagicKeyboardPreviewBorderBrush" ResourceKey="SurfaceStrokeColorFlyoutBrush" />
       <StaticResource x:Key="MagicKeyboardPreviewForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MdiHostBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiHostBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <StaticResource x:Key="MdiHostEmptyTextForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiHostTaskbarBackground" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiHostTaskbarBorderBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="MdiTaskbarItemBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="MdiTaskbarItemOverlayBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="MdiTaskbarItemOverlayBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiTaskbarItemOverlayBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="MdiTaskbarItemActiveBackground" ResourceKey="ControlFillColorDefaultBrush" />
+      <StaticResource x:Key="MdiTaskbarItemActiveBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="MdiTaskbarItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MdiTaskbarItemForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MdiTaskbarItemForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiTaskbarItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="MdiTaskbarItemIndicatorBackground" ResourceKey="ControlStrongFillColorDefaultBrush" />
+      <StaticResource x:Key="MdiTaskbarItemIndicatorBackgroundActive" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="MdiDockedItemBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+      <StaticResource x:Key="MdiDockedItemBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <StaticResource x:Key="MdiDockedItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <SolidColorBrush x:Key="MinimapScrollViewerSliderBrush" Color="#40909090" />
       <SolidColorBrush x:Key="MinimapScrollViewerSliderActiveBrush" Color="#58909090" />
       <SolidColorBrush x:Key="MinimapScrollViewerSliderIdleBrush" Color="#38909090" />
@@ -1587,6 +1639,20 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="VisualStepperDescriptionForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
       <StaticResource x:Key="WaveProgressBarBackground" ResourceKey="ControlFillColorDefaultBrush" />
       <StaticResource x:Key="WaveProgressBarBorderBrush" ResourceKey="ControlElevationBorderBrush" />
+      <StaticResource x:Key="WeekStripItemBackground" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundChecked" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundCheckedPointerOver" ResourceKey="AccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundCheckedPressed" ResourceKey="AccentFillColorTertiaryBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundCheckedDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+      <StaticResource x:Key="WeekStripItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="WeekStripItemForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="WeekStripItemForegroundChecked" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="WeekStripItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="WeekStripItemForegroundCheckedDisabled" ResourceKey="TextOnAccentFillColorDisabledBrush" />
+      <StaticResource x:Key="WeekStripItemBorderBrush" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="WeekStripItemTodayBorderBrush" ResourceKey="AccentFillColorDefaultBrush" />
       <SolidColorBrush x:Key="WordCloudWordsPalette1Brush" Color="#FF7AA6D6" />
       <SolidColorBrush x:Key="WordCloudWordsPalette2Brush" Color="#FFF5A95B" />
       <SolidColorBrush x:Key="WordCloudWordsPalette3Brush" Color="#FFEE7B7D" />
@@ -2346,6 +2412,28 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="JoystickPadThumbBackgroundDisabled" ResourceKey="AccentFillColorDisabledBrush" />
       <StaticResource x:Key="JoystickPadThumbBorderBrush" ResourceKey="ControlStrokeColorOnAccentDefaultBrush" />
       <StaticResource x:Key="JoystickPadThumbBorderBrushDisabled" ResourceKey="ControlStrokeColorOnAccentDisabledBrush" />
+      <StaticResource x:Key="KeyframeTimelineBackground" ResourceKey="LayerFillColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="KeyframeTimelineRulerBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineAlternateRowBackground" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="KeyframeTimelineDividerBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineTickBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="KeyframeTimelinePlayheadBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="KeyframeTimelineSelectionFillBrush" ResourceKey="ControlFillColorSecondaryBrush" />
+      <StaticResource x:Key="KeyframeTimelineSelectionStrokeBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineSnapGuideBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineSpanBrush" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="KeyframeTimelineWorkAreaBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="KeyframeTimelineWorkAreaShadeBrush" ResourceKey="SmokeFillColorDefaultBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundPressed" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundSelected" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundSelectedPointerOver" ResourceKey="AccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundSelectedPressed" ResourceKey="AccentFillColorTertiaryBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBorderBrush" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="LoopingListSpacerFill" ResourceKey="ControlStrokeColorDefaultBrush" />
       <StaticResource x:Key="LoopingListSpacerFillDisabled" ResourceKey="ControlStrokeColorDefaultBrush" />
       <StaticResource x:Key="LoopingListHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
@@ -2394,6 +2482,33 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="MagicKeyboardPreviewBackground" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
       <StaticResource x:Key="MagicKeyboardPreviewBorderBrush" ResourceKey="SurfaceStrokeColorFlyoutBrush" />
       <StaticResource x:Key="MagicKeyboardPreviewForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MdiHostBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiHostBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <StaticResource x:Key="MdiHostEmptyTextForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiHostTaskbarBackground" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiHostTaskbarBorderBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="MdiTaskbarItemBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="MdiTaskbarItemOverlayBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="MdiTaskbarItemOverlayBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiTaskbarItemOverlayBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="MdiTaskbarItemActiveBackground" ResourceKey="ControlFillColorDefaultBrush" />
+      <StaticResource x:Key="MdiTaskbarItemActiveBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="MdiTaskbarItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MdiTaskbarItemForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MdiTaskbarItemForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiTaskbarItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="MdiTaskbarItemIndicatorBackground" ResourceKey="ControlStrongFillColorDefaultBrush" />
+      <StaticResource x:Key="MdiTaskbarItemIndicatorBackgroundActive" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="MdiDockedItemBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+      <StaticResource x:Key="MdiDockedItemBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <StaticResource x:Key="MdiDockedItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <SolidColorBrush x:Key="MinimapScrollViewerSliderBrush" Color="#40909090" />
       <SolidColorBrush x:Key="MinimapScrollViewerSliderActiveBrush" Color="#58909090" />
       <SolidColorBrush x:Key="MinimapScrollViewerSliderIdleBrush" Color="#38909090" />
@@ -2893,6 +3008,20 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="VisualStepperDescriptionForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
       <StaticResource x:Key="WaveProgressBarBackground" ResourceKey="CardStrokeColorDefaultSolidBrush" />
       <StaticResource x:Key="WaveProgressBarBorderBrush" ResourceKey="ControlElevationBorderBrush" />
+      <StaticResource x:Key="WeekStripItemBackground" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundChecked" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundCheckedPointerOver" ResourceKey="AccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundCheckedPressed" ResourceKey="AccentFillColorTertiaryBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundCheckedDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+      <StaticResource x:Key="WeekStripItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="WeekStripItemForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="WeekStripItemForegroundChecked" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="WeekStripItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="WeekStripItemForegroundCheckedDisabled" ResourceKey="TextOnAccentFillColorDisabledBrush" />
+      <StaticResource x:Key="WeekStripItemBorderBrush" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="WeekStripItemTodayBorderBrush" ResourceKey="AccentFillColorDefaultBrush" />
       <SolidColorBrush x:Key="WordCloudWordsPalette1Brush" Color="#FF4E79A7" />
       <SolidColorBrush x:Key="WordCloudWordsPalette2Brush" Color="#FFF28E2B" />
       <SolidColorBrush x:Key="WordCloudWordsPalette3Brush" Color="#FFE15759" />
@@ -3488,6 +3617,28 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="JoystickPadThumbBackgroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
       <StaticResource x:Key="JoystickPadThumbBorderBrush" ResourceKey="SystemColorWindowColorBrush" />
       <StaticResource x:Key="JoystickPadThumbBorderBrushDisabled" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="KeyframeTimelineBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="KeyframeTimelineBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="KeyframeTimelineForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="KeyframeTimelineRulerBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="KeyframeTimelineAlternateRowBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="KeyframeTimelineDividerBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="KeyframeTimelineTickBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="KeyframeTimelinePlayheadBrush" ResourceKey="SystemColorHotlightColorBrush" />
+      <StaticResource x:Key="KeyframeTimelineSelectionFillBrush" ResourceKey="SystemControlTransparentBrush" />
+      <StaticResource x:Key="KeyframeTimelineSelectionStrokeBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="KeyframeTimelineSnapGuideBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="KeyframeTimelineSpanBrush" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="KeyframeTimelineWorkAreaBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="KeyframeTimelineWorkAreaShadeBrush" ResourceKey="SystemControlTransparentBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundPointerOver" ResourceKey="SystemColorHotlightColorBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundPressed" ResourceKey="SystemColorHotlightColorBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundSelected" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundSelectedPointerOver" ResourceKey="SystemColorHotlightColorBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundSelectedPressed" ResourceKey="SystemColorHotlightColorBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBackgroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="TimelineKeyframeThumbBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="LoopingListSpacerFill" ResourceKey="SystemColorButtonTextColorBrush" />
       <StaticResource x:Key="LoopingListSpacerFillDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
       <StaticResource x:Key="LoopingListHeaderForeground" ResourceKey="SystemColorButtonTextColorBrush" />
@@ -3536,6 +3687,33 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="MagicKeyboardPreviewBackground" ResourceKey="SystemColorWindowColorBrush" />
       <StaticResource x:Key="MagicKeyboardPreviewBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="MagicKeyboardPreviewForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="MdiHostBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="MdiHostBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="MdiHostEmptyTextForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="MdiHostTaskbarBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="MdiHostTaskbarBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="MdiTaskbarItemBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="MdiTaskbarItemOverlayBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="MdiTaskbarItemOverlayBackgroundPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="MdiTaskbarItemOverlayBackgroundPressed" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="MdiTaskbarItemActiveBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="MdiTaskbarItemActiveBorderBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="MdiTaskbarItemForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="MdiTaskbarItemForegroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="MdiTaskbarItemForegroundPressed" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="MdiTaskbarItemForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="MdiTaskbarItemIndicatorBackground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="MdiTaskbarItemIndicatorBackgroundActive" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="MdiDockedItemBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="MdiDockedItemBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="MdiDockedItemForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonBackgroundPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonBackgroundPressed" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonForegroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonForegroundPressed" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="MdiDockedItemButtonForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
       <SolidColorBrush x:Key="MinimapScrollViewerSliderBrush" Opacity="0.4" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="MinimapScrollViewerSliderActiveBrush" Opacity="0.7" Color="{ThemeResource SystemColorHighlightColor}" />
       <SolidColorBrush x:Key="MinimapScrollViewerSliderIdleBrush" Opacity="0.4" Color="{ThemeResource SystemColorWindowTextColor}" />
@@ -3994,6 +4172,20 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="VisualStepperDescriptionForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="WaveProgressBarBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
       <StaticResource x:Key="WaveProgressBarBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="WeekStripItemBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundPressed" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundChecked" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundCheckedPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundCheckedPressed" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="WeekStripItemBackgroundCheckedDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="WeekStripItemForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="WeekStripItemForegroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="WeekStripItemForegroundChecked" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="WeekStripItemForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="WeekStripItemForegroundCheckedDisabled" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="WeekStripItemBorderBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="WeekStripItemTodayBorderBrush" ResourceKey="SystemColorHotlightColorBrush" />
       <StaticResource x:Key="WordCloudWordsPalette1Brush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="WordCloudWordsPalette2Brush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="WordCloudWordsPalette3Brush" ResourceKey="SystemColorWindowTextColorBrush" />
@@ -8338,6 +8530,104 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <x:Double x:Key="KeyframeTimelineDisabledOpacity">0.5</x:Double>
+  <x:Double x:Key="KeyframeTimelineHiddenTrackOpacity">0.5</x:Double>
+  <x:Double x:Key="KeyframeTimelineTrackHeight">40</x:Double>
+  <x:Double x:Key="KeyframeTimelineGroupHeight">32</x:Double>
+  <x:Double x:Key="KeyframeTimelineRulerHeight">32</x:Double>
+  <x:Double x:Key="KeyframeTimelineHeaderWidth">220</x:Double>
+  <Thickness x:Key="KeyframeTimelineGroupedTrackIndent">16,0,0,0</Thickness>
+  <Thickness x:Key="KeyframeTimelineScrollBarPadding">0,0,0,12</Thickness>
+  <Thickness x:Key="TimelineKeyframeThumbSelectedBorderThickness">2</Thickness>
+  <Style x:Key="DefaultKeyframeTimelineStyle" TargetType="local:KeyframeTimeline">
+    <Setter Property="Background" Value="{ThemeResource KeyframeTimelineBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource KeyframeTimelineBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    <Setter Property="Foreground" Value="{ThemeResource KeyframeTimelineForeground}" />
+    <Setter Property="TrackHeight" Value="{ThemeResource KeyframeTimelineTrackHeight}" />
+    <Setter Property="GroupHeight" Value="{ThemeResource KeyframeTimelineGroupHeight}" />
+    <Setter Property="RulerHeight" Value="{ThemeResource KeyframeTimelineRulerHeight}" />
+    <Setter Property="HeaderWidth" Value="{ThemeResource KeyframeTimelineHeaderWidth}" />
+    <Setter Property="RulerBackground" Value="{ThemeResource KeyframeTimelineRulerBackground}" />
+    <Setter Property="AlternateRowBackground" Value="{ThemeResource KeyframeTimelineAlternateRowBackground}" />
+    <Setter Property="DividerBrush" Value="{ThemeResource KeyframeTimelineDividerBrush}" />
+    <Setter Property="TickBrush" Value="{ThemeResource KeyframeTimelineTickBrush}" />
+    <Setter Property="PlayheadBrush" Value="{ThemeResource KeyframeTimelinePlayheadBrush}" />
+    <Setter Property="SelectionFillBrush" Value="{ThemeResource KeyframeTimelineSelectionFillBrush}" />
+    <Setter Property="SelectionStrokeBrush" Value="{ThemeResource KeyframeTimelineSelectionStrokeBrush}" />
+    <Setter Property="SnapGuideBrush" Value="{ThemeResource KeyframeTimelineSnapGuideBrush}" />
+    <Setter Property="SpanBrush" Value="{ThemeResource KeyframeTimelineSpanBrush}" />
+    <Setter Property="WorkAreaBrush" Value="{ThemeResource KeyframeTimelineWorkAreaBrush}" />
+    <Setter Property="WorkAreaShadeBrush" Value="{ThemeResource KeyframeTimelineWorkAreaShadeBrush}" />
+    <Setter Property="IsTabStop" Value="True" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:KeyframeTimeline">
+          <Border x:Name="RootBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Opacity" Value="{ThemeResource KeyframeTimelineDisabledOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="MarqueeStates">
+                <VisualState x:Name="MarqueeInactive" />
+                <VisualState x:Name="MarqueeActive">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Marquee.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SnapStates">
+                <VisualState x:Name="SnapInactive" />
+                <VisualState x:Name="SnapActive">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SnapGuide.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="WorkAreaStates">
+                <VisualState x:Name="WorkAreaFull" />
+                <VisualState x:Name="WorkAreaPartial">
+                  <VisualState.Setters>
+                    <Setter Target="PART_WorkAreaShadeStart.Visibility" Value="Visible" />
+                    <Setter Target="PART_WorkAreaShadeEnd.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <StackPanel x:Name="PART_HeaderPanel" Width="{TemplateBinding HeaderWidth}" />
+              <ScrollViewer x:Name="PART_Scroller" Grid.Column="1" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" IsTabStop="False" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+                <Grid Padding="{ThemeResource KeyframeTimelineScrollBarPadding}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                  <Canvas x:Name="PART_Surface" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent" />
+                  <Canvas IsHitTestVisible="False">
+                    <Rectangle x:Name="PART_Marquee" Canvas.ZIndex="9" Fill="{TemplateBinding SelectionFillBrush}" IsHitTestVisible="False" Stroke="{TemplateBinding SelectionStrokeBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                    <Rectangle x:Name="PART_SnapGuide" Width="1" Canvas.ZIndex="9" Fill="{TemplateBinding SnapGuideBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+                    <Rectangle x:Name="PART_WorkAreaShadeStart" Canvas.ZIndex="8" Fill="{TemplateBinding WorkAreaShadeBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+                    <Rectangle x:Name="PART_WorkAreaShadeEnd" Canvas.ZIndex="8" Fill="{TemplateBinding WorkAreaShadeBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+                    <Polygon x:Name="PART_WorkAreaStart" Width="8" Height="32" Canvas.ZIndex="9" Fill="{TemplateBinding WorkAreaBrush}" IsHitTestVisible="False" Points="0,0 8,0 8,3 3,3 3,29 8,29 8,32 0,32" Stretch="Fill" />
+                    <Polygon x:Name="PART_WorkAreaEnd" Width="8" Height="32" Canvas.ZIndex="9" Fill="{TemplateBinding WorkAreaBrush}" IsHitTestVisible="False" Points="8,0 0,0 0,3 5,3 5,29 0,29 0,32 8,32" Stretch="Fill" />
+                    <Rectangle x:Name="PART_PlayheadLine" Width="2" Canvas.ZIndex="10" Fill="{TemplateBinding PlayheadBrush}" IsHitTestVisible="False" />
+                    <Polygon x:Name="PART_PlayheadHandle" Width="12" Height="15" Canvas.ZIndex="10" Fill="{TemplateBinding PlayheadBrush}" IsHitTestVisible="False" Points="0,0 12,0 12,9 6,15 0,9" />
+                  </Canvas>
+                </Grid>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <x:Double x:Key="DefaultIconSize">16</x:Double>
   <x:Double x:Key="SmallIconSize">12</x:Double>
   <Style x:Key="DefaultTextKeyVisualStyle" TargetType="local:KeyVisual">
@@ -10172,6 +10462,55 @@ Themes\Styles\Controls\WorldMap.xaml
           <Grid Width="{TemplateBinding Width}" Height="{TemplateBinding Height}">
             <Border x:Name="PART_MagnifierHost" Background="Transparent" />
             <Border Background="Transparent" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultMdiHostStyle" TargetType="local:MdiHost">
+    <Setter Property="Background" Value="{ThemeResource MdiHostBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource MdiHostBorderBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:MdiHost">
+          <Grid BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="EmptyStates">
+                <VisualState x:Name="Empty" />
+                <VisualState x:Name="NotEmpty">
+                  <VisualState.Setters>
+                    <Setter Target="EmptyTextBlock.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="TaskbarStates">
+                <VisualState x:Name="TaskbarVisible" />
+                <VisualState x:Name="TaskbarHidden">
+                  <VisualState.Setters>
+                    <Setter Target="TaskbarBorder.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border x:Name="PART_Desktop" Background="{TemplateBinding Background}">
+              <Grid>
+                <TextBlock x:Name="EmptyTextBlock" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource MdiHostEmptyTextForeground}" Text="{TemplateBinding EmptyText}" TextAlignment="Center" TextWrapping="Wrap" />
+                <StackPanel x:Name="PART_DockedPanel" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Bottom" Orientation="Horizontal" Spacing="4" />
+              </Grid>
+            </Border>
+            <Border x:Name="TaskbarBorder" Grid.Row="1" MinHeight="44" Padding="6,4" Background="{ThemeResource MdiHostTaskbarBackground}" BorderBrush="{ThemeResource MdiHostTaskbarBorderBrush}" BorderThickness="0,1,0,0">
+              <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+                <StackPanel x:Name="PART_TaskbarPanel" Orientation="Horizontal" Spacing="4" />
+              </ScrollViewer>
+            </Border>
           </Grid>
         </ControlTemplate>
       </Setter.Value>
@@ -25398,6 +25737,207 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style x:Key="DefaultTimelineKeyframeThumbStyle" TargetType="local:KeyframeTimelineKeyframeThumb">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Background" Value="{ThemeResource TimelineKeyframeThumbBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource TimelineKeyframeThumbBorderBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:KeyframeTimelineKeyframeThumb">
+          <Grid x:Name="RootGrid" Background="Transparent">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Indicator.Background" Value="{ThemeResource TimelineKeyframeThumbBackgroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Indicator.Background" Value="{ThemeResource TimelineKeyframeThumbBackgroundPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Selected">
+                  <VisualState.Setters>
+                    <Setter Target="Indicator.Background" Value="{ThemeResource TimelineKeyframeThumbBackgroundSelected}" />
+                    <Setter Target="Indicator.BorderThickness" Value="{StaticResource TimelineKeyframeThumbSelectedBorderThickness}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="PointerOverSelected">
+                  <VisualState.Setters>
+                    <Setter Target="Indicator.Background" Value="{ThemeResource TimelineKeyframeThumbBackgroundSelectedPointerOver}" />
+                    <Setter Target="Indicator.BorderThickness" Value="{StaticResource TimelineKeyframeThumbSelectedBorderThickness}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="PressedSelected">
+                  <VisualState.Setters>
+                    <Setter Target="Indicator.Background" Value="{ThemeResource TimelineKeyframeThumbBackgroundSelectedPressed}" />
+                    <Setter Target="Indicator.BorderThickness" Value="{StaticResource TimelineKeyframeThumbSelectedBorderThickness}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Indicator.Background" Value="{ThemeResource TimelineKeyframeThumbBackgroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="EasingStates">
+                <VisualState x:Name="Linear" />
+                <VisualState x:Name="Hold">
+                  <VisualState.Setters>
+                    <Setter Target="IndicatorRotation.Angle" Value="0" />
+                    <Setter Target="Indicator.Width" Value="12" />
+                    <Setter Target="Indicator.Height" Value="12" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="EaseIn">
+                  <VisualState.Setters>
+                    <Setter Target="IndicatorRotation.Angle" Value="0" />
+                    <Setter Target="Indicator.Width" Value="12" />
+                    <Setter Target="Indicator.Height" Value="12" />
+                    <Setter Target="Indicator.CornerRadius" Value="6" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="EaseOut">
+                  <VisualState.Setters>
+                    <Setter Target="IndicatorRotation.Angle" Value="0" />
+                    <Setter Target="Indicator.Width" Value="12" />
+                    <Setter Target="Indicator.Height" Value="12" />
+                    <Setter Target="Indicator.CornerRadius" Value="6" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="EaseInOut">
+                  <VisualState.Setters>
+                    <Setter Target="IndicatorRotation.Angle" Value="0" />
+                    <Setter Target="Indicator.Width" Value="12" />
+                    <Setter Target="Indicator.Height" Value="12" />
+                    <Setter Target="Indicator.CornerRadius" Value="6" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CubicBezier">
+                  <VisualState.Setters>
+                    <Setter Target="Indicator.CornerRadius" Value="3" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border x:Name="Indicator" Width="11" Height="11" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0" CornerRadius="1" RenderTransformOrigin="0.5,0.5">
+              <Border.RenderTransform>
+                <RotateTransform x:Name="IndicatorRotation" Angle="45" />
+              </Border.RenderTransform>
+            </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultTimelineKeyframeThumbStyle}" TargetType="local:KeyframeTimelineKeyframeThumb" />
+  <Style x:Key="TimelineTrackToggleButtonStyle" BasedOn="{StaticResource DefaultToggleButtonStyle}" TargetType="ToggleButton">
+    <Setter Property="Width" Value="24" />
+    <Setter Property="Height" Value="24" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="{ThemeResource SubtleFillColorTransparentBrush}" />
+  </Style>
+  <Style x:Key="TimelineGroupExpanderButtonStyle" BasedOn="{StaticResource DefaultButtonStyle}" TargetType="Button">
+    <Setter Property="Width" Value="24" />
+    <Setter Property="Height" Value="24" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="{ThemeResource SubtleFillColorTransparentBrush}" />
+  </Style>
+  <Style x:Key="DefaultTimelineTrackHeaderStyle" TargetType="local:KeyframeTimelineTrackHeader">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="12,0,8,0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:KeyframeTimelineTrackHeader">
+          <Border x:Name="RootBorder" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="VisibilityStates">
+                <VisualState x:Name="Visible" />
+                <VisualState x:Name="Hidden">
+                  <VisualState.Setters>
+                    <Setter Target="NameText.Opacity" Value="{ThemeResource KeyframeTimelineHiddenTrackOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="GroupingStates">
+                <VisualState x:Name="Ungrouped" />
+                <VisualState x:Name="Grouped">
+                  <VisualState.Setters>
+                    <Setter Target="NameText.Margin" Value="{StaticResource KeyframeTimelineGroupedTrackIndent}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid ColumnSpacing="2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock x:Name="NameText" VerticalAlignment="Center" Text="{TemplateBinding TrackName}" TextTrimming="CharacterEllipsis" />
+              <ToggleButton Grid.Column="1" AutomationProperties.Name="Visible" IsChecked="{Binding IsTrackVisible, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}" ToolTipService.ToolTip="Visible">
+                <FontIcon FontSize="12" Glyph="" />
+              </ToggleButton>
+              <ToggleButton Grid.Column="2" AutomationProperties.Name="Locked" IsChecked="{Binding IsTrackLocked, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}" ToolTipService.ToolTip="Locked">
+                <FontIcon FontSize="12" Glyph="" />
+              </ToggleButton>
+              <ToggleButton Grid.Column="3" AutomationProperties.Name="Muted" IsChecked="{Binding IsTrackMuted, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}" ToolTipService.ToolTip="Muted">
+                <FontIcon FontSize="12" Glyph="" />
+              </ToggleButton>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultTimelineTrackHeaderStyle}" TargetType="local:KeyframeTimelineTrackHeader" />
+  <Style x:Key="DefaultTimelineGroupHeaderStyle" TargetType="local:KeyframeTimelineGroupHeader">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="4,0,8,0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:KeyframeTimelineGroupHeader">
+          <Border x:Name="RootBorder" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="ExpansionStates">
+                <VisualState x:Name="Expanded" />
+                <VisualState x:Name="Collapsed">
+                  <VisualState.Setters>
+                    <Setter Target="Chevron.Glyph" Value="" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid ColumnSpacing="4">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Button x:Name="PART_ExpandButton" AutomationProperties.Name="Expand or collapse group" Style="{StaticResource TimelineGroupExpanderButtonStyle}" ToolTipService.ToolTip="Expand or collapse">
+                <FontIcon x:Name="Chevron" FontSize="10" Glyph="" />
+              </Button>
+              <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource BodyStrongTextBlockStyle}" Text="{TemplateBinding GroupName}" TextTrimming="CharacterEllipsis" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultTimelineGroupHeaderStyle}" TargetType="local:KeyframeTimelineGroupHeader" />
+  <Style BasedOn="{StaticResource DefaultKeyframeTimelineStyle}" TargetType="local:KeyframeTimeline" />
   <Style BasedOn="{StaticResource DefaultTextKeyVisualStyle}" TargetType="local:KeyVisual" />
   <Style x:Key="SmallTextKeyVisualStyle" BasedOn="{StaticResource DefaultTextKeyVisualStyle}" TargetType="local:KeyVisual">
     <Setter Property="MinWidth" Value="40" />
@@ -25754,6 +26294,153 @@ Themes\Styles\Controls\WorldMap.xaml
   </Style>
   <Style BasedOn="{StaticResource DefaultMagicKeyboardStyle}" TargetType="local:MagicKeyboard" />
   <Style BasedOn="{StaticResource DefaultMagnifierStyle}" TargetType="local:Magnifier" />
+  <Style x:Key="MdiDockedItemButtonStyle" TargetType="Button">
+    <Setter Property="Background" Value="{ThemeResource MdiDockedItemButtonBackground}" />
+    <Setter Property="Foreground" Value="{ThemeResource MdiDockedItemButtonForeground}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinWidth" Value="30" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+    <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+    <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+    <Setter Property="FocusVisualMargin" Value="-3" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <ContentPresenter x:Name="ContentPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" AutomationProperties.AccessibilityView="Raw" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTransitions="{TemplateBinding ContentTransitions}" CornerRadius="{TemplateBinding CornerRadius}" Foreground="{TemplateBinding Foreground}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Background" Value="{ThemeResource MdiDockedItemButtonBackgroundPointerOver}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource MdiDockedItemButtonForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Background" Value="{ThemeResource MdiDockedItemButtonBackgroundPressed}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource MdiDockedItemButtonForegroundPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource MdiDockedItemButtonForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </ContentPresenter>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultMdiTaskbarItemStyle" TargetType="local:MdiTaskbarItem">
+    <Setter Property="Background" Value="{ThemeResource MdiTaskbarItemBackground}" />
+    <Setter Property="Foreground" Value="{ThemeResource MdiTaskbarItemForeground}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="12,4,12,8" />
+    <Setter Property="MinWidth" Value="96" />
+    <Setter Property="MaxWidth" Value="200" />
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+    <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+    <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+    <Setter Property="FocusVisualMargin" Value="-3" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:MdiTaskbarItem">
+          <Grid x:Name="RootGrid" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="StateOverlay.Background" Value="{ThemeResource MdiTaskbarItemOverlayBackgroundPointerOver}" />
+                    <Setter Target="TitleText.Foreground" Value="{ThemeResource MdiTaskbarItemForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="StateOverlay.Background" Value="{ThemeResource MdiTaskbarItemOverlayBackgroundPressed}" />
+                    <Setter Target="TitleText.Foreground" Value="{ThemeResource MdiTaskbarItemForegroundPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="TitleText.Foreground" Value="{ThemeResource MdiTaskbarItemForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ActivationStates">
+                <VisualState x:Name="Inactive" />
+                <VisualState x:Name="Active">
+                  <VisualState.Setters>
+                    <Setter Target="ActiveBackground.Opacity" Value="1" />
+                    <Setter Target="Indicator.Width" Value="16" />
+                    <Setter Target="Indicator.Background" Value="{ThemeResource MdiTaskbarItemIndicatorBackgroundActive}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="WindowStates">
+                <VisualState x:Name="Restored" />
+                <VisualState x:Name="Minimized">
+                  <VisualState.Setters>
+                    <Setter Target="TitleText.Opacity" Value="0.6" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border x:Name="ActiveBackground" Background="{ThemeResource MdiTaskbarItemActiveBackground}" BorderBrush="{ThemeResource MdiTaskbarItemActiveBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Opacity="0" />
+            <Border x:Name="StateOverlay" Background="{ThemeResource MdiTaskbarItemOverlayBackground}" CornerRadius="{TemplateBinding CornerRadius}" />
+            <TextBlock x:Name="TitleText" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" MaxLines="1" Text="{TemplateBinding Title}" TextTrimming="CharacterEllipsis" />
+            <Border x:Name="Indicator" Width="6" Height="3" Margin="0,0,0,3" HorizontalAlignment="Center" VerticalAlignment="Bottom" Background="{ThemeResource MdiTaskbarItemIndicatorBackground}" CornerRadius="1.5" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultMdiTaskbarItemStyle}" TargetType="local:MdiTaskbarItem" />
+  <Style x:Key="DefaultMdiDockedItemStyle" TargetType="local:MdiDockedItem">
+    <Setter Property="Background" Value="{ThemeResource MdiDockedItemBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource MdiDockedItemBorderBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource MdiDockedItemForeground}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:MdiDockedItem">
+          <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <StackPanel Orientation="Horizontal" Spacing="2">
+              <Button x:Name="PART_TitleButton" Padding="10,4" AutomationProperties.Name="{TemplateBinding Title}" Style="{StaticResource MdiDockedItemButtonStyle}">
+                <TextBlock MaxWidth="140" MaxLines="1" Text="{TemplateBinding Title}" TextTrimming="CharacterEllipsis" />
+              </Button>
+              <Button x:Name="PART_RestoreButton" AutomationProperties.Name="Restore" Style="{StaticResource MdiDockedItemButtonStyle}" ToolTipService.ToolTip="Restore">
+                <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="10" Glyph="" />
+              </Button>
+              <Button x:Name="PART_MaximizeButton" AutomationProperties.Name="Maximize" Style="{StaticResource MdiDockedItemButtonStyle}" ToolTipService.ToolTip="Maximize">
+                <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="10" Glyph="" />
+              </Button>
+              <Button x:Name="PART_CloseButton" AutomationProperties.Name="Close" Style="{StaticResource MdiDockedItemButtonStyle}" ToolTipService.ToolTip="Close">
+                <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="10" Glyph="" />
+              </Button>
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultMdiDockedItemStyle}" TargetType="local:MdiDockedItem" />
+  <Style BasedOn="{StaticResource DefaultMdiHostStyle}" TargetType="local:MdiHost" />
   <Style BasedOn="{StaticResource DefaultMinimapScrollViewerStyle}" TargetType="local:MinimapScrollViewer" />
   <Style BasedOn="{StaticResource DefaultMorphingAnimationStyle}" TargetType="local:MorphingAnimation" />
   <Style x:Key="DefaultMorphingWizardStyle" TargetType="local:MorphingWizard">
@@ -28605,6 +29292,140 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style x:Key="WeekStripNavigationButtonStyle" BasedOn="{StaticResource DefaultButtonStyle}" TargetType="Button">
+    <Setter Property="Background" Value="{ThemeResource ControlFillColorTransparentBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style x:Key="DefaultWeekStripItemStyle" TargetType="local:WeekStripItem">
+    <Setter Property="Background" Value="{ThemeResource WeekStripItemBackground}" />
+    <Setter Property="Foreground" Value="{ThemeResource WeekStripItemForeground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource WeekStripItemBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    <Setter Property="Padding" Value="0,8" />
+    <Setter Property="MinWidth" Value="40" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualMargin" Value="-3" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:WeekStripItem">
+          <Border x:Name="RootBorder" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource WeekStripItemBackgroundPointerOver}" />
+                    <Setter Target="DayNameText.Foreground" Value="{ThemeResource WeekStripItemForegroundPointerOver}" />
+                    <Setter Target="DayNumberText.Foreground" Value="{ThemeResource WeekStripItemForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource WeekStripItemBackgroundPressed}" />
+                    <Setter Target="DayNameText.Foreground" Value="{ThemeResource WeekStripItemForegroundPointerOver}" />
+                    <Setter Target="DayNumberText.Foreground" Value="{ThemeResource WeekStripItemForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="DayNameText.Foreground" Value="{ThemeResource WeekStripItemForegroundDisabled}" />
+                    <Setter Target="DayNumberText.Foreground" Value="{ThemeResource WeekStripItemForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource WeekStripItemBackgroundChecked}" />
+                    <Setter Target="DayNameText.Foreground" Value="{ThemeResource WeekStripItemForegroundChecked}" />
+                    <Setter Target="DayNumberText.Foreground" Value="{ThemeResource WeekStripItemForegroundChecked}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedPointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource WeekStripItemBackgroundCheckedPointerOver}" />
+                    <Setter Target="DayNameText.Foreground" Value="{ThemeResource WeekStripItemForegroundChecked}" />
+                    <Setter Target="DayNumberText.Foreground" Value="{ThemeResource WeekStripItemForegroundChecked}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedPressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource WeekStripItemBackgroundCheckedPressed}" />
+                    <Setter Target="DayNameText.Foreground" Value="{ThemeResource WeekStripItemForegroundChecked}" />
+                    <Setter Target="DayNumberText.Foreground" Value="{ThemeResource WeekStripItemForegroundChecked}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedDisabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource WeekStripItemBackgroundCheckedDisabled}" />
+                    <Setter Target="DayNameText.Foreground" Value="{ThemeResource WeekStripItemForegroundCheckedDisabled}" />
+                    <Setter Target="DayNumberText.Foreground" Value="{ThemeResource WeekStripItemForegroundCheckedDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="TodayStates">
+                <VisualState x:Name="NotToday" />
+                <VisualState x:Name="Today">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource WeekStripItemTodayBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+              <TextBlock x:Name="DayNameText" HorizontalAlignment="Center" Foreground="{TemplateBinding Foreground}" Opacity="0.8" Style="{StaticResource CaptionTextBlockStyle}" Text="{TemplateBinding DayName}" />
+              <TextBlock x:Name="DayNumberText" HorizontalAlignment="Center" Foreground="{TemplateBinding Foreground}" Style="{StaticResource SubtitleTextBlockStyle}" Text="{TemplateBinding DayNumber}" />
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultWeekStripItemStyle}" TargetType="local:WeekStripItem" />
+  <Style x:Key="DefaultWeekStripStyle" TargetType="local:WeekStrip">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:WeekStrip">
+          <Grid Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" RowSpacing="8">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="TodayButtonStates">
+                <VisualState x:Name="TodayButtonVisible" />
+                <VisualState x:Name="TodayButtonCollapsed">
+                  <VisualState.Setters>
+                    <Setter Target="PART_TodayButton.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid ColumnSpacing="4">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock x:Name="PART_HeaderText" VerticalAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                <Button x:Name="PART_TodayButton" Content="{TemplateBinding TodayText}" Style="{StaticResource WeekStripNavigationButtonStyle}" />
+                <Button x:Name="PART_PreviousButton" AutomationProperties.Name="{TemplateBinding PreviousWeekText}" Style="{StaticResource WeekStripNavigationButtonStyle}" ToolTipService.ToolTip="{TemplateBinding PreviousWeekText}">
+                  <FontIcon FontSize="12" Glyph="" MirroredWhenRightToLeft="True" />
+                </Button>
+                <Button x:Name="PART_NextButton" AutomationProperties.Name="{TemplateBinding NextWeekText}" Style="{StaticResource WeekStripNavigationButtonStyle}" ToolTipService.ToolTip="{TemplateBinding NextWeekText}">
+                  <FontIcon FontSize="12" Glyph="" MirroredWhenRightToLeft="True" />
+                </Button>
+              </StackPanel>
+            </Grid>
+            <Grid x:Name="PART_DaysGrid" Grid.Row="1" ColumnSpacing="4" XYFocusKeyboardNavigation="Enabled" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultWeekStripStyle}" TargetType="local:WeekStrip" />
   <Style x:Key="DefaultWelcomeHeroStyle" TargetType="local:WelcomeHero">
     <Setter Property="Template">
       <Setter.Value>
