@@ -1,0 +1,212 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="HotkeyBoxBackground" ResourceKey="TextControlBackground" />
+            <StaticResource x:Key="HotkeyBoxBackgroundPointerOver" ResourceKey="TextControlBackgroundPointerOver" />
+            <StaticResource x:Key="HotkeyBoxBackgroundFocused" ResourceKey="TextControlBackgroundFocused" />
+            <StaticResource x:Key="HotkeyBoxBackgroundDisabled" ResourceKey="TextControlBackgroundDisabled" />
+            <StaticResource x:Key="HotkeyBoxBorderBrush" ResourceKey="TextControlBorderBrush" />
+            <StaticResource x:Key="HotkeyBoxBorderBrushPointerOver" ResourceKey="TextControlBorderBrushPointerOver" />
+            <StaticResource x:Key="HotkeyBoxBorderBrushFocused" ResourceKey="TextControlBorderBrushFocused" />
+            <StaticResource x:Key="HotkeyBoxBorderBrushDisabled" ResourceKey="TextControlBorderBrushDisabled" />
+            <StaticResource x:Key="HotkeyBoxBorderBrushInvalid" ResourceKey="SystemFillColorCriticalBrush" />
+            <StaticResource x:Key="HotkeyBoxForeground" ResourceKey="TextControlForeground" />
+            <StaticResource x:Key="HotkeyBoxForegroundDisabled" ResourceKey="TextControlForegroundDisabled" />
+            <StaticResource x:Key="HotkeyBoxPlaceholderForeground" ResourceKey="TextControlPlaceholderForeground" />
+            <StaticResource x:Key="HotkeyBoxPlaceholderForegroundDisabled" ResourceKey="TextControlPlaceholderForegroundDisabled" />
+            <StaticResource x:Key="HotkeyBoxKeycapBackground" ResourceKey="ControlFillColorDefaultBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapPressedBackground" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapPressedBorderBrush" ResourceKey="AccentFillColorSecondaryBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapPressedForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapGhostBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapGhostForeground" ResourceKey="TextFillColorTertiaryBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapSeparatorForeground" ResourceKey="TextFillColorTertiaryBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="HotkeyBoxBackground" ResourceKey="TextControlBackground" />
+            <StaticResource x:Key="HotkeyBoxBackgroundPointerOver" ResourceKey="TextControlBackgroundPointerOver" />
+            <StaticResource x:Key="HotkeyBoxBackgroundFocused" ResourceKey="TextControlBackgroundFocused" />
+            <StaticResource x:Key="HotkeyBoxBackgroundDisabled" ResourceKey="TextControlBackgroundDisabled" />
+            <StaticResource x:Key="HotkeyBoxBorderBrush" ResourceKey="TextControlBorderBrush" />
+            <StaticResource x:Key="HotkeyBoxBorderBrushPointerOver" ResourceKey="TextControlBorderBrushPointerOver" />
+            <StaticResource x:Key="HotkeyBoxBorderBrushFocused" ResourceKey="TextControlBorderBrushFocused" />
+            <StaticResource x:Key="HotkeyBoxBorderBrushDisabled" ResourceKey="TextControlBorderBrushDisabled" />
+            <StaticResource x:Key="HotkeyBoxBorderBrushInvalid" ResourceKey="SystemFillColorCriticalBrush" />
+            <StaticResource x:Key="HotkeyBoxForeground" ResourceKey="TextControlForeground" />
+            <StaticResource x:Key="HotkeyBoxForegroundDisabled" ResourceKey="TextControlForegroundDisabled" />
+            <StaticResource x:Key="HotkeyBoxPlaceholderForeground" ResourceKey="TextControlPlaceholderForeground" />
+            <StaticResource x:Key="HotkeyBoxPlaceholderForegroundDisabled" ResourceKey="TextControlPlaceholderForegroundDisabled" />
+            <StaticResource x:Key="HotkeyBoxKeycapBackground" ResourceKey="ControlAltFillColorSecondaryBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapPressedBackground" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapPressedBorderBrush" ResourceKey="AccentFillColorSecondaryBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapPressedForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapGhostBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapGhostForeground" ResourceKey="TextFillColorTertiaryBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapSeparatorForeground" ResourceKey="TextFillColorTertiaryBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="HotkeyBoxBackground" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="HotkeyBoxBackgroundPointerOver" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="HotkeyBoxBackgroundFocused" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="HotkeyBoxBackgroundDisabled" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="HotkeyBoxBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="HotkeyBoxBorderBrushPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="HotkeyBoxBorderBrushFocused" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="HotkeyBoxBorderBrushDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="HotkeyBoxBorderBrushInvalid" ResourceKey="SystemColorHotlightColorBrush" />
+            <StaticResource x:Key="HotkeyBoxForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="HotkeyBoxForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="HotkeyBoxPlaceholderForeground" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="HotkeyBoxPlaceholderForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapPressedBackground" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapPressedBorderBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapPressedForeground" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapGhostBorderBrush" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapGhostForeground" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="HotkeyBoxKeycapSeparatorForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <x:Double x:Key="HotkeyBoxKeycapDisabledOpacity">0.45</x:Double>
+
+
+    <Style x:Key="DefaultHotkeyBoxStyle" TargetType="local:HotkeyBox">
+        <Setter Property="Background" Value="{ThemeResource HotkeyBoxBackground}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource HotkeyBoxBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{ThemeResource TextControlBorderThemeThickness}" />
+        <Setter Property="Foreground" Value="{ThemeResource HotkeyBoxForeground}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="12,0,4,0" />
+        <Setter Property="MinWidth" Value="{ThemeResource TextControlThemeMinWidth}" />
+        <Setter Property="MinHeight" Value="{ThemeResource TextControlThemeMinHeight}" />
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="UseSystemFocusVisuals" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:HotkeyBox">
+                    <Grid>
+                        <Grid.Resources>
+                            <ResourceDictionary>
+                                <ResourceDictionary.ThemeDictionaries>
+                                    <ResourceDictionary x:Key="Default">
+                                        <StaticResource x:Key="ButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+                                        <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+                                        <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+                                        <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+                                    </ResourceDictionary>
+                                    <ResourceDictionary x:Key="Light">
+                                        <StaticResource x:Key="ButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+                                        <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+                                        <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+                                        <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+                                    </ResourceDictionary>
+                                    <ResourceDictionary x:Key="HighContrast">
+                                        <StaticResource x:Key="ButtonBackground" ResourceKey="SystemColorWindowColorBrush" />
+                                        <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SystemColorWindowColorBrush" />
+                                    </ResourceDictionary>
+                                </ResourceDictionary.ThemeDictionaries>
+                            </ResourceDictionary>
+                        </Grid.Resources>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="RootBorder.Background" Value="{ThemeResource HotkeyBoxBackgroundPointerOver}" />
+                                        <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource HotkeyBoxBorderBrushPointerOver}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Focused">
+                                    <VisualState.Setters>
+                                        <Setter Target="RootBorder.Background" Value="{ThemeResource HotkeyBoxBackgroundFocused}" />
+                                        <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource HotkeyBoxBorderBrushFocused}" />
+                                        <Setter Target="RootBorder.BorderThickness" Value="{ThemeResource TextControlBorderThemeThicknessFocused}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="RootBorder.Background" Value="{ThemeResource HotkeyBoxBackgroundDisabled}" />
+                                        <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource HotkeyBoxBorderBrushDisabled}" />
+                                        <Setter Target="PART_Text.Foreground" Value="{ThemeResource HotkeyBoxForegroundDisabled}" />
+                                        <Setter Target="PART_Placeholder.Foreground" Value="{ThemeResource HotkeyBoxPlaceholderForegroundDisabled}" />
+                                        <Setter Target="PART_Keys.Opacity" Value="{ThemeResource HotkeyBoxKeycapDisabledOpacity}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="ValueStates">
+                                <VisualState x:Name="HasValue">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_ClearButton.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Empty">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Placeholder.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="DisplayModeStates">
+                                <VisualState x:Name="TextMode" />
+                                <VisualState x:Name="KeycapMode">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_Text.Visibility" Value="Collapsed" />
+                                        <Setter Target="PART_Keys.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="ValidationStates">
+                                <VisualState x:Name="Valid" />
+                                <VisualState x:Name="Invalid">
+                                    <VisualState.Setters>
+                                        <Setter Target="InvalidBorder.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Border x:Name="RootBorder" Background="{TemplateBinding Background}" BackgroundSizing="InnerBorderEdge" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" />
+
+                        <Border x:Name="InvalidBorder" BorderBrush="{ThemeResource HotkeyBoxBorderBrushInvalid}" BorderThickness="{ThemeResource TextControlBorderThemeThicknessFocused}" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Visibility="Collapsed" />
+
+                        <Grid Padding="{TemplateBinding Padding}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock x:Name="PART_Text" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding DisplayText}" TextTrimming="CharacterEllipsis" />
+
+                            <ItemsControl x:Name="PART_Keys" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" IsHitTestVisible="False" IsTabStop="False" ItemTemplateSelector="{TemplateBinding ItemsDataTemplateSelector}" Visibility="Collapsed">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
+
+                            <TextBlock x:Name="PART_Placeholder" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Foreground="{ThemeResource HotkeyBoxPlaceholderForeground}" IsHitTestVisible="False" Text="{TemplateBinding PlaceholderText}" TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
+
+                            <Button x:Name="PART_ClearButton" Grid.Column="1" Width="28" Height="24" Padding="0" VerticalAlignment="Center" AllowFocusOnInteraction="False" AutomationProperties.Name="Clear shortcut" BorderThickness="0" IsTabStop="False" ToolTipService.ToolTip="Clear shortcut" Visibility="Collapsed">
+                                <FontIcon FontSize="10" Glyph="&#xE711;" />
+                            </Button>
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultHotkeyBoxStyle}" TargetType="local:HotkeyBox" />
+</ResourceDictionary>

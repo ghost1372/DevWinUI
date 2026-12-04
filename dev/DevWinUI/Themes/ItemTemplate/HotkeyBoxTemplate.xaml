@@ -1,0 +1,32 @@
+﻿<ResourceDictionary x:Class="DevWinUI.HotkeyBoxTemplate"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <DataTemplate x:Key="HotkeyBoxNormalKeycapTemplate" x:DataType="local:HotkeyBoxKeyPart">
+        <StackPanel Orientation="Horizontal">
+            <Border Height="22" MinWidth="24" Padding="7,0" Background="{ThemeResource HotkeyBoxKeycapBackground}" BorderBrush="{ThemeResource HotkeyBoxKeycapBorderBrush}" BorderThickness="1,1,1,2" CornerRadius="{ThemeResource ControlCornerRadius}">
+                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource HotkeyBoxKeycapForeground}" Text="{x:Bind Text}" />
+            </Border>
+            <TextBlock Margin="7,0" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource HotkeyBoxKeycapSeparatorForeground}" Text="+" Visibility="{x:Bind SeparatorVisibility}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="HotkeyBoxPressedKeycapTemplate" x:DataType="local:HotkeyBoxKeyPart">
+        <StackPanel Orientation="Horizontal">
+            <Border Height="22" MinWidth="24" Padding="7,0" Background="{ThemeResource HotkeyBoxKeycapPressedBackground}" BorderBrush="{ThemeResource HotkeyBoxKeycapPressedBorderBrush}" BorderThickness="1,1,1,2" CornerRadius="{ThemeResource ControlCornerRadius}">
+                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource HotkeyBoxKeycapPressedForeground}" Text="{x:Bind Text}" />
+            </Border>
+            <TextBlock Margin="7,0" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource HotkeyBoxKeycapSeparatorForeground}" Text="+" Visibility="{x:Bind SeparatorVisibility}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="HotkeyBoxGhostKeycapTemplate" x:DataType="local:HotkeyBoxKeyPart">
+        <Border Height="22" MinWidth="24" Padding="7,0" BorderBrush="{ThemeResource HotkeyBoxKeycapGhostBorderBrush}" BorderThickness="1" CornerRadius="{ThemeResource ControlCornerRadius}">
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource HotkeyBoxKeycapGhostForeground}" Text="{x:Bind Text}" />
+        </Border>
+    </DataTemplate>
+
+    <local:HotkeyBoxKeyPartTemplateSelector x:Key="HotkeyBoxKeyPartTemplateSelector" Ghost="{StaticResource HotkeyBoxGhostKeycapTemplate}" Normal="{StaticResource HotkeyBoxNormalKeycapTemplate}" Pressed="{StaticResource HotkeyBoxPressedKeycapTemplate}" />
+
+</ResourceDictionary>
