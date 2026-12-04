@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="PatternBackgroundBackground" Color="#FF0F1115" />
+            <SolidColorBrush x:Key="PatternBackgroundPatternBrush" Color="#6EA0AABE" />
+            <SolidColorBrush x:Key="PatternBackgroundBorderBrush" Color="Transparent" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="PatternBackgroundBackground" Color="#FFFAFAFA" />
+            <SolidColorBrush x:Key="PatternBackgroundPatternBrush" Color="#50000000" />
+            <SolidColorBrush x:Key="PatternBackgroundBorderBrush" Color="Transparent" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="PatternBackgroundBackground" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="PatternBackgroundPatternBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="PatternBackgroundBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultPatternBackgroundStyle" TargetType="local:PatternBackground">
+        <Setter Property="Background" Value="{ThemeResource PatternBackgroundBackground}" />
+        <Setter Property="PatternBrush" Value="{ThemeResource PatternBackgroundPatternBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource PatternBackgroundBorderBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="UseSystemFocusVisuals" Value="False" />
+        <Setter Property="AutomationProperties.AccessibilityView" Value="Raw" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:PatternBackground">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <Grid x:Name="PART_RootGrid" Padding="{TemplateBinding Padding}" IsHitTestVisible="False" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultPatternBackgroundStyle}" TargetType="local:PatternBackground" />
+</ResourceDictionary>

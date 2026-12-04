@@ -175,12 +175,14 @@ Themes\Styles\Controls\Heatmap.xaml
 Themes\Styles\Controls\HoldToConfirm.xaml
 Themes\Styles\Controls\HomePageHeader.xaml
 Themes\Styles\Controls\HorizontalScrollContainer.xaml
+Themes\Styles\Controls\HotkeyBox.xaml
 Themes\Styles\Controls\ImageEx.xaml
 Themes\Styles\Controls\ImageFrame.xaml
 Themes\Styles\Controls\InfoCard.xaml
 Themes\Styles\Controls\InlineAutoCompleteTextBox.xaml
 Themes\Styles\Controls\IsEnabledTextBlock.xaml
 Themes\Styles\Controls\IssueLabel.xaml
+Themes\Styles\Controls\JoystickPad.xaml
 Themes\Styles\Controls\KeyCharPresenter.xaml
 Themes\Styles\Controls\KeyVisual.xaml
 Themes\Styles\Controls\KeyVisual2.xaml
@@ -205,6 +207,7 @@ Themes\Styles\Controls\OverviewPageHeader.xaml
 Themes\Styles\Controls\ParallaxTilt.xaml
 Themes\Styles\Controls\Particle.xaml
 Themes\Styles\Controls\ParticleGlobe.xaml
+Themes\Styles\Controls\PatternBackground.xaml
 Themes\Styles\Controls\PerspectiveHost.xaml
 Themes\Styles\Controls\PerspectiveZoom.xaml
 Themes\Styles\Controls\PinBox.xaml
@@ -958,6 +961,28 @@ Themes\Styles\Controls\WorldMap.xaml
       <x:Double x:Key="ImageOpacity">0.8</x:Double>
       <StaticResource x:Key="HomePageHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="HomePageHeaderSubtitleForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="HotkeyBoxBackground" ResourceKey="TextControlBackground" />
+      <StaticResource x:Key="HotkeyBoxBackgroundPointerOver" ResourceKey="TextControlBackgroundPointerOver" />
+      <StaticResource x:Key="HotkeyBoxBackgroundFocused" ResourceKey="TextControlBackgroundFocused" />
+      <StaticResource x:Key="HotkeyBoxBackgroundDisabled" ResourceKey="TextControlBackgroundDisabled" />
+      <StaticResource x:Key="HotkeyBoxBorderBrush" ResourceKey="TextControlBorderBrush" />
+      <StaticResource x:Key="HotkeyBoxBorderBrushPointerOver" ResourceKey="TextControlBorderBrushPointerOver" />
+      <StaticResource x:Key="HotkeyBoxBorderBrushFocused" ResourceKey="TextControlBorderBrushFocused" />
+      <StaticResource x:Key="HotkeyBoxBorderBrushDisabled" ResourceKey="TextControlBorderBrushDisabled" />
+      <StaticResource x:Key="HotkeyBoxBorderBrushInvalid" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="HotkeyBoxForeground" ResourceKey="TextControlForeground" />
+      <StaticResource x:Key="HotkeyBoxForegroundDisabled" ResourceKey="TextControlForegroundDisabled" />
+      <StaticResource x:Key="HotkeyBoxPlaceholderForeground" ResourceKey="TextControlPlaceholderForeground" />
+      <StaticResource x:Key="HotkeyBoxPlaceholderForegroundDisabled" ResourceKey="TextControlPlaceholderForegroundDisabled" />
+      <StaticResource x:Key="HotkeyBoxKeycapBackground" ResourceKey="ControlFillColorDefaultBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapPressedBackground" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapPressedBorderBrush" ResourceKey="AccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapPressedForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapGhostBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapGhostForeground" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapSeparatorForeground" ResourceKey="TextFillColorTertiaryBrush" />
       <SolidColorBrush x:Key="IssueLabelBlueBackgroundBrush" Color="#0c2d6b" />
       <SolidColorBrush x:Key="IssueLabelBlueBorderBrush" Color="#1f6feb" />
       <SolidColorBrush x:Key="IssueLabelBlueForegroundBrush" Color="#79c0ff" />
@@ -982,6 +1007,19 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="IssueLabelGrayBackgroundBrush" Color="#212830" />
       <SolidColorBrush x:Key="IssueLabelGrayBorderBrush" Color="#3d444d" />
       <SolidColorBrush x:Key="IssueLabelGrayForegroundBrush" Color="#9198a1" />
+      <StaticResource x:Key="JoystickPadBaseBackground" ResourceKey="ControlFillColorSecondaryBrush" />
+      <StaticResource x:Key="JoystickPadBaseBackgroundDisabled" ResourceKey="ControlFillColorDisabledBrush" />
+      <StaticResource x:Key="JoystickPadBaseBorderBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+      <StaticResource x:Key="JoystickPadBaseBorderBrushFocused" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="JoystickPadBaseBorderBrushDisabled" ResourceKey="ControlStrongStrokeColorDisabledBrush" />
+      <StaticResource x:Key="JoystickPadAxisBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="JoystickPadAxisBrushDisabled" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="JoystickPadDeadZoneBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+      <StaticResource x:Key="JoystickPadDeadZoneBrushDisabled" ResourceKey="ControlStrongStrokeColorDisabledBrush" />
+      <StaticResource x:Key="JoystickPadThumbBackground" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="JoystickPadThumbBackgroundDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+      <StaticResource x:Key="JoystickPadThumbBorderBrush" ResourceKey="ControlStrokeColorOnAccentDefaultBrush" />
+      <StaticResource x:Key="JoystickPadThumbBorderBrushDisabled" ResourceKey="ControlStrokeColorOnAccentDisabledBrush" />
       <StaticResource x:Key="LoopingListSpacerFill" ResourceKey="ControlStrokeColorDefaultBrush" />
       <StaticResource x:Key="LoopingListSpacerFillDisabled" ResourceKey="ControlStrokeColorDefaultBrush" />
       <StaticResource x:Key="LoopingListHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
@@ -1085,6 +1123,9 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="ParticleGlobeArcBrush" Color="#FFFF8C33" />
       <SolidColorBrush x:Key="ParticleGlobeAccentBrush" Color="#FF8CFFD9" />
       <SolidColorBrush x:Key="ParticleGlobeStarBrush" Color="#FFCCE6FF" />
+      <SolidColorBrush x:Key="PatternBackgroundBackground" Color="#FF0F1115" />
+      <SolidColorBrush x:Key="PatternBackgroundPatternBrush" Color="#6EA0AABE" />
+      <SolidColorBrush x:Key="PatternBackgroundBorderBrush" Color="Transparent" />
       <SolidColorBrush x:Key="PlayStationParticlesBrush" Color="#FFFFA848" />
       <StaticResource x:Key="ProgressForeground" ResourceKey="CardStrokeColorDefaultSolidBrush" />
       <SolidColorBrush x:Key="ProgressStepperPrimaryBrush" Color="#FFFFFFFF" />
@@ -2113,6 +2154,28 @@ Themes\Styles\Controls\WorldMap.xaml
       <x:Double x:Key="ImageOpacity">0.9</x:Double>
       <StaticResource x:Key="HomePageHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="HomePageHeaderSubtitleForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="HotkeyBoxBackground" ResourceKey="TextControlBackground" />
+      <StaticResource x:Key="HotkeyBoxBackgroundPointerOver" ResourceKey="TextControlBackgroundPointerOver" />
+      <StaticResource x:Key="HotkeyBoxBackgroundFocused" ResourceKey="TextControlBackgroundFocused" />
+      <StaticResource x:Key="HotkeyBoxBackgroundDisabled" ResourceKey="TextControlBackgroundDisabled" />
+      <StaticResource x:Key="HotkeyBoxBorderBrush" ResourceKey="TextControlBorderBrush" />
+      <StaticResource x:Key="HotkeyBoxBorderBrushPointerOver" ResourceKey="TextControlBorderBrushPointerOver" />
+      <StaticResource x:Key="HotkeyBoxBorderBrushFocused" ResourceKey="TextControlBorderBrushFocused" />
+      <StaticResource x:Key="HotkeyBoxBorderBrushDisabled" ResourceKey="TextControlBorderBrushDisabled" />
+      <StaticResource x:Key="HotkeyBoxBorderBrushInvalid" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="HotkeyBoxForeground" ResourceKey="TextControlForeground" />
+      <StaticResource x:Key="HotkeyBoxForegroundDisabled" ResourceKey="TextControlForegroundDisabled" />
+      <StaticResource x:Key="HotkeyBoxPlaceholderForeground" ResourceKey="TextControlPlaceholderForeground" />
+      <StaticResource x:Key="HotkeyBoxPlaceholderForegroundDisabled" ResourceKey="TextControlPlaceholderForegroundDisabled" />
+      <StaticResource x:Key="HotkeyBoxKeycapBackground" ResourceKey="ControlAltFillColorSecondaryBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapPressedBackground" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapPressedBorderBrush" ResourceKey="AccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapPressedForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapGhostBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapGhostForeground" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapSeparatorForeground" ResourceKey="TextFillColorTertiaryBrush" />
       <SolidColorBrush x:Key="IssueLabelBlueBackgroundBrush" Color="#ddf4ff" />
       <SolidColorBrush x:Key="IssueLabelBlueBorderBrush" Color="#80ccff" />
       <SolidColorBrush x:Key="IssueLabelBlueForegroundBrush" Color="#0550ae" />
@@ -2137,6 +2200,19 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="IssueLabelGrayBackgroundBrush" Color="#f6f8fa" />
       <SolidColorBrush x:Key="IssueLabelGrayBorderBrush" Color="#d1d9e0" />
       <SolidColorBrush x:Key="IssueLabelGrayForegroundBrush" Color="#59636e" />
+      <StaticResource x:Key="JoystickPadBaseBackground" ResourceKey="ControlFillColorSecondaryBrush" />
+      <StaticResource x:Key="JoystickPadBaseBackgroundDisabled" ResourceKey="ControlFillColorDisabledBrush" />
+      <StaticResource x:Key="JoystickPadBaseBorderBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+      <StaticResource x:Key="JoystickPadBaseBorderBrushFocused" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="JoystickPadBaseBorderBrushDisabled" ResourceKey="ControlStrongStrokeColorDisabledBrush" />
+      <StaticResource x:Key="JoystickPadAxisBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="JoystickPadAxisBrushDisabled" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="JoystickPadDeadZoneBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+      <StaticResource x:Key="JoystickPadDeadZoneBrushDisabled" ResourceKey="ControlStrongStrokeColorDisabledBrush" />
+      <StaticResource x:Key="JoystickPadThumbBackground" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="JoystickPadThumbBackgroundDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+      <StaticResource x:Key="JoystickPadThumbBorderBrush" ResourceKey="ControlStrokeColorOnAccentDefaultBrush" />
+      <StaticResource x:Key="JoystickPadThumbBorderBrushDisabled" ResourceKey="ControlStrokeColorOnAccentDisabledBrush" />
       <StaticResource x:Key="LoopingListSpacerFill" ResourceKey="ControlStrokeColorDefaultBrush" />
       <StaticResource x:Key="LoopingListSpacerFillDisabled" ResourceKey="ControlStrokeColorDefaultBrush" />
       <StaticResource x:Key="LoopingListHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
@@ -2240,6 +2316,9 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="ParticleGlobeArcBrush" Color="#FFFF7A59" />
       <SolidColorBrush x:Key="ParticleGlobeAccentBrush" Color="#FFA6FFE6" />
       <SolidColorBrush x:Key="ParticleGlobeStarBrush" Color="#FFD9ECFF" />
+      <SolidColorBrush x:Key="PatternBackgroundBackground" Color="#FFFAFAFA" />
+      <SolidColorBrush x:Key="PatternBackgroundPatternBrush" Color="#50000000" />
+      <SolidColorBrush x:Key="PatternBackgroundBorderBrush" Color="Transparent" />
       <SolidColorBrush x:Key="PlayStationParticlesBrush" Color="#FFFFA848" />
       <StaticResource x:Key="ProgressForeground" ResourceKey="ControlAAFillColorDefaultBrush" />
       <SolidColorBrush x:Key="ProgressStepperPrimaryBrush" Color="#E4000000" />
@@ -3087,6 +3166,28 @@ Themes\Styles\Controls\WorldMap.xaml
       <x:Double x:Key="ImageOpacity">0.8</x:Double>
       <StaticResource x:Key="HomePageHeaderForeground" ResourceKey="SystemControlForegroundBaseHighBrush" />
       <StaticResource x:Key="HomePageHeaderSubtitleForeground" ResourceKey="SystemControlForegroundBaseHighBrush" />
+      <StaticResource x:Key="HotkeyBoxBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="HotkeyBoxBackgroundPointerOver" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="HotkeyBoxBackgroundFocused" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="HotkeyBoxBackgroundDisabled" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="HotkeyBoxBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="HotkeyBoxBorderBrushPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="HotkeyBoxBorderBrushFocused" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="HotkeyBoxBorderBrushDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="HotkeyBoxBorderBrushInvalid" ResourceKey="SystemColorHotlightColorBrush" />
+      <StaticResource x:Key="HotkeyBoxForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="HotkeyBoxForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="HotkeyBoxPlaceholderForeground" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="HotkeyBoxPlaceholderForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapPressedBackground" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapPressedBorderBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapPressedForeground" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapGhostBorderBrush" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapGhostForeground" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="HotkeyBoxKeycapSeparatorForeground" ResourceKey="SystemColorWindowTextColorBrush" />
       <SolidColorBrush x:Key="IssueLabelBlueBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="IssueLabelBlueBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="IssueLabelBlueForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
@@ -3111,6 +3212,19 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="IssueLabelGrayBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="IssueLabelGrayBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="IssueLabelGrayForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <StaticResource x:Key="JoystickPadBaseBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="JoystickPadBaseBackgroundDisabled" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="JoystickPadBaseBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="JoystickPadBaseBorderBrushFocused" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="JoystickPadBaseBorderBrushDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="JoystickPadAxisBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="JoystickPadAxisBrushDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="JoystickPadDeadZoneBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="JoystickPadDeadZoneBrushDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="JoystickPadThumbBackground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="JoystickPadThumbBackgroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="JoystickPadThumbBorderBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="JoystickPadThumbBorderBrushDisabled" ResourceKey="SystemColorWindowColorBrush" />
       <StaticResource x:Key="LoopingListSpacerFill" ResourceKey="SystemColorButtonTextColorBrush" />
       <StaticResource x:Key="LoopingListSpacerFillDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
       <StaticResource x:Key="LoopingListHeaderForeground" ResourceKey="SystemColorButtonTextColorBrush" />
@@ -3214,6 +3328,9 @@ Themes\Styles\Controls\WorldMap.xaml
       <SolidColorBrush x:Key="ParticleGlobeArcBrush" Color="{ThemeResource SystemColorHighlightColor}" />
       <SolidColorBrush x:Key="ParticleGlobeAccentBrush" Color="{ThemeResource SystemColorHotlightColor}" />
       <SolidColorBrush x:Key="ParticleGlobeStarBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="PatternBackgroundBackground" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="PatternBackgroundPatternBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="PatternBackgroundBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <StaticResource x:Key="PlayStationParticlesBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="ProgressForeground" ResourceKey="CardStrokeColorDefaultSolidBrush" />
       <SolidColorBrush x:Key="ProgressStepperPrimaryBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
@@ -7463,6 +7580,125 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <x:Double x:Key="HotkeyBoxKeycapDisabledOpacity">0.45</x:Double>
+  <Style x:Key="DefaultHotkeyBoxStyle" TargetType="local:HotkeyBox">
+    <Setter Property="Background" Value="{ThemeResource HotkeyBoxBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource HotkeyBoxBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{ThemeResource TextControlBorderThemeThickness}" />
+    <Setter Property="Foreground" Value="{ThemeResource HotkeyBoxForeground}" />
+    <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    <Setter Property="Padding" Value="12,0,4,0" />
+    <Setter Property="MinWidth" Value="{ThemeResource TextControlThemeMinWidth}" />
+    <Setter Property="MinHeight" Value="{ThemeResource TextControlThemeMinHeight}" />
+    <Setter Property="IsTabStop" Value="True" />
+    <Setter Property="UseSystemFocusVisuals" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:HotkeyBox">
+          <Grid>
+            <Grid.Resources>
+              <ResourceDictionary>
+                <ResourceDictionary.ThemeDictionaries>
+                  <ResourceDictionary x:Key="Default">
+                    <StaticResource x:Key="ButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+                    <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+                    <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+                    <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+                  </ResourceDictionary>
+                  <ResourceDictionary x:Key="Light">
+                    <StaticResource x:Key="ButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+                    <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+                    <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+                    <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+                  </ResourceDictionary>
+                  <ResourceDictionary x:Key="HighContrast">
+                    <StaticResource x:Key="ButtonBackground" ResourceKey="SystemColorWindowColorBrush" />
+                    <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="SystemColorWindowColorBrush" />
+                  </ResourceDictionary>
+                </ResourceDictionary.ThemeDictionaries>
+              </ResourceDictionary>
+            </Grid.Resources>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource HotkeyBoxBackgroundPointerOver}" />
+                    <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource HotkeyBoxBorderBrushPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Focused">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource HotkeyBoxBackgroundFocused}" />
+                    <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource HotkeyBoxBorderBrushFocused}" />
+                    <Setter Target="RootBorder.BorderThickness" Value="{ThemeResource TextControlBorderThemeThicknessFocused}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource HotkeyBoxBackgroundDisabled}" />
+                    <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource HotkeyBoxBorderBrushDisabled}" />
+                    <Setter Target="PART_Text.Foreground" Value="{ThemeResource HotkeyBoxForegroundDisabled}" />
+                    <Setter Target="PART_Placeholder.Foreground" Value="{ThemeResource HotkeyBoxPlaceholderForegroundDisabled}" />
+                    <Setter Target="PART_Keys.Opacity" Value="{ThemeResource HotkeyBoxKeycapDisabledOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ValueStates">
+                <VisualState x:Name="HasValue">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ClearButton.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Empty">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Placeholder.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DisplayModeStates">
+                <VisualState x:Name="TextMode" />
+                <VisualState x:Name="KeycapMode">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Text.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_Keys.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ValidationStates">
+                <VisualState x:Name="Valid" />
+                <VisualState x:Name="Invalid">
+                  <VisualState.Setters>
+                    <Setter Target="InvalidBorder.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border x:Name="RootBorder" Background="{TemplateBinding Background}" BackgroundSizing="InnerBorderEdge" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" />
+            <Border x:Name="InvalidBorder" BorderBrush="{ThemeResource HotkeyBoxBorderBrushInvalid}" BorderThickness="{ThemeResource TextControlBorderThemeThicknessFocused}" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Visibility="Collapsed" />
+            <Grid Padding="{TemplateBinding Padding}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock x:Name="PART_Text" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding DisplayText}" TextTrimming="CharacterEllipsis" />
+              <ItemsControl x:Name="PART_Keys" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" IsHitTestVisible="False" IsTabStop="False" ItemTemplateSelector="{TemplateBinding ItemsDataTemplateSelector}" Visibility="Collapsed">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+              </ItemsControl>
+              <TextBlock x:Name="PART_Placeholder" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Foreground="{ThemeResource HotkeyBoxPlaceholderForeground}" IsHitTestVisible="False" Text="{TemplateBinding PlaceholderText}" TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
+              <Button x:Name="PART_ClearButton" Grid.Column="1" Width="28" Height="24" Padding="0" VerticalAlignment="Center" AllowFocusOnInteraction="False" AutomationProperties.Name="Clear shortcut" BorderThickness="0" IsTabStop="False" ToolTipService.ToolTip="Clear shortcut" Visibility="Collapsed">
+                <FontIcon FontSize="10" Glyph="" />
+              </Button>
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <Style x:Key="DefaultImageExStyle" TargetType="local:ImageEx">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{ThemeResource ApplicationForegroundThemeBrush}" />
@@ -7642,6 +7878,68 @@ Themes\Styles\Controls\WorldMap.xaml
                 <ContentPresenter x:Name="LabelTitle" Margin="{TemplateBinding Margin}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding Title}" ContentTemplate="{TemplateBinding TitleTemplate}" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}" Foreground="{TemplateBinding Foreground}" Visibility="Collapsed" />
               </Grid>
             </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultJoystickPadStyle" TargetType="local:JoystickPad">
+    <Setter Property="MinWidth" Value="96" />
+    <Setter Property="MinHeight" Value="96" />
+    <Setter Property="IsTabStop" Value="True" />
+    <Setter Property="UseSystemFocusVisuals" Value="False" />
+    <Setter Property="ThumbBrush" Value="{ThemeResource JoystickPadThumbBackground}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:JoystickPad">
+          <Grid x:Name="PART_Root" Background="Transparent" FlowDirection="LeftToRight">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Thumb.StrokeThickness" Value="2" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Active">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Thumb.StrokeThickness" Value="3" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="BaseRing.Fill" Value="{ThemeResource JoystickPadBaseBackgroundDisabled}" />
+                    <Setter Target="BaseRing.Stroke" Value="{ThemeResource JoystickPadBaseBorderBrushDisabled}" />
+                    <Setter Target="HorizontalAxis.Fill" Value="{ThemeResource JoystickPadAxisBrushDisabled}" />
+                    <Setter Target="VerticalAxis.Fill" Value="{ThemeResource JoystickPadAxisBrushDisabled}" />
+                    <Setter Target="PART_DeadZoneRing.Stroke" Value="{ThemeResource JoystickPadDeadZoneBrushDisabled}" />
+                    <Setter Target="PART_Thumb.Fill" Value="{ThemeResource JoystickPadThumbBackgroundDisabled}" />
+                    <Setter Target="PART_Thumb.Stroke" Value="{ThemeResource JoystickPadThumbBorderBrushDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="FocusStates">
+                <VisualState x:Name="Unfocused" />
+                <VisualState x:Name="Focused">
+                  <VisualState.Setters>
+                    <Setter Target="BaseRing.Stroke" Value="{ThemeResource JoystickPadBaseBorderBrushFocused}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid x:Name="PART_Container" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Ellipse x:Name="BaseRing" Fill="{ThemeResource JoystickPadBaseBackground}" IsHitTestVisible="False" Stroke="{ThemeResource JoystickPadBaseBorderBrush}" StrokeThickness="2" />
+              <Grid x:Name="PART_Axes" IsHitTestVisible="False">
+                <Rectangle x:Name="HorizontalAxis" Height="1" Margin="8,0" HorizontalAlignment="Stretch" VerticalAlignment="Center" Fill="{ThemeResource JoystickPadAxisBrush}" IsHitTestVisible="False" />
+                <Rectangle x:Name="VerticalAxis" Width="1" Margin="0,8" HorizontalAlignment="Center" VerticalAlignment="Stretch" Fill="{ThemeResource JoystickPadAxisBrush}" IsHitTestVisible="False" />
+              </Grid>
+              <Ellipse x:Name="PART_DeadZoneRing" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Stroke="{ThemeResource JoystickPadDeadZoneBrush}" StrokeDashArray="3,3" StrokeThickness="1" />
+              <Ellipse x:Name="PART_Thumb" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{TemplateBinding ThumbBrush}" IsHitTestVisible="False" Stroke="{ThemeResource JoystickPadThumbBorderBrush}" StrokeThickness="1">
+                <Ellipse.RenderTransform>
+                  <TranslateTransform x:Name="PART_ThumbTransform" />
+                </Ellipse.RenderTransform>
+              </Ellipse>
+            </Grid>
           </Grid>
         </ControlTemplate>
       </Setter.Value>
@@ -10015,6 +10313,27 @@ Themes\Styles\Controls\WorldMap.xaml
           <Grid Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
             <win2d:CanvasAnimatedControl x:Name="PART_Canvas" ClearColor="Transparent" />
           </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultPatternBackgroundStyle" TargetType="local:PatternBackground">
+    <Setter Property="Background" Value="{ThemeResource PatternBackgroundBackground}" />
+    <Setter Property="PatternBrush" Value="{ThemeResource PatternBackgroundPatternBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource PatternBackgroundBorderBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="UseSystemFocusVisuals" Value="False" />
+    <Setter Property="AutomationProperties.AccessibilityView" Value="Raw" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:PatternBackground">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid x:Name="PART_RootGrid" Padding="{TemplateBinding Padding}" IsHitTestVisible="False" />
+          </Border>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -24332,6 +24651,7 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style BasedOn="{StaticResource DefaultHotkeyBoxStyle}" TargetType="local:HotkeyBox" />
   <Style BasedOn="{StaticResource DefaultImageExStyle}" TargetType="local:ImageEx" />
   <Style BasedOn="{StaticResource DefaultImageFrameStyle}" TargetType="local:ImageFrame" />
   <Style x:Key="DefaultInfoCardStyle" TargetType="local:InfoCard">
@@ -24402,6 +24722,7 @@ Themes\Styles\Controls\WorldMap.xaml
     <Setter Property="FontSize" Value="12" />
   </Style>
   <Style BasedOn="{StaticResource DefaultIssueLabelStyle}" TargetType="local:IssueLabel" />
+  <Style BasedOn="{StaticResource DefaultJoystickPadStyle}" TargetType="local:JoystickPad" />
   <Style BasedOn="{StaticResource DefaultKeyCharPresenterStyle}" TargetType="local:KeyCharPresenter" />
   <Style x:Key="WindowsKeyCharPresenterStyle" BasedOn="{StaticResource DefaultKeyCharPresenterStyle}" TargetType="local:KeyCharPresenter">
     <!--  Scale to visually align the height of the Windows logo and text  -->
@@ -25045,6 +25366,7 @@ Themes\Styles\Controls\WorldMap.xaml
   <Style BasedOn="{StaticResource DefaultParallaxTiltStyle}" TargetType="local:ParallaxTilt" />
   <Style BasedOn="{StaticResource DefaultParticleStyle}" TargetType="local:Particle" />
   <Style BasedOn="{StaticResource DefaultParticleGlobeStyle}" TargetType="local:ParticleGlobe" />
+  <Style BasedOn="{StaticResource DefaultPatternBackgroundStyle}" TargetType="local:PatternBackground" />
   <Style BasedOn="{StaticResource DefaultPerspectiveHostStyle}" TargetType="local:PerspectiveHost" />
   <Style BasedOn="{StaticResource DefaultPerspectiveZoomStyle}" TargetType="local:PerspectiveZoom" />
   <Style x:Key="PinBoxPasswordBoxStyle" BasedOn="{StaticResource DefaultPasswordBoxStyle}" TargetType="PasswordBox">
