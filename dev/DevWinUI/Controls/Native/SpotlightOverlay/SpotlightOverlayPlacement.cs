@@ -1,6 +1,6 @@
 ﻿namespace DevWinUI;
 
-public enum SpotlightPlacement
+public enum SpotlightOverlayPlacement
 {
     Auto,
     Bottom,

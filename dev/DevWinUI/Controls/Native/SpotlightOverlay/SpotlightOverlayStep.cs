@@ -1,12 +1,12 @@
 ﻿namespace DevWinUI;
 
-public sealed partial class SpotlightStep
+public sealed partial class SpotlightOverlayStep
 {
-    public SpotlightStep()
+    public SpotlightOverlayStep()
     {
     }
 
-    public SpotlightStep(FrameworkElement? target, string title = "", string message = "")
+    public SpotlightOverlayStep(FrameworkElement? target, string title = "", string message = "")
     {
         Target = target;
         Title = title;
@@ -19,13 +19,13 @@ public sealed partial class SpotlightStep
 
     public string Message { get; set; } = string.Empty;
 
-    public SpotlightShape? Shape { get; set; }
+    public SpotlightOverlayShape? Shape { get; set; }
 
     public Thickness? Padding { get; set; }
 
     public double? CornerRadius { get; set; }
 
-    public SpotlightPlacement? Placement { get; set; }
+    public SpotlightOverlayPlacement? Placement { get; set; }
 
     public object? Tag { get; set; }
 }

@@ -8,38 +8,56 @@ namespace DevWinUI;
 [TemplatePart(Name = PartRoot, Type = typeof(FrameworkElement))]
 [TemplatePart(Name = PartDim, Type = typeof(Path))]
 [TemplatePart(Name = PartBlocker, Type = typeof(Path))]
-[TemplatePart(Name = PartRing, Type = typeof(Path))]
+[TemplatePart(Name = PartEffectRoot, Type = typeof(FrameworkElement))]
+[TemplatePart(Name = PartOutline, Type = typeof(Path))]
+[TemplatePart(Name = PartAnts, Type = typeof(Path))]
+[TemplatePart(Name = PartFlash, Type = typeof(Path))]
+[TemplatePart(Name = PartHalo, Type = typeof(Path))]
+[TemplatePart(Name = PartOuterAnts, Type = typeof(Path))]
+[TemplatePart(Name = PartInnerRipple, Type = typeof(Path))]
+[TemplatePart(Name = PartMiddleRipple, Type = typeof(Path))]
+[TemplatePart(Name = PartOuterRipple, Type = typeof(Path))]
 [TemplatePart(Name = PartCallout, Type = typeof(ContentPresenter))]
 public sealed partial class SpotlightOverlay : Control
 {
     private const string PartRoot = "PART_Root";
     private const string PartDim = "PART_Dim";
     private const string PartBlocker = "PART_Blocker";
-    private const string PartRing = "PART_Ring";
+    private const string PartEffectRoot = "PART_EffectRoot";
+    private const string PartOutline = "PART_OutlinePath";
+    private const string PartAnts = "PART_AntsPath";
+    private const string PartFlash = "PART_FlashPath";
+    private const string PartHalo = "PART_HaloPath";
+    private const string PartOuterAnts = "PART_OuterAntsPath";
+    private const string PartInnerRipple = "PART_InnerRipplePath";
+    private const string PartMiddleRipple = "PART_MiddleRipplePath";
+    private const string PartOuterRipple = "PART_OuterRipplePath";
     private const string PartCallout = "PART_Callout";
     private const string OpenStatesGroup = "OpenStates";
     private const string OpenState = "Open";
     private const string ClosedState = "Closed";
-    private const string StaticState = "Static";
-    private const string PulsingState = "Pulsing";
     private const string NoTargetState = "NoTarget";
     private const string BlockingState = "Blocking";
     private const string InteractiveState = "Interactive";
+    private const double HaloOffset = 6;
+    private const double InnerRippleOffset = 5;
+    private const double MiddleRippleOffset = 11;
+    private const double OuterRippleOffset = 17;
+    private const double StarInnerRatio = 0.45;
     private const double CalloutMargin = 12;
     private const double CalloutFollowSpeed = 14;
 
     private readonly GeometryGroup _group = new() { FillRule = FillRule.EvenOdd };
     private readonly RectangleGeometry _outer = new();
-    private readonly RoundRect _dimCut = new();
-    private readonly RoundRect _blockCut = new();
-    private readonly RoundRect _ringCut = new();
+    private readonly ShapeCut _dimCut = new();
+    private readonly ShapeCut _blockCut = new();
+    private readonly List<(Path Path, double Offset, ShapeCut Cut)> _effects = [];
     private readonly Stopwatch _clock = new();
     private readonly Stopwatch _life = new();
 
     private FrameworkElement? _root;
     private Path? _dim;
     private Path? _blocker;
-    private Path? _ring;
     private ContentPresenter? _callout;
     private VisualStateGroup? _openGroup;
     private Rect _cur;
@@ -48,6 +66,9 @@ public sealed partial class SpotlightOverlay : Control
     private double _morph;
     private double _fromMorph;
     private double _toMorph;
+    private double _radius;
+    private double _fromRadius;
+    private double _toRadius;
     private bool _hasRect;
     private bool _animating;
     private bool _frames;
@@ -77,6 +98,8 @@ public sealed partial class SpotlightOverlay : Control
 
     public event EventHandler? TargetPressed;
 
+    public event EventHandler? Dismissed;
+
     public event EventHandler? Opened;
 
     public event EventHandler? Closed;
@@ -85,169 +108,7 @@ public sealed partial class SpotlightOverlay : Control
 
     public event EventHandler? Finished;
 
-    public FrameworkElement? Target
-    {
-        get { return (FrameworkElement?)GetValue(TargetProperty); }
-        set { SetValue(TargetProperty, value); }
-    }
-
-    public static readonly DependencyProperty TargetProperty =
-        DependencyProperty.Register(nameof(Target), typeof(FrameworkElement), typeof(SpotlightOverlay), new PropertyMetadata(null, OnTargetChanged));
-
-    public bool IsOpen
-    {
-        get { return (bool)GetValue(IsOpenProperty); }
-        set { SetValue(IsOpenProperty, value); }
-    }
-
-    public static readonly DependencyProperty IsOpenProperty =
-        DependencyProperty.Register(nameof(IsOpen), typeof(bool), typeof(SpotlightOverlay), new PropertyMetadata(false, OnIsOpenChanged));
-
-    public Thickness CutoutPadding
-    {
-        get { return (Thickness)GetValue(CutoutPaddingProperty); }
-        set { SetValue(CutoutPaddingProperty, value); }
-    }
-
-    public static readonly DependencyProperty CutoutPaddingProperty =
-        DependencyProperty.Register(nameof(CutoutPadding), typeof(Thickness), typeof(SpotlightOverlay), new PropertyMetadata(new Thickness(8), OnLookChanged));
-
-    public double CutoutCornerRadius
-    {
-        get { return (double)GetValue(CutoutCornerRadiusProperty); }
-        set { SetValue(CutoutCornerRadiusProperty, value); }
-    }
-
-    public static readonly DependencyProperty CutoutCornerRadiusProperty =
-        DependencyProperty.Register(nameof(CutoutCornerRadius), typeof(double), typeof(SpotlightOverlay), new PropertyMetadata(8.0, OnLookChanged));
-
-    public SpotlightShape CutoutShape
-    {
-        get { return (SpotlightShape)GetValue(CutoutShapeProperty); }
-        set { SetValue(CutoutShapeProperty, value); }
-    }
-
-    public static readonly DependencyProperty CutoutShapeProperty =
-        DependencyProperty.Register(nameof(CutoutShape), typeof(SpotlightShape), typeof(SpotlightOverlay), new PropertyMetadata(SpotlightShape.RoundedRectangle, OnTargetChanged));
-
-    public Brush? DimBrush
-    {
-        get { return (Brush?)GetValue(DimBrushProperty); }
-        set { SetValue(DimBrushProperty, value); }
-    }
-
-    public static readonly DependencyProperty DimBrushProperty =
-        DependencyProperty.Register(nameof(DimBrush), typeof(Brush), typeof(SpotlightOverlay), new PropertyMetadata(null));
-
-    public Brush? HighlightStroke
-    {
-        get { return (Brush?)GetValue(HighlightStrokeProperty); }
-        set { SetValue(HighlightStrokeProperty, value); }
-    }
-
-    public static readonly DependencyProperty HighlightStrokeProperty =
-        DependencyProperty.Register(nameof(HighlightStroke), typeof(Brush), typeof(SpotlightOverlay), new PropertyMetadata(null));
-
-    public double HighlightThickness
-    {
-        get { return (double)GetValue(HighlightThicknessProperty); }
-        set { SetValue(HighlightThicknessProperty, value); }
-    }
-
-    public static readonly DependencyProperty HighlightThicknessProperty =
-        DependencyProperty.Register(nameof(HighlightThickness), typeof(double), typeof(SpotlightOverlay), new PropertyMetadata(2.0));
-
-    public bool IsPulseEnabled
-    {
-        get { return (bool)GetValue(IsPulseEnabledProperty); }
-        set { SetValue(IsPulseEnabledProperty, value); }
-    }
-
-    public static readonly DependencyProperty IsPulseEnabledProperty =
-        DependencyProperty.Register(nameof(IsPulseEnabled), typeof(bool), typeof(SpotlightOverlay), new PropertyMetadata(false, OnPulseChanged));
-
-    public bool AllowTargetInteraction
-    {
-        get { return (bool)GetValue(AllowTargetInteractionProperty); }
-        set { SetValue(AllowTargetInteractionProperty, value); }
-    }
-
-    public static readonly DependencyProperty AllowTargetInteractionProperty =
-        DependencyProperty.Register(nameof(AllowTargetInteraction), typeof(bool), typeof(SpotlightOverlay), new PropertyMetadata(false, OnLookChanged));
-
-    public TimeSpan AnimationDuration
-    {
-        get { return (TimeSpan)GetValue(AnimationDurationProperty); }
-        set { SetValue(AnimationDurationProperty, value); }
-    }
-
-    public static readonly DependencyProperty AnimationDurationProperty =
-        DependencyProperty.Register(nameof(AnimationDuration), typeof(TimeSpan), typeof(SpotlightOverlay), new PropertyMetadata(TimeSpan.FromMilliseconds(350)));
-
-    public bool BringTargetIntoView
-    {
-        get { return (bool)GetValue(BringTargetIntoViewProperty); }
-        set { SetValue(BringTargetIntoViewProperty, value); }
-    }
-
-    public static readonly DependencyProperty BringTargetIntoViewProperty =
-        DependencyProperty.Register(nameof(BringTargetIntoView), typeof(bool), typeof(SpotlightOverlay), new PropertyMetadata(true));
-
-    public bool CloseOnEscape
-    {
-        get { return (bool)GetValue(CloseOnEscapeProperty); }
-        set { SetValue(CloseOnEscapeProperty, value); }
-    }
-
-    public static readonly DependencyProperty CloseOnEscapeProperty =
-        DependencyProperty.Register(nameof(CloseOnEscape), typeof(bool), typeof(SpotlightOverlay), new PropertyMetadata(true));
-
-    public bool NavigateWithArrowKeys
-    {
-        get { return (bool)GetValue(NavigateWithArrowKeysProperty); }
-        set { SetValue(NavigateWithArrowKeysProperty, value); }
-    }
-
-    public static readonly DependencyProperty NavigateWithArrowKeysProperty =
-        DependencyProperty.Register(nameof(NavigateWithArrowKeys), typeof(bool), typeof(SpotlightOverlay), new PropertyMetadata(true));
-
-    public object? CalloutContent
-    {
-        get { return (object?)GetValue(CalloutContentProperty); }
-        set { SetValue(CalloutContentProperty, value); }
-    }
-
-    public static readonly DependencyProperty CalloutContentProperty =
-        DependencyProperty.Register(nameof(CalloutContent), typeof(object), typeof(SpotlightOverlay), new PropertyMetadata(null, OnCalloutContentChanged));
-
-    public double CalloutGap
-    {
-        get { return (double)GetValue(CalloutGapProperty); }
-        set { SetValue(CalloutGapProperty, value); }
-    }
-
-    public static readonly DependencyProperty CalloutGapProperty =
-        DependencyProperty.Register(nameof(CalloutGap), typeof(double), typeof(SpotlightOverlay), new PropertyMetadata(12.0, OnLookChanged));
-
-    public double CalloutMaxWidth
-    {
-        get { return (double)GetValue(CalloutMaxWidthProperty); }
-        set { SetValue(CalloutMaxWidthProperty, value); }
-    }
-
-    public static readonly DependencyProperty CalloutMaxWidthProperty =
-        DependencyProperty.Register(nameof(CalloutMaxWidth), typeof(double), typeof(SpotlightOverlay), new PropertyMetadata(360.0, OnLookChanged));
-
-    public SpotlightPlacement CalloutPlacement
-    {
-        get { return (SpotlightPlacement)GetValue(CalloutPlacementProperty); }
-        set { SetValue(CalloutPlacementProperty, value); }
-    }
-
-    public static readonly DependencyProperty CalloutPlacementProperty =
-        DependencyProperty.Register(nameof(CalloutPlacement), typeof(SpotlightPlacement), typeof(SpotlightOverlay), new PropertyMetadata(SpotlightPlacement.Auto, OnLookChanged));
-
-    public List<SpotlightStep> Steps { get; } = [];
+    public List<SpotlightOverlayStep> Steps { get; } = [];
 
     public int StepIndex { get; private set; } = -1;
 
@@ -256,7 +117,7 @@ public sealed partial class SpotlightOverlay : Control
         get { return Steps.Count; }
     }
 
-    public SpotlightStep? CurrentStep { get; private set; }
+    public SpotlightOverlayStep? CurrentStep { get; private set; }
 
     public bool CanGoBack
     {
@@ -268,7 +129,7 @@ public sealed partial class SpotlightOverlay : Control
         get { return CurrentStep != null && StepIndex == Steps.Count - 1; }
     }
 
-    private SpotlightShape EffectiveShape
+    private SpotlightOverlayShape EffectiveShape
     {
         get { return CurrentStep?.Shape ?? CutoutShape; }
     }
@@ -280,10 +141,23 @@ public sealed partial class SpotlightOverlay : Control
 
     private double EffectiveRadius
     {
-        get { return CurrentStep?.CornerRadius ?? CutoutCornerRadius; }
+        get
+        {
+            if (EffectiveShape == SpotlightOverlayShape.Rectangle)
+            {
+                return 0;
+            }
+
+            return CurrentStep?.CornerRadius ?? CutoutCornerRadius;
+        }
     }
 
-    private SpotlightPlacement EffectivePlacement
+    private double EffectiveMorph
+    {
+        get { return EffectiveShape is SpotlightOverlayShape.Ellipse or SpotlightOverlayShape.Circle ? 1 : 0; }
+    }
+
+    private SpotlightOverlayPlacement EffectivePlacement
     {
         get { return CurrentStep?.Placement ?? CalloutPlacement; }
     }
@@ -308,9 +182,9 @@ public sealed partial class SpotlightOverlay : Control
         ((SpotlightOverlay)d).Refresh();
     }
 
-    private static void OnPulseChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    private static void OnAnimationChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((SpotlightOverlay)d).UpdatePulseState();
+        ((SpotlightOverlay)d).UpdateAnimationState();
     }
 
     private static void OnCalloutContentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -391,6 +265,14 @@ public sealed partial class SpotlightOverlay : Control
 
     public void Refresh()
     {
+        if (!_animating)
+        {
+            _toMorph = EffectiveMorph;
+            _toRadius = EffectiveRadius;
+            _morph = _toMorph;
+            _radius = _toRadius;
+        }
+
         UpdateGeometry();
     }
 
@@ -403,23 +285,30 @@ public sealed partial class SpotlightOverlay : Control
         _root = GetTemplateChild(PartRoot) as FrameworkElement;
         _dim = GetTemplateChild(PartDim) as Path;
         _blocker = GetTemplateChild(PartBlocker) as Path;
-        _ring = GetTemplateChild(PartRing) as Path;
         _callout = GetTemplateChild(PartCallout) as ContentPresenter;
         _openGroup = _root == null
             ? null
             : VisualStateManager.GetVisualStateGroups(_root).FirstOrDefault(group => group.Name == OpenStatesGroup);
 
+        _effects.Clear();
+        AddEffect(PartOutline, 0);
+        AddEffect(PartAnts, 0);
+        AddEffect(PartFlash, 0);
+        AddEffect(PartHalo, HaloOffset);
+        AddEffect(PartOuterAnts, HaloOffset);
+        AddEffect(PartInnerRipple, InnerRippleOffset);
+        AddEffect(PartMiddleRipple, MiddleRippleOffset);
+        AddEffect(PartOuterRipple, OuterRippleOffset);
+
         _dim?.Data = _group;
 
         _blocker?.Data = _blockCut.Geometry;
-
-        _ring?.Data = _ringCut.Geometry;
 
         Attach();
 
         _appliedTargetState = null;
         GoToOpenState(false);
-        UpdatePulseState();
+        UpdateAnimationState();
         UpdateGeometry();
     }
 
@@ -451,6 +340,16 @@ public sealed partial class SpotlightOverlay : Control
         }
     }
 
+    private void AddEffect(string name, double offset)
+    {
+        if (GetTemplateChild(name) is Path path)
+        {
+            var cut = new ShapeCut();
+            path.Data = cut.Geometry;
+            _effects.Add((path, offset, cut));
+        }
+    }
+
     private void Attach()
     {
         _dim?.PointerPressed += OnDimPointerPressed;
@@ -479,6 +378,8 @@ public sealed partial class SpotlightOverlay : Control
         {
             StartFrames();
         }
+
+        UpdateAnimationState();
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
@@ -501,6 +402,12 @@ public sealed partial class SpotlightOverlay : Control
         e.Handled = true;
         FocusCallout();
         DimmedClicked?.Invoke(this, EventArgs.Empty);
+
+        if (IsOpen && IsLightDismissEnabled)
+        {
+            IsOpen = false;
+            Dismissed?.Invoke(this, EventArgs.Empty);
+        }
     }
 
     private void OnBlockerPointerPressed(object sender, PointerRoutedEventArgs e)
@@ -523,14 +430,9 @@ public sealed partial class SpotlightOverlay : Control
         VisualStateManager.GoToState(this, IsOpen ? OpenState : ClosedState, useTransitions);
     }
 
-    private void UpdatePulseState()
-    {
-        VisualStateManager.GoToState(this, IsOpen && IsPulseEnabled ? PulsingState : StaticState, true);
-    }
-
     private void UpdateTargetState()
     {
-        var state = !_hasRect ? NoTargetState : AllowTargetInteraction ? InteractiveState : BlockingState;
+        var state = !_hasRect ? NoTargetState : IsTargetInteractive ? InteractiveState : BlockingState;
         if (state == _appliedTargetState)
         {
             return;
@@ -538,6 +440,27 @@ public sealed partial class SpotlightOverlay : Control
 
         _appliedTargetState = state;
         VisualStateManager.GoToState(this, state, false);
+    }
+
+    private void UpdateAnimationState()
+    {
+        VisualStateManager.GoToState(this, "NoneBorder", false);
+        VisualStateManager.GoToState(this, "NoneExtra", false);
+
+        if (!IsOpen || !IsLoaded || Target == null)
+        {
+            return;
+        }
+
+        if (AnimationLayer != SpotlightOverlayAnimationLayer.Extra)
+        {
+            VisualStateManager.GoToState(this, $"{TargetAnimation}Border", false);
+        }
+
+        if (AnimationLayer != SpotlightOverlayAnimationLayer.MainBorder)
+        {
+            VisualStateManager.GoToState(this, $"{TargetAnimation}Extra", false);
+        }
     }
 
     private void ApplyStep(int index)
@@ -559,11 +482,15 @@ public sealed partial class SpotlightOverlay : Control
 
     private void Retarget()
     {
-        _toMorph = EffectiveShape == SpotlightShape.Ellipse ? 1 : 0;
+        _toMorph = EffectiveMorph;
+        _toRadius = EffectiveRadius;
+
+        UpdateAnimationState();
 
         if (!IsOpen)
         {
             _morph = _toMorph;
+            _radius = _toRadius;
             return;
         }
 
@@ -573,6 +500,7 @@ public sealed partial class SpotlightOverlay : Control
         {
             _from = _cur;
             _fromMorph = _morph;
+            _fromRadius = _radius;
             _tgt = rect;
             _clock.Restart();
             _animating = true;
@@ -581,6 +509,7 @@ public sealed partial class SpotlightOverlay : Control
         {
             _animating = false;
             _morph = _toMorph;
+            _radius = _toRadius;
             UpdateGeometry();
         }
     }
@@ -604,8 +533,10 @@ public sealed partial class SpotlightOverlay : Control
             _animating = false;
             _hasRect = false;
             _calloutReady = false;
-            _toMorph = EffectiveShape == SpotlightShape.Ellipse ? 1 : 0;
+            _toMorph = EffectiveMorph;
+            _toRadius = EffectiveRadius;
             _morph = _toMorph;
+            _radius = _toRadius;
 
             if (_previousFocus == null && XamlRoot != null)
             {
@@ -616,7 +547,7 @@ public sealed partial class SpotlightOverlay : Control
             UpdateGeometry();
             StartFrames();
             GoToOpenState(UseTransitions);
-            UpdatePulseState();
+            UpdateAnimationState();
             RequestBringIntoView();
             DispatcherQueue.TryEnqueue(FocusCallout);
             Opened?.Invoke(this, EventArgs.Empty);
@@ -624,7 +555,7 @@ public sealed partial class SpotlightOverlay : Control
         else
         {
             _closing = true;
-            UpdatePulseState();
+            UpdateAnimationState();
 
             if (_openGroup == null || _openGroup.CurrentState?.Name == ClosedState)
             {
@@ -713,6 +644,7 @@ public sealed partial class SpotlightOverlay : Control
                 _from.Width + (_tgt.Width - _from.Width) * eased,
                 _from.Height + (_tgt.Height - _from.Height) * eased);
             _morph = _fromMorph + (_toMorph - _fromMorph) * eased;
+            _radius = _fromRadius + (_toRadius - _fromRadius) * eased;
 
             UpdateGeometry();
             if (progress >= 1.0)
@@ -725,6 +657,7 @@ public sealed partial class SpotlightOverlay : Control
             _cur = _tgt = rect;
             _hasRect = true;
             _morph = _toMorph;
+            _radius = _toRadius;
             UpdateGeometry();
         }
 
@@ -761,6 +694,13 @@ public sealed partial class SpotlightOverlay : Control
                 bounds.Y - padding.Top,
                 Math.Max(0, bounds.Width + padding.Left + padding.Right),
                 Math.Max(0, bounds.Height + padding.Top + padding.Bottom));
+
+            if (EffectiveShape == SpotlightOverlayShape.Circle)
+            {
+                var side = Math.Max(rect.Width, rect.Height);
+                rect = new Rect(rect.X + (rect.Width - side) / 2, rect.Y + (rect.Height - side) / 2, side, side);
+            }
+
             return true;
         }
         catch (ArgumentException)
@@ -775,17 +715,32 @@ public sealed partial class SpotlightOverlay : Control
         var h = ActualHeight;
         _outer.Rect = new Rect(0, 0, w, h);
 
+        var shape = EffectiveShape;
         var rect = _hasRect ? _cur : new Rect(0, 0, 0, 0);
-        var cornerRadius = Math.Max(0, Math.Min(EffectiveRadius, Math.Min(rect.Width, rect.Height) / 2));
-        var rx = cornerRadius + (rect.Width / 2 - cornerRadius) * _morph;
-        var ry = cornerRadius + (rect.Height / 2 - cornerRadius) * _morph;
 
-        _dimCut.Set(rect, rx, ry);
-        _blockCut.Set(rect, rx, ry);
-        _ringCut.Set(rect, rx, ry);
+        SetCut(_dimCut, rect, 0, shape);
+        SetCut(_blockCut, rect, 0, shape);
+
+        if (_hasRect)
+        {
+            foreach (var (_, offset, cut) in _effects)
+            {
+                SetCut(cut, rect, offset, shape);
+            }
+        }
 
         UpdateTargetState();
         PlaceCallout();
+    }
+
+    private void SetCut(ShapeCut cut, Rect rect, double offset, SpotlightOverlayShape shape)
+    {
+        var area = new Rect(rect.X - offset, rect.Y - offset, rect.Width + offset * 2, rect.Height + offset * 2);
+        var radius = Math.Max(0, Math.Min(_radius + offset, Math.Min(area.Width, area.Height) / 2));
+        var rx = radius + (area.Width / 2 - radius) * _morph;
+        var ry = radius + (area.Height / 2 - radius) * _morph;
+
+        cut.Set(area, shape, rx, ry);
     }
 
     private void PlaceCallout()
@@ -838,34 +793,34 @@ public sealed partial class SpotlightOverlay : Control
         var cx = rect.X + rect.Width / 2;
         var cy = rect.Y + rect.Height / 2;
 
-        Point At(SpotlightPlacement side)
+        Point At(SpotlightOverlayPlacement side)
         {
             return side switch
             {
-                SpotlightPlacement.Top => new Point(cx - size.Width / 2, rect.Y - gap - size.Height),
-                SpotlightPlacement.Left => new Point(rect.X - gap - size.Width, cy - size.Height / 2),
-                SpotlightPlacement.Right => new Point(rect.Right + gap, cy - size.Height / 2),
+                SpotlightOverlayPlacement.Top => new Point(cx - size.Width / 2, rect.Y - gap - size.Height),
+                SpotlightOverlayPlacement.Left => new Point(rect.X - gap - size.Width, cy - size.Height / 2),
+                SpotlightOverlayPlacement.Right => new Point(rect.Right + gap, cy - size.Height / 2),
                 _ => new Point(cx - size.Width / 2, rect.Bottom + gap)
             };
         }
 
-        bool Fits(SpotlightPlacement side, Point p)
+        bool Fits(SpotlightOverlayPlacement side, Point p)
         {
             return side switch
             {
-                SpotlightPlacement.Top => p.Y >= CalloutMargin,
-                SpotlightPlacement.Left => p.X >= CalloutMargin,
-                SpotlightPlacement.Right => p.X + size.Width <= w - CalloutMargin,
+                SpotlightOverlayPlacement.Top => p.Y >= CalloutMargin,
+                SpotlightOverlayPlacement.Left => p.X >= CalloutMargin,
+                SpotlightOverlayPlacement.Right => p.X + size.Width <= w - CalloutMargin,
                 _ => p.Y + size.Height <= h - CalloutMargin
             };
         }
 
         var order = EffectivePlacement switch
         {
-            SpotlightPlacement.Top => [SpotlightPlacement.Top, SpotlightPlacement.Bottom, SpotlightPlacement.Right, SpotlightPlacement.Left],
-            SpotlightPlacement.Left => [SpotlightPlacement.Left, SpotlightPlacement.Right, SpotlightPlacement.Bottom, SpotlightPlacement.Top],
-            SpotlightPlacement.Right => [SpotlightPlacement.Right, SpotlightPlacement.Left, SpotlightPlacement.Bottom, SpotlightPlacement.Top],
-            _ => new[] { SpotlightPlacement.Bottom, SpotlightPlacement.Top, SpotlightPlacement.Right, SpotlightPlacement.Left }
+            SpotlightOverlayPlacement.Top => [SpotlightOverlayPlacement.Top, SpotlightOverlayPlacement.Bottom, SpotlightOverlayPlacement.Right, SpotlightOverlayPlacement.Left],
+            SpotlightOverlayPlacement.Left => [SpotlightOverlayPlacement.Left, SpotlightOverlayPlacement.Right, SpotlightOverlayPlacement.Bottom, SpotlightOverlayPlacement.Top],
+            SpotlightOverlayPlacement.Right => [SpotlightOverlayPlacement.Right, SpotlightOverlayPlacement.Left, SpotlightOverlayPlacement.Bottom, SpotlightOverlayPlacement.Top],
+            _ => new[] { SpotlightOverlayPlacement.Bottom, SpotlightOverlayPlacement.Top, SpotlightOverlayPlacement.Right, SpotlightOverlayPlacement.Left }
         };
 
         foreach (var side in order)
@@ -917,9 +872,10 @@ public sealed partial class SpotlightOverlay : Control
         Canvas.SetTop(_callout, _calloutPos.Y);
     }
 
-    private sealed partial class RoundRect
+    private sealed partial class ShapeCut
     {
-        private readonly PathFigure _figure = new() { IsClosed = true, IsFilled = true };
+        private readonly PathFigure _round = new() { IsClosed = true, IsFilled = true };
+        private readonly PathFigure _polygon = new() { IsClosed = true, IsFilled = true };
         private readonly LineSegment _l1 = new();
         private readonly LineSegment _l2 = new();
         private readonly LineSegment _l3 = new();
@@ -928,27 +884,47 @@ public sealed partial class SpotlightOverlay : Control
         private readonly ArcSegment _a2 = new() { SweepDirection = SweepDirection.Clockwise };
         private readonly ArcSegment _a3 = new() { SweepDirection = SweepDirection.Clockwise };
         private readonly ArcSegment _a4 = new() { SweepDirection = SweepDirection.Clockwise };
+        private bool _isPolygon;
+        private int _vertexCount;
 
-        public RoundRect()
+        public ShapeCut()
         {
-            _figure.Segments.Add(_l1);
-            _figure.Segments.Add(_a1);
-            _figure.Segments.Add(_l2);
-            _figure.Segments.Add(_a2);
-            _figure.Segments.Add(_l3);
-            _figure.Segments.Add(_a3);
-            _figure.Segments.Add(_l4);
-            _figure.Segments.Add(_a4);
-            Geometry.Figures.Add(_figure);
+            _round.Segments.Add(_l1);
+            _round.Segments.Add(_a1);
+            _round.Segments.Add(_l2);
+            _round.Segments.Add(_a2);
+            _round.Segments.Add(_l3);
+            _round.Segments.Add(_a3);
+            _round.Segments.Add(_l4);
+            _round.Segments.Add(_a4);
+            Geometry.Figures.Add(_round);
         }
 
         public PathGeometry Geometry { get; } = new();
 
-        public void Set(Rect r, double rx, double ry)
+        public void Set(Rect rect, SpotlightOverlayShape shape, double rx, double ry)
+        {
+            if (shape is SpotlightOverlayShape.Diamond or SpotlightOverlayShape.Hexagon or SpotlightOverlayShape.Star)
+            {
+                SetPolygon(rect, shape);
+                return;
+            }
+
+            if (_isPolygon)
+            {
+                _isPolygon = false;
+                Geometry.Figures.Clear();
+                Geometry.Figures.Add(_round);
+            }
+
+            SetRound(rect, rx, ry);
+        }
+
+        private void SetRound(Rect r, double rx, double ry)
         {
             var size = new Size(rx, ry);
 
-            _figure.StartPoint = new Point(r.Left + rx, r.Top);
+            _round.StartPoint = new Point(r.Left + rx, r.Top);
             _l1.Point = new Point(r.Right - rx, r.Top);
             _a1.Point = new Point(r.Right, r.Top + ry);
             _a1.Size = size;
@@ -961,6 +937,53 @@ public sealed partial class SpotlightOverlay : Control
             _l4.Point = new Point(r.Left, r.Top + ry);
             _a4.Point = new Point(r.Left + rx, r.Top);
             _a4.Size = size;
+        }
+
+        private void SetPolygon(Rect rect, SpotlightOverlayShape shape)
+        {
+            var isStar = shape == SpotlightOverlayShape.Star;
+            var count = shape switch
+            {
+                SpotlightOverlayShape.Diamond => 4,
+                SpotlightOverlayShape.Hexagon => 6,
+                _ => 10
+            };
+
+            if (!_isPolygon || count != _vertexCount)
+            {
+                _isPolygon = true;
+                _vertexCount = count;
+
+                _polygon.Segments.Clear();
+                for (var i = 1; i < count; i++)
+                {
+                    _polygon.Segments.Add(new LineSegment());
+                }
+
+                Geometry.Figures.Clear();
+                Geometry.Figures.Add(_polygon);
+            }
+
+            var centerX = rect.X + rect.Width / 2;
+            var centerY = rect.Y + rect.Height / 2;
+            var radiusX = rect.Width / 2;
+            var radiusY = rect.Height / 2;
+
+            for (var i = 0; i < count; i++)
+            {
+                var angle = -Math.PI / 2 + i * 2 * Math.PI / count;
+                var scale = isStar && i % 2 == 1 ? StarInnerRatio : 1;
+                var point = new Point(centerX + radiusX * scale * Math.Cos(angle), centerY + radiusY * scale * Math.Sin(angle));
+
+                if (i == 0)
+                {
+                    _polygon.StartPoint = point;
+                }
+                else
+                {
+                    ((LineSegment)_polygon.Segments[i - 1]).Point = point;
+                }
+            }
         }
     }
 }
