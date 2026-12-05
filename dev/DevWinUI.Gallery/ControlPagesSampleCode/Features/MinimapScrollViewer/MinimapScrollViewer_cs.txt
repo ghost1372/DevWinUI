@@ -1,0 +1,19 @@
+public string Code { get; } = BuildCode();
+
+public MinimapScrollViewerPage()
+{
+    InitializeComponent();
+
+    Viewer.SetLineMarkers(new[] { 40, 180, 330, 520 }.Select(line => new MinimapScrollViewerMinimapLineMarker(line)));
+}
+
+private static string BuildCode()
+{
+    var builder = new StringBuilder();
+    for (var i = 1; i <= 600; i++)
+    {
+        builder.AppendLine($"    <PropertyGroup Label=\"Group{i}\"><Value>{i}</Value></PropertyGroup>");
+    }
+
+    return builder.ToString();
+}

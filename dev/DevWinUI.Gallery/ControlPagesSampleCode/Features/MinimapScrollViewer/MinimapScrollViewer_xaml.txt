@@ -1,0 +1,14 @@
+<dev:MinimapScrollViewer x:Name="Viewer"
+                         Height="420"
+                         MapWidth="110"
+                         MaxScale="0.2"
+                         Mode="VisualStudio"
+                         PreviewHeight="240"
+                         PreviewWidth="640"
+                         UseSyntaxColors="False">
+    <TextBlock Padding="16"
+               FontFamily="Cascadia Mono"
+               FontSize="13"
+               IsTextSelectionEnabled="True"
+               Text="{x:Bind Code}" />
+</dev:MinimapScrollViewer>

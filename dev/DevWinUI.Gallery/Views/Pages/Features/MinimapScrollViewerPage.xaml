@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.MinimapScrollViewerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="MinimapScrollViewer" CSharp="Features/MinimapScrollViewer/MinimapScrollViewer_cs.txt" Description="A scroll viewer with a code-style minimap in Visual Studio or VS Code mode, hover preview and markers." Doc="controls/minimapScrollViewer" ResetRequested="ControlExample_ResetRequested" Xaml="Features/MinimapScrollViewer/MinimapScrollViewer_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Minimap">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Mode" Value="{x:Bind Viewer.Mode, Mode=TwoWay}" />
+                            <Slider Header="Map Width" Maximum="200" Minimum="60" Value="{x:Bind Viewer.MapWidth, Mode=TwoWay}" />
+                            <Slider Header="Max Scale" Maximum="0.5" Minimum="0.05" StepFrequency="0.01" Value="{x:Bind Viewer.MaxScale, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Use Syntax Colors" IsOn="{x:Bind Viewer.UseSyntaxColors, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Preview">
+                        <local:OptionPanel>
+                            <Slider Header="Preview Width" Maximum="800" Minimum="200" StepFrequency="10" Value="{x:Bind Viewer.PreviewWidth, Mode=TwoWay}" />
+                            <Slider Header="Preview Height" Maximum="400" Minimum="100" StepFrequency="10" Value="{x:Bind Viewer.PreviewHeight, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Markers">
+                        <local:OptionPanel Spacing="10">
+                            <Button HorizontalAlignment="Stretch" Click="AddMarker_Click" Content="Add random marker" />
+                            <Button HorizontalAlignment="Stretch" Click="ClearMarkers_Click" Content="Clear markers" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <dev:MinimapScrollViewer x:Name="Viewer" Height="420">
+                    <TextBlock Padding="16" FontFamily="Cascadia Mono" FontSize="13" IsTextSelectionEnabled="True" Text="{x:Bind Code}" />
+                </dev:MinimapScrollViewer>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

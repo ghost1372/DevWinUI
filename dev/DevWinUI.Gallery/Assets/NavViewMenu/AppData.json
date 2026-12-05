@@ -209,6 +209,13 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.MinimapScrollViewerPage",
+          "Title": "Minimap ScrollViewer",
+          "Subtitle": "A scroll viewer with a code-style minimap in Visual Studio or VS Code mode, hover preview and markers",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/ScrollViewer.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.ThermometerGaugeLiquidPage",
           "Title": "Thermometer Gauge Liquid",
           "Subtitle": "A liquid thermometer gauge with ticks, readout styles, color scales and animated value changes",
