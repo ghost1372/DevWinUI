@@ -113,7 +113,7 @@ public sealed partial class StatusCenterButton : Control
 		string header,
 		string subHeader,
 		string message,
-		StatusCenterItemIconKind iconKind,
+		StatusCenterItemIconKind iconKind = StatusCenterItemIconKind.None,
 		bool canProvideProgress = true,
 		long itemsCount = 0,
 		long totalSize = 0,
