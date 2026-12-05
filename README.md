@@ -51,7 +51,7 @@ DevWinUI is a comprehensive collection of libraries, components, styles, shaders
 - **Native AOT Compatible:** 99% full compatible with Native AOT. DevWinUI adapts to system capabilities to ensure consistent functionality and a great user experience wherever your app runs.
 - **Designed for developers:** Whether you’re an experienced professional or just starting out, DevWinUI provides a unified and productive foundation to help you transform your ideas into powerful applications.
 - **Build faster:** Create smarter. Deliver extraordinary experiences.
-- **270+ controls** for WinUI
+- **318+ controls** for WinUI
 
 ## 📚 Getting started with DevWinUI
 * [Developer documentation](https://Ghost1372.github.io/DevWinUI/)
