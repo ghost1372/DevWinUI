@@ -282,6 +282,7 @@ Themes\Styles\Controls\Timeline.xaml
 Themes\Styles\Controls\Timeline2.xaml
 Themes\Styles\Controls\TimeSpanPicker.xaml
 Themes\Styles\Controls\TransitioningContentControl.xaml
+Themes\Styles\Controls\TreemapChart.xaml
 Themes\Styles\Controls\TypeFlow.xaml
 Themes\Styles\Controls\TypingIndicator.xaml
 Themes\Styles\Controls\UnderlineAnimation.xaml
@@ -1844,6 +1845,152 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPressed" ResourceKey="TextFillColorTertiaryBrush" />
       <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <SolidColorBrush x:Key="TreemapChartBackground" Color="Transparent" />
+      <SolidColorBrush x:Key="TreemapChartBorderBrush" Color="#26FFFFFF" />
+      <LinearGradientBrush x:Key="TreemapTilePalette1Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#3374B0" />
+        <GradientStop Offset="1" Color="#1D4777" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette2Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#2A8F79" />
+        <GradientStop Offset="1" Color="#185A4E" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette3Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#8F5BB0" />
+        <GradientStop Offset="1" Color="#58336F" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette4Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#C96C3F" />
+        <GradientStop Offset="1" Color="#8B3D20" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette5Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#5F76C4" />
+        <GradientStop Offset="1" Color="#364588" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette6Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#4C9A42" />
+        <GradientStop Offset="1" Color="#2A5E27" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette7Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#C14F7A" />
+        <GradientStop Offset="1" Color="#7C2A4D" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette8Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#7A7F90" />
+        <GradientStop Offset="1" Color="#444857" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileGlossBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="#26FFFFFF" />
+        <GradientStop Offset="0.5" Color="#05FFFFFF" />
+        <GradientStop Offset="1" Color="#2E000000" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileStrokeBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="#66FFFFFF" />
+        <GradientStop Offset="1" Color="#14FFFFFF" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="TreemapTileForeground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TreemapTileForegroundPointerOver" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TreemapTileForegroundPressed" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TreemapTileForegroundDisabled" Color="#80FFFFFF" />
+      <SolidColorBrush x:Key="TreemapTileOverlayPointerOver" Color="#24FFFFFF" />
+      <SolidColorBrush x:Key="TreemapTileOverlayPressed" Color="#40000000" />
+      <SolidColorBrush x:Key="TreemapTileSelectedBorderBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TreemapTileFocusBorderBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TreemapTileGroupScrimBrush" Color="#40000000" />
+      <SolidColorBrush x:Key="TreemapTileGroupHeaderBrush" Color="#33000000" />
+      <SolidColorBrush x:Key="TreemapTileGroupOutlineBrush" Color="#59FFFFFF" />
+      <LinearGradientBrush x:Key="TreemapMetricDiverging1Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#D2453E" />
+        <GradientStop Offset="1" Color="#8A1F1B" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricDiverging2Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#BC5650" />
+        <GradientStop Offset="1" Color="#7A2B28" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricDiverging3Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#9D6361" />
+        <GradientStop Offset="1" Color="#5C3837" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricDiverging4Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#6E7482" />
+        <GradientStop Offset="1" Color="#434853" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricDiverging5Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#5F8D70" />
+        <GradientStop Offset="1" Color="#35553F" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricDiverging6Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#3FA163" />
+        <GradientStop Offset="1" Color="#226A3D" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricDiverging7Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#25AD62" />
+        <GradientStop Offset="1" Color="#0E7439" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential1Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#6BAAD9" />
+        <GradientStop Offset="1" Color="#447DAA" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential2Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#5A98CE" />
+        <GradientStop Offset="1" Color="#3668A0" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential3Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#4A86C2" />
+        <GradientStop Offset="1" Color="#2B5895" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential4Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#3B74B5" />
+        <GradientStop Offset="1" Color="#214A88" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential5Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#2E63A6" />
+        <GradientStop Offset="1" Color="#183C79" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential6Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#225297" />
+        <GradientStop Offset="1" Color="#112E69" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential7Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#184388" />
+        <GradientStop Offset="1" Color="#0B2259" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileAccentPalette1Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColor}" />
+        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorDark1}" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileAccentPalette2Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorDark1}" />
+        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorDark2}" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileAccentPalette3Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorDark2}" />
+        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorDark3}" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileAccentPalette4Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorLight1}" />
+        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColor}" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileAccentPalette5Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColor}" />
+        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorDark3}" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileAccentPalette6Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorLight1}" />
+        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorDark2}" />
+      </LinearGradientBrush>
+      <StaticResource x:Key="TreemapChartPlaceholderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <SolidColorBrush x:Key="TreemapLegendItemBackground" Color="Transparent" />
+      <StaticResource x:Key="TreemapLegendItemBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="TreemapLegendItemBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="TreemapLegendItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TreemapLegendItemForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TreemapLegendItemForegroundUnchecked" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="TreemapLegendItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="TreemapLegendItemSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TreemapLegendForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TreemapToolTipSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TreemapLegendSwatchBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
       <StaticResource x:Key="TypeFlowForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="TypeFlowForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <StaticResource x:Key="TypingIndicatorBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
@@ -3423,6 +3570,152 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPressed" ResourceKey="TextFillColorTertiaryBrush" />
       <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <SolidColorBrush x:Key="TreemapChartBackground" Color="Transparent" />
+      <SolidColorBrush x:Key="TreemapChartBorderBrush" Color="#26000000" />
+      <LinearGradientBrush x:Key="TreemapTilePalette1Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#3A86CC" />
+        <GradientStop Offset="1" Color="#1F5A94" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette2Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#2FA58C" />
+        <GradientStop Offset="1" Color="#1B6D5D" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette3Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#A36CC5" />
+        <GradientStop Offset="1" Color="#693E85" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette4Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#E0834F" />
+        <GradientStop Offset="1" Color="#A44B26" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette5Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#7087DB" />
+        <GradientStop Offset="1" Color="#41519C" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette6Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#5DB351" />
+        <GradientStop Offset="1" Color="#33702F" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette7Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#D8628F" />
+        <GradientStop Offset="1" Color="#8E3358" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTilePalette8Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#8C92A5" />
+        <GradientStop Offset="1" Color="#4F5464" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileGlossBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="#33FFFFFF" />
+        <GradientStop Offset="0.5" Color="#08FFFFFF" />
+        <GradientStop Offset="1" Color="#26000000" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileStrokeBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="#80FFFFFF" />
+        <GradientStop Offset="1" Color="#1F000000" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="TreemapTileForeground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TreemapTileForegroundPointerOver" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TreemapTileForegroundPressed" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TreemapTileForegroundDisabled" Color="#80FFFFFF" />
+      <SolidColorBrush x:Key="TreemapTileOverlayPointerOver" Color="#24FFFFFF" />
+      <SolidColorBrush x:Key="TreemapTileOverlayPressed" Color="#33000000" />
+      <SolidColorBrush x:Key="TreemapTileSelectedBorderBrush" Color="#1B1B1B" />
+      <SolidColorBrush x:Key="TreemapTileFocusBorderBrush" Color="#1B1B1B" />
+      <SolidColorBrush x:Key="TreemapTileGroupScrimBrush" Color="#33000000" />
+      <SolidColorBrush x:Key="TreemapTileGroupHeaderBrush" Color="#26000000" />
+      <SolidColorBrush x:Key="TreemapTileGroupOutlineBrush" Color="#4D000000" />
+      <LinearGradientBrush x:Key="TreemapMetricDiverging1Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#E0584F" />
+        <GradientStop Offset="1" Color="#A02A25" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricDiverging2Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#CC6A63" />
+        <GradientStop Offset="1" Color="#8E3A35" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricDiverging3Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#B0807D" />
+        <GradientStop Offset="1" Color="#6E4846" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricDiverging4Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#8C93A3" />
+        <GradientStop Offset="1" Color="#555B6B" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricDiverging5Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#6FA383" />
+        <GradientStop Offset="1" Color="#3D6B4B" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricDiverging6Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#4DB574" />
+        <GradientStop Offset="1" Color="#2A7B47" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricDiverging7Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#2FC172" />
+        <GradientStop Offset="1" Color="#148446" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential1Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#7DB8E4" />
+        <GradientStop Offset="1" Color="#4E8CBA" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential2Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#6BA5D8" />
+        <GradientStop Offset="1" Color="#3F79AE" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential3Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#5992CC" />
+        <GradientStop Offset="1" Color="#3366A2" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential4Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#477FC0" />
+        <GradientStop Offset="1" Color="#285496" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential5Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#356CB3" />
+        <GradientStop Offset="1" Color="#1E4388" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential6Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#265AA5" />
+        <GradientStop Offset="1" Color="#16337A" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapMetricSequential7Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#194996" />
+        <GradientStop Offset="1" Color="#0F2569" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileAccentPalette1Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColor}" />
+        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorDark1}" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileAccentPalette2Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorDark1}" />
+        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorDark2}" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileAccentPalette3Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorDark2}" />
+        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorDark3}" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileAccentPalette4Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorLight1}" />
+        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColor}" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileAccentPalette5Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColor}" />
+        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorDark3}" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="TreemapTileAccentPalette6Brush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorLight1}" />
+        <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorDark2}" />
+      </LinearGradientBrush>
+      <StaticResource x:Key="TreemapChartPlaceholderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <SolidColorBrush x:Key="TreemapLegendItemBackground" Color="Transparent" />
+      <StaticResource x:Key="TreemapLegendItemBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="TreemapLegendItemBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="TreemapLegendItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TreemapLegendItemForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TreemapLegendItemForegroundUnchecked" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="TreemapLegendItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="TreemapLegendItemSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TreemapLegendForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TreemapToolTipSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TreemapLegendSwatchBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
       <StaticResource x:Key="TypeFlowForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="TypeFlowForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <StaticResource x:Key="TypingIndicatorBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
@@ -4777,6 +5070,61 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
       <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPressed" ResourceKey="SystemColorHighlightTextColorBrush" />
       <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <SolidColorBrush x:Key="TreemapChartBackground" Color="Transparent" />
+      <StaticResource x:Key="TreemapChartBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TreemapTilePalette1Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTilePalette2Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTilePalette3Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTilePalette4Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTilePalette5Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTilePalette6Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTilePalette7Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTilePalette8Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <SolidColorBrush x:Key="TreemapTileGlossBrush" Color="Transparent" />
+      <StaticResource x:Key="TreemapTileStrokeBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="TreemapTileForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="TreemapTileForegroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="TreemapTileForegroundPressed" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="TreemapTileForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="TreemapTileOverlayPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="TreemapTileOverlayPressed" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="TreemapTileSelectedBorderBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="TreemapTileFocusBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <SolidColorBrush x:Key="TreemapTileGroupScrimBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="TreemapTileGroupHeaderBrush" Color="Transparent" />
+      <StaticResource x:Key="TreemapTileGroupOutlineBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TreemapMetricDiverging1Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricDiverging2Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricDiverging3Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricDiverging4Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricDiverging5Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricDiverging6Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricDiverging7Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricSequential1Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricSequential2Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricSequential3Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricSequential4Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricSequential5Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricSequential6Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapMetricSequential7Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTileAccentPalette1Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTileAccentPalette2Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTileAccentPalette3Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTileAccentPalette4Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTileAccentPalette5Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapTileAccentPalette6Brush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TreemapChartPlaceholderForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <SolidColorBrush x:Key="TreemapLegendItemBackground" Color="Transparent" />
+      <StaticResource x:Key="TreemapLegendItemBackgroundPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="TreemapLegendItemBackgroundPressed" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="TreemapLegendItemForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="TreemapLegendItemForegroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="TreemapLegendItemForegroundUnchecked" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="TreemapLegendItemForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="TreemapLegendItemSecondaryForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TreemapLegendForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TreemapToolTipSecondaryForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TreemapLegendSwatchBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="TypeFlowForeground" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="TypeFlowForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
       <StaticResource x:Key="TypingIndicatorBackground" ResourceKey="SystemColorWindowColorBrush" />
@@ -15193,6 +15541,844 @@ Themes\Styles\Controls\WorldMap.xaml
       </DoubleAnimation.EasingFunction>
     </DoubleAnimation>
   </Storyboard>
+  <Style x:Key="DefaultTreemapChartTileStyle" TargetType="local:TreemapChartTile">
+    <Setter Property="Foreground" Value="{ThemeResource TreemapTileForeground}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="10,8" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Setter Property="IsTabStop" Value="True" />
+    <Setter Property="UseSystemFocusVisuals" Value="False" />
+    <Setter Property="ToolTipTemplate">
+      <Setter.Value>
+        <DataTemplate>
+          <local:TreemapChartToolTipContent Info="{Binding}" />
+        </DataTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:TreemapChartTile">
+          <Grid x:Name="EntranceRoot" RenderTransformOrigin="0.5,0.5">
+            <Grid.RenderTransform>
+              <CompositeTransform x:Name="EntranceScale" />
+            </Grid.RenderTransform>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="LayoutScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.18">
+                      <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="LayoutScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.18">
+                      <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="OverlayBorder" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="PointerOver">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="LayoutScale" Storyboard.TargetProperty="ScaleX" To="1.015" Duration="0:0:0.18">
+                      <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="LayoutScale" Storyboard.TargetProperty="ScaleY" To="1.015" Duration="0:0:0.18">
+                      <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="OverlayBorder" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+                  </Storyboard>
+                  <VisualState.Setters>
+                    <Setter Target="TextPresenter.Foreground" Value="{ThemeResource TreemapTileForegroundPointerOver}" />
+                    <Setter Target="ItemPresenter.Foreground" Value="{ThemeResource TreemapTileForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="LayoutScale" Storyboard.TargetProperty="ScaleX" To="0.985" Duration="0:0:0.1">
+                      <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="LayoutScale" Storyboard.TargetProperty="ScaleY" To="0.985" Duration="0:0:0.1">
+                      <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="OverlayBorder" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+                  </Storyboard>
+                  <VisualState.Setters>
+                    <Setter Target="OverlayBorder.Background" Value="{ThemeResource TreemapTileOverlayPressed}" />
+                    <Setter Target="TextPresenter.Foreground" Value="{ThemeResource TreemapTileForegroundPressed}" />
+                    <Setter Target="ItemPresenter.Foreground" Value="{ThemeResource TreemapTileForegroundPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="GroupPointerOver">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="OverlayBorder" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+                  </Storyboard>
+                  <VisualState.Setters>
+                    <Setter Target="TextPresenter.Foreground" Value="{ThemeResource TreemapTileForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="GroupPressed">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="OverlayBorder" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+                  </Storyboard>
+                  <VisualState.Setters>
+                    <Setter Target="OverlayBorder.Background" Value="{ThemeResource TreemapTileOverlayPressed}" />
+                    <Setter Target="TextPresenter.Foreground" Value="{ThemeResource TreemapTileForegroundPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Opacity" Value="0.4" />
+                    <Setter Target="TextPresenter.Foreground" Value="{ThemeResource TreemapTileForegroundDisabled}" />
+                    <Setter Target="ItemPresenter.Foreground" Value="{ThemeResource TreemapTileForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SelectionStates">
+                <VisualStateGroup.Transitions>
+                  <VisualTransition GeneratedDuration="0:0:0.2" />
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="Unselected">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="SelectionBorder" Storyboard.TargetProperty="Opacity" To="0" Duration="0" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Selected">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="SelectionBorder" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="FocusStates">
+                <VisualStateGroup.Transitions>
+                  <VisualTransition GeneratedDuration="0:0:0.15" />
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="Unfocused">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="Opacity" To="0" Duration="0" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Focused">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="HighlightStates">
+                <VisualStateGroup.Transitions>
+                  <VisualTransition GeneratedDuration="0:0:0.2" />
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="Highlighted">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="LayoutRoot" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Dimmed">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="LayoutRoot" Storyboard.TargetProperty="Opacity" To="0.3" Duration="0" />
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="EntranceStates">
+                <VisualStateGroup.Transitions>
+                  <VisualTransition GeneratedDuration="0:0:0.4" From="Entering" To="Entered">
+                    <VisualTransition.GeneratedEasingFunction>
+                      <CubicEase EasingMode="EaseOut" />
+                    </VisualTransition.GeneratedEasingFunction>
+                  </VisualTransition>
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="Entered" />
+                <VisualState x:Name="Entering">
+                  <VisualState.Setters>
+                    <Setter Target="EntranceRoot.Opacity" Value="0" />
+                    <Setter Target="EntranceScale.ScaleX" Value="0.9" />
+                    <Setter Target="EntranceScale.ScaleY" Value="0.9" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="KindStates">
+                <VisualState x:Name="Leaf" />
+                <VisualState x:Name="Group">
+                  <VisualState.Setters>
+                    <Setter Target="GroupScrimBorder.Opacity" Value="1" />
+                    <Setter Target="GroupHeaderBorder.Opacity" Value="1" />
+                    <Setter Target="GroupOutlineBorder.Opacity" Value="1" />
+                    <Setter Target="GlossBorder.Opacity" Value="0" />
+                    <Setter Target="TextPresenter.Padding" Value="10,6,10,0" />
+                    <Setter Target="TextPresenter.FontSize" Value="12" />
+                    <Setter Target="TextStack.Orientation" Value="Horizontal" />
+                    <Setter Target="TextStack.Spacing" Value="8" />
+                    <Setter Target="LabelTextBlock.MaxLines" Value="1" />
+                    <Setter Target="LabelTextBlock.TextWrapping" Value="NoWrap" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="FillStates">
+                <VisualState x:Name="CustomFill" />
+                <VisualState x:Name="Palette1">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTilePalette1Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette2">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTilePalette2Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette3">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTilePalette3Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette4">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTilePalette4Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette5">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTilePalette5Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette6">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTilePalette6Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette7">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTilePalette7Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette8">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTilePalette8Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AccentPalette1">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTileAccentPalette1Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AccentPalette2">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTileAccentPalette2Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AccentPalette3">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTileAccentPalette3Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AccentPalette4">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTileAccentPalette4Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AccentPalette5">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTileAccentPalette5Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AccentPalette6">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapTileAccentPalette6Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="DivergingMetric1">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricDiverging1Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="DivergingMetric2">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricDiverging2Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="DivergingMetric3">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricDiverging3Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="DivergingMetric4">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricDiverging4Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="DivergingMetric5">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricDiverging5Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="DivergingMetric6">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricDiverging6Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="DivergingMetric7">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricDiverging7Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SequentialMetric1">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricSequential1Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SequentialMetric2">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricSequential2Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SequentialMetric3">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricSequential3Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SequentialMetric4">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricSequential4Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SequentialMetric5">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricSequential5Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SequentialMetric6">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricSequential6Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SequentialMetric7">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource TreemapMetricSequential7Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ContentStates">
+                <VisualState x:Name="Full" />
+                <VisualState x:Name="Compact">
+                  <VisualState.Setters>
+                    <Setter Target="TextPresenter.FontSize" Value="11" />
+                    <Setter Target="TextPresenter.Padding" Value="8,6" />
+                    <Setter Target="ItemPresenter.FontSize" Value="11" />
+                    <Setter Target="ItemPresenter.Padding" Value="8,6" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Hidden">
+                  <VisualState.Setters>
+                    <Setter Target="ContentRoot.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="TemplateStates">
+                <VisualState x:Name="DefaultTemplate" />
+                <VisualState x:Name="CustomTemplate">
+                  <VisualState.Setters>
+                    <Setter Target="TextPresenter.Visibility" Value="Collapsed" />
+                    <Setter Target="ItemPresenter.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ValueStates">
+                <VisualState x:Name="ValueVisible" />
+                <VisualState x:Name="ValueHidden">
+                  <VisualState.Setters>
+                    <Setter Target="ValueTextBlock.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="PercentStates">
+                <VisualState x:Name="PercentHidden" />
+                <VisualState x:Name="PercentVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PercentTextBlock.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ColorValueStates">
+                <VisualState x:Name="ColorValueHidden" />
+                <VisualState x:Name="ColorValueVisible">
+                  <VisualState.Setters>
+                    <Setter Target="ColorValueTextBlock.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid x:Name="LayoutRoot" RenderTransformOrigin="0.5,0.5">
+              <Grid.RenderTransform>
+                <CompositeTransform x:Name="LayoutScale" />
+              </Grid.RenderTransform>
+              <Border x:Name="RootBorder" Background="{TemplateBinding Fill}" CornerRadius="{TemplateBinding CornerRadius}" />
+              <Border x:Name="GlossBorder" Background="{ThemeResource TreemapTileGlossBrush}" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" />
+              <Border x:Name="GroupScrimBorder" Background="{ThemeResource TreemapTileGroupScrimBrush}" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Opacity="0" />
+              <Border x:Name="GroupHeaderBorder" Height="{TemplateBinding HeaderHeight}" VerticalAlignment="Top" Background="{ThemeResource TreemapTileGroupHeaderBrush}" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Opacity="0" />
+              <Border x:Name="StrokeBorder" BorderBrush="{ThemeResource TreemapTileStrokeBrush}" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" />
+              <Border x:Name="GroupOutlineBorder" BorderBrush="{ThemeResource TreemapTileGroupOutlineBrush}" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Opacity="0" />
+              <Border x:Name="OverlayBorder" Background="{ThemeResource TreemapTileOverlayPointerOver}" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Opacity="0" />
+              <Border x:Name="SelectionBorder" BorderBrush="{ThemeResource TreemapTileSelectedBorderBrush}" BorderThickness="3" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Opacity="0" />
+              <Border x:Name="FocusBorder" Margin="4" BorderBrush="{ThemeResource TreemapTileFocusBorderBrush}" BorderThickness="2" CornerRadius="{TemplateBinding FocusCornerRadius}" IsHitTestVisible="False" Opacity="0" />
+              <Grid x:Name="ContentRoot" IsHitTestVisible="False">
+                <ContentPresenter x:Name="TextPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}">
+                  <StackPanel x:Name="TextStack" Spacing="2">
+                    <TextBlock x:Name="LabelTextBlock" FontWeight="SemiBold" MaxLines="2" Text="{TemplateBinding Label}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
+                    <TextBlock x:Name="ValueTextBlock" Opacity="0.8" Text="{TemplateBinding ValueText}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                    <TextBlock x:Name="PercentTextBlock" Opacity="0.8" Text="{TemplateBinding PercentText}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Visibility="Collapsed" />
+                    <TextBlock x:Name="ColorValueTextBlock" Opacity="0.8" Text="{TemplateBinding ColorValueText}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Visibility="Collapsed" />
+                  </StackPanel>
+                </ContentPresenter>
+                <ContentPresenter x:Name="ItemPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Content="{TemplateBinding Item}" ContentTemplate="{TemplateBinding ItemTemplate}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Visibility="Collapsed" />
+              </Grid>
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultTreemapChartStyle" TargetType="local:TreemapChart">
+    <Setter Property="Background" Value="{ThemeResource TreemapChartBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource TreemapChartBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="TabFocusNavigation" Value="Once" />
+    <Setter Property="XYFocusKeyboardNavigation" Value="Disabled" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:TreemapChart">
+          <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="BreadcrumbStates">
+                <VisualState x:Name="BreadcrumbVisible" />
+                <VisualState x:Name="BreadcrumbHidden">
+                  <VisualState.Setters>
+                    <Setter Target="PART_BreadcrumbBar.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DataStates">
+                <VisualState x:Name="Ready" />
+                <VisualState x:Name="Empty">
+                  <VisualState.Setters>
+                    <Setter Target="EmptyRoot.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Loading">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Panel.Opacity" Value="0.35" />
+                    <Setter Target="PART_Panel.IsHitTestVisible" Value="False" />
+                    <Setter Target="LoadingRing.Visibility" Value="Visible" />
+                    <Setter Target="LoadingRing.IsActive" Value="True" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <BreadcrumbBar x:Name="PART_BreadcrumbBar" Margin="4,0,4,8" />
+              <local:TreemapChartPanel x:Name="PART_Panel" Grid.Row="1" />
+              <StackPanel x:Name="EmptyRoot" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Visibility="Collapsed">
+                <FontIcon HorizontalAlignment="Center" FontSize="36" Foreground="{ThemeResource TreemapChartPlaceholderForeground}" Glyph="" />
+                <ContentPresenter HorizontalAlignment="Center" HorizontalContentAlignment="Center" Content="{TemplateBinding EmptyContent}" ContentTemplate="{TemplateBinding EmptyContentTemplate}" Foreground="{ThemeResource TreemapChartPlaceholderForeground}" TextWrapping="WrapWholeWords" />
+              </StackPanel>
+              <ProgressRing x:Name="LoadingRing" Grid.Row="1" Width="48" Height="48" HorizontalAlignment="Center" VerticalAlignment="Center" IsActive="False" Visibility="Collapsed" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultTreemapChartColorLegendStyle" TargetType="local:TreemapChartColorLegend">
+    <Setter Property="Foreground" Value="{ThemeResource TreemapLegendForeground}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:TreemapChartColorLegend">
+          <Grid x:Name="LayoutRoot" Padding="{TemplateBinding Padding}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="OrientationStates">
+                <VisualState x:Name="Vertical" />
+                <VisualState x:Name="Horizontal">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPanel.Orientation" Value="Horizontal" />
+                    <Setter Target="SwatchPanel.Orientation" Value="Horizontal" />
+                    <Setter Target="MinimumTextBlock.VerticalAlignment" Value="Center" />
+                    <Setter Target="MaximumTextBlock.VerticalAlignment" Value="Center" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ScaleStates">
+                <VisualState x:Name="Diverging" />
+                <VisualState x:Name="Sequential">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch1.Background" Value="{ThemeResource TreemapMetricSequential1Brush}" />
+                    <Setter Target="Swatch2.Background" Value="{ThemeResource TreemapMetricSequential2Brush}" />
+                    <Setter Target="Swatch3.Background" Value="{ThemeResource TreemapMetricSequential3Brush}" />
+                    <Setter Target="Swatch4.Background" Value="{ThemeResource TreemapMetricSequential4Brush}" />
+                    <Setter Target="Swatch5.Background" Value="{ThemeResource TreemapMetricSequential5Brush}" />
+                    <Setter Target="Swatch6.Background" Value="{ThemeResource TreemapMetricSequential6Brush}" />
+                    <Setter Target="Swatch7.Background" Value="{ThemeResource TreemapMetricSequential7Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="HeaderStates">
+                <VisualState x:Name="HeaderVisible" />
+                <VisualState x:Name="HeaderHidden">
+                  <VisualState.Setters>
+                    <Setter Target="HeaderTextBlock.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ActiveStates">
+                <VisualState x:Name="Active" />
+                <VisualState x:Name="Inactive">
+                  <VisualState.Setters>
+                    <Setter Target="LayoutRoot.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <StackPanel Spacing="8">
+              <TextBlock x:Name="HeaderTextBlock" FontWeight="SemiBold" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding Header}" />
+              <StackPanel x:Name="ContentPanel" HorizontalAlignment="Left" Orientation="Vertical" Spacing="8">
+                <TextBlock x:Name="MinimumTextBlock" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding MinimumText}" />
+                <StackPanel x:Name="SwatchPanel" Orientation="Vertical" Spacing="2">
+                  <Border x:Name="Swatch1" Width="22" Height="22" Background="{ThemeResource TreemapMetricDiverging1Brush}" BorderBrush="{ThemeResource TreemapLegendSwatchBorderBrush}" BorderThickness="1" CornerRadius="4" />
+                  <Border x:Name="Swatch2" Width="22" Height="22" Background="{ThemeResource TreemapMetricDiverging2Brush}" BorderBrush="{ThemeResource TreemapLegendSwatchBorderBrush}" BorderThickness="1" CornerRadius="4" />
+                  <Border x:Name="Swatch3" Width="22" Height="22" Background="{ThemeResource TreemapMetricDiverging3Brush}" BorderBrush="{ThemeResource TreemapLegendSwatchBorderBrush}" BorderThickness="1" CornerRadius="4" />
+                  <Border x:Name="Swatch4" Width="22" Height="22" Background="{ThemeResource TreemapMetricDiverging4Brush}" BorderBrush="{ThemeResource TreemapLegendSwatchBorderBrush}" BorderThickness="1" CornerRadius="4" />
+                  <Border x:Name="Swatch5" Width="22" Height="22" Background="{ThemeResource TreemapMetricDiverging5Brush}" BorderBrush="{ThemeResource TreemapLegendSwatchBorderBrush}" BorderThickness="1" CornerRadius="4" />
+                  <Border x:Name="Swatch6" Width="22" Height="22" Background="{ThemeResource TreemapMetricDiverging6Brush}" BorderBrush="{ThemeResource TreemapLegendSwatchBorderBrush}" BorderThickness="1" CornerRadius="4" />
+                  <Border x:Name="Swatch7" Width="22" Height="22" Background="{ThemeResource TreemapMetricDiverging7Brush}" BorderBrush="{ThemeResource TreemapLegendSwatchBorderBrush}" BorderThickness="1" CornerRadius="4" />
+                </StackPanel>
+                <TextBlock x:Name="MaximumTextBlock" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding MaximumText}" />
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultTreemapChartLegendItemStyle" TargetType="local:TreemapChartLegendItem">
+    <Setter Property="Background" Value="{ThemeResource TreemapLegendItemBackground}" />
+    <Setter Property="Foreground" Value="{ThemeResource TreemapLegendItemForeground}" />
+    <Setter Property="Padding" Value="8,5" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="IsThreeState" Value="False" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualMargin" Value="-2" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:TreemapChartLegendItem">
+          <Grid x:Name="RootGrid" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" ColumnSpacing="8" CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid.BackgroundTransition>
+              <BrushTransition Duration="0:0:0.083" />
+            </Grid.BackgroundTransition>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Opacity" Value="0.3" />
+                    <Setter Target="LabelTextBlock.Foreground" Value="{ThemeResource TreemapLegendItemForegroundUnchecked}" />
+                    <Setter Target="LabelTextBlock.TextDecorations" Value="Strikethrough" />
+                    <Setter Target="ValueTextBlock.Opacity" Value="0.5" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource TreemapLegendItemBackgroundPointerOver}" />
+                    <Setter Target="Swatch.Opacity" Value="0.3" />
+                    <Setter Target="LabelTextBlock.Foreground" Value="{ThemeResource TreemapLegendItemForegroundPointerOver}" />
+                    <Setter Target="LabelTextBlock.TextDecorations" Value="Strikethrough" />
+                    <Setter Target="ValueTextBlock.Opacity" Value="0.5" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource TreemapLegendItemBackgroundPressed}" />
+                    <Setter Target="Swatch.Opacity" Value="0.3" />
+                    <Setter Target="LabelTextBlock.Foreground" Value="{ThemeResource TreemapLegendItemForegroundPointerOver}" />
+                    <Setter Target="LabelTextBlock.TextDecorations" Value="Strikethrough" />
+                    <Setter Target="ValueTextBlock.Opacity" Value="0.5" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Opacity" Value="0.3" />
+                    <Setter Target="LabelTextBlock.Foreground" Value="{ThemeResource TreemapLegendItemForegroundDisabled}" />
+                    <Setter Target="LabelTextBlock.TextDecorations" Value="Strikethrough" />
+                    <Setter Target="ValueTextBlock.Foreground" Value="{ThemeResource TreemapLegendItemForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Checked" />
+                <VisualState x:Name="CheckedPointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource TreemapLegendItemBackgroundPointerOver}" />
+                    <Setter Target="LabelTextBlock.Foreground" Value="{ThemeResource TreemapLegendItemForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedPressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource TreemapLegendItemBackgroundPressed}" />
+                    <Setter Target="LabelTextBlock.Foreground" Value="{ThemeResource TreemapLegendItemForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedDisabled">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Opacity" Value="0.5" />
+                    <Setter Target="LabelTextBlock.Foreground" Value="{ThemeResource TreemapLegendItemForegroundDisabled}" />
+                    <Setter Target="ValueTextBlock.Foreground" Value="{ThemeResource TreemapLegendItemForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SwatchStates">
+                <VisualState x:Name="SwatchVisible" />
+                <VisualState x:Name="SwatchHidden">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ValueStates">
+                <VisualState x:Name="ValueHidden" />
+                <VisualState x:Name="ValueVisible">
+                  <VisualState.Setters>
+                    <Setter Target="ValueTextBlock.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="FillStates">
+                <VisualState x:Name="CustomFill" />
+                <VisualState x:Name="Palette1">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTilePalette1Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette2">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTilePalette2Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette3">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTilePalette3Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette4">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTilePalette4Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette5">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTilePalette5Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette6">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTilePalette6Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette7">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTilePalette7Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Palette8">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTilePalette8Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AccentPalette1">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTileAccentPalette1Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AccentPalette2">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTileAccentPalette2Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AccentPalette3">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTileAccentPalette3Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AccentPalette4">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTileAccentPalette4Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AccentPalette5">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTileAccentPalette5Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AccentPalette6">
+                  <VisualState.Setters>
+                    <Setter Target="Swatch.Background" Value="{ThemeResource TreemapTileAccentPalette6Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border x:Name="Swatch" Width="14" Height="14" VerticalAlignment="Center" Background="{TemplateBinding Fill}" BorderBrush="{ThemeResource TreemapLegendSwatchBorderBrush}" BorderThickness="1" CornerRadius="3" />
+            <TextBlock x:Name="LabelTextBlock" Grid.Column="1" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding Label}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+            <TextBlock x:Name="ValueTextBlock" Grid.Column="2" VerticalAlignment="Center" Foreground="{ThemeResource TreemapLegendItemSecondaryForeground}" Text="{TemplateBinding ValueText}" TextWrapping="NoWrap" Visibility="Collapsed" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultTreemapChartLegendStyle" TargetType="local:TreemapChartLegend">
+    <Setter Property="Foreground" Value="{ThemeResource TreemapLegendForeground}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="MinWidth" Value="160" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="TabFocusNavigation" Value="Local" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:TreemapChartLegend">
+          <Grid x:Name="LayoutRoot" Padding="{TemplateBinding Padding}" RowSpacing="8">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="OrientationStates">
+                <VisualState x:Name="Vertical" />
+                <VisualState x:Name="Horizontal">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ItemsPanel.Orientation" Value="Horizontal" />
+                    <Setter Target="ScrollHost.HorizontalScrollMode" Value="Enabled" />
+                    <Setter Target="ScrollHost.HorizontalScrollBarVisibility" Value="Auto" />
+                    <Setter Target="ScrollHost.VerticalScrollMode" Value="Disabled" />
+                    <Setter Target="ScrollHost.VerticalScrollBarVisibility" Value="Disabled" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="HeaderStates">
+                <VisualState x:Name="HeaderVisible" />
+                <VisualState x:Name="HeaderHidden">
+                  <VisualState.Setters>
+                    <Setter Target="HeaderTextBlock.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="EntryStates">
+                <VisualState x:Name="HasEntries" />
+                <VisualState x:Name="NoEntries">
+                  <VisualState.Setters>
+                    <Setter Target="LayoutRoot.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBlock x:Name="HeaderTextBlock" Margin="8,0" FontWeight="SemiBold" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding Header}" />
+            <ScrollViewer x:Name="ScrollHost" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto" VerticalScrollMode="Auto" ZoomMode="Disabled">
+              <StackPanel x:Name="PART_ItemsPanel" Orientation="Vertical" Spacing="2" />
+            </ScrollViewer>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultTreemapChartToolTipContentStyle" TargetType="local:TreemapChartToolTipContent">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="MinWidth" Value="180" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:TreemapChartToolTipContent">
+          <StackPanel x:Name="LayoutRoot" Spacing="6">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="PercentStates">
+                <VisualState x:Name="PercentVisible" />
+                <VisualState x:Name="PercentHidden">
+                  <VisualState.Setters>
+                    <Setter Target="PercentRow.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="GroupPercentStates">
+                <VisualState x:Name="GroupPercentVisible" />
+                <VisualState x:Name="GroupPercentHidden">
+                  <VisualState.Setters>
+                    <Setter Target="GroupPercentRow.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ColorValueStates">
+                <VisualState x:Name="ColorValueVisible" />
+                <VisualState x:Name="ColorValueHidden">
+                  <VisualState.Setters>
+                    <Setter Target="ColorValueRow.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBlock FontWeight="SemiBold" Text="{TemplateBinding Label}" TextTrimming="CharacterEllipsis" />
+            <Grid ColumnSpacing="16">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" Text="Value" />
+              <TextBlock Grid.Column="1" Text="{TemplateBinding ValueText}" />
+            </Grid>
+            <Grid x:Name="PercentRow" ColumnSpacing="16">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" Text="Share of total" />
+              <TextBlock Grid.Column="1" Text="{TemplateBinding PercentText}" />
+            </Grid>
+            <Grid x:Name="GroupPercentRow" ColumnSpacing="16">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" Text="{TemplateBinding GroupPercentCaption}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Grid.Column="1" Text="{TemplateBinding GroupPercentText}" />
+            </Grid>
+            <Grid x:Name="ColorValueRow" ColumnSpacing="16">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" Text="Metric" />
+              <TextBlock Grid.Column="1" Text="{TemplateBinding ColorValueText}" />
+            </Grid>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <Style x:Key="DefaultTypeFlowStyle" TargetType="local:TypeFlow">
     <Setter Property="IsTabStop" Value="False" />
     <Setter Property="Foreground" Value="{ThemeResource TypeFlowForeground}" />
@@ -32108,6 +33294,12 @@ Themes\Styles\Controls\WorldMap.xaml
     </Setter>
   </Style>
   <Style BasedOn="{StaticResource DefaultTimeSpanPickerStyle}" TargetType="local:TimeSpanPicker" />
+  <Style BasedOn="{StaticResource DefaultTreemapChartTileStyle}" TargetType="local:TreemapChartTile" />
+  <Style BasedOn="{StaticResource DefaultTreemapChartStyle}" TargetType="local:TreemapChart" />
+  <Style BasedOn="{StaticResource DefaultTreemapChartColorLegendStyle}" TargetType="local:TreemapChartColorLegend" />
+  <Style BasedOn="{StaticResource DefaultTreemapChartLegendItemStyle}" TargetType="local:TreemapChartLegendItem" />
+  <Style BasedOn="{StaticResource DefaultTreemapChartLegendStyle}" TargetType="local:TreemapChartLegend" />
+  <Style BasedOn="{StaticResource DefaultTreemapChartToolTipContentStyle}" TargetType="local:TreemapChartToolTipContent" />
   <Style BasedOn="{StaticResource DefaultTypeFlowStyle}" TargetType="local:TypeFlow" />
   <Style x:Key="DefaultTypingIndicatorStyle" TargetType="local:TypingIndicator">
     <Setter Property="HorizontalAlignment" Value="Left" />
