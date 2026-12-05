@@ -28,7 +28,7 @@ public partial class BottomSheetHandle : Control
         };
     }
 
-    internal event EventHandler Invoked;
+    internal event EventHandler? Invoked;
 
     public double GripLength
     {
@@ -57,15 +57,14 @@ public partial class BottomSheetHandle : Control
     public static readonly DependencyProperty GripCornerRadiusProperty =
         DependencyProperty.Register(nameof(GripCornerRadius), typeof(CornerRadius), typeof(BottomSheetHandle), new PropertyMetadata(default(CornerRadius)));
 
-    public Brush GripBrush
+    public Brush? GripBrush
     {
-        get { return (Brush)GetValue(GripBrushProperty); }
+        get { return (Brush?)GetValue(GripBrushProperty); }
         set { SetValue(GripBrushProperty, value); }
     }
 
     public static readonly DependencyProperty GripBrushProperty =
         DependencyProperty.Register(nameof(GripBrush), typeof(Brush), typeof(BottomSheetHandle), new PropertyMetadata(null));
-
     public bool IsGripVisible
     {
         get { return (bool)GetValue(IsGripVisibleProperty); }
