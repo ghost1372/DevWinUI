@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.ThermometerGaugeLiquidPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="ThermometerGaugeLiquid" CSharp="Features/ThermometerGaugeLiquid/ThermometerGaugeLiquid_cs.txt" Description="A liquid thermometer gauge with ticks, readout styles, color scales and animated value changes." Doc="controls/thermometerGaugeLiquid" ResetRequested="ControlExample_ResetRequested" Xaml="Features/ThermometerGaugeLiquid/ThermometerGaugeLiquid_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Value">
+                        <local:OptionPanel>
+                            <NumberBox AutomationProperties.Name="Minimum" Header="Minimum" ValueChanged="MinBox_ValueChanged" Value="{x:Bind Gauge.Minimum, Mode=OneWay}" />
+                            <NumberBox AutomationProperties.Name="Maximum" Header="Maximum" ValueChanged="MaxBox_ValueChanged" Value="{x:Bind Gauge.Maximum, Mode=OneWay}" />
+                            <Slider AutomationProperties.Name="Set temperature" Header="Value" Maximum="{x:Bind Gauge.Maximum, Mode=OneWay}" Minimum="{x:Bind Gauge.Minimum, Mode=OneWay}" StepFrequency="0.5" Value="{x:Bind Gauge.Value, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Content">
+                        <local:OptionPanel>
+                            <TextBox Header="Caption" Text="{x:Bind Gauge.Caption, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Header="Description" Text="{x:Bind Gauge.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" />
+                            <TextBox Header="Unit" Text="{x:Bind Gauge.Unit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Ticks">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Show Ticks" IsOn="{x:Bind Gauge.ShowTicks, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Minor Ticks" IsOn="{x:Bind Gauge.ShowMinorTicks, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Labels" IsOn="{x:Bind Gauge.ShowLabels, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Tick Placement" Value="{x:Bind Gauge.TickPlacement, Mode=TwoWay}" />
+                            <Slider Header="Major Tick Interval" Maximum="25" Minimum="1" StepFrequency="1" Value="{x:Bind Gauge.MajorTickInterval, Mode=TwoWay}" />
+                            <Slider x:Name="SldMinorTicks" Header="Minor Ticks Per Interval" Maximum="9" Minimum="0" StepFrequency="1" TickFrequency="1" TickPlacement="Outside" Value="4" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Readout">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Show Readout" IsOn="{x:Bind Gauge.ShowReadout, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Marker" IsOn="{x:Bind Gauge.ShowMarker, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Colorize Readout" IsOn="{x:Bind Gauge.ColorizeReadout, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Readout Placement" Value="{x:Bind Gauge.ReadoutPlacement, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Readout Style" Value="{x:Bind Gauge.ReadoutStyle, Mode=TwoWay}" />
+                            <Slider Header="Readout Font Size" Maximum="24" Minimum="8" Value="{x:Bind Gauge.ReadoutFontSize, Mode=TwoWay}" />
+                            <Slider Header="Large Readout Font Size" Maximum="72" Minimum="24" Value="{x:Bind Gauge.LargeReadoutFontSize, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Liquid">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Color Mode" Value="{x:Bind Gauge.ColorMode, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Color Preset" Value="{x:Bind Gauge.ColorPreset, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Is Color Gradient" IsOn="{x:Bind Gauge.IsColorGradient, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Is Liquid Top Rounded" IsOn="{x:Bind Gauge.IsLiquidTopRounded, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Frame" IsOn="{x:Bind Gauge.ShowFrame, Mode=TwoWay}" />
+                            <Slider Header="Frame Thickness" Maximum="6" Minimum="0" StepFrequency="0.5" Value="{x:Bind Gauge.FrameThickness, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel Spacing="10">
+                            <ToggleSwitch Header="Is Animated" IsOn="{x:Bind Gauge.IsAnimated, Mode=TwoWay}" />
+                            <Slider x:Name="SldAnimationDuration" Header="Animation Duration (ms)" Maximum="2000" Minimum="100" StepFrequency="50" Value="400" />
+                            <ToggleSwitch Header="Is Enabled" IsOn="{x:Bind Gauge.IsEnabled, Mode=TwoWay}" />
+                            <Button HorizontalAlignment="Stretch" Click="SetMinimum_Click" Content="Set to minimum" />
+                            <Button HorizontalAlignment="Stretch" Click="SetMaximum_Click" Content="Set to maximum" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel HorizontalAlignment="Center" Spacing="12">
+                    <dev:ThermometerGaugeLiquid x:Name="Gauge" Height="400" MaxWidth="360" AnimationCompleted="Gauge_AnimationCompleted" AnimationDuration="{x:Bind ToMilliseconds(SldAnimationDuration.Value), Mode=OneWay}" AutomationProperties.Name="Temperature" Caption="Temperature" Description="Temperature is an important factor in many aspects of our lives" MajorTickInterval="10" Maximum="50" Minimum="-20" MinorTicksPerInterval="{x:Bind (x:Int32)SldMinorTicks.Value, Mode=OneWay}" Unit="°C" ValueChanged="Gauge_ValueChanged" Value="22" />
+                    <TextBlock x:Name="StatusText" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

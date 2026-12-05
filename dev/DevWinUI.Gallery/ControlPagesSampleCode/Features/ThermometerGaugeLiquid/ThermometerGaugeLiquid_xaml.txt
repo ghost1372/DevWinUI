@@ -1,0 +1,13 @@
+<dev:ThermometerGaugeLiquid Height="400"
+                            MaxWidth="360"
+                            AnimationCompleted="Gauge_AnimationCompleted"
+                            AutomationProperties.Name="Temperature"
+                            Caption="Temperature"
+                            Description="Temperature is an important factor in many aspects of our lives"
+                            MajorTickInterval="10"
+                            Maximum="50"
+                            Minimum="-20"
+                            MinorTicksPerInterval="4"
+                            Unit="°C"
+                            ValueChanged="Gauge_ValueChanged"
+                            Value="22" />

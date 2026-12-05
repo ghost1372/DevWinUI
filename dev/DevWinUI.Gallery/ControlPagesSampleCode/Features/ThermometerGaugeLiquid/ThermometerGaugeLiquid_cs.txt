@@ -1,0 +1,19 @@
+private void Gauge_ValueChanged(ThermometerGaugeLiquid sender, ThermometerGaugeValueChangedEventArgs args)
+{
+    ShowStatus("Target", args.NewValue);
+}
+
+private void Gauge_AnimationCompleted(ThermometerGaugeLiquid sender, object? args)
+{
+    ShowStatus("Settled at", sender.DisplayedValue);
+}
+
+private void SetMinimum_Click(object sender, RoutedEventArgs e)
+{
+    Gauge.Value = Gauge.Minimum;
+}
+
+private void ShowStatus(string label, double value)
+{
+    StatusText.Text = $"{label}: {value:0.#}{Gauge.Unit}";
+}

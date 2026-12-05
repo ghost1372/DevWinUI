@@ -209,6 +209,13 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.ThermometerGaugeLiquidPage",
+          "Title": "Thermometer Gauge Liquid",
+          "Subtitle": "A liquid thermometer gauge with ticks, readout styles, color scales and animated value changes",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.SunburstChartHierarchyPage",
           "Title": "Sunburst Chart Hierarchy",
           "Subtitle": "A multi-ring hierarchy chart with drill-down zoom, hover and selection, center content and configurable labels",
