@@ -110,6 +110,7 @@ Themes\Styles\Controls\Card.xaml
 Themes\Styles\Controls\CarouselView.xaml
 Themes\Styles\Controls\CheckBoxWithDescriptionControl.xaml
 Themes\Styles\Controls\CheckUpdateControl.xaml
+Themes\Styles\Controls\Chip.xaml
 Themes\Styles\Controls\ChordDiagramGroup.xaml
 Themes\Styles\Controls\CircleIcon.xaml
 Themes\Styles\Controls\Clock.xaml
@@ -203,6 +204,7 @@ Themes\Styles\Controls\MinimapScrollViewer.xaml
 Themes\Styles\Controls\MorphingAnimation.xaml
 Themes\Styles\Controls\MorphingWizard.xaml
 Themes\Styles\Controls\MotionWall.xaml
+Themes\Styles\Controls\MultiSelectComboBox.xaml
 Themes\Styles\Controls\NetworkGraphForce.xaml
 Themes\Styles\Controls\OptionsPageControl.xaml
 Themes\Styles\Controls\OrbitCard.xaml
@@ -634,6 +636,68 @@ Themes\Styles\Controls\WorldMap.xaml
       <x:Double x:Key="BottomSheetHandlePressedOpacity">0.6</x:Double>
       <x:Double x:Key="BottomSheetHandleDisabledOpacity">0.3</x:Double>
       <StaticResource x:Key="ProgressCompletedBackgroundBrush" ResourceKey="AccentAAFillColorDefaultBrush" />
+      <StaticResource x:Key="ChipBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
+      <StaticResource x:Key="ChipBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="ChipForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="ChipForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <x:Double x:Key="ChipBackgroundDisabledOpacity">0.5</x:Double>
+      <StaticResource x:Key="ChipOverlayPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="ChipOverlayPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="ChipOverlayBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipBadgeBackground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="ChipBadgeForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="ChipAccentBackground" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="ChipAccentBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipAccentForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <SolidColorBrush x:Key="ChipStackedBackground" Color="#59808080" />
+      <SolidColorBrush x:Key="ChipStackedLayerBackground" Color="#40808080" />
+      <SolidColorBrush x:Key="ChipStackedBackLayerBackground" Color="#26808080" />
+      <StaticResource x:Key="ChipStackedBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipSolidBackground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="ChipSolidBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipSolidForeground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="ChipLightBackground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="ChipLightBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="ChipLightForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <LinearGradientBrush x:Key="ChipFadeBackground" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#59808080" />
+        <GradientStop Offset="0.4" Color="#59808080" />
+        <GradientStop Offset="1" Color="#00808080" />
+      </LinearGradientBrush>
+      <StaticResource x:Key="ChipFadeBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipSuccessBackground" ResourceKey="SystemFillColorSuccessBackgroundBrush" />
+      <StaticResource x:Key="ChipSuccessBorderBrush" ResourceKey="SystemFillColorSuccessBrush" />
+      <StaticResource x:Key="ChipWarningBackground" ResourceKey="SystemFillColorCautionBackgroundBrush" />
+      <StaticResource x:Key="ChipWarningBorderBrush" ResourceKey="SystemFillColorCautionBrush" />
+      <StaticResource x:Key="ChipCriticalBackground" ResourceKey="SystemFillColorCriticalBackgroundBrush" />
+      <StaticResource x:Key="ChipCriticalBorderBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="ChipInfoBackground" ResourceKey="SystemFillColorAttentionBackgroundBrush" />
+      <StaticResource x:Key="ChipInfoBorderBrush" ResourceKey="SystemFillColorAttentionBrush" />
+      <StaticResource x:Key="ChipOutlineBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipOutlineBorderBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+      <StaticResource x:Key="ChipDashedHiddenBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipAvatarBackground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="ChipAvatarForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="ChipSelectedRingBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="ChipSelectedContrastRingBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="ChipSelectedAccentTextBrush" ResourceKey="AccentTextFillColorPrimaryBrush" />
+      <StaticResource x:Key="ChipSelectedOnColorForeground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <SolidColorBrush x:Key="ChipSelectedSoftBackground" Opacity="0.24" Color="{ThemeResource SystemAccentColor}" />
+      <LinearGradientBrush x:Key="ChipSelectedFadeBackground" Opacity="0.55" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorLight2}" />
+        <GradientStop Offset="0.4" Color="{ThemeResource SystemAccentColorLight2}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="ChipSelectedFadeRingBrush" Opacity="1" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorLight2}" />
+        <GradientStop Offset="0.4" Color="{ThemeResource SystemAccentColorLight2}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <StaticResource x:Key="ChipRemoveButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipRemoveButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="ChipRemoveButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="ChipRemoveButtonBorderBrushPointerOver" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipRemoveButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <SolidColorBrush x:Key="ChordDiagramPalette1Brush" Color="#FF60CDFF" />
       <SolidColorBrush x:Key="ChordDiagramPalette2Brush" Color="#FF6CCB5F" />
       <SolidColorBrush x:Key="ChordDiagramPalette3Brush" Color="#FFFF8C3A" />
@@ -1160,6 +1224,15 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="MotionWallTileForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="MotionWallLineBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
       <SolidColorBrush x:Key="MotionWallOverlayBrush" Color="#060010" />
+      <StaticResource x:Key="MultiSelectComboBoxForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxPlaceholderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxChevronForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxDividerBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxFooterBackground" ResourceKey="LayerFillColorDefaultBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxRowHighlightBackground" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxRowHighlightForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxRowAccentBarBrush" ResourceKey="AccentFillColorDefaultBrush" />
       <SolidColorBrush x:Key="NetworkGraphForceGroup0Brush" Color="#4CC2FF" />
       <SolidColorBrush x:Key="NetworkGraphForceGroup1Brush" Color="#6CCB5F" />
       <SolidColorBrush x:Key="NetworkGraphForceGroup2Brush" Color="#FF9E5E" />
@@ -2032,6 +2105,68 @@ Themes\Styles\Controls\WorldMap.xaml
       <x:Double x:Key="BottomSheetHandlePressedOpacity">0.6</x:Double>
       <x:Double x:Key="BottomSheetHandleDisabledOpacity">0.3</x:Double>
       <StaticResource x:Key="ProgressCompletedBackgroundBrush" ResourceKey="AccentAAFillColorDefaultBrush" />
+      <StaticResource x:Key="ChipBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
+      <StaticResource x:Key="ChipBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="ChipForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="ChipForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <x:Double x:Key="ChipBackgroundDisabledOpacity">0.5</x:Double>
+      <StaticResource x:Key="ChipOverlayPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="ChipOverlayPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="ChipOverlayBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipBadgeBackground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="ChipBadgeForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="ChipAccentBackground" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="ChipAccentBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipAccentForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <SolidColorBrush x:Key="ChipStackedBackground" Color="#59808080" />
+      <SolidColorBrush x:Key="ChipStackedLayerBackground" Color="#40808080" />
+      <SolidColorBrush x:Key="ChipStackedBackLayerBackground" Color="#26808080" />
+      <StaticResource x:Key="ChipStackedBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipSolidBackground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="ChipSolidBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipSolidForeground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="ChipLightBackground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="ChipLightBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="ChipLightForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <LinearGradientBrush x:Key="ChipFadeBackground" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#59808080" />
+        <GradientStop Offset="0.4" Color="#59808080" />
+        <GradientStop Offset="1" Color="#00808080" />
+      </LinearGradientBrush>
+      <StaticResource x:Key="ChipFadeBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipSuccessBackground" ResourceKey="SystemFillColorSuccessBackgroundBrush" />
+      <StaticResource x:Key="ChipSuccessBorderBrush" ResourceKey="SystemFillColorSuccessBrush" />
+      <StaticResource x:Key="ChipWarningBackground" ResourceKey="SystemFillColorCautionBackgroundBrush" />
+      <StaticResource x:Key="ChipWarningBorderBrush" ResourceKey="SystemFillColorCautionBrush" />
+      <StaticResource x:Key="ChipCriticalBackground" ResourceKey="SystemFillColorCriticalBackgroundBrush" />
+      <StaticResource x:Key="ChipCriticalBorderBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="ChipInfoBackground" ResourceKey="SystemFillColorAttentionBackgroundBrush" />
+      <StaticResource x:Key="ChipInfoBorderBrush" ResourceKey="SystemFillColorAttentionBrush" />
+      <StaticResource x:Key="ChipOutlineBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipOutlineBorderBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+      <StaticResource x:Key="ChipDashedHiddenBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipAvatarBackground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="ChipAvatarForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="ChipSelectedRingBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="ChipSelectedContrastRingBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="ChipSelectedAccentTextBrush" ResourceKey="AccentTextFillColorPrimaryBrush" />
+      <StaticResource x:Key="ChipSelectedOnColorForeground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <SolidColorBrush x:Key="ChipSelectedSoftBackground" Opacity="0.24" Color="{ThemeResource SystemAccentColor}" />
+      <LinearGradientBrush x:Key="ChipSelectedFadeBackground" Opacity="0.55" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorDark1}" />
+        <GradientStop Offset="0.4" Color="{ThemeResource SystemAccentColorDark1}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="ChipSelectedFadeRingBrush" Opacity="1" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorDark1}" />
+        <GradientStop Offset="0.4" Color="{ThemeResource SystemAccentColorDark1}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <StaticResource x:Key="ChipRemoveButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipRemoveButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="ChipRemoveButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="ChipRemoveButtonBorderBrushPointerOver" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipRemoveButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <SolidColorBrush x:Key="ChordDiagramPalette1Brush" Color="#FF0078D4" />
       <SolidColorBrush x:Key="ChordDiagramPalette2Brush" Color="#FF107C10" />
       <SolidColorBrush x:Key="ChordDiagramPalette3Brush" Color="#FFF7630C" />
@@ -2561,6 +2696,15 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="MotionWallTileForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="MotionWallLineBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
       <SolidColorBrush x:Key="MotionWallOverlayBrush" Color="#FFFFFF" />
+      <StaticResource x:Key="MultiSelectComboBoxForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxPlaceholderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxChevronForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxDividerBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxFooterBackground" ResourceKey="LayerFillColorDefaultBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxRowHighlightBackground" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxRowHighlightForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxRowAccentBarBrush" ResourceKey="AccentFillColorDefaultBrush" />
       <SolidColorBrush x:Key="NetworkGraphForceGroup0Brush" Color="#0078D4" />
       <SolidColorBrush x:Key="NetworkGraphForceGroup1Brush" Color="#107C10" />
       <SolidColorBrush x:Key="NetworkGraphForceGroup2Brush" Color="#F7630C" />
@@ -3386,6 +3530,60 @@ Themes\Styles\Controls\WorldMap.xaml
       <x:Double x:Key="BottomSheetHandlePressedOpacity">1</x:Double>
       <x:Double x:Key="BottomSheetHandleDisabledOpacity">1</x:Double>
       <StaticResource x:Key="ProgressCompletedBackgroundBrush" ResourceKey="AccentAAFillColorDefaultBrush" />
+      <StaticResource x:Key="ChipBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="ChipForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="ChipForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <x:Double x:Key="ChipBackgroundDisabledOpacity">1</x:Double>
+      <StaticResource x:Key="ChipOverlayPointerOver" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipOverlayPressed" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="ChipOverlayBorderBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="ChipBadgeBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="ChipBadgeForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="ChipAccentBackground" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="ChipAccentBorderBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="ChipAccentForeground" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="ChipStackedBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipStackedLayerBackground" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="ChipStackedBackLayerBackground" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="ChipStackedBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="ChipSolidBackground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="ChipSolidBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="ChipSolidForeground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipLightBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipLightBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="ChipLightForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <LinearGradientBrush x:Key="ChipFadeBackground" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="{ThemeResource SystemColorButtonFaceColor}" />
+        <GradientStop Offset="0.4" Color="{ThemeResource SystemColorButtonFaceColor}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <StaticResource x:Key="ChipFadeBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="ChipSuccessBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipSuccessBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="ChipWarningBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipWarningBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="ChipCriticalBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipCriticalBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="ChipInfoBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipInfoBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="ChipOutlineBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipOutlineBorderBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="ChipDashedHiddenBorderBrush" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipAvatarBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="ChipAvatarForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="ChipSelectedRingBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="ChipSelectedContrastRingBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="ChipSelectedFadeRingBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="ChipSelectedFadeBackground" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="ChipSelectedSoftBackground" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="ChipSelectedAccentTextBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="ChipSelectedOnColorForeground" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="ChipRemoveButtonBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipRemoveButtonBackgroundPointerOver" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipRemoveButtonBackgroundPressed" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="ChipRemoveButtonBorderBrushPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="ChipRemoveButtonForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
       <SolidColorBrush x:Key="ChordDiagramPalette1Brush" Color="{ThemeResource SystemColorHighlightColor}" />
       <SolidColorBrush x:Key="ChordDiagramPalette2Brush" Color="{ThemeResource SystemColorHotlightColor}" />
       <SolidColorBrush x:Key="ChordDiagramPalette3Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
@@ -3781,6 +3979,15 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="MotionWallTileForeground" ResourceKey="SystemColorButtonTextColorBrush" />
       <StaticResource x:Key="MotionWallLineBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <SolidColorBrush x:Key="MotionWallOverlayBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <StaticResource x:Key="MultiSelectComboBoxForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxSecondaryForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxPlaceholderForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxChevronForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxDividerBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxFooterBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxRowHighlightBackground" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxRowHighlightForeground" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="MultiSelectComboBoxRowAccentBarBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
       <SolidColorBrush x:Key="NetworkGraphForceGroup0Brush" Color="{ThemeResource SystemColorHighlightColor}" />
       <SolidColorBrush x:Key="NetworkGraphForceGroup1Brush" Color="{ThemeResource SystemColorHotlightColor}" />
       <SolidColorBrush x:Key="NetworkGraphForceGroup2Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
@@ -5807,6 +6014,73 @@ Themes\Styles\Controls\WorldMap.xaml
               <TextBlock x:Name="TitleTB" Margin="12,6,12,15" HorizontalAlignment="Center" Foreground="White" Text="{TemplateBinding Title}" />
             </Border>
           </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="ChipRemoveButtonStyle" TargetType="Button">
+    <Setter Property="Width" Value="24" />
+    <Setter Property="Height" Value="24" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Background" Value="{ThemeResource ChipRemoveButtonBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource ChipRemoveButtonBackground}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualMargin" Value="-1" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid x:Name="RootGrid" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource ChipRemoveButtonBackgroundPointerOver}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource ChipRemoveButtonBorderBrushPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource ChipRemoveButtonBackgroundPressed}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource ChipRemoveButtonBorderBrushPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource ChipRemoveButtonForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter x:Name="ContentPresenter" HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Foreground="{TemplateBinding Foreground}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultChipGroupStyle" TargetType="local:ChipGroup">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="ItemsPanel">
+      <Setter.Value>
+        <ItemsPanelTemplate>
+          <local:ChipPanel />
+        </ItemsPanelTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:ChipGroup">
+          <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <local:ChipGroupRoot x:Name="PART_Root" Background="Transparent">
+              <ItemsPresenter />
+              <local:Chip x:Name="PART_Overflow" MinWidth="48" IsClickEnabled="True" Kind="Stacked" Visibility="Collapsed" />
+              <AutoSuggestBox x:Name="PART_Input" Visibility="Collapsed" />
+              <Border x:Name="PART_DropIndicator" Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="1" IsHitTestVisible="False" Visibility="Collapsed" />
+            </local:ChipGroupRoot>
+          </Border>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -10764,6 +11038,80 @@ Themes\Styles\Controls\WorldMap.xaml
         <ControlTemplate TargetType="local:MotionWall">
           <Grid Background="{TemplateBinding Background}">
             <win2d:CanvasAnimatedControl x:Name="PART_Canvas" AutomationProperties.AccessibilityView="Raw" ClearColor="Transparent" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="MultiSelectComboBoxFlyoutPresenterStyle" TargetType="FlyoutPresenter">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinWidth" Value="260" />
+    <Setter Property="MaxWidth" Value="800" />
+    <Setter Property="MaxHeight" Value="420" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="ScrollViewer.VerticalScrollMode" Value="Disabled" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+  </Style>
+  <Style x:Key="DefaultMultiSelectRowStyle" TargetType="local:MultiSelectComboBoxRow">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:MultiSelectComboBoxRow">
+          <Grid MinHeight="40">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CheckBoxStates">
+                <VisualState x:Name="CheckBoxCollapsed" />
+                <VisualState x:Name="CheckBoxVisible">
+                  <VisualState.Setters>
+                    <Setter Target="CheckBoxLayer.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="HighlightStates">
+                <VisualState x:Name="HighlightCollapsed" />
+                <VisualState x:Name="HighlightVisible">
+                  <VisualState.Setters>
+                    <Setter Target="HighlightLayer.Visibility" Value="Visible" />
+                    <Setter Target="LabelBlock.Foreground" Value="{ThemeResource MultiSelectComboBoxRowHighlightForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ExpanderStates">
+                <VisualState x:Name="ExpanderCollapsed" />
+                <VisualState x:Name="ExpanderVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ExpanderButton.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ExpansionStates">
+                <VisualState x:Name="Collapsed" />
+                <VisualState x:Name="Expanded">
+                  <VisualState.Setters>
+                    <Setter Target="ExpanderIcon.Glyph" Value="" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid x:Name="HighlightLayer" Grid.ColumnSpan="2" Margin="0,2" Visibility="Collapsed">
+              <Border Background="{ThemeResource MultiSelectComboBoxRowHighlightBackground}" CornerRadius="4" />
+              <Rectangle Width="3" Height="18" HorizontalAlignment="Left" Fill="{ThemeResource MultiSelectComboBoxRowAccentBarBrush}" RadiusX="1.5" RadiusY="1.5" />
+            </Grid>
+            <Grid Grid.ColumnSpan="2" Margin="{TemplateBinding Indent}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <CheckBox x:Name="CheckBoxLayer" MinWidth="32" Margin="12,0,0,0" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" IsHitTestVisible="False" IsTabStop="False" IsThreeState="True" Visibility="Collapsed" />
+              <TextBlock x:Name="LabelBlock" Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center" Text="{TemplateBinding Label}" TextTrimming="CharacterEllipsis" />
+            </Grid>
+            <Button x:Name="PART_ExpanderButton" Grid.Column="1" Width="32" Height="32" Padding="0" VerticalAlignment="Center" AutomationProperties.Name="{TemplateBinding ExpanderName}" Background="Transparent" BorderThickness="0" Visibility="Collapsed">
+              <FontIcon x:Name="ExpanderIcon" FontSize="12" Glyph="" />
+            </Button>
           </Grid>
         </ControlTemplate>
       </Setter.Value>
@@ -24371,6 +24719,548 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style x:Key="DefaultChipStyle" TargetType="local:Chip">
+    <Setter Property="Background" Value="{ThemeResource ChipBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource ChipBorderBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource ChipForeground}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+    <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualMargin" Value="-1" />
+    <Setter Property="StackedBrush" Value="{ThemeResource ChipStackedBackground}" />
+    <Setter Property="StackedLayerBrush" Value="{ThemeResource ChipStackedLayerBackground}" />
+    <Setter Property="StackedBackLayerBrush" Value="{ThemeResource ChipStackedBackLayerBackground}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:Chip">
+          <Grid x:Name="LayoutRoot" MinHeight="28" Background="Transparent">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Opacity" Value="{ThemeResource ChipBackgroundDisabledOpacity}" />
+                    <Setter Target="FadeLayer.Opacity" Value="{ThemeResource ChipBackgroundDisabledOpacity}" />
+                    <Setter Target="StackedFill.Opacity" Value="{ThemeResource ChipBackgroundDisabledOpacity}" />
+                    <Setter Target="TintHost.Opacity" Value="{ThemeResource ChipBackgroundDisabledOpacity}" />
+                    <Setter Target="DashedBorder.Opacity" Value="{ThemeResource ChipBackgroundDisabledOpacity}" />
+                    <Setter Target="ProgressLayer.Opacity" Value="{ThemeResource ChipBackgroundDisabledOpacity}" />
+                    <Setter Target="AvatarHost.Opacity" Value="{ThemeResource ChipBackgroundDisabledOpacity}" />
+                    <Setter Target="StatusHost.Opacity" Value="{ThemeResource ChipBackgroundDisabledOpacity}" />
+                    <Setter Target="StackedLayers.Opacity" Value="{ThemeResource ChipBackgroundDisabledOpacity}" />
+                    <Setter Target="PART_TextBlock.Foreground" Value="{ThemeResource ChipForegroundDisabled}" />
+                    <Setter Target="IconPresenter.Foreground" Value="{ThemeResource ChipForegroundDisabled}" />
+                    <Setter Target="IconSourceHost.Foreground" Value="{ThemeResource ChipForegroundDisabled}" />
+                    <Setter Target="DefaultCheck.Foreground" Value="{ThemeResource ChipForegroundDisabled}" />
+                    <Setter Target="CustomCheck.Foreground" Value="{ThemeResource ChipForegroundDisabled}" />
+                    <Setter Target="BadgeText.Foreground" Value="{ThemeResource ChipForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="KindStates">
+                <VisualState x:Name="Standard" />
+                <VisualState x:Name="Accent">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipAccentBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipAccentBorderBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipAccentForeground}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipAccentForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Stacked">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="StackedFill.Visibility" Value="Visible" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipStackedBorderBrush}" />
+                    <Setter Target="StackedLayers.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Solid">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipSolidBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipSolidBorderBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipSolidForeground}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipSolidForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Light">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipLightBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipLightBorderBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipLightForeground}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipLightForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Fade">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipFadeBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipFadeBorderBrush}" />
+                    <Setter Target="ContentGrid.Margin" Value="0,0,34,0" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="FadeCustom">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipFadeBorderBrush}" />
+                    <Setter Target="FadeLayer.Visibility" Value="Visible" />
+                    <Setter Target="ContentGrid.Margin" Value="0,0,34,0" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Success">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipSuccessBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipSuccessBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Warning">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipWarningBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipWarningBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Critical">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipCriticalBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipCriticalBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Info">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipInfoBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipInfoBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Outline">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipOutlineBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipOutlineBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Dashed">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipOutlineBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="DashedBorder.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedStandard">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipSelectedRingBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedAccentRing">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipAccentBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipSelectedContrastRingBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipAccentForeground}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipAccentForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedSolid">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipSolidBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipSelectedRingBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipSolidForeground}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipSolidForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedLight">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipLightBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipSelectedRingBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipSelectedAccentTextBrush}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipSelectedAccentTextBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedStacked">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipAccentForeground}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipAccentForeground}" />
+                    <Setter Target="StackedFill.Visibility" Value="Visible" />
+                    <Setter Target="StackedFill.Fill" Value="{ThemeResource ChipAccentBackground}" />
+                    <Setter Target="StackedLayers.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedFade">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipSelectedFadeBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipSelectedFadeRingBrush}" />
+                    <Setter Target="ContentGrid.Margin" Value="0,0,34,0" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedFadeCustom">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipSelectedFadeRingBrush}" />
+                    <Setter Target="FadeLayer.Visibility" Value="Visible" />
+                    <Setter Target="ContentGrid.Margin" Value="0,0,34,0" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedOutline">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipSelectedSoftBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipSelectedRingBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedDashed">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipSelectedSoftBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="DashedBorder.Visibility" Value="Visible" />
+                    <Setter Target="DashedBorder.Stroke" Value="{ThemeResource ChipSelectedRingBrush}" />
+                    <Setter Target="DashedBorder.StrokeThickness" Value="2" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedSuccess">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipSuccessBorderBrush}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipSelectedOnColorForeground}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipSelectedOnColorForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedStatusSuccess">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipSuccessBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipSuccessBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedWarning">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipWarningBorderBrush}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipSelectedOnColorForeground}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipSelectedOnColorForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedStatusWarning">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipWarningBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipWarningBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedCritical">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipCriticalBorderBrush}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipSelectedOnColorForeground}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipSelectedOnColorForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedStatusCritical">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipCriticalBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipCriticalBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedInfo">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipInfoBorderBrush}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipSelectedOnColorForeground}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipSelectedOnColorForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedStatusInfo">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipInfoBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipInfoBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedSoft">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipSelectedSoftBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipSelectedAccentTextBrush}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipSelectedAccentTextBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedRing">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipSelectedRingBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipSelectedAccentTextBrush}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipSelectedAccentTextBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedCustom">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipDashedHiddenBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Selected">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipAccentBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipAccentBorderBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipAccentForeground}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipAccentForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedAccent">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundLayer.Fill" Value="{ThemeResource ChipAccentBackground}" />
+                    <Setter Target="BackgroundLayer.Stroke" Value="{ThemeResource ChipAccentBorderBrush}" />
+                    <Setter Target="ContentHost.Foreground" Value="{ThemeResource ChipAccentForeground}" />
+                    <Setter Target="PART_RemoveButton.Foreground" Value="{ThemeResource ChipAccentForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CheckStates">
+                <VisualStateGroup.Transitions>
+                  <VisualTransition From="CheckCollapsed" To="CheckVisible">
+                    <Storyboard>
+                      <ObjectAnimationUsingKeyFrames Storyboard.TargetName="CheckGlyph" Storyboard.TargetProperty="Visibility">
+                        <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="Visible" />
+                      </ObjectAnimationUsingKeyFrames>
+                      <DoubleAnimation Storyboard.TargetName="CheckGlyph" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.2" />
+                      <DoubleAnimation Storyboard.TargetName="CheckOffset" Storyboard.TargetProperty="X" From="-8" To="0" Duration="0:0:0.2">
+                        <DoubleAnimation.EasingFunction>
+                          <CubicEase EasingMode="EaseOut" />
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                    </Storyboard>
+                  </VisualTransition>
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="CheckCollapsed" />
+                <VisualState x:Name="CheckVisible">
+                  <VisualState.Setters>
+                    <Setter Target="CheckGlyph.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="PointerStates">
+                <VisualState x:Name="PointerNormal" />
+                <VisualState x:Name="PointerHover">
+                  <VisualState.Setters>
+                    <Setter Target="PointerLayer.Fill" Value="{ThemeResource ChipOverlayPointerOver}" />
+                    <Setter Target="PointerLayer.Stroke" Value="{ThemeResource ChipOverlayBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="PointerPressed">
+                  <VisualState.Setters>
+                    <Setter Target="PointerLayer.Fill" Value="{ThemeResource ChipOverlayPressed}" />
+                    <Setter Target="PointerLayer.Stroke" Value="{ThemeResource ChipOverlayBorderBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="EditStates">
+                <VisualState x:Name="NotEditing" />
+                <VisualState x:Name="Editing">
+                  <VisualState.Setters>
+                    <Setter Target="PART_TextBlock.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_EditBox.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="StatusStates">
+                <VisualState x:Name="StatusNone" />
+                <VisualState x:Name="StatusNeutral">
+                  <VisualState.Setters>
+                    <Setter Target="StatusHost.Visibility" Value="Visible" />
+                    <Setter Target="StatusDot.Fill" Value="{ThemeResource SystemFillColorNeutralBrush}" />
+                    <Setter Target="StatusPulse.Fill" Value="{ThemeResource SystemFillColorNeutralBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="StatusSuccess">
+                  <VisualState.Setters>
+                    <Setter Target="StatusHost.Visibility" Value="Visible" />
+                    <Setter Target="StatusDot.Fill" Value="{ThemeResource SystemFillColorSuccessBrush}" />
+                    <Setter Target="StatusPulse.Fill" Value="{ThemeResource SystemFillColorSuccessBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="StatusWarning">
+                  <VisualState.Setters>
+                    <Setter Target="StatusHost.Visibility" Value="Visible" />
+                    <Setter Target="StatusDot.Fill" Value="{ThemeResource SystemFillColorCautionBrush}" />
+                    <Setter Target="StatusPulse.Fill" Value="{ThemeResource SystemFillColorCautionBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="StatusCritical">
+                  <VisualState.Setters>
+                    <Setter Target="StatusHost.Visibility" Value="Visible" />
+                    <Setter Target="StatusDot.Fill" Value="{ThemeResource SystemFillColorCriticalBrush}" />
+                    <Setter Target="StatusPulse.Fill" Value="{ThemeResource SystemFillColorCriticalBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="StatusInfo">
+                  <VisualState.Setters>
+                    <Setter Target="StatusHost.Visibility" Value="Visible" />
+                    <Setter Target="StatusDot.Fill" Value="{ThemeResource SystemFillColorAttentionBrush}" />
+                    <Setter Target="StatusPulse.Fill" Value="{ThemeResource SystemFillColorAttentionBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="PulseStates">
+                <VisualState x:Name="PulseOff" />
+                <VisualState x:Name="PulseOn">
+                  <Storyboard>
+                    <DoubleAnimation RepeatBehavior="Forever" Storyboard.TargetName="StatusPulse" Storyboard.TargetProperty="Opacity" From="0.6" To="0" Duration="0:0:1.4" />
+                    <DoubleAnimation RepeatBehavior="Forever" Storyboard.TargetName="PulseScale" Storyboard.TargetProperty="ScaleX" From="1" To="2.2" Duration="0:0:1.4" />
+                    <DoubleAnimation RepeatBehavior="Forever" Storyboard.TargetName="PulseScale" Storyboard.TargetProperty="ScaleY" From="1" To="2.2" Duration="0:0:1.4" />
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="AvatarStates">
+                <VisualState x:Name="AvatarCollapsed" />
+                <VisualState x:Name="AvatarVisible">
+                  <VisualState.Setters>
+                    <Setter Target="AvatarHost.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SizeStates">
+                <VisualState x:Name="SizeMedium" />
+                <VisualState x:Name="SizeSmall">
+                  <VisualState.Setters>
+                    <Setter Target="LayoutRoot.MinHeight" Value="22" />
+                    <Setter Target="ContentHost.FontSize" Value="12" />
+                    <Setter Target="ContentHost.Padding" Value="8,0" />
+                    <Setter Target="AvatarInitials.FontSize" Value="8" />
+                    <Setter Target="AvatarHost.Width" Value="18" />
+                    <Setter Target="AvatarHost.Height" Value="18" />
+                    <Setter Target="AvatarHost.Margin" Value="-6,0,6,0" />
+                    <Setter Target="PART_RemoveButton.Width" Value="18" />
+                    <Setter Target="PART_RemoveButton.Height" Value="18" />
+                    <Setter Target="BadgeLayer.Height" Value="16" />
+                    <Setter Target="BadgeLayer.MinWidth" Value="16" />
+                    <Setter Target="PART_EditBox.MinHeight" Value="16" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SizeLarge">
+                  <VisualState.Setters>
+                    <Setter Target="LayoutRoot.MinHeight" Value="36" />
+                    <Setter Target="ContentHost.FontSize" Value="16" />
+                    <Setter Target="ContentHost.Padding" Value="14,0" />
+                    <Setter Target="AvatarInitials.FontSize" Value="12" />
+                    <Setter Target="AvatarHost.Width" Value="30" />
+                    <Setter Target="AvatarHost.Height" Value="30" />
+                    <Setter Target="AvatarHost.Margin" Value="-11,0,6,0" />
+                    <Setter Target="PART_RemoveButton.Width" Value="28" />
+                    <Setter Target="PART_RemoveButton.Height" Value="28" />
+                    <Setter Target="BadgeLayer.Height" Value="22" />
+                    <Setter Target="BadgeLayer.MinWidth" Value="22" />
+                    <Setter Target="PART_EditBox.MinHeight" Value="30" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="IconStates">
+                <VisualState x:Name="IconCollapsed" />
+                <VisualState x:Name="IconVisible">
+                  <VisualState.Setters>
+                    <Setter Target="IconBox.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="BadgeStates">
+                <VisualState x:Name="BadgeCollapsed" />
+                <VisualState x:Name="BadgeVisible">
+                  <VisualState.Setters>
+                    <Setter Target="BadgeLayer.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="RemoveStates">
+                <VisualState x:Name="RemoveCollapsed" />
+                <VisualState x:Name="RemoveVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_RemoveButton.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Rectangle x:Name="BackgroundLayer" Fill="{TemplateBinding Background}" IsHitTestVisible="False" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="1" />
+            <Rectangle x:Name="FadeLayer" IsHitTestVisible="False" Visibility="Collapsed" />
+            <Rectangle x:Name="StackedFill" Fill="{TemplateBinding StackedBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+            <Grid x:Name="TintHost" IsHitTestVisible="False">
+              <Rectangle x:Name="TintLayer" StrokeThickness="1" Visibility="Collapsed" />
+              <Rectangle x:Name="TintDash" StrokeDashArray="3,2" StrokeThickness="1" Visibility="Collapsed" />
+            </Grid>
+            <Rectangle x:Name="DashedBorder" IsHitTestVisible="False" Stroke="{ThemeResource ChipOutlineBorderBrush}" StrokeDashArray="3,2" StrokeThickness="1" Visibility="Collapsed" />
+            <Rectangle x:Name="ProgressLayer" IsHitTestVisible="False" Visibility="Collapsed" />
+            <Rectangle x:Name="PointerLayer" IsHitTestVisible="False" StrokeThickness="1" />
+            <StackPanel x:Name="StackedLayers" Grid.Column="1" IsHitTestVisible="False" Orientation="Horizontal" Visibility="Collapsed">
+              <Border Width="6" Margin="2,1,0,1" Background="{TemplateBinding StackedLayerBrush}" BorderBrush="{ThemeResource ChipStackedBorderBrush}" BorderThickness="1" CornerRadius="0,6,6,0" />
+              <Border Width="5" Margin="2,2,0,2" Background="{TemplateBinding StackedBackLayerBrush}" BorderBrush="{ThemeResource ChipStackedBorderBrush}" BorderThickness="1" CornerRadius="0,6,6,0" />
+            </StackPanel>
+            <ContentPresenter x:Name="ContentHost" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}" Foreground="{TemplateBinding Foreground}">
+              <ContentPresenter x:Name="ForegroundHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center">
+                <Grid x:Name="ContentGrid">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <Grid x:Name="AvatarHost" Grid.Column="0" Width="24" Height="24" Margin="-8,0,6,0" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" IsHitTestVisible="False" Visibility="Collapsed">
+                    <Ellipse Fill="{ThemeResource ChipAvatarBackground}" />
+                    <TextBlock x:Name="AvatarInitials" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="10" FontWeight="SemiBold" Foreground="{ThemeResource ChipAvatarForeground}" />
+                    <Ellipse x:Name="AvatarImage" Visibility="Collapsed" />
+                    <Grid x:Name="AvatarCheck" Width="12" Height="12" Visibility="Collapsed">
+                      <FontIcon x:Name="AvatarDefaultCheck" FontSize="12" Foreground="{ThemeResource ChipAvatarForeground}" Glyph="" />
+                      <Viewbox x:Name="AvatarCustomBox" Visibility="Collapsed">
+                        <ContentPresenter x:Name="AvatarCustomCheck" Foreground="{ThemeResource ChipAvatarForeground}" />
+                      </Viewbox>
+                    </Grid>
+                  </Grid>
+                  <Grid x:Name="StatusHost" Grid.Column="2" Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed">
+                    <Ellipse x:Name="StatusPulse" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                      <Ellipse.RenderTransform>
+                        <ScaleTransform x:Name="PulseScale" />
+                      </Ellipse.RenderTransform>
+                    </Ellipse>
+                    <Ellipse x:Name="StatusDot" />
+                    <Ellipse x:Name="StatusRing" Margin="-1" Stroke="{ThemeResource ChipSelectedOnColorForeground}" StrokeThickness="1.5" Visibility="Collapsed" />
+                  </Grid>
+                  <Grid x:Name="CheckGlyph" Grid.Column="1" Width="12" Height="12" Margin="0,0,6,0" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed">
+                    <Grid.RenderTransform>
+                      <TranslateTransform x:Name="CheckOffset" />
+                    </Grid.RenderTransform>
+                    <FontIcon x:Name="DefaultCheck" FontSize="12" Glyph="" />
+                    <Viewbox x:Name="CustomCheckBox" Visibility="Collapsed">
+                      <ContentPresenter x:Name="CustomCheck" />
+                    </Viewbox>
+                  </Grid>
+                  <Viewbox x:Name="IconBox" Grid.Column="3" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed">
+                    <Grid>
+                      <ContentPresenter x:Name="IconPresenter" Content="{TemplateBinding Icon}" />
+                      <ContentPresenter x:Name="IconSourceHost" Visibility="Collapsed" />
+                    </Grid>
+                  </Viewbox>
+                  <TextBlock x:Name="PART_TextBlock" Grid.Column="4" MaxWidth="{TemplateBinding MaxTextWidth}" VerticalAlignment="Center" Text="{TemplateBinding Text}" TextTrimming="CharacterEllipsis" />
+                  <TextBox x:Name="PART_EditBox" Grid.Column="4" MinWidth="80" MinHeight="22" Padding="4,1,4,1" VerticalAlignment="Center" Visibility="Collapsed" />
+                  <Border x:Name="BadgeLayer" Grid.Column="5" Height="20" MinWidth="20" Margin="6,0,0,0" Padding="4,0" VerticalAlignment="Center" Background="{ThemeResource ChipBadgeBackground}" CornerRadius="10" IsHitTestVisible="False" Visibility="Collapsed">
+                    <TextBlock x:Name="BadgeText" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource ChipBadgeForeground}" Style="{ThemeResource CaptionTextBlockStyle}" Text="{TemplateBinding Badge}" />
+                  </Border>
+                  <Button x:Name="PART_RemoveButton" Grid.Column="6" Margin="2,0,-6,0" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" Style="{StaticResource ChipRemoveButtonStyle}" Visibility="Collapsed">
+                    <FontIcon x:Name="RemoveGlyph" FontSize="10" Glyph="" />
+                  </Button>
+                </Grid>
+              </ContentPresenter>
+            </ContentPresenter>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultChipStyle}" TargetType="local:Chip" />
+  <Style BasedOn="{StaticResource DefaultChipGroupStyle}" TargetType="local:ChipGroup" />
   <Style BasedOn="{StaticResource DefaultChordDiagramGroupStyle}" TargetType="local:ChordDiagramGroup" />
   <Style BasedOn="{StaticResource DefaultCircleIconStyle}" TargetType="local:CircleIcon" />
   <Style x:Key="DefaultClockStyle" TargetType="local:Clock">
@@ -26967,6 +27857,202 @@ Themes\Styles\Controls\WorldMap.xaml
     </Setter>
   </Style>
   <Style BasedOn="{StaticResource DefaultMotionWallStyle}" TargetType="local:MotionWall" />
+  <Style BasedOn="{StaticResource DefaultMultiSelectRowStyle}" TargetType="local:MultiSelectComboBoxRow" />
+  <Style x:Key="DefaultMultiSelectDropDownStyle" TargetType="local:MultiSelectComboBoxDropDown">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:MultiSelectComboBoxDropDown">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="SearchBoxStates">
+                <VisualState x:Name="SearchBoxCollapsed" />
+                <VisualState x:Name="SearchBoxVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SearchBox.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SelectAllStates">
+                <VisualState x:Name="SelectAllCollapsed" />
+                <VisualState x:Name="SelectAllEnabled">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SelectAllBox.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectAllDisabled">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SelectAllBox.Visibility" Value="Visible" />
+                    <Setter Target="PART_SelectAllBox.IsEnabled" Value="False" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ClearStates">
+                <VisualState x:Name="ClearEnabled" />
+                <VisualState x:Name="ClearDisabled">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ClearButton.IsEnabled" Value="False" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ApplyStates">
+                <VisualState x:Name="ApplyCollapsed" />
+                <VisualState x:Name="ApplyVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ApplyButton.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="NoMatchesStates">
+                <VisualState x:Name="NoMatchesCollapsed" />
+                <VisualState x:Name="NoMatchesVisible">
+                  <VisualState.Setters>
+                    <Setter Target="NoMatchesBlock.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBox x:Name="PART_SearchBox" Grid.Row="0" Margin="8,8,8,0" AutomationProperties.Name="{TemplateBinding SearchBoxAutomationName}" CornerRadius="8" PlaceholderText="{TemplateBinding SearchPlaceholderText}" Visibility="Collapsed" />
+            <CheckBox x:Name="PART_SelectAllBox" Grid.Row="1" Margin="16,6,12,0" IsThreeState="True" Visibility="Collapsed" />
+            <Rectangle Grid.Row="2" Height="1" Margin="0,6,0,0" Fill="{ThemeResource MultiSelectComboBoxDividerBrush}" />
+            <ListView x:Name="PART_ItemList" Grid.Row="3" IsItemClickEnabled="True" ItemTemplate="{TemplateBinding ItemTemplate}" SelectionMode="None">
+              <ListView.ItemContainerStyle>
+                <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+                  <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                  <Setter Property="Padding" Value="4,0" />
+                </Style>
+              </ListView.ItemContainerStyle>
+            </ListView>
+            <TextBlock x:Name="NoMatchesBlock" Grid.Row="3" Margin="12" HorizontalAlignment="Center" Foreground="{ThemeResource MultiSelectComboBoxSecondaryForeground}" Text="{TemplateBinding NoMatchesText}" Visibility="Collapsed" />
+            <Grid Grid.Row="4" Padding="4,6,12,6" Background="{ThemeResource MultiSelectComboBoxFooterBackground}" ColumnSpacing="8">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <HyperlinkButton x:Name="PART_ClearButton" Content="{TemplateBinding ClearAllText}" />
+              <TextBlock x:Name="PART_CountText" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{ThemeResource MultiSelectComboBoxSecondaryForeground}" Style="{ThemeResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+              <Button x:Name="PART_ApplyButton" Grid.Column="2" Content="{TemplateBinding ApplyButtonText}" CornerRadius="16" Style="{ThemeResource AccentButtonStyle}" Visibility="Collapsed" />
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultMultiSelectDropDownStyle}" TargetType="local:MultiSelectComboBoxDropDown" />
+  <Style x:Key="DefaultMultiSelectComboBoxStyle" TargetType="local:MultiSelectComboBox">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:MultiSelectComboBox">
+          <StackPanel Spacing="6">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="HeaderPresenter.Foreground" Value="{ThemeResource MultiSelectComboBoxForegroundDisabled}" />
+                    <Setter Target="DescriptionPresenter.Foreground" Value="{ThemeResource MultiSelectComboBoxForegroundDisabled}" />
+                    <Setter Target="PART_PlaceholderBlock.Foreground" Value="{ThemeResource MultiSelectComboBoxForegroundDisabled}" />
+                    <Setter Target="Chevron.Foreground" Value="{ThemeResource MultiSelectComboBoxForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="HeaderStates">
+                <VisualState x:Name="HeaderCollapsed" />
+                <VisualState x:Name="HeaderVisible">
+                  <VisualState.Setters>
+                    <Setter Target="HeaderPresenter.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DescriptionStates">
+                <VisualState x:Name="DescriptionCollapsed" />
+                <VisualState x:Name="DescriptionVisible">
+                  <VisualState.Setters>
+                    <Setter Target="DescriptionPresenter.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DisplayStates">
+                <VisualState x:Name="Standard" />
+                <VisualState x:Name="Compact">
+                  <VisualState.Setters>
+                    <Setter Target="Box.HorizontalAlignment" Value="Left" />
+                    <Setter Target="PART_Button.CornerRadius" Value="16" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="PlaceholderStates">
+                <VisualState x:Name="PlaceholderCollapsed" />
+                <VisualState x:Name="PlaceholderVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_PlaceholderBlock.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ChipsStates">
+                <VisualState x:Name="ChipsCollapsed" />
+                <VisualState x:Name="ChipsVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ChipGroup.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ClearButtonStates">
+                <VisualState x:Name="ClearButtonCollapsed" />
+                <VisualState x:Name="ClearButtonVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ClearButton.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DropDownStates">
+                <VisualState x:Name="Closed" />
+                <VisualState x:Name="Open">
+                  <VisualState.Setters>
+                    <Setter Target="Chevron.Glyph" Value="" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBlock x:Name="HeaderPresenter" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="{TemplateBinding Header}" TextWrapping="Wrap" Visibility="Collapsed" />
+            <TextBlock x:Name="DescriptionPresenter" Foreground="{ThemeResource MultiSelectComboBoxSecondaryForeground}" Text="{TemplateBinding Description}" TextWrapping="Wrap" Visibility="Collapsed" />
+            <Grid x:Name="Box" MinHeight="40" HorizontalAlignment="Stretch">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Button x:Name="PART_Button" Grid.ColumnSpan="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <Button.Flyout>
+                  <Flyout FlyoutPresenterStyle="{StaticResource MultiSelectComboBoxFlyoutPresenterStyle}" Placement="BottomEdgeAlignedLeft">
+                    <local:MultiSelectComboBoxDropDown ApplyButtonText="{TemplateBinding ApplyButtonText}" ClearAllText="{TemplateBinding ClearAllText}" NoMatchesText="{TemplateBinding NoMatchesText}" SearchBoxAutomationName="{TemplateBinding SearchBoxAutomationName}" SearchPlaceholderText="{TemplateBinding SearchPlaceholderText}" />
+                  </Flyout>
+                </Button.Flyout>
+              </Button>
+              <Grid Margin="10,6,0,6" VerticalAlignment="Center">
+                <TextBlock x:Name="PART_PlaceholderBlock" VerticalAlignment="Center" Foreground="{ThemeResource MultiSelectComboBoxPlaceholderForeground}" IsHitTestVisible="False" TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
+                <local:ChipGroup x:Name="PART_ChipGroup" DefaultIsRemovable="{TemplateBinding ShowChipRemoveButtons}" IsWrapping="{TemplateBinding WrapChips}" Visibility="Collapsed" />
+              </Grid>
+              <Button x:Name="PART_ClearButton" Grid.Column="1" Width="28" Height="28" MinWidth="0" Margin="6,0,0,0" Padding="0" VerticalAlignment="Center" AutomationProperties.Name="{TemplateBinding ClearButtonAutomationName}" Background="Transparent" BorderThickness="0" Visibility="Collapsed">
+                <FontIcon FontSize="12" Glyph="" />
+              </Button>
+              <FontIcon x:Name="Chevron" Grid.Column="2" Margin="8,0,12,0" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource MultiSelectComboBoxChevronForeground}" Glyph="" IsHitTestVisible="False" />
+            </Grid>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultMultiSelectComboBoxStyle}" TargetType="local:MultiSelectComboBox" />
   <Style BasedOn="{StaticResource DefaultNetworkGraphNodeItemStyle}" TargetType="local:NetworkGraphNodeItem" />
   <Style BasedOn="{StaticResource DefaultNetworkGraphForceStyle}" TargetType="local:NetworkGraphForce" />
   <Style BasedOn="{StaticResource DefaultNetworkGraphEdgeItemStyle}" TargetType="local:NetworkGraphEdgeItem" />
