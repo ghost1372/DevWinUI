@@ -145,7 +145,8 @@ internal sealed partial class StatusCenterViewModel : INotifyPropertyChanged
 		bool canProvideProgress = true,
 		long itemsCount = 0,
 		long totalSize = 0,
-		Func<StatusCenterItem, StatusCenterItemProgressModel, (string Header, string SubHeader, string Message)>? update = null)
+		Func<StatusCenterItem, StatusCenterItemProgressModel, (string Header, string SubHeader, string Message)>? update = null,
+		IconSource? iconSource = null)
 	{
 		var item = AddItem(
 			header,
@@ -158,6 +159,9 @@ internal sealed partial class StatusCenterViewModel : INotifyPropertyChanged
 
 		if (status is ReturnResult.InProgress or ReturnResult.Cancelled)
 			item.ItemIconKind = iconKind;
+
+		if (iconSource is not null)
+			item.IconSource = iconSource;
 
 		item.Message = message;
 		item.Progress.ItemsCount = itemsCount;
