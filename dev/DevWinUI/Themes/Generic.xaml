@@ -90,6 +90,7 @@ Themes\Styles\Controls\AnimationPath.xaml
 Themes\Styles\Controls\Antigravity.xaml
 Themes\Styles\Controls\ArcProgress.xaml
 Themes\Styles\Controls\AudioWave.xaml
+Themes\Styles\Controls\BackToTop.xaml
 Themes\Styles\Controls\BankCard.xaml
 Themes\Styles\Controls\BannerView.xaml
 Themes\Styles\Controls\BatteryIndicator.xaml
@@ -600,6 +601,11 @@ Themes\Styles\Controls\WorldMap.xaml
         <GradientStop Offset="0.5" Color="#FF9FFC" />
         <GradientStop Offset="1" Color="#B497CF" />
       </LinearGradientBrush>
+      <StaticResource x:Key="BackToTopRingBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="BackToTopTrackBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="BackToTopTickBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="BackToTopBackground" ResourceKey="ControlFillColorDefaultBrush" />
+      <StaticResource x:Key="BackToTopStatusForeground" ResourceKey="TextFillColorSecondaryBrush" />
       <LinearGradientBrush x:Key="BankCardBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Offset="0" Color="#1F2A44" />
         <GradientStop Offset="1" Color="#4B3F8F" />
@@ -1993,6 +1999,11 @@ Themes\Styles\Controls\WorldMap.xaml
         <GradientStop Offset="0.5" Color="#A265A0" />
         <GradientStop Offset="1" Color="#947CAA" />
       </LinearGradientBrush>
+      <StaticResource x:Key="BackToTopRingBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="BackToTopTrackBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="BackToTopTickBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="BackToTopBackground" ResourceKey="ControlFillColorDefaultBrush" />
+      <StaticResource x:Key="BackToTopStatusForeground" ResourceKey="TextFillColorSecondaryBrush" />
       <LinearGradientBrush x:Key="BankCardBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Offset="0" Color="#F2F4FA" />
         <GradientStop Offset="1" Color="#C7D0EE" />
@@ -3352,6 +3363,11 @@ Themes\Styles\Controls\WorldMap.xaml
         <GradientStop Offset="0" Color="{ThemeResource SystemColorHighlightColor}" />
         <GradientStop Offset="1" Color="{ThemeResource SystemColorHotlightColor}" />
       </LinearGradientBrush>
+      <StaticResource x:Key="BackToTopRingBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="BackToTopTrackBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="BackToTopTickBrush" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="BackToTopBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="BackToTopStatusForeground" ResourceKey="SystemColorButtonTextColorBrush" />
       <SolidColorBrush x:Key="BankCardBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
       <SolidColorBrush x:Key="BankCardChipBrush" Color="{ThemeResource SystemColorHighlightColor}" />
       <SolidColorBrush x:Key="BankCardGlareBrush" Color="Transparent" />
@@ -5276,6 +5292,8 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <x:Double x:Key="BackToTopExpandedWidth">168</x:Double>
+  <x:Double x:Key="BackToTopIdleOpacity">0.35</x:Double>
   <Style x:Key="DefaultBankCardStyle" TargetType="local:BankCard">
     <Setter Property="Width" Value="340" />
     <Setter Property="Height" Value="214" />
@@ -23590,6 +23608,226 @@ Themes\Styles\Controls\WorldMap.xaml
   <Style BasedOn="{StaticResource DefaultAntigravityStyle}" TargetType="local:Antigravity" />
   <Style BasedOn="{StaticResource DefaultArcProgressStyle}" TargetType="local:ArcProgress" />
   <Style BasedOn="{StaticResource DefaultAudioWaveStyle}" TargetType="local:AudioWave" />
+  <Style x:Key="DefaultBackToTopStyle" TargetType="local:BackToTop">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="RingBrush" Value="{ThemeResource BackToTopRingBrush}" />
+    <Setter Property="TrackBrush" Value="{ThemeResource BackToTopTrackBrush}" />
+    <Setter Property="TickBrush" Value="{ThemeResource BackToTopTickBrush}" />
+    <Setter Property="ButtonBackground" Value="{ThemeResource BackToTopBackground}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:BackToTop">
+          <Grid x:Name="PART_Root" FlowDirection="LeftToRight" Visibility="Collapsed">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="ShowStates">
+                <VisualState x:Name="Hidden" />
+                <VisualState x:Name="Shown">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Root.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ContentStates">
+                <VisualState x:Name="Arrow" />
+                <VisualState x:Name="Percentage">
+                  <VisualState.Setters>
+                    <Setter Target="PART_IconPresenter.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_PercentText.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DirectionStates">
+                <VisualState x:Name="ArrowUp" />
+                <VisualState x:Name="ArrowDown">
+                  <VisualState.Setters>
+                    <Setter Target="PART_IconRotation.Angle" Value="180" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="ArrowLeft">
+                  <VisualState.Setters>
+                    <Setter Target="PART_IconRotation.Angle" Value="-90" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="ArrowRight">
+                  <VisualState.Setters>
+                    <Setter Target="PART_IconRotation.Angle" Value="90" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="IconStates">
+                <VisualState x:Name="DefaultIcon" />
+                <VisualState x:Name="CustomIcon">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ArrowIcon.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_CustomIcon.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="ReturnIcon">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ArrowIcon.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_ReturnIcon.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ProgressStates">
+                <VisualState x:Name="NoProgress" />
+                <VisualState x:Name="HasProgress">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Progress.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ExpandStates">
+                <VisualState x:Name="Collapsed">
+                  <Storyboard>
+                    <DoubleAnimation EnableDependentAnimation="True" Storyboard.TargetName="PART_Button" Storyboard.TargetProperty="Width" To="48" Duration="0:0:0.2">
+                      <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="PART_LabelHost" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.1" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Expanded">
+                  <Storyboard>
+                    <DoubleAnimation EnableDependentAnimation="True" Storyboard.TargetName="PART_Button" Storyboard.TargetProperty="Width" To="{StaticResource BackToTopExpandedWidth}" Duration="0:0:0.2">
+                      <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation BeginTime="0:0:0.08" Storyboard.TargetName="PART_LabelHost" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="ExpandedReturning">
+                  <Storyboard>
+                    <DoubleAnimation EnableDependentAnimation="True" Storyboard.TargetName="PART_Button" Storyboard.TargetProperty="Width" To="{StaticResource BackToTopExpandedWidth}" Duration="0:0:0.2">
+                      <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation BeginTime="0:0:0.08" Storyboard.TargetName="PART_LabelHost" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="LabelStates">
+                <VisualState x:Name="DefaultLabel" />
+                <VisualState x:Name="CustomLabel">
+                  <VisualState.Setters>
+                    <Setter Target="PART_DefaultLabel.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_CustomLabel.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="PlacementStates">
+                <VisualState x:Name="LabelEnd" />
+                <VisualState x:Name="LabelStart">
+                  <VisualState.Setters>
+                    <Setter Target="PART_StartColumn.Width" Value="*" />
+                    <Setter Target="PART_EndColumn.Width" Value="0" />
+                    <Setter Target="PART_LabelHost.(Grid.Column)" Value="0" />
+                    <Setter Target="PART_LabelHost.Margin" Value="16,0,8,0" />
+                    <Setter Target="PART_LabelHost.HorizontalAlignment" Value="Right" />
+                    <Setter Target="PART_CircleHost.HorizontalAlignment" Value="Right" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="BadgeStates">
+                <VisualState x:Name="NoBadge" />
+                <VisualState x:Name="HasBadge">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Badge.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ScrubStates">
+                <VisualState x:Name="NotScrubbing" />
+                <VisualState x:Name="Scrubbing">
+                  <VisualState.Setters>
+                    <Setter Target="PART_IconHost.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_ScrubText.Visibility" Value="Visible" />
+                    <Setter Target="PART_Progress.StrokeThickness" Value="4.5" />
+                    <Setter Target="PART_Ticks.StrokeThickness" Value="2" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="IdleStates">
+                <VisualState x:Name="Active">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="PART_Button" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+                    <DoubleAnimation Storyboard.TargetName="PART_CircleHost" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Idle">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="PART_Button" Storyboard.TargetProperty="Opacity" To="{StaticResource BackToTopIdleOpacity}" Duration="0:0:0.4" />
+                    <DoubleAnimation Storyboard.TargetName="PART_CircleHost" Storyboard.TargetProperty="Opacity" To="{StaticResource BackToTopIdleOpacity}" Duration="0:0:0.4" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="IdleHidden">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="PART_Button" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.4" />
+                    <DoubleAnimation Storyboard.TargetName="PART_CircleHost" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.4" />
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Button x:Name="PART_Button" Width="48" Height="48" Padding="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="{TemplateBinding ButtonBackground}" BorderThickness="0" CornerRadius="24">
+              <Button.ContextFlyout>
+                <MenuFlyout x:Name="PART_SectionsFlyout" />
+              </Button.ContextFlyout>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition x:Name="PART_StartColumn" Width="0" />
+                  <ColumnDefinition Width="48" />
+                  <ColumnDefinition x:Name="PART_EndColumn" Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="1" Width="48" Height="48">
+                  <Grid x:Name="PART_IconHost">
+                    <Grid x:Name="PART_IconPresenter" HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <FontIcon x:Name="PART_ArrowIcon" FontSize="16" Glyph="" RenderTransformOrigin="0.5,0.5">
+                        <FontIcon.RenderTransform>
+                          <RotateTransform x:Name="PART_IconRotation" />
+                        </FontIcon.RenderTransform>
+                      </FontIcon>
+                      <IconSourceElement x:Name="PART_CustomIcon" IconSource="{TemplateBinding Icon}" Visibility="Collapsed" />
+                      <IconSourceElement x:Name="PART_ReturnIcon" IconSource="{TemplateBinding ReturnIcon}" Visibility="Collapsed" />
+                    </Grid>
+                    <TextBlock x:Name="PART_PercentText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" FontWeight="SemiBold" Visibility="Collapsed" />
+                  </Grid>
+                  <TextBlock x:Name="PART_ScrubText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" FontWeight="SemiBold" Visibility="Collapsed" />
+                </Grid>
+                <Grid x:Name="PART_LabelHost" Grid.Column="2" Margin="8,0,16,0" HorizontalAlignment="Left" VerticalAlignment="Center" FlowDirection="{TemplateBinding FlowDirection}" IsHitTestVisible="False" Opacity="0">
+                  <StackPanel x:Name="PART_DefaultLabel">
+                    <TextBlock x:Name="PART_ActionText" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="PART_StatusText" FontSize="11" Foreground="{ThemeResource BackToTopStatusForeground}" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                  <ContentPresenter x:Name="PART_CustomLabel" VerticalAlignment="Center" Content="{TemplateBinding ExpandedContent}" ContentTemplate="{TemplateBinding ExpandedContentTemplate}" Visibility="Collapsed" />
+                </Grid>
+              </Grid>
+            </Button>
+            <Grid x:Name="PART_CircleHost" Width="48" Height="48" HorizontalAlignment="Left" IsHitTestVisible="False">
+              <Canvas Width="48" Height="48">
+                <Ellipse Canvas.Left="3" Canvas.Top="3" Width="42" Height="42" Stroke="{TemplateBinding TrackBrush}" StrokeThickness="3" />
+                <Path x:Name="PART_Progress" Stroke="{TemplateBinding RingBrush}" StrokeEndLineCap="Round" StrokeStartLineCap="Round" StrokeThickness="3" Visibility="Collapsed">
+                  <Path.Data>
+                    <PathGeometry>
+                      <PathFigure IsClosed="False" StartPoint="24,3">
+                        <ArcSegment x:Name="PART_Arc" IsLargeArc="False" Point="24,3" Size="21,21" SweepDirection="Clockwise" />
+                      </PathFigure>
+                    </PathGeometry>
+                  </Path.Data>
+                </Path>
+                <Path x:Name="PART_Ticks" Stroke="{TemplateBinding TickBrush}" StrokeEndLineCap="Round" StrokeStartLineCap="Round" StrokeThickness="1.5" />
+                <Ellipse x:Name="PART_Pulse" Canvas.Left="3" Canvas.Top="3" Width="42" Height="42" Opacity="0" Stroke="{TemplateBinding RingBrush}" StrokeThickness="2" />
+              </Canvas>
+              <InfoBadge x:Name="PART_Badge" Margin="0,-2,-2,0" HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="Collapsed" Value="{TemplateBinding BadgeCount}" />
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultBackToTopStyle}" TargetType="local:BackToTop" />
   <Style BasedOn="{StaticResource DefaultBankCardStyle}" TargetType="local:BankCard" />
   <Style BasedOn="{StaticResource DefaultBannerViewItemStyle}" TargetType="local:BannerViewItem" />
   <Style x:Key="DefaultBannerViewStyle" TargetType="local:BannerView">

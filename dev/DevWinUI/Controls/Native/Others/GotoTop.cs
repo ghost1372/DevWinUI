@@ -1,5 +1,6 @@
 ﻿namespace DevWinUI;
 
+[Obsolete("Use the BackToTop control instead.")]
 public partial class GotoTop : Button
 {
     private Action? _gotoTopAction;
