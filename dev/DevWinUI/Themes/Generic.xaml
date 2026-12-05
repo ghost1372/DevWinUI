@@ -231,10 +231,12 @@ Themes\Styles\Controls\Roadmap.xaml
 Themes\Styles\Controls\SankeyDiagram.xaml
 Themes\Styles\Controls\ScrambledText.xaml
 Themes\Styles\Controls\ScratchCard.xaml
+Themes\Styles\Controls\ScreenRuler.xaml
 Themes\Styles\Controls\ScrollSplitCard.xaml
 Themes\Styles\Controls\SearchBox.xaml
 Themes\Styles\Controls\SegmentedMeter.xaml
 Themes\Styles\Controls\SegmentedSlider.xaml
+Themes\Styles\Controls\SegmentedToggle.xaml
 Themes\Styles\Controls\SelectorBarSegmented.xaml
 Themes\Styles\Controls\SettingsGroup.xaml
 Themes\Styles\Controls\SevenSegmentDisplay.xaml
@@ -1471,6 +1473,14 @@ Themes\Styles\Controls\WorldMap.xaml
         <GradientStop Offset="0.8" Color="#FF9966FF" />
         <GradientStop Offset="1" Color="#FFFF9F40" />
       </LinearGradientBrush>
+      <SolidColorBrush x:Key="ScreenRulerLineBrush" Color="#FFFF3B30" />
+      <SolidColorBrush x:Key="ScreenRulerBoundsFillBrush" Color="Transparent" />
+      <StaticResource x:Key="ScreenRulerTooltipBackgroundBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="ScreenRulerTooltipBorderBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
+      <StaticResource x:Key="ScreenRulerTooltipForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="ScreenRulerTooltipSecondaryForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="ScreenRulerToolbarBackgroundBrush" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+      <StaticResource x:Key="ScreenRulerToolbarBorderBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
       <StaticResource x:Key="ScrollSplitCardFrontBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
       <StaticResource x:Key="ScrollSplitCardBackBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
       <StaticResource x:Key="ScrollSplitCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
@@ -1499,6 +1509,52 @@ Themes\Styles\Controls\WorldMap.xaml
       <x:Double x:Key="SegmentedSliderTrackRadiusY">2</x:Double>
       <x:Double x:Key="SegmentedSliderFillTrackRadiusX">2</x:Double>
       <x:Double x:Key="SegmentedSliderFillTrackRadiusY">2</x:Double>
+      <StaticResource x:Key="SegmentedToggleSpotlightColor" ResourceKey="TextFillColorPrimary" />
+      <Color x:Key="SegmentedToggleSpotlightEdgeColor">Transparent</Color>
+      <StaticResource x:Key="SegmentedToggleBackground" ResourceKey="ControlFillColorDefaultBrush" />
+      <StaticResource x:Key="SegmentedToggleBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <StaticResource x:Key="SegmentedToggleUnderlineBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleUnderlineBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleUnderlineTrackBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="SegmentedToggleSelectionIndicatorBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="SegmentedToggleSelectionIndicatorBrushDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+      <StaticResource x:Key="SegmentedToggleSelectionIndicatorBorderBrush" ResourceKey="AccentControlElevationBorderBrush" />
+      <StaticResource x:Key="SegmentedToggleSelectionIndicatorBorderBrushDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleRaisedIndicatorBrush" ResourceKey="ControlSolidFillColorDefaultBrush" />
+      <StaticResource x:Key="SegmentedToggleRaisedIndicatorBrushDisabled" ResourceKey="ControlFillColorDisabledBrush" />
+      <StaticResource x:Key="SegmentedToggleRaisedIndicatorBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="SegmentedToggleRaisedIndicatorBorderBrushDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundSelected" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundSelectedPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundSelectedPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundSelectedDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelected" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedPointerOver" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedPressed" ResourceKey="TextOnAccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedDisabled" ResourceKey="TextOnAccentFillColorDisabledBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedUnderline" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedUnderlinePointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedUnderlinePressed" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedUnderlineDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedRaised" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedRaisedPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedRaisedPressed" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedRaisedDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBorderBrushPointerOver" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBorderBrushPressed" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBorderBrushDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBorderBrushSelected" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBadgeBackgroundSelected" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBadgeForegroundSelected" ResourceKey="AccentTextFillColorPrimaryBrush" />
       <StaticResource x:Key="SelectorBarSegmentedBackground" ResourceKey="ControlAltFillColorSecondaryBrush" />
       <StaticResource x:Key="SelectorBarSegmentedBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
       <StaticResource x:Key="SelectorBarSegmentedItemBackground" ResourceKey="ControlFillColorTransparentBrush" />
@@ -2926,6 +2982,14 @@ Themes\Styles\Controls\WorldMap.xaml
         <GradientStop Offset="0.8" Color="#FF7B4DE0" />
         <GradientStop Offset="1" Color="#FFE8801A" />
       </LinearGradientBrush>
+      <SolidColorBrush x:Key="ScreenRulerLineBrush" Color="#FFE5251B" />
+      <SolidColorBrush x:Key="ScreenRulerBoundsFillBrush" Color="Transparent" />
+      <StaticResource x:Key="ScreenRulerTooltipBackgroundBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="ScreenRulerTooltipBorderBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
+      <StaticResource x:Key="ScreenRulerTooltipForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="ScreenRulerTooltipSecondaryForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="ScreenRulerToolbarBackgroundBrush" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+      <StaticResource x:Key="ScreenRulerToolbarBorderBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
       <StaticResource x:Key="ScrollSplitCardFrontBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
       <StaticResource x:Key="ScrollSplitCardBackBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
       <StaticResource x:Key="ScrollSplitCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
@@ -2954,6 +3018,52 @@ Themes\Styles\Controls\WorldMap.xaml
       <x:Double x:Key="SegmentedSliderTrackRadiusY">2</x:Double>
       <x:Double x:Key="SegmentedSliderFillTrackRadiusX">2</x:Double>
       <x:Double x:Key="SegmentedSliderFillTrackRadiusY">2</x:Double>
+      <StaticResource x:Key="SegmentedToggleSpotlightColor" ResourceKey="TextFillColorPrimary" />
+      <Color x:Key="SegmentedToggleSpotlightEdgeColor">Transparent</Color>
+      <StaticResource x:Key="SegmentedToggleBackground" ResourceKey="ControlAltFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <StaticResource x:Key="SegmentedToggleUnderlineBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleUnderlineBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleUnderlineTrackBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="SegmentedToggleSelectionIndicatorBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="SegmentedToggleSelectionIndicatorBrushDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+      <StaticResource x:Key="SegmentedToggleSelectionIndicatorBorderBrush" ResourceKey="AccentControlElevationBorderBrush" />
+      <StaticResource x:Key="SegmentedToggleSelectionIndicatorBorderBrushDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleRaisedIndicatorBrush" ResourceKey="ControlSolidFillColorDefaultBrush" />
+      <StaticResource x:Key="SegmentedToggleRaisedIndicatorBrushDisabled" ResourceKey="ControlFillColorDisabledBrush" />
+      <StaticResource x:Key="SegmentedToggleRaisedIndicatorBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="SegmentedToggleRaisedIndicatorBorderBrushDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundSelected" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundSelectedPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundSelectedPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBackgroundSelectedDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelected" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedPointerOver" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedPressed" ResourceKey="TextOnAccentFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedDisabled" ResourceKey="TextOnAccentFillColorDisabledBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedUnderline" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedUnderlinePointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedUnderlinePressed" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedUnderlineDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedRaised" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedRaisedPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedRaisedPressed" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemForegroundSelectedRaisedDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBorderBrushPointerOver" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBorderBrushPressed" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBorderBrushDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBorderBrushSelected" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBadgeBackgroundSelected" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="SegmentedToggleItemBadgeForegroundSelected" ResourceKey="AccentTextFillColorPrimaryBrush" />
       <StaticResource x:Key="SelectorBarSegmentedBackground" ResourceKey="ControlAltFillColorSecondaryBrush" />
       <StaticResource x:Key="SelectorBarSegmentedBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
       <StaticResource x:Key="SelectorBarSegmentedItemBackground" ResourceKey="ControlFillColorTransparentBrush" />
@@ -4194,6 +4304,14 @@ Themes\Styles\Controls\WorldMap.xaml
         <GradientStop Offset="0.5" Color="{ThemeResource SystemColorHotlightColor}" />
         <GradientStop Offset="1" Color="{ThemeResource SystemColorWindowTextColor}" />
       </LinearGradientBrush>
+      <StaticResource x:Key="ScreenRulerLineBrush" ResourceKey="SystemColorHighlightColorBrush" />
+      <SolidColorBrush x:Key="ScreenRulerBoundsFillBrush" Color="Transparent" />
+      <StaticResource x:Key="ScreenRulerTooltipBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="ScreenRulerTooltipBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="ScreenRulerTooltipForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="ScreenRulerTooltipSecondaryForegroundBrush" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="ScreenRulerToolbarBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="ScreenRulerToolbarBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="ScrollSplitCardFrontBackground" ResourceKey="SystemColorWindowColorBrush" />
       <StaticResource x:Key="ScrollSplitCardBackBackground" ResourceKey="SystemColorWindowColorBrush" />
       <StaticResource x:Key="ScrollSplitCardBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
@@ -4222,6 +4340,52 @@ Themes\Styles\Controls\WorldMap.xaml
       <x:Double x:Key="SegmentedSliderTrackRadiusY">2</x:Double>
       <x:Double x:Key="SegmentedSliderFillTrackRadiusX">2</x:Double>
       <x:Double x:Key="SegmentedSliderFillTrackRadiusY">2</x:Double>
+      <Color x:Key="SegmentedToggleSpotlightColor">Transparent</Color>
+      <Color x:Key="SegmentedToggleSpotlightEdgeColor">Transparent</Color>
+      <SolidColorBrush x:Key="SegmentedToggleBackground" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleUnderlineBackground" Color="Transparent" />
+      <SolidColorBrush x:Key="SegmentedToggleUnderlineBorderBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="SegmentedToggleUnderlineTrackBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleSelectionIndicatorBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleSelectionIndicatorBrushDisabled" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleSelectionIndicatorBorderBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleSelectionIndicatorBorderBrushDisabled" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleRaisedIndicatorBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleRaisedIndicatorBrushDisabled" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleRaisedIndicatorBorderBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleRaisedIndicatorBorderBrushDisabled" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBackground" Color="Transparent" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBackgroundPointerOver" Color="{ThemeResource SystemColorHighlightTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBackgroundPressed" Color="{ThemeResource SystemColorHighlightTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBackgroundDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBackgroundSelected" Color="Transparent" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBackgroundSelectedPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBackgroundSelectedPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBackgroundSelectedDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundPressed" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundDisabled" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundSelected" Color="{ThemeResource SystemColorHighlightTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundSelectedPointerOver" Color="{ThemeResource SystemColorHighlightTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundSelectedPressed" Color="{ThemeResource SystemColorHighlightTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundSelectedDisabled" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundSelectedUnderline" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundSelectedUnderlinePointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundSelectedUnderlinePressed" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundSelectedUnderlineDisabled" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundSelectedRaised" Color="{ThemeResource SystemColorHighlightTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundSelectedRaisedPointerOver" Color="{ThemeResource SystemColorHighlightTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundSelectedRaisedPressed" Color="{ThemeResource SystemColorHighlightTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemForegroundSelectedRaisedDisabled" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBorderBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBorderBrushPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBorderBrushPressed" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBorderBrushDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBorderBrushSelected" Color="Transparent" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBadgeBackgroundSelected" Color="{ThemeResource SystemColorHighlightTextColor}" />
+      <SolidColorBrush x:Key="SegmentedToggleItemBadgeForegroundSelected" Color="{ThemeResource SystemColorHighlightColor}" />
       <StaticResource x:Key="SelectorBarSegmentedBackground" ResourceKey="SystemColorButtonFaceColor" />
       <StaticResource x:Key="SelectorBarSegmentedBorderBrush" ResourceKey="SystemColorHighlightColorBrush" />
       <StaticResource x:Key="SelectorBarSegmentedItemBackground" ResourceKey="SystemColorButtonFaceColor" />
@@ -12454,6 +12618,277 @@ Themes\Styles\Controls\WorldMap.xaml
     <Setter Property="MaxWidth" Value="2000" />
     <Setter Property="MaxHeight" Value="2000" />
     <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+  </Style>
+  <CornerRadius x:Key="SegmentedToggleCornerRadius">8</CornerRadius>
+  <CornerRadius x:Key="SegmentedToggleCompactCornerRadius">6</CornerRadius>
+  <CornerRadius x:Key="SegmentedToggleItemCornerRadius">6</CornerRadius>
+  <CornerRadius x:Key="SegmentedToggleItemCompactCornerRadius">4</CornerRadius>
+  <CornerRadius x:Key="SegmentedToggleUnderlineCornerRadius">1.5</CornerRadius>
+  <CornerRadius x:Key="SegmentedToggleCompactUnderlineCornerRadius">1</CornerRadius>
+  <Thickness x:Key="SegmentedTogglePadding">3</Thickness>
+  <Thickness x:Key="SegmentedToggleUnderlinePadding">0</Thickness>
+  <Thickness x:Key="SegmentedToggleBorderThickness">1</Thickness>
+  <Thickness x:Key="SegmentedToggleUnderlineMargin">10,0,10,0</Thickness>
+  <Thickness x:Key="SegmentedToggleCompactUnderlineMargin">6,0,6,0</Thickness>
+  <Thickness x:Key="SegmentedToggleRailMargin">0,10,0,10</Thickness>
+  <Thickness x:Key="SegmentedToggleCompactRailMargin">0,6,0,6</Thickness>
+  <Thickness x:Key="SegmentedToggleItemPadding">16,6,16,6</Thickness>
+  <Thickness x:Key="SegmentedToggleItemCompactPadding">10,2,10,2</Thickness>
+  <Thickness x:Key="SegmentedToggleItemBorderThickness">1</Thickness>
+  <Thickness x:Key="SegmentedToggleItemIconMargin">0,0,8,0</Thickness>
+  <Thickness x:Key="SegmentedToggleItemStackedIconMargin">0,0,0,4</Thickness>
+  <Thickness x:Key="SegmentedToggleItemBadgeMargin">8,0,0,0</Thickness>
+  <Thickness x:Key="SegmentedToggleItemCompactBadgeMargin">6,0,0,0</Thickness>
+  <x:Double x:Key="SegmentedToggleItemSpacing">2</x:Double>
+  <x:Double x:Key="SegmentedToggleItemMinHeight">32</x:Double>
+  <x:Double x:Key="SegmentedToggleItemCompactMinHeight">24</x:Double>
+  <x:Double x:Key="SegmentedToggleItemContentMinWidth">40</x:Double>
+  <x:Double x:Key="SegmentedToggleItemCompactContentMinWidth">28</x:Double>
+  <x:Double x:Key="SegmentedToggleItemCompactFontSize">12</x:Double>
+  <x:Double x:Key="SegmentedToggleItemBadgeDisabledOpacity">0.4</x:Double>
+  <x:Double x:Key="SegmentedToggleSpotlightRadius">56</x:Double>
+  <x:Double x:Key="SegmentedToggleSpotlightOpacity">0.1</x:Double>
+  <x:Double x:Key="SegmentedToggleUnderlineThickness">3</x:Double>
+  <x:Double x:Key="SegmentedToggleCompactUnderlineThickness">2</x:Double>
+  <x:Double x:Key="SegmentedToggleRailThickness">3</x:Double>
+  <x:Double x:Key="SegmentedToggleCompactRailThickness">2</x:Double>
+  <x:Double x:Key="SegmentedToggleUnderlineTrackThickness">1</x:Double>
+  <Style x:Key="DefaultSegmentedToggleItemStyle" TargetType="local:SegmentedToggleItem">
+    <Setter Property="Background" Value="{ThemeResource SegmentedToggleItemBackground}" />
+    <Setter Property="Foreground" Value="{ThemeResource SegmentedToggleItemForeground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{ThemeResource SegmentedToggleItemBorderThickness}" />
+    <Setter Property="CornerRadius" Value="{ThemeResource SegmentedToggleItemCornerRadius}" />
+    <Setter Property="Padding" Value="{ThemeResource SegmentedToggleItemPadding}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+    <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="UseSystemFocusVisuals" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:SegmentedToggleItem">
+          <Grid x:Name="RootGrid" MinHeight="{ThemeResource SegmentedToggleItemMinHeight}" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid.BackgroundTransition>
+              <BrushTransition Duration="0:0:0.083" />
+            </Grid.BackgroundTransition>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundPointerOver}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushPointerOver}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundPressed}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushPressed}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundDisabled}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushDisabled}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundDisabled}" />
+                    <Setter Target="PART_Badge.Opacity" Value="{ThemeResource SegmentedToggleItemBadgeDisabledOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Selected">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundSelected}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushSelected}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundSelected}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedPointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundSelectedPointerOver}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushSelected}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundSelectedPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedPressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundSelectedPressed}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushSelected}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundSelectedPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedDisabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundSelectedDisabled}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushDisabled}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundSelectedDisabled}" />
+                    <Setter Target="PART_Badge.Opacity" Value="{ThemeResource SegmentedToggleItemBadgeDisabledOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedUnderline">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundSelected}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushSelected}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundSelectedUnderline}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedPointerOverUnderline">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundSelectedPointerOver}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushSelected}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundSelectedUnderlinePointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedPressedUnderline">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundSelectedPressed}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushSelected}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundSelectedUnderlinePressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedDisabledUnderline">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundSelectedDisabled}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushDisabled}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundSelectedUnderlineDisabled}" />
+                    <Setter Target="PART_Badge.Opacity" Value="{ThemeResource SegmentedToggleItemBadgeDisabledOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedRaised">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundSelected}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushSelected}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundSelectedRaised}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedPointerOverRaised">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundSelectedPointerOver}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushSelected}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundSelectedRaisedPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedPressedRaised">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundSelectedPressed}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushSelected}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundSelectedRaisedPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SelectedDisabledRaised">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource SegmentedToggleItemBackgroundSelectedDisabled}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource SegmentedToggleItemBorderBrushDisabled}" />
+                    <Setter Target="ForegroundHost.Foreground" Value="{ThemeResource SegmentedToggleItemForegroundSelectedRaisedDisabled}" />
+                    <Setter Target="PART_Badge.Opacity" Value="{ThemeResource SegmentedToggleItemBadgeDisabledOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="IconStates">
+                <VisualState x:Name="NoIcon" />
+                <VisualState x:Name="HasIcon">
+                  <VisualState.Setters>
+                    <Setter Target="IconHost.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="HasSelectedIcon">
+                  <VisualState.Setters>
+                    <Setter Target="IconHost.Visibility" Value="Visible" />
+                    <Setter Target="IconElement.Visibility" Value="Collapsed" />
+                    <Setter Target="SelectedIconElement.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ContentStates">
+                <VisualState x:Name="HasContent" />
+                <VisualState x:Name="NoContent">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="BadgeStates">
+                <VisualState x:Name="NoBadge" />
+                <VisualState x:Name="HasBadge">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Badge.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="HasBadgeSelected">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Badge.Visibility" Value="Visible" />
+                    <Setter Target="PART_Badge.Background" Value="{ThemeResource SegmentedToggleItemBadgeBackgroundSelected}" />
+                    <Setter Target="PART_Badge.Foreground" Value="{ThemeResource SegmentedToggleItemBadgeForegroundSelected}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DensityStates">
+                <VisualState x:Name="Standard" />
+                <VisualState x:Name="Compact">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Padding" Value="{ThemeResource SegmentedToggleItemCompactPadding}" />
+                    <Setter Target="RootGrid.MinHeight" Value="{ThemeResource SegmentedToggleItemCompactMinHeight}" />
+                    <Setter Target="RootGrid.CornerRadius" Value="{ThemeResource SegmentedToggleItemCompactCornerRadius}" />
+                    <Setter Target="ContentPresenter.MinWidth" Value="{ThemeResource SegmentedToggleItemCompactContentMinWidth}" />
+                    <Setter Target="ContentPresenter.FontSize" Value="{ThemeResource SegmentedToggleItemCompactFontSize}" />
+                    <Setter Target="PART_WidthReserve.FontSize" Value="{ThemeResource SegmentedToggleItemCompactFontSize}" />
+                    <Setter Target="PART_Badge.Margin" Value="{ThemeResource SegmentedToggleItemCompactBadgeMargin}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="IconLayoutStates">
+                <VisualState x:Name="IconLeft" />
+                <VisualState x:Name="IconTop">
+                  <VisualState.Setters>
+                    <Setter Target="LayoutPanel.Orientation" Value="Vertical" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="IconSpacingStates">
+                <VisualState x:Name="IconSpacingStandard" />
+                <VisualState x:Name="IconSpacingStacked">
+                  <VisualState.Setters>
+                    <Setter Target="IconHost.Margin" Value="{ThemeResource SegmentedToggleItemStackedIconMargin}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="IconSpacingNone">
+                  <VisualState.Setters>
+                    <Setter Target="IconHost.Margin" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="LabelWeightStates">
+                <VisualState x:Name="LabelRegular" />
+                <VisualState x:Name="LabelSemibold">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.FontWeight" Value="SemiBold" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter x:Name="ForegroundHost" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" AutomationProperties.AccessibilityView="Raw" Foreground="{TemplateBinding Foreground}">
+              <StackPanel x:Name="LayoutPanel" Orientation="Horizontal">
+                <Grid x:Name="IconHost" Margin="{ThemeResource SegmentedToggleItemIconMargin}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+                  <IconSourceElement x:Name="IconElement" IconSource="{TemplateBinding Icon}" />
+                  <IconSourceElement x:Name="SelectedIconElement" IconSource="{TemplateBinding SelectedIcon}" Visibility="Collapsed" />
+                </Grid>
+                <StackPanel x:Name="ContentRow" HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+                  <Grid x:Name="ContentHost" VerticalAlignment="Center">
+                    <TextBlock x:Name="PART_WidthReserve" HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" FontWeight="SemiBold" IsHitTestVisible="False" Opacity="0" />
+                    <ContentPresenter x:Name="ContentPresenter" MinWidth="{ThemeResource SegmentedToggleItemContentMinWidth}" HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTransitions="{TemplateBinding ContentTransitions}" />
+                  </Grid>
+                  <InfoBadge x:Name="PART_Badge" Margin="{ThemeResource SegmentedToggleItemBadgeMargin}" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Visibility="Collapsed" />
+                </StackPanel>
+              </StackPanel>
+            </ContentPresenter>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
   </Style>
   <Thickness x:Key="SelectorBarSegmentedPadding">-1</Thickness>
   <Thickness x:Key="SelectorBarSegmentedItemPadding">12,5,12,2</Thickness>
@@ -28874,6 +29309,155 @@ Themes\Styles\Controls\WorldMap.xaml
   <Style BasedOn="{StaticResource DefaultSankeyDiagramStyle}" TargetType="local:SankeyDiagram" />
   <Style BasedOn="{StaticResource DefaultScrambledTextStyle}" TargetType="local:ScrambledText" />
   <Style BasedOn="{StaticResource DefaultScratchCardStyle}" TargetType="local:ScratchCard" />
+  <Style x:Key="ScreenRulerToggleButtonStyle" BasedOn="{StaticResource DefaultToggleButtonStyle}" TargetType="ToggleButton">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ScreenRulerButtonStyle" BasedOn="{StaticResource DefaultButtonStyle}" TargetType="Button">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="DefaultScreenRulerStyle" TargetType="local:ScreenRuler">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="IsTabStop" Value="True" />
+    <Setter Property="UseSystemFocusVisuals" Value="False" />
+    <Setter Property="LineBrush" Value="{ThemeResource ScreenRulerLineBrush}" />
+    <Setter Property="BoundsFillBrush" Value="{ThemeResource ScreenRulerBoundsFillBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:ScreenRuler">
+          <Grid x:Name="PART_Root" Background="{TemplateBinding Background}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="MeasureStates">
+                <VisualState x:Name="Idle" />
+                <VisualState x:Name="Hovering">
+                  <VisualState.Setters>
+                    <Setter Target="HoverLayer.Visibility" Value="Visible" />
+                    <Setter Target="PART_Tooltip.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Dragging">
+                  <VisualState.Setters>
+                    <Setter Target="BoundsLayer.Visibility" Value="Visible" />
+                    <Setter Target="PART_Tooltip.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Captured">
+                  <VisualState.Setters>
+                    <Setter Target="HoverLayer.Visibility" Value="Visible" />
+                    <Setter Target="BoundsLayer.Visibility" Value="Visible" />
+                    <Setter Target="PART_Tooltip.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="MeasureCanvas" Storyboard.TargetProperty="Opacity" From="0.3" To="1" Duration="0:0:0.35" />
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ModeStates">
+                <VisualState x:Name="NoneMode">
+                  <VisualState.Setters>
+                    <Setter Target="PART_BoundsBorder.Visibility" Value="Collapsed" />
+                    <Setter Target="HorizontalMeasure.Visibility" Value="Collapsed" />
+                    <Setter Target="VerticalMeasure.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="BoundsMode">
+                  <VisualState.Setters>
+                    <Setter Target="HorizontalMeasure.Visibility" Value="Collapsed" />
+                    <Setter Target="VerticalMeasure.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SpacingMode">
+                  <VisualState.Setters>
+                    <Setter Target="PART_BoundsBorder.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="HorizontalSpacingMode">
+                  <VisualState.Setters>
+                    <Setter Target="PART_BoundsBorder.Visibility" Value="Collapsed" />
+                    <Setter Target="VerticalMeasure.Visibility" Value="Collapsed" />
+                    <Setter Target="SeparatorText.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_SecondaryText.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="VerticalSpacingMode">
+                  <VisualState.Setters>
+                    <Setter Target="PART_BoundsBorder.Visibility" Value="Collapsed" />
+                    <Setter Target="HorizontalMeasure.Visibility" Value="Collapsed" />
+                    <Setter Target="SeparatorText.Visibility" Value="Collapsed" />
+                    <Setter Target="PART_SecondaryText.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ToolbarStates">
+                <VisualState x:Name="ToolbarHidden" />
+                <VisualState x:Name="ToolbarVisible">
+                  <VisualState.Setters>
+                    <Setter Target="Toolbar.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <local:ScreenRulerSurface x:Name="PART_Surface" Background="Transparent">
+              <Image x:Name="PART_Image" IsHitTestVisible="False" Stretch="Fill" />
+              <Canvas x:Name="MeasureCanvas" IsHitTestVisible="False">
+                <Canvas x:Name="BoundsLayer" Visibility="Collapsed">
+                  <Border x:Name="PART_BoundsBorder" Background="{TemplateBinding BoundsFillBrush}" BorderBrush="{TemplateBinding LineBrush}" BorderThickness="1" />
+                </Canvas>
+                <Canvas x:Name="HoverLayer" Visibility="Collapsed">
+                  <Canvas x:Name="HorizontalMeasure">
+                    <Rectangle x:Name="PART_HorizontalLine" Fill="{TemplateBinding LineBrush}" />
+                    <Rectangle x:Name="PART_HorizontalStartCap" Fill="{TemplateBinding LineBrush}" />
+                    <Rectangle x:Name="PART_HorizontalEndCap" Fill="{TemplateBinding LineBrush}" />
+                  </Canvas>
+                  <Canvas x:Name="VerticalMeasure">
+                    <Rectangle x:Name="PART_VerticalLine" Fill="{TemplateBinding LineBrush}" />
+                    <Rectangle x:Name="PART_VerticalStartCap" Fill="{TemplateBinding LineBrush}" />
+                    <Rectangle x:Name="PART_VerticalEndCap" Fill="{TemplateBinding LineBrush}" />
+                  </Canvas>
+                </Canvas>
+                <Border x:Name="PART_Tooltip" Padding="10,5" Background="{ThemeResource ScreenRulerTooltipBackgroundBrush}" BorderBrush="{ThemeResource ScreenRulerTooltipBorderBrush}" BorderThickness="1" CornerRadius="{ThemeResource ControlCornerRadius}" Visibility="Collapsed">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="PART_PrimaryText" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" />
+                    <TextBlock x:Name="SeparatorText" Margin="6,0" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipSecondaryForegroundBrush}" Text="×" />
+                    <TextBlock x:Name="PART_SecondaryText" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" />
+                    <TextBlock x:Name="PART_UnitText" Margin="4,0,0,0" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" Text="px" />
+                  </StackPanel>
+                </Border>
+              </Canvas>
+            </local:ScreenRulerSurface>
+            <Border x:Name="Toolbar" Margin="0,24,0,0" Padding="4" HorizontalAlignment="Center" VerticalAlignment="Top" Background="{ThemeResource ScreenRulerToolbarBackgroundBrush}" BorderBrush="{ThemeResource ScreenRulerToolbarBorderBrush}" BorderThickness="1" CornerRadius="{ThemeResource OverlayCornerRadius}" Visibility="Collapsed">
+              <StackPanel Orientation="Horizontal" Spacing="2">
+                <ToggleButton x:Name="PART_BoundsButton" Style="{StaticResource ScreenRulerToggleButtonStyle}" ToolTipService.ToolTip="Bounds">
+                  <PathIcon Data="M0,0 H13 V13 H0 Z M1,1 V12 H12 V1 Z" />
+                </ToggleButton>
+                <ToggleButton x:Name="PART_SpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}" ToolTipService.ToolTip="Spacing">
+                  <PathIcon Data="M1,6 H7 V7 H1 Z M7,6 H12 V7 H7 Z M6,1 H7 V6 H6 Z M6,7 H7 V12 H6 Z M0,3 H1 V10 H0 Z M12,3 H13 V10 H12 Z M3,0 H10 V1 H3 Z M3,12 H10 V13 H3 Z" />
+                </ToggleButton>
+                <ToggleButton x:Name="PART_HorizontalSpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}" ToolTipService.ToolTip="Horizontal spacing">
+                  <PathIcon Data="M1,3 H12 V4 H1 Z M0,0 H1 V7 H0 Z M12,0 H13 V7 H12 Z" />
+                </ToggleButton>
+                <ToggleButton x:Name="PART_VerticalSpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}" ToolTipService.ToolTip="Vertical spacing">
+                  <PathIcon Data="M3,1 H4 V12 H3 Z M0,0 H7 V1 H0 Z M0,12 H7 V13 H0 Z" />
+                </ToggleButton>
+                <Rectangle Width="1" Margin="4,6" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                <Button x:Name="PART_CloseButton" Style="{StaticResource ScreenRulerButtonStyle}" ToolTipService.ToolTip="Close (Esc)">
+                  <FontIcon FontSize="12" Glyph="" />
+                </Button>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultScreenRulerStyle}" TargetType="local:ScreenRuler" />
   <Style BasedOn="{StaticResource DefaultScrollSplitCardStyle}" TargetType="local:ScrollSplitCard" />
   <Style BasedOn="{StaticResource DefaultScrollSplitCardPanelStyle}" TargetType="local:ScrollSplitCardPanel" />
   <Style x:Key="SearchBoxPillButtonStyle" BasedOn="{StaticResource DefaultButtonStyle}" TargetType="Button">
@@ -29062,6 +29646,180 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style x:Key="DefaultSegmentedToggleStyle" TargetType="local:SegmentedToggle">
+    <Setter Property="Background" Value="{ThemeResource SegmentedToggleBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SegmentedToggleBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{ThemeResource SegmentedToggleBorderThickness}" />
+    <Setter Property="SelectionIndicatorBrush" Value="{ThemeResource SegmentedToggleSelectionIndicatorBrush}" />
+    <Setter Property="CornerRadius" Value="{ThemeResource SegmentedToggleCornerRadius}" />
+    <Setter Property="Padding" Value="{ThemeResource SegmentedTogglePadding}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="IsTabStop" Value="True" />
+    <Setter Property="TabNavigation" Value="Once" />
+    <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+    <Setter Property="FocusVisualMargin" Value="-3" />
+    <Setter Property="ItemsPanel">
+      <Setter.Value>
+        <ItemsPanelTemplate>
+          <local:SegmentedTogglePanel Spacing="{ThemeResource SegmentedToggleItemSpacing}" />
+        </ItemsPanelTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:SegmentedToggle">
+          <Border x:Name="RootBorder" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="FillVisual.Background" Value="{ThemeResource SegmentedToggleSelectionIndicatorBrushDisabled}" />
+                    <Setter Target="FillVisual.BorderBrush" Value="{ThemeResource SegmentedToggleSelectionIndicatorBorderBrushDisabled}" />
+                    <Setter Target="UnderlineVisual.Background" Value="{ThemeResource SegmentedToggleSelectionIndicatorBrushDisabled}" />
+                    <Setter Target="RailVisual.Background" Value="{ThemeResource SegmentedToggleSelectionIndicatorBrushDisabled}" />
+                    <Setter Target="RaisedVisual.Background" Value="{ThemeResource SegmentedToggleRaisedIndicatorBrushDisabled}" />
+                    <Setter Target="RaisedVisual.BorderBrush" Value="{ThemeResource SegmentedToggleRaisedIndicatorBorderBrushDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SelectionStates">
+                <VisualState x:Name="NoSelection" />
+                <VisualState x:Name="HasSelection">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SelectionIndicator.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="IndicatorStates">
+                <VisualState x:Name="FillIndicator" />
+                <VisualState x:Name="UnderlineIndicator">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Padding" Value="{ThemeResource SegmentedToggleUnderlinePadding}" />
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource SegmentedToggleUnderlineBackground}" />
+                    <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource SegmentedToggleUnderlineBorderBrush}" />
+                    <Setter Target="FillVisual.Visibility" Value="Collapsed" />
+                    <Setter Target="UnderlineVisual.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="RailIndicator">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Padding" Value="{ThemeResource SegmentedToggleUnderlinePadding}" />
+                    <Setter Target="RootBorder.Background" Value="{ThemeResource SegmentedToggleUnderlineBackground}" />
+                    <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource SegmentedToggleUnderlineBorderBrush}" />
+                    <Setter Target="FillVisual.Visibility" Value="Collapsed" />
+                    <Setter Target="RailVisual.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="RaisedIndicator">
+                  <VisualState.Setters>
+                    <Setter Target="FillVisual.Visibility" Value="Collapsed" />
+                    <Setter Target="RaisedVisual.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DensityStates">
+                <VisualState x:Name="Standard" />
+                <VisualState x:Name="Compact">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.CornerRadius" Value="{ThemeResource SegmentedToggleCompactCornerRadius}" />
+                    <Setter Target="FillVisual.CornerRadius" Value="{ThemeResource SegmentedToggleItemCompactCornerRadius}" />
+                    <Setter Target="RaisedVisual.CornerRadius" Value="{ThemeResource SegmentedToggleItemCompactCornerRadius}" />
+                    <Setter Target="PART_Spotlight.CornerRadius" Value="{ThemeResource SegmentedToggleItemCompactCornerRadius}" />
+                    <Setter Target="UnderlineVisual.Height" Value="{ThemeResource SegmentedToggleCompactUnderlineThickness}" />
+                    <Setter Target="UnderlineVisual.Margin" Value="{ThemeResource SegmentedToggleCompactUnderlineMargin}" />
+                    <Setter Target="UnderlineVisual.CornerRadius" Value="{ThemeResource SegmentedToggleCompactUnderlineCornerRadius}" />
+                    <Setter Target="RailVisual.Width" Value="{ThemeResource SegmentedToggleCompactRailThickness}" />
+                    <Setter Target="RailVisual.Margin" Value="{ThemeResource SegmentedToggleCompactRailMargin}" />
+                    <Setter Target="RailVisual.CornerRadius" Value="{ThemeResource SegmentedToggleCompactUnderlineCornerRadius}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SpotlightStates">
+                <VisualState x:Name="SpotlightHidden">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Spotlight.Opacity" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SpotlightVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_Spotlight.Opacity" Value="{ThemeResource SegmentedToggleSpotlightOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="TrackStates">
+                <VisualState x:Name="TrackHidden" />
+                <VisualState x:Name="TrackVisible">
+                  <VisualState.Setters>
+                    <Setter Target="UnderlineTrack.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="RailTrackStates">
+                <VisualState x:Name="RailTrackHidden" />
+                <VisualState x:Name="RailTrackVisible">
+                  <VisualState.Setters>
+                    <Setter Target="RailTrack.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="UnderlineEdgeStates">
+                <VisualState x:Name="UnderlineBottom" />
+                <VisualState x:Name="UnderlineTop">
+                  <VisualState.Setters>
+                    <Setter Target="UnderlineVisual.VerticalAlignment" Value="Top" />
+                    <Setter Target="UnderlineTrack.VerticalAlignment" Value="Top" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="UnderlineLeft" />
+                <VisualState x:Name="UnderlineRight">
+                  <VisualState.Setters>
+                    <Setter Target="RailVisual.HorizontalAlignment" Value="Right" />
+                    <Setter Target="RailTrack.HorizontalAlignment" Value="Right" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid>
+              <Border x:Name="ShadowReceiver" IsHitTestVisible="False" />
+              <Border x:Name="UnderlineTrack" Height="{ThemeResource SegmentedToggleUnderlineTrackThickness}" VerticalAlignment="Bottom" Background="{ThemeResource SegmentedToggleUnderlineTrackBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+              <Border x:Name="RailTrack" Width="{ThemeResource SegmentedToggleUnderlineTrackThickness}" HorizontalAlignment="Left" VerticalAlignment="Stretch" Background="{ThemeResource SegmentedToggleUnderlineTrackBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+              <Grid x:Name="PART_SelectionIndicator" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False" Opacity="0">
+                <Grid.TranslationTransition>
+                  <Vector3Transition Duration="0:0:0.25" />
+                </Grid.TranslationTransition>
+                <Grid x:Name="PART_ElasticHost">
+                  <Border x:Name="FillVisual" Background="{TemplateBinding SelectionIndicatorBrush}" BorderBrush="{ThemeResource SegmentedToggleSelectionIndicatorBorderBrush}" BorderThickness="{ThemeResource SegmentedToggleItemBorderThickness}" CornerRadius="{ThemeResource SegmentedToggleItemCornerRadius}" />
+                  <Border x:Name="RaisedVisual" Background="{ThemeResource SegmentedToggleRaisedIndicatorBrush}" BorderBrush="{ThemeResource SegmentedToggleRaisedIndicatorBorderBrush}" BorderThickness="{ThemeResource SegmentedToggleItemBorderThickness}" CornerRadius="{ThemeResource SegmentedToggleItemCornerRadius}" Translation="0,0,8" Visibility="Collapsed">
+                    <Border.Shadow>
+                      <ThemeShadow />
+                    </Border.Shadow>
+                  </Border>
+                  <Border x:Name="UnderlineVisual" Height="{ThemeResource SegmentedToggleUnderlineThickness}" Margin="{ThemeResource SegmentedToggleUnderlineMargin}" VerticalAlignment="Bottom" Background="{TemplateBinding SelectionIndicatorBrush}" CornerRadius="{ThemeResource SegmentedToggleUnderlineCornerRadius}" Visibility="Collapsed" />
+                  <Border x:Name="RailVisual" Width="{ThemeResource SegmentedToggleRailThickness}" Margin="{ThemeResource SegmentedToggleRailMargin}" HorizontalAlignment="Left" VerticalAlignment="Stretch" Background="{TemplateBinding SelectionIndicatorBrush}" CornerRadius="{ThemeResource SegmentedToggleUnderlineCornerRadius}" Visibility="Collapsed" />
+                </Grid>
+              </Grid>
+              <Border x:Name="PART_Spotlight" CornerRadius="{ThemeResource SegmentedToggleItemCornerRadius}" IsHitTestVisible="False" Opacity="0">
+                <Border.OpacityTransition>
+                  <ScalarTransition Duration="0:0:0.15" />
+                </Border.OpacityTransition>
+                <Border.Background>
+                  <RadialGradientBrush MappingMode="Absolute" RadiusX="{ThemeResource SegmentedToggleSpotlightRadius}" RadiusY="{ThemeResource SegmentedToggleSpotlightRadius}">
+                    <GradientStop Offset="0" Color="{ThemeResource SegmentedToggleSpotlightColor}" />
+                    <GradientStop Offset="1" Color="{ThemeResource SegmentedToggleSpotlightEdgeColor}" />
+                  </RadialGradientBrush>
+                </Border.Background>
+              </Border>
+              <ItemsPresenter />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultSegmentedToggleStyle}" TargetType="local:SegmentedToggle" />
+  <Style BasedOn="{StaticResource DefaultSegmentedToggleItemStyle}" TargetType="local:SegmentedToggleItem" />
   <local:SelectorBarSegmentedMarginConverter x:Name="MarginConverter" LeftItemMargin="{StaticResource SelectorBarLeftItemHoverMargin}" MiddleItemMargin="{StaticResource SelectorBarMiddleItemHoverMargin}" RightItemMargin="{StaticResource SelectorBarRightItemHoverMargin}" />
   <local:SelectorBarSegmentedMarginConverter x:Name="VerticalMarginConverter" LeftItemMargin="{StaticResource SelectorBarLeftItemHoverVerticalMargin}" MiddleItemMargin="{StaticResource SelectorBarMiddleItemHoverVerticalMargin}" RightItemMargin="{StaticResource SelectorBarRightItemHoverVerticalMargin}" />
   <Style BasedOn="{StaticResource DefaultSelectorBarSegmentedStyle}" TargetType="local:SelectorBarSegmented" />
