@@ -18,7 +18,7 @@ internal static partial class MdiNativeMethods
         : SetWindowLong64(hWnd, nIndex, dwNewLong);
     internal static unsafe void SetOwner(HWND window, HWND owner)
     {
-        SetWindowLong(new HWND(window), (int)WINDOW_LONG_PTR_INDEX.GWLP_HWNDPARENT, (nint)owner.Value);
+        SetWindowLong((nint)window.Value, (int)WINDOW_LONG_PTR_INDEX.GWLP_HWNDPARENT, (nint)owner.Value);
     }
 
     internal static Point GetPoint(LPARAM lParam)
