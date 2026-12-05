@@ -1,0 +1,201 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="ScreenRulerLineBrush" Color="#FFFF3B30" />
+            <SolidColorBrush x:Key="ScreenRulerBoundsFillBrush" Color="Transparent" />
+            <StaticResource x:Key="ScreenRulerTooltipBackgroundBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <StaticResource x:Key="ScreenRulerTooltipBorderBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
+            <StaticResource x:Key="ScreenRulerTooltipForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="ScreenRulerTooltipSecondaryForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="ScreenRulerToolbarBackgroundBrush" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="ScreenRulerToolbarBorderBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="ScreenRulerLineBrush" Color="#FFE5251B" />
+            <SolidColorBrush x:Key="ScreenRulerBoundsFillBrush" Color="Transparent" />
+            <StaticResource x:Key="ScreenRulerTooltipBackgroundBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <StaticResource x:Key="ScreenRulerTooltipBorderBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
+            <StaticResource x:Key="ScreenRulerTooltipForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="ScreenRulerTooltipSecondaryForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="ScreenRulerToolbarBackgroundBrush" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="ScreenRulerToolbarBorderBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="ScreenRulerLineBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <SolidColorBrush x:Key="ScreenRulerBoundsFillBrush" Color="Transparent" />
+            <StaticResource x:Key="ScreenRulerTooltipBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="ScreenRulerTooltipBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="ScreenRulerTooltipForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="ScreenRulerTooltipSecondaryForegroundBrush" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="ScreenRulerToolbarBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="ScreenRulerToolbarBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="ScreenRulerToggleButtonStyle" BasedOn="{StaticResource DefaultToggleButtonStyle}" TargetType="ToggleButton">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="ScreenRulerButtonStyle" BasedOn="{StaticResource DefaultButtonStyle}" TargetType="Button">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="DefaultScreenRulerStyle" TargetType="local:ScreenRuler">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="UseSystemFocusVisuals" Value="False" />
+        <Setter Property="LineBrush" Value="{ThemeResource ScreenRulerLineBrush}" />
+        <Setter Property="BoundsFillBrush" Value="{ThemeResource ScreenRulerBoundsFillBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:ScreenRuler">
+                    <Grid x:Name="PART_Root" Background="{TemplateBinding Background}">
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="MeasureStates">
+                                <VisualState x:Name="Idle" />
+                                <VisualState x:Name="Hovering">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverLayer.Visibility" Value="Visible" />
+                                        <Setter Target="PART_Tooltip.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Dragging">
+                                    <VisualState.Setters>
+                                        <Setter Target="BoundsLayer.Visibility" Value="Visible" />
+                                        <Setter Target="PART_Tooltip.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Captured">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverLayer.Visibility" Value="Visible" />
+                                        <Setter Target="BoundsLayer.Visibility" Value="Visible" />
+                                        <Setter Target="PART_Tooltip.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="MeasureCanvas" Storyboard.TargetProperty="Opacity" From="0.3" To="1" Duration="0:0:0.35" />
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="ModeStates">
+                                <VisualState x:Name="NoneMode">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_BoundsBorder.Visibility" Value="Collapsed" />
+                                        <Setter Target="HorizontalMeasure.Visibility" Value="Collapsed" />
+                                        <Setter Target="VerticalMeasure.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="BoundsMode">
+                                    <VisualState.Setters>
+                                        <Setter Target="HorizontalMeasure.Visibility" Value="Collapsed" />
+                                        <Setter Target="VerticalMeasure.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="SpacingMode">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_BoundsBorder.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="HorizontalSpacingMode">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_BoundsBorder.Visibility" Value="Collapsed" />
+                                        <Setter Target="VerticalMeasure.Visibility" Value="Collapsed" />
+                                        <Setter Target="SeparatorText.Visibility" Value="Collapsed" />
+                                        <Setter Target="PART_SecondaryText.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="VerticalSpacingMode">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_BoundsBorder.Visibility" Value="Collapsed" />
+                                        <Setter Target="HorizontalMeasure.Visibility" Value="Collapsed" />
+                                        <Setter Target="SeparatorText.Visibility" Value="Collapsed" />
+                                        <Setter Target="PART_SecondaryText.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="ToolbarStates">
+                                <VisualState x:Name="ToolbarHidden" />
+                                <VisualState x:Name="ToolbarVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="Toolbar.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <local:ScreenRulerSurface x:Name="PART_Surface" Background="Transparent">
+                            <Image x:Name="PART_Image" IsHitTestVisible="False" Stretch="Fill" />
+
+                            <Canvas x:Name="MeasureCanvas" IsHitTestVisible="False">
+                                <Canvas x:Name="BoundsLayer" Visibility="Collapsed">
+                                    <Border x:Name="PART_BoundsBorder" Background="{TemplateBinding BoundsFillBrush}" BorderBrush="{TemplateBinding LineBrush}" BorderThickness="1" />
+                                </Canvas>
+
+                                <Canvas x:Name="HoverLayer" Visibility="Collapsed">
+                                    <Canvas x:Name="HorizontalMeasure">
+                                        <Rectangle x:Name="PART_HorizontalLine" Fill="{TemplateBinding LineBrush}" />
+                                        <Rectangle x:Name="PART_HorizontalStartCap" Fill="{TemplateBinding LineBrush}" />
+                                        <Rectangle x:Name="PART_HorizontalEndCap" Fill="{TemplateBinding LineBrush}" />
+                                    </Canvas>
+                                    <Canvas x:Name="VerticalMeasure">
+                                        <Rectangle x:Name="PART_VerticalLine" Fill="{TemplateBinding LineBrush}" />
+                                        <Rectangle x:Name="PART_VerticalStartCap" Fill="{TemplateBinding LineBrush}" />
+                                        <Rectangle x:Name="PART_VerticalEndCap" Fill="{TemplateBinding LineBrush}" />
+                                    </Canvas>
+                                </Canvas>
+
+                                <Border x:Name="PART_Tooltip" Padding="10,5" Background="{ThemeResource ScreenRulerTooltipBackgroundBrush}" BorderBrush="{ThemeResource ScreenRulerTooltipBorderBrush}" BorderThickness="1" CornerRadius="{ThemeResource ControlCornerRadius}" Visibility="Collapsed">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="PART_PrimaryText" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" />
+                                        <TextBlock x:Name="SeparatorText" Margin="6,0" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipSecondaryForegroundBrush}" Text="&#215;" />
+                                        <TextBlock x:Name="PART_SecondaryText" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" />
+                                        <TextBlock x:Name="PART_UnitText" Margin="4,0,0,0" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" Text="px" />
+                                    </StackPanel>
+                                </Border>
+                            </Canvas>
+                        </local:ScreenRulerSurface>
+
+                        <Border x:Name="Toolbar" Margin="0,24,0,0" Padding="4" HorizontalAlignment="Center" VerticalAlignment="Top" Background="{ThemeResource ScreenRulerToolbarBackgroundBrush}" BorderBrush="{ThemeResource ScreenRulerToolbarBorderBrush}" BorderThickness="1" CornerRadius="{ThemeResource OverlayCornerRadius}" Visibility="Collapsed">
+                            <StackPanel Orientation="Horizontal" Spacing="2">
+                                <ToggleButton x:Name="PART_BoundsButton" Style="{StaticResource ScreenRulerToggleButtonStyle}" ToolTipService.ToolTip="Bounds">
+                                    <PathIcon Data="M0,0 H13 V13 H0 Z M1,1 V12 H12 V1 Z" />
+                                </ToggleButton>
+                                <ToggleButton x:Name="PART_SpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}" ToolTipService.ToolTip="Spacing">
+                                    <PathIcon Data="M1,6 H7 V7 H1 Z M7,6 H12 V7 H7 Z M6,1 H7 V6 H6 Z M6,7 H7 V12 H6 Z M0,3 H1 V10 H0 Z M12,3 H13 V10 H12 Z M3,0 H10 V1 H3 Z M3,12 H10 V13 H3 Z" />
+                                </ToggleButton>
+                                <ToggleButton x:Name="PART_HorizontalSpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}" ToolTipService.ToolTip="Horizontal spacing">
+                                    <PathIcon Data="M1,3 H12 V4 H1 Z M0,0 H1 V7 H0 Z M12,0 H13 V7 H12 Z" />
+                                </ToggleButton>
+                                <ToggleButton x:Name="PART_VerticalSpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}" ToolTipService.ToolTip="Vertical spacing">
+                                    <PathIcon Data="M3,1 H4 V12 H3 Z M0,0 H7 V1 H0 Z M0,12 H7 V13 H0 Z" />
+                                </ToggleButton>
+                                <Rectangle Width="1" Margin="4,6" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                                <Button x:Name="PART_CloseButton" Style="{StaticResource ScreenRulerButtonStyle}" ToolTipService.ToolTip="Close (Esc)">
+                                    <FontIcon FontSize="12" Glyph="&#xE711;" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultScreenRulerStyle}" TargetType="local:ScreenRuler" />
+
+</ResourceDictionary>
