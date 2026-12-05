@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.SpotlightOverlayPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="SpotlightOverlay" Doc="controls/spotlightOverlay">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Actions">
+                        <local:OptionPanel>
+                            <Button Click="StartTour_Click" Content="Start tour" />
+                            <Button Click="SpotlightSearch_Click" Content="Spotlight search box" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Cutout">
+                        <local:OptionPanel>
+                            <local:ChoiceOption x:Name="CmbShape" Header="CutoutShape" Value="{x:Bind dev:SpotlightOverlayShape.RoundedRectangle}" />
+                            <Slider x:Name="SliderRadius" Header="CutoutCornerRadius" Maximum="40" Minimum="0" StepFrequency="1" Value="10" />
+                            <ToggleSwitch x:Name="TglInteractive" Header="IsTargetInteractive" IsOn="True" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Animation">
+                        <local:OptionPanel>
+                            <local:ChoiceOption x:Name="CmbAnimation" Header="TargetAnimation" Value="{x:Bind dev:SpotlightOverlayAnimation.Pulse}" />
+                            <local:ChoiceOption x:Name="CmbLayer" Header="AnimationLayer (Apply to)" Value="{x:Bind dev:SpotlightOverlayAnimationLayer.Extra}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Callout">
+                        <local:OptionPanel>
+                            <local:ChoiceOption x:Name="CmbPlacement" Header="CalloutPlacement" Value="{x:Bind dev:SpotlightOverlayPlacement.Auto}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+                <local:ControlExample.Samples>
+                    <local:Sample Title="SpotlightOverlay">
+                        <local:Sample.XamlCode>
+                            <x:String>
+                                &lt;dev:SpotlightOverlay x:Name="Spotlight" CutoutShape="RoundedRectangle" TargetAnimation="Pulse" /&gt;
+                            </x:String>
+                        </local:Sample.XamlCode>
+                        <Grid Height="460" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                            <Grid Padding="24" RowSpacing="20">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <AutoSuggestBox x:Name="SearchBox" PlaceholderText="Search projects" QueryIcon="Find" />
+                                    <Button x:Name="NewButton" Grid.Column="1" Content="+ New project" Style="{StaticResource AccentButtonStyle}" />
+                                    <Button x:Name="ShareButton" Grid.Column="2" Content="Share" />
+                                    <PersonPicture x:Name="Avatar" Grid.Column="3" Width="40" Height="40" DisplayName="Jane Doe" />
+                                </Grid>
+
+                                <Grid Grid.Row="1" ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="2*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border x:Name="StatsCard" Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Stats" />
+                                            <TextBlock Text="128 tasks done this week" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border x:Name="ActivityCard" Grid.Column="1" Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Activity" />
+                                            <TextBlock Text="Recent changes from your team show up here." TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border x:Name="NotesCard" Grid.Column="2" Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Notes" />
+                                            <TextBlock Text="Pin quick notes here." TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+
+                            <dev:SpotlightOverlay x:Name="Spotlight" AnimationLayer="{x:Bind ((dev:SpotlightOverlayAnimationLayer)CmbLayer.Value), Mode=OneWay}" CalloutPlacement="{x:Bind ((dev:SpotlightOverlayPlacement)CmbPlacement.Value), Mode=OneWay}" CutoutCornerRadius="{x:Bind SliderRadius.Value, Mode=OneWay}" CutoutPadding="8" CutoutShape="{x:Bind ((dev:SpotlightOverlayShape)CmbShape.Value), Mode=OneWay}" DimmedClicked="Spotlight_DimmedClicked" IsTargetInteractive="{x:Bind TglInteractive.IsOn, Mode=OneWay}" StepChanged="Spotlight_StepChanged" TargetAnimation="{x:Bind ((dev:SpotlightOverlayAnimation)CmbAnimation.Value), Mode=OneWay}">
+                                <dev:SpotlightOverlay.CalloutContent>
+                                    <Border Padding="16" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                                        <StackPanel Spacing="8">
+                                            <TextBlock x:Name="StepTitle" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                                            <TextBlock x:Name="StepText" TextWrapping="Wrap" />
+
+                                            <Grid Margin="0,8,0,0" ColumnSpacing="12">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBlock x:Name="StepCounter" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                                    <Button x:Name="SkipButton" Click="Skip_Click" Content="Skip" />
+                                                    <Button x:Name="BackButton" Click="Back_Click" Content="Back" />
+                                                    <Button x:Name="NextButton" Click="Next_Click" Content="Next" Style="{StaticResource AccentButtonStyle}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </dev:SpotlightOverlay.CalloutContent>
+                            </dev:SpotlightOverlay>
+                        </Grid>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

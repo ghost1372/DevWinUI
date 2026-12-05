@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.ChordDiagramGroupPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="ChordDiagramGroup" Doc="controls/chordDiagramGroup">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Selection and sorting">
+                        <local:OptionPanel>
+                            <local:ChoiceOption x:Name="CmbSelection" Header="Selection mode" Value="{x:Bind dev:ChordSelectionMode.Single}" />
+                            <local:ChoiceOption x:Name="CmbSort" Header="Sort" Value="{x:Bind dev:ChordSortMode.None}" />
+                            <local:ChoiceOption x:Name="CmbCategory" Header="Highlight category" ItemsSource="{x:Bind Categories}" SelectedIndex="0" />
+                            <Button Click="SelectAll_Click" Content="Select all" />
+                            <Button Click="ClearSelection_Click" Content="Clear selection" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Links">
+                        <local:OptionPanel>
+                            <local:ChoiceOption x:Name="CmbRibbonColor" Header="Ribbon color" Value="{x:Bind dev:ChordRibbonColorMode.Gradient}" />
+                            <local:ChoiceOption x:Name="CmbLinkStyle" Header="Link style" Value="{x:Bind dev:ChordLinkStyle.Ribbon}" />
+                            <Slider x:Name="SliderOpacity" Header="Ribbon opacity" Maximum="1" Minimum="0.1" StepFrequency="0.05" Value="0.6" />
+                            <Slider x:Name="SliderCurvature" Header="Link curvature" Maximum="1" Minimum="0" StepFrequency="0.05" Value="1" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Layout">
+                        <local:OptionPanel>
+                            <Slider x:Name="SliderArc" Header="Arc thickness" Maximum="60" Minimum="4" Value="16" />
+                            <Slider x:Name="SliderPadding" Header="Group padding" Maximum="12" Minimum="0" Value="3" />
+                            <Slider x:Name="SliderGap" Header="Category gap" Maximum="40" Minimum="0" Value="8" />
+                            <Slider Header="Start angle" Maximum="180" Minimum="-180" Value="{x:Bind Chord.StartAngle, Mode=TwoWay}" />
+                            <Button Click="RotateCounterClockwise_Click" Content="Rotate -15" />
+                            <Button Click="RotateClockwise_Click" Content="Rotate +15" />
+                            <Button Click="ResetRotation_Click" Content="Reset rotation" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Labels and ticks">
+                        <local:OptionPanel>
+                            <local:ChoiceOption x:Name="CmbOrientation" Header="Label orientation" Value="{x:Bind dev:ChordLabelOrientation.Horizontal}" />
+                            <ToggleSwitch x:Name="TglLabels" Header="Show labels" IsOn="True" />
+                            <ToggleSwitch x:Name="TglTicks" Header="Show ticks" IsOn="True" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Data display">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="TglColorByCategory" Header="Color by category" />
+                            <ToggleSwitch x:Name="TglBars" Header="Show bars" IsOn="True" />
+                            <ToggleSwitch x:Name="TglRings" Header="Show rings" IsOn="True" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Events">
+                        <local:OptionPanel>
+                            <TextBlock x:Name="HoverText" Text="Hover a group or a link." TextWrapping="Wrap" />
+                            <TextBlock x:Name="SelectionText" Text="Click a group or a link to select it." TextWrapping="Wrap" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+                <local:ControlExample.Samples>
+                    <local:Sample Title="ChordDiagramGroup">
+                        <local:Sample.XamlCode>
+                            <x:String>
+                                &lt;dev:ChordDiagramGroup Groups="{x:Bind Groups}" Links="{x:Bind Links}" SelectionMode="Single" ShowTicks="True" GroupHovered="Chord_GroupHovered" LinkHovered="Chord_LinkHovered" SelectionChanged="Chord_SelectionChanged" /&gt;
+                            </x:String>
+                        </local:Sample.XamlCode>
+                        <dev:ChordDiagramGroup x:Name="Chord" Height="560" MaxWidth="760" ArcThickness="{x:Bind SliderArc.Value, Mode=OneWay}" CategoryGap="{x:Bind SliderGap.Value, Mode=OneWay}" ColorByCategory="{x:Bind TglColorByCategory.IsOn, Mode=OneWay}" GroupHovered="Chord_GroupHovered" GroupPadding="{x:Bind SliderPadding.Value, Mode=OneWay}" HighlightedCategory="{x:Bind HighlightOf(CmbCategory.Value), Mode=OneWay}" LabelOrientation="{x:Bind ((dev:ChordLabelOrientation)CmbOrientation.Value), Mode=OneWay}" LinkCurvature="{x:Bind SliderCurvature.Value, Mode=OneWay}" LinkHovered="Chord_LinkHovered" LinkStyle="{x:Bind ((dev:ChordLinkStyle)CmbLinkStyle.Value), Mode=OneWay}" RibbonColorMode="{x:Bind ((dev:ChordRibbonColorMode)CmbRibbonColor.Value), Mode=OneWay}" RibbonOpacity="{x:Bind SliderOpacity.Value, Mode=OneWay}" SelectionChanged="Chord_SelectionChanged" SelectionMode="{x:Bind ((dev:ChordSelectionMode)CmbSelection.Value), Mode=OneWay}" ShowBars="{x:Bind TglBars.IsOn, Mode=OneWay}" ShowLabels="{x:Bind TglLabels.IsOn, Mode=OneWay}" ShowRings="{x:Bind TglRings.IsOn, Mode=OneWay}" ShowTicks="{x:Bind TglTicks.IsOn, Mode=OneWay}" SortMode="{x:Bind ((dev:ChordSortMode)CmbSort.Value), Mode=OneWay}" />
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

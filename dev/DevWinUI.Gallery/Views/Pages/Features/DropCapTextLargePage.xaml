@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.DropCapTextLargePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="DropCapTextLarge" Doc="controls/dropCapTextLarge">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Drop cap">
+                        <local:OptionPanel>
+                            <Slider x:Name="SliderLines" Header="Drop cap lines" Maximum="5" Minimum="1" StepFrequency="1" TickFrequency="1" TickPlacement="Outside" Value="3" />
+                            <local:ChoiceOption x:Name="CmbCapFont" Header="Drop cap font" ItemsSource="{x:Bind CapFonts}" SelectedIndex="0" />
+                            <Slider x:Name="SliderSpacing" Header="Drop cap spacing" Maximum="24" Minimum="0" StepFrequency="1" Value="8" />
+                            <local:ColorOption Brush="{x:Bind Sample.DropCapForeground, Mode=TwoWay}" Header="DropCapForeground" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Text">
+                        <local:OptionPanel>
+                            <Slider x:Name="SliderSize" Header="Font size" Maximum="32" Minimum="12" StepFrequency="1" Value="18" />
+                            <Slider x:Name="SliderLineHeight" Header="Line height factor" Maximum="2" Minimum="1.2" StepFrequency="0.05" Value="1.5" />
+                            <ToggleSwitch x:Name="TglJustify" Header="Justify" />
+                            <ToggleSwitch x:Name="TglSelect" Header="Selectable" />
+                            <ToggleSwitch x:Name="TglIndent" Header="Indent paragraphs" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+                <local:ControlExample.Samples>
+                    <local:Sample Title="DropCapTextLarge">
+                        <local:Sample.XamlCode>
+                            <x:String>
+                                &lt;dev:DropCapTextLarge DropCapLines="3" FontSize="18" Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit." /&gt;
+                            </x:String>
+                        </local:Sample.XamlCode>
+                        <dev:DropCapTextLarge x:Name="Sample" MaxWidth="720" HorizontalAlignment="Left" DropCapFontFamily="{x:Bind ToFontFamily(CmbCapFont.Value), Mode=OneWay}" DropCapHeightRatio="{x:Bind ToHeightRatio(CmbCapFont.Value), Mode=OneWay}" DropCapLines="{x:Bind (x:Int32)SliderLines.Value, Mode=OneWay}" DropCapSpacing="{x:Bind SliderSpacing.Value, Mode=OneWay}" FontSize="{x:Bind SliderSize.Value, Mode=OneWay}" IsTextSelectionEnabled="{x:Bind TglSelect.IsOn, Mode=OneWay}" LineHeightFactor="{x:Bind SliderLineHeight.Value, Mode=OneWay}" ParagraphIndent="{x:Bind ToIndent(TglIndent.IsOn), Mode=OneWay}" Text="“Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.&#10;Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus, nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.”" TextAlignment="{x:Bind ToAlignment(TglJustify.IsOn), Mode=OneWay}" />
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

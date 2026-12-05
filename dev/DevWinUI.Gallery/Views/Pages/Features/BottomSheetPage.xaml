@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.BottomSheetPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="BottomSheet" Doc="controls/bottomSheet">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <local:ChoiceOption x:Name="CmbEdge" Header="Edge (Basic)" Value="{x:Bind dev:BottomSheetEdge.Bottom}" />
+                            <ToggleSwitch x:Name="TglHideable" Header="IsHideable" />
+                            <ToggleSwitch x:Name="TglDraggable" Header="IsDraggable" IsOn="True" />
+                            <ToggleSwitch x:Name="TglDragContent" Header="DragFromContent (Basic)" IsOn="True" />
+                            <ToggleSwitch x:Name="TglScrimDismiss" Header="DismissOnScrimTap" IsOn="True" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="TglHandle" Header="HandleVisible" IsOn="True" />
+                            <ToggleSwitch x:Name="TglScrim" Header="ShowScrim" IsOn="True" />
+                            <Slider x:Name="SliderScrim" Header="ScrimOpacity" Maximum="1" Minimum="0" StepFrequency="0.05" Value="0.45" />
+                            <Slider x:Name="SliderCorner" Header="SheetCornerRadius" Maximum="40" Minimum="0" StepFrequency="1" Value="16" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Colors">
+                        <local:OptionPanel>
+                            <local:ColorOption Brush="{x:Bind SheetMain.SheetBackground, Mode=TwoWay}" Header="SheetBackground (Basic)" />
+                            <local:ColorOption x:Name="ClrHandle" Header="HandleBrush (Basic)" Value="#FF9E9E9E" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Actions (Basic)">
+                        <local:OptionPanel>
+                            <Button Click="Show_Click" Content="Show" />
+                            <Button Click="Hide_Click" Content="Hide" />
+                            <Button Click="Expand_Click" Content="Expand" />
+                            <Button Click="Collapse_Click" Content="Collapse" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+                <local:ControlExample.Samples>
+                    <local:Sample Title="BottomSheet">
+                        <local:Sample.XamlCode>
+                            <x:String>
+                                &lt;dev:BottomSheet SnapIndex="1" SnapPoints="0.25,0.5,0.9"&gt; #nl#
+                                &lt;dev:BottomSheet.HeaderContent&gt; #nl#
+                                &lt;TextBlock Text="Bottom sheet" /&gt; #nl#
+                                &lt;/dev:BottomSheet.HeaderContent&gt; #nl#
+                                &lt;TextBlock Text="Sheet content" /&gt; #nl#
+                                &lt;/dev:BottomSheet&gt;
+                            </x:String>
+                        </local:Sample.XamlCode>
+                        <Grid Height="420" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                            <TextBlock Margin="24" Text="Drag the handle or the sheet to resize it. Tap the handle to cycle snap points." TextWrapping="Wrap" />
+                            <dev:BottomSheet x:Name="SheetMain" DismissOnScrimTap="{x:Bind TglScrimDismiss.IsOn, Mode=OneWay}" DragFromContent="{x:Bind TglDragContent.IsOn, Mode=OneWay}" Edge="{x:Bind ((dev:BottomSheetEdge)CmbEdge.Value), Mode=OneWay}" HandleBrush="{x:Bind ClrHandle.Brush, Mode=OneWay}" HandleVisible="{x:Bind TglHandle.IsOn, Mode=OneWay}" IsDraggable="{x:Bind TglDraggable.IsOn, Mode=OneWay}" IsHideable="{x:Bind TglHideable.IsOn, Mode=OneWay}" ScrimOpacity="{x:Bind SliderScrim.Value, Mode=OneWay}" SheetCornerRadius="{x:Bind SliderCorner.Value, Mode=OneWay}" ShowScrim="{x:Bind TglScrim.IsOn, Mode=OneWay}" SnapIndex="1" SnapPoints="0.25,0.5,0.9">
+                                <dev:BottomSheet.HeaderContent>
+                                    <TextBlock Margin="16,4,16,8" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Bottom sheet" />
+                                </dev:BottomSheet.HeaderContent>
+                                <TextBlock Margin="16,0,16,16" Text="Sheet content goes here." TextWrapping="Wrap" />
+                            </dev:BottomSheet>
+                        </Grid>
+                    </local:Sample>
+                    <local:Sample Title="Side sheet with pixel snap points">
+                        <local:Sample.XamlCode>
+                            <x:String>
+                                &lt;dev:BottomSheet Edge="Right" IsHideable="True" SnapIndex="0" SnapPoints="240,360" SnapUnit="Pixels"&gt; #nl#
+                                &lt;TextBlock Text="Side sheet content" /&gt; #nl#
+                                &lt;/dev:BottomSheet&gt;
+                            </x:String>
+                        </local:Sample.XamlCode>
+                        <Grid Height="420" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                            <TextBlock Margin="24" Text="A sheet can also dock to the left, right or top edge." TextWrapping="Wrap" />
+                            <dev:BottomSheet Edge="Right" IsHideable="True" SnapIndex="0" SnapPoints="240,360" SnapUnit="Pixels">
+                                <dev:BottomSheet.HeaderContent>
+                                    <TextBlock Margin="16,4,16,8" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Side sheet" />
+                                </dev:BottomSheet.HeaderContent>
+                                <TextBlock Margin="16,0,16,16" Text="Side sheet content goes here." TextWrapping="Wrap" />
+                            </dev:BottomSheet>
+                        </Grid>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.DrawerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="Drawer" Doc="controls/drawer">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <local:ChoiceOption x:Name="CmbPlacement" Header="Placement" Value="{x:Bind dev:DrawerPlacement.Start}" />
+                            <ToggleSwitch Header="IsOpen" IsOn="{x:Bind SampleDrawer.IsOpen, Mode=TwoWay}" />
+                            <ToggleSwitch x:Name="TglModal" Header="IsModal" IsOn="True" />
+                            <ToggleSwitch x:Name="TglLightDismiss" Header="LightDismissEnabled" IsOn="True" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <Slider x:Name="SliderSize" Header="DrawerSize" Maximum="480" Minimum="160" StepFrequency="10" Value="320" />
+                            <ToggleSwitch x:Name="TglParallax" Header="IsParallaxEnabled" IsOn="True" />
+                            <Slider x:Name="SliderDuration" Header="AnimationDuration (ms)" Maximum="1000" Minimum="0" StepFrequency="20" Value="320" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Drawer">
+                        <local:Sample.XamlCode>
+                            <x:String>
+                                &lt;dev:Drawer Placement="Start" DrawerSize="320" IsModal="True"&gt; #nl#
+                                &lt;dev:Drawer.MainContent&gt; #nl#
+                                &lt;TextBlock Text="Main content" /&gt; #nl#
+                                &lt;/dev:Drawer.MainContent&gt; #nl#
+                                &lt;dev:Drawer.DrawerContent&gt; #nl#
+                                &lt;TextBlock Text="Drawer content" /&gt; #nl#
+                                &lt;/dev:Drawer.DrawerContent&gt; #nl#
+                                &lt;/dev:Drawer&gt;
+                            </x:String>
+                        </local:Sample.XamlCode>
+                        <Grid Height="420" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                            <dev:Drawer x:Name="SampleDrawer" AnimationDuration="{x:Bind ToDuration(SliderDuration.Value), Mode=OneWay}" Closed="Drawer_Closed" DrawerSize="{x:Bind SliderSize.Value, Mode=OneWay}" IsModal="{x:Bind TglModal.IsOn, Mode=OneWay}" IsParallaxEnabled="{x:Bind TglParallax.IsOn, Mode=OneWay}" LightDismissEnabled="{x:Bind TglLightDismiss.IsOn, Mode=OneWay}" Opened="Drawer_Opened" Placement="{x:Bind ((dev:DrawerPlacement)CmbPlacement.Value), Mode=OneWay}">
+                                <dev:Drawer.MainContent>
+                                    <StackPanel Padding="24" Spacing="12">
+                                        <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="Drawer" />
+                                        <Button Click="Open_Click" Content="Open drawer" />
+                                        <TextBlock x:Name="StatusText" Text="Closed" />
+                                    </StackPanel>
+                                </dev:Drawer.MainContent>
+                                <dev:Drawer.DrawerContent>
+                                    <StackPanel Padding="20" Spacing="12">
+                                        <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Drawer content" />
+                                        <TextBlock Text="Press Escape or tap the scrim to dismiss." TextWrapping="Wrap" />
+                                        <Button Click="Close_Click" Content="Close" />
+                                    </StackPanel>
+                                </dev:Drawer.DrawerContent>
+                            </dev:Drawer>
+                        </Grid>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
