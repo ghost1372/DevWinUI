@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.NetworkGraphForcePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="NetworkGraphForce" CSharp="Features/NetworkGraphForce/NetworkGraphForce_cs.txt" Description="A force-directed network graph with draggable and pinnable nodes, single or multiple selection, zoom and adjustable forces." Doc="controls/networkGraphForce" ResetRequested="ControlExample_ResetRequested" Xaml="Features/NetworkGraphForce/NetworkGraphForce_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Selection">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Selection Mode" Value="{x:Bind Graph.SelectionMode, Mode=TwoWay}" />
+                            <Button HorizontalAlignment="Stretch" Click="SelectAll_Click" Content="Select all" />
+                            <Button HorizontalAlignment="Stretch" Click="ClearSelection_Click" Content="Clear selection" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Forces">
+                        <local:OptionPanel>
+                            <Slider Header="Link Distance" Maximum="300" Minimum="20" StepFrequency="5" Value="{x:Bind Graph.LinkDistance, Mode=TwoWay}" />
+                            <Slider Header="Repulsion" Maximum="20000" Minimum="500" StepFrequency="100" Value="{x:Bind Graph.Repulsion, Mode=TwoWay}" />
+                            <Slider Header="Center Gravity" Maximum="0.2" Minimum="0" StepFrequency="0.005" Value="{x:Bind Graph.CenterGravity, Mode=TwoWay}" />
+                            <Slider Header="Spring Strength" Maximum="0.3" Minimum="0.01" StepFrequency="0.01" Value="{x:Bind Graph.SpringStrength, Mode=TwoWay}" />
+                            <Slider Header="Damping" Maximum="0.95" Minimum="0.1" StepFrequency="0.05" Value="{x:Bind Graph.Damping, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Display">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Show Labels" IsOn="{x:Bind Graph.ShowLabels, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Pin On Drag" IsOn="{x:Bind Graph.PinOnDrag, Mode=TwoWay}" />
+                            <Slider Header="Node Radius" Maximum="20" Minimum="4" StepFrequency="1" Value="{x:Bind Graph.NodeRadius, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Actions">
+                        <local:OptionPanel>
+                            <Button HorizontalAlignment="Stretch" Click="Reheat_Click" Content="Reheat simulation" />
+                            <Button HorizontalAlignment="Stretch" Click="ResetLayout_Click" Content="Reset layout" />
+                            <Button HorizontalAlignment="Stretch" Click="UnpinAll_Click" Content="Unpin all nodes" />
+                            <Button HorizontalAlignment="Stretch" Click="ZoomToFit_Click" Content="Zoom to fit" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="12">
+                    <dev:NetworkGraphForce x:Name="Graph" Height="480" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" PinOnDrag="True" SelectionChanged="Graph_SelectionChanged" />
+                    <TextBlock x:Name="SelectionText" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="Selected: none" />
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

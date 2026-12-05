@@ -1,0 +1,13 @@
+<StackPanel Spacing="12">
+    <dev:NetworkGraphForce x:Name="Graph"
+                           Height="480"
+                           BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                           BorderThickness="1"
+                           CornerRadius="8"
+                           PinOnDrag="True"
+                           SelectionChanged="Graph_SelectionChanged"
+                           SelectionMode="Single" />
+    <TextBlock x:Name="SelectionText"
+               HorizontalAlignment="Center"
+               Text="Selected: none" />
+</StackPanel>

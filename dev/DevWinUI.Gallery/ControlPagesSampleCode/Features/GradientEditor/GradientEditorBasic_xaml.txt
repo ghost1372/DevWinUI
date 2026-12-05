@@ -1,0 +1,26 @@
+<StackPanel MaxWidth="420"
+            Spacing="16">
+    <Rectangle Height="120"
+               Fill="{x:Bind Editor.Gradient, Mode=OneWay}"
+               RadiusX="8"
+               RadiusY="8" />
+
+    <dev:GradientEditor x:Name="Editor"
+                        GradientChanged="Editor_GradientChanged"
+                        SelectedStopChanged="Editor_SelectedStopChanged"
+                        StopAdded="Editor_StopAdded"
+                        StopDragCompleted="Editor_StopDragCompleted"
+                        StopInvoked="Editor_StopInvoked"
+                        StopRemoved="Editor_StopRemoved" />
+
+    <Slider Header="Angle"
+            Maximum="360"
+            Minimum="0"
+            Value="{x:Bind Editor.Angle, Mode=TwoWay}" />
+
+    <ToggleSwitch Header="Show label"
+                  IsOn="{x:Bind Editor.ShowCaption, Mode=TwoWay}" />
+
+    <TextBlock x:Name="StatusText"
+               TextWrapping="Wrap" />
+</StackPanel>

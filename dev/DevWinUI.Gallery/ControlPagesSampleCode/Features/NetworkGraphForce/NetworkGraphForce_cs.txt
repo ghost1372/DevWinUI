@@ -1,0 +1,40 @@
+List<NetworkGraphNode> nodes =
+[
+    new() { Id = "core", Label = "Core", Group = 0 },
+    new() { Id = "ui", Label = "UI", Group = 1 },
+    new() { Id = "data", Label = "Data", Group = 2 },
+    new() { Id = "net", Label = "Network", Group = 3 },
+    new() { Id = "button", Label = "Button", Group = 1 },
+    new() { Id = "sql", Label = "SQL", Group = 2 },
+    new() { Id = "http", Label = "HTTP", Group = 3 }
+];
+
+List<NetworkGraphEdge> edges =
+[
+    new() { Source = "core", Target = "ui", Weight = 2 },
+    new() { Source = "core", Target = "data", Weight = 2 },
+    new() { Source = "core", Target = "net", Weight = 2 },
+    new() { Source = "ui", Target = "button" },
+    new() { Source = "data", Target = "sql" },
+    new() { Source = "net", Target = "http" }
+];
+
+Graph.Nodes = nodes;
+Graph.Edges = edges;
+
+private void Graph_SelectionChanged(object? sender, NetworkGraphSelectionChangedEventArgs e)
+{
+    SelectionText.Text = Graph.SelectedNodes.Count == 0
+        ? "Selected: none"
+        : "Selected: " + string.Join(", ", Graph.SelectedNodes.Select(n => n.Label));
+}
+
+// Selection helpers
+Graph.SelectAll();
+Graph.ClearSelection();
+
+// Layout helpers
+Graph.Reheat();
+Graph.ResetLayout();
+Graph.UnpinAll();
+Graph.ZoomToFit();

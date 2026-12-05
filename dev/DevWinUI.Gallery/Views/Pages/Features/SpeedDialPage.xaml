@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.SpeedDialPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="SpeedDial" CSharp="Features/SpeedDial/SpeedDial_cs.txt" Description="A floating action button that fans out or stacks quick actions, with nested groups, animations and open/close events." Doc="controls/speedDial" ResetRequested="ControlExample_ResetRequested" Xaml="Features/SpeedDial/SpeedDial_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Layout">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Mode" Value="{x:Bind Dial.Mode, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Labels (Vertical only)" IsOn="{x:Bind Dial.ShowLabels, Mode=TwoWay}" />
+                            <Slider Header="Item Size" Maximum="64" Minimum="32" StepFrequency="2" Value="{x:Bind Dial.ItemSize, Mode=TwoWay}" />
+                            <Slider Header="Item Spacing" Maximum="32" Minimum="0" StepFrequency="1" Value="{x:Bind Dial.ItemSpacing, Mode=TwoWay}" />
+                            <ToggleSwitch x:Name="TglCustomMainSpacing" Header="Custom Distance From Main Button" Toggled="CustomMainSpacing_Toggled" />
+                            <Slider x:Name="SldMainSpacing" Header="Distance From Main Button" IsEnabled="False" Maximum="48" Minimum="0" StepFrequency="1" ValueChanged="MainSpacing_ValueChanged" Value="12" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Animation">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Animation Style" Value="{x:Bind Dial.AnimationStyle, Mode=TwoWay}" />
+                            <Slider Header="Animation Duration (ms)" Maximum="800" Minimum="0" StepFrequency="20" Value="{x:Bind Dial.AnimationDuration, Mode=TwoWay}" />
+                            <Slider Header="Stagger Delay (ms)" Maximum="120" Minimum="0" StepFrequency="5" Value="{x:Bind Dial.StaggerDelay, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Is Animated" IsOn="{x:Bind Dial.IsAnimated, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="TglOpenGlyph" Header="Different Icon When Open" Toggled="OpenGlyph_Toggled" />
+                            <ToggleSwitch Header="Close After Item Click" IsOn="{x:Bind Dial.CloseOnItemInvoked, Mode=TwoWay}" />
+                            <ToggleSwitch x:Name="TglBlockOpening" Header="Block Opening" Toggled="BlockOpening_Toggled" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Items">
+                        <local:OptionPanel>
+                            <Button HorizontalAlignment="Stretch" Click="SwapEditIcon_Click" Content="Swap Edit icon" />
+                            <Button HorizontalAlignment="Stretch" Click="AddItem_Click" Content="Add item" />
+                            <Button HorizontalAlignment="Stretch" Click="RemoveItem_Click" Content="Remove item" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <Grid Height="440">
+                    <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Spacing="12">
+                        <TextBlock x:Name="StatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Tap the + button" />
+                        <StackPanel Spacing="4">
+                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Events" />
+                            <TextBlock x:Name="EventLog" Style="{StaticResource CaptionTextBlockStyle}" Text="No events yet" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <dev:SpeedDial x:Name="Dial" Closed="Dial_Closed" Closing="Dial_Closing" ItemInvoked="Dial_ItemInvoked" NavigationChanged="Dial_NavigationChanged" Opened="Dial_Opened" Opening="Dial_Opening">
+                        <dev:SpeedDial.Items>
+                            <dev:SpeedDialItem Glyph="&#xE715;" Label="Mail" />
+                            <dev:SpeedDialItem Glyph="&#xE722;" Label="Camera" />
+                            <dev:SpeedDialItem Glyph="&#xE72D;" Label="Share">
+                                <dev:SpeedDialItem Glyph="&#xE71B;" Label="Copy link" />
+                                <dev:SpeedDialItem Glyph="&#xE715;" Label="Email" />
+                                <dev:SpeedDialItem Glyph="&#xE8BD;" Label="Message" />
+                            </dev:SpeedDialItem>
+                            <dev:SpeedDialItem x:Name="EditItem" Glyph="&#xE70F;" Label="Edit" />
+                            <dev:SpeedDialItem Glyph="&#xE74D;" IsEnabled="False" Label="Delete (disabled)" />
+                        </dev:SpeedDial.Items>
+                    </dev:SpeedDial>
+                </Grid>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,31 @@
+<Grid Height="440">
+    <dev:SpeedDial x:Name="Dial"
+                   Closed="Dial_Closed"
+                   Closing="Dial_Closing"
+                   ItemInvoked="Dial_ItemInvoked"
+                   NavigationChanged="Dial_NavigationChanged"
+                   Opened="Dial_Opened"
+                   Opening="Dial_Opening">
+        <dev:SpeedDial.Items>
+            <dev:SpeedDialItem Glyph="&#xE715;"
+                               Label="Mail" />
+            <dev:SpeedDialItem Glyph="&#xE722;"
+                               Label="Camera" />
+            <dev:SpeedDialItem Glyph="&#xE72D;"
+                               Label="Share">
+                <dev:SpeedDialItem Glyph="&#xE71B;"
+                                   Label="Copy link" />
+                <dev:SpeedDialItem Glyph="&#xE715;"
+                                   Label="Email" />
+                <dev:SpeedDialItem Glyph="&#xE8BD;"
+                                   Label="Message" />
+            </dev:SpeedDialItem>
+            <dev:SpeedDialItem x:Name="EditItem"
+                               Glyph="&#xE70F;"
+                               Label="Edit" />
+            <dev:SpeedDialItem Glyph="&#xE74D;"
+                               IsEnabled="False"
+                               Label="Delete (disabled)" />
+        </dev:SpeedDial.Items>
+    </dev:SpeedDial>
+</Grid>

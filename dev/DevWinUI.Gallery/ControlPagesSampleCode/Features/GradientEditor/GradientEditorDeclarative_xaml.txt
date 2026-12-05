@@ -1,0 +1,29 @@
+<StackPanel MaxWidth="420"
+            Spacing="16">
+    <Rectangle Height="120"
+               Fill="{x:Bind DeclarativeEditor.Gradient, Mode=OneWay}"
+               RadiusX="8"
+               RadiusY="8" />
+
+    <dev:GradientEditor x:Name="DeclarativeEditor"
+                        IsAddStopsEnabled="True"
+                        SmoothInterpolation="False">
+        <dev:GradientEditor.GradientStops>
+            <GradientStopCollection>
+                <GradientStop Offset="0"
+                              Color="#FF0000" />
+                <GradientStop Offset="0.3"
+                              Color="#00FF00" />
+                <GradientStop Offset="0.66"
+                              Color="#0000FF" />
+                <GradientStop Offset="1"
+                              Color="#FF0000" />
+            </GradientStopCollection>
+        </dev:GradientEditor.GradientStops>
+    </dev:GradientEditor>
+
+    <Slider Header="Angle"
+            Maximum="360"
+            Minimum="0"
+            Value="{x:Bind DeclarativeEditor.Angle, Mode=TwoWay}" />
+</StackPanel>

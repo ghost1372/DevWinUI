@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.GradientEditorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="GradientEditor" Description="An interactive linear gradient editor with draggable color stops, angle, smooth interpolation and a built-in color picker." Doc="controls/gradientEditor" ResetRequested="ControlExample_ResetRequested">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Basic">
+                        <local:OptionPanel>
+                            <Slider Header="Angle" Maximum="360" Minimum="0" Value="{x:Bind Editor.Angle, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Label" IsOn="{x:Bind Editor.ShowCaption, Mode=TwoWay}" />
+                            <NumberBox x:Name="OffsetBox" Header="Stop Position (%)" Maximum="100" Minimum="0" SpinButtonPlacementMode="Compact" ValueChanged="OffsetBox_ValueChanged" />
+                            <Button HorizontalAlignment="Stretch" Click="Reverse_Click" Content="Reverse" />
+                            <Button HorizontalAlignment="Stretch" Click="Distribute_Click" Content="Distribute evenly" />
+                            <Button HorizontalAlignment="Stretch" Click="Remove_Click" Content="Remove selected stop" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Declarative">
+                        <local:OptionPanel>
+                            <Slider Header="Angle" Maximum="360" Minimum="0" Value="{x:Bind DeclarativeEditor.Angle, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Allow Adding Stops" IsOn="{x:Bind DeclarativeEditor.IsAddStopsEnabled, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Smooth Interpolation" IsOn="{x:Bind DeclarativeEditor.SmoothInterpolation, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Basic" CSharp="Features/GradientEditor/GradientEditorBasic_cs.txt" Xaml="Features/GradientEditor/GradientEditorBasic_xaml.txt">
+                        <StackPanel MaxWidth="420" Spacing="16">
+                            <Rectangle Height="120" Fill="{x:Bind Editor.Gradient, Mode=OneWay}" RadiusX="8" RadiusY="8" />
+                            <dev:GradientEditor x:Name="Editor" GradientChanged="Editor_GradientChanged" Loaded="Editor_Loaded" SelectedStopChanged="Editor_SelectedStopChanged" StopAdded="Editor_StopAdded" StopDragCompleted="Editor_StopDragCompleted" StopInvoked="Editor_StopInvoked" StopRemoved="Editor_StopRemoved" />
+                            <TextBlock x:Name="StatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </local:Sample>
+                    <local:Sample Title="Declarative GradientStops" Xaml="Features/GradientEditor/GradientEditorDeclarative_xaml.txt">
+                        <StackPanel MaxWidth="420" Spacing="16">
+                            <Rectangle Height="120" Fill="{x:Bind DeclarativeEditor.Gradient, Mode=OneWay}" RadiusX="8" RadiusY="8" />
+                            <dev:GradientEditor x:Name="DeclarativeEditor" SmoothInterpolation="False">
+                                <dev:GradientEditor.GradientStops>
+                                    <GradientStopCollection>
+                                        <GradientStop Offset="0" Color="#FF0000" />
+                                        <GradientStop Offset="0.3" Color="#00FF00" />
+                                        <GradientStop Offset="0.66" Color="#0000FF" />
+                                        <GradientStop Offset="1" Color="#FF0000" />
+                                    </GradientStopCollection>
+                                </dev:GradientEditor.GradientStops>
+                            </dev:GradientEditor>
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

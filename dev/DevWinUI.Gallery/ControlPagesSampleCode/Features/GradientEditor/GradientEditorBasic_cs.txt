@@ -1,0 +1,36 @@
+private void Editor_StopAdded(object? sender, GradientStopEventArgs e)
+{
+    StatusText.Text = $"Added stop at {e.Stop.Offset:P0}";
+}
+
+private void Editor_StopRemoved(object? sender, GradientStopEventArgs e)
+{
+    StatusText.Text = $"Removed stop at {e.Stop.Offset:P0}";
+}
+
+private void Editor_StopInvoked(object? sender, GradientStopEventArgs e)
+{
+    StatusText.Text = $"Double-tapped stop at {e.Stop.Offset:P0}";
+}
+
+private void Editor_StopDragCompleted(object? sender, StopDragEventArgs e)
+{
+    StatusText.Text = e.WasRemoved
+        ? "Stop dragged away and removed"
+        : $"Stop moved {e.StartOffset:P0} to {e.EndOffset:P0}";
+}
+
+// Edit the selected stop from code
+if (Editor.SelectedStop != null)
+{
+    Editor.SelectedStop.Offset = 0.5;
+}
+
+// Helpers
+Editor.Reverse();
+Editor.DistributeEvenly();
+Editor.RemoveSelectedStop();
+Editor.AddStop(0.5);
+
+// Use the result as a regular brush
+var brush = Editor.CreateBrush();
