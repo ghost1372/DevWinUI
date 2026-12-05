@@ -1,9 +1,19 @@
+BitBlt
 ﻿ClientToScreen
+CreateCompatibleBitmap
+CreateCompatibleDC
 DefSubclassProc
+DeleteDC
+DeleteObject
 DragDetect
 DwmGetWindowAttribute
 GetAsyncKeyState
 GetCursorPos
+GetCursorPos
+GetDC
+GetDIBits
+GetDpiForMonitor
+GetForegroundWindow
 GetForegroundWindow
 GetKeyboardLayout
 GetWindowRect
@@ -11,10 +21,13 @@ IsIconic
 IsWindow
 MapVirtualKeyEx
 MessageBeep
+ReleaseDC
 RemoveWindowSubclass
-SetWindowPos
 ScreenToClient
+SelectObject
 SetActiveWindow
+SetWindowDisplayAffinity
+SetWindowPos
 SetWindowSubclass
 ToUnicodeEx
 
