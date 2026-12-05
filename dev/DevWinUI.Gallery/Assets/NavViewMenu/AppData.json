@@ -209,6 +209,13 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.SankeyDiagramPage",
+          "Title": "Sankey Diagram",
+          "Subtitle": "A flow diagram with presets, link and node styling, selection modes, hover tracing, dragging and legends",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.MinimapScrollViewerPage",
           "Title": "Minimap ScrollViewer",
           "Subtitle": "A scroll viewer with a code-style minimap in Visual Studio or VS Code mode, hover preview and markers",

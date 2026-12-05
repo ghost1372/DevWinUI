@@ -1,0 +1,28 @@
+Diagram.Nodes.Add(new SankeyNode { Id = "salary", Label = "Salary" });
+Diagram.Nodes.Add(new SankeyNode { Id = "freelance", Label = "Freelance" });
+Diagram.Nodes.Add(new SankeyNode { Id = "income", Label = "Income" });
+Diagram.Nodes.Add(new SankeyNode { Id = "housing", Label = "Housing" });
+Diagram.Nodes.Add(new SankeyNode { Id = "savings", Label = "Savings" });
+
+Diagram.Links.Add(new SankeyLink("salary", "income", 5000));
+Diagram.Links.Add(new SankeyLink("freelance", "income", 1200));
+Diagram.Links.Add(new SankeyLink("income", "housing", 2200));
+Diagram.Links.Add(new SankeyLink("income", "savings", 1800));
+
+private void OnDiagramSelectionChanged(object? sender, SankeySelectionChangedEventArgs e)
+{
+    int count = Diagram.SelectedNodes.Count + Diagram.SelectedLinks.Count + Diagram.SelectedLegendEntries.Count;
+    StatusText.Text = count == 0
+        ? "Nothing selected"
+        : $"{count} selected, {Diagram.GetSelectionTotal():N0} total";
+}
+
+private void OnNodeHovered(object? sender, SankeyNode? node)
+{
+    HoverText.Text = node is null ? string.Empty : $"{node.Label ?? node.Id}: {Diagram.GetNodeTotal(node):N0}";
+}
+
+private void OnLinkHovered(object? sender, SankeyLink? link)
+{
+    HoverText.Text = link is null ? string.Empty : $"Flow: {link.Source} -> {link.Target} ({link.Value:N0})";
+}

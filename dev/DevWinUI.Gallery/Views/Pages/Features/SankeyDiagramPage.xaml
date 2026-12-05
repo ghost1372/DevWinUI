@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.SankeyDiagramPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="SankeyDiagram" CSharp="Features/SankeyDiagram/SankeyDiagram_cs.txt" Description="A flow diagram with presets, link and node styling, selection modes, hover tracing, dragging and legends." Doc="controls/sankeyDiagram" ResetRequested="ControlExample_ResetRequested" Xaml="Features/SankeyDiagram/SankeyDiagram_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Data">
+                        <local:OptionPanel>
+                            <local:ChoiceOption x:Name="CmbPreset" Header="Style Preset" ItemsSource="{x:Bind PresetNames}" SelectedIndex="0" ValueChanged="PresetOption_ValueChanged" />
+                            <ToggleSwitch x:Name="TglCycle" Header="Add A Cycle" IsOn="False" Toggled="OnCycleToggled" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Layout">
+                        <local:OptionPanel>
+                            <Slider Header="Node Width" Maximum="120" Minimum="4" Value="{x:Bind Diagram.NodeWidth, Mode=TwoWay}" />
+                            <Slider Header="Node Padding" Maximum="40" Minimum="0" Value="{x:Bind Diagram.NodePadding, Mode=TwoWay}" />
+                            <Slider Header="Node Corner Radius" Maximum="12" Minimum="0" StepFrequency="0.5" Value="{x:Bind Diagram.NodeCornerRadius, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Node Shape" Value="{x:Bind Diagram.NodeShape, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Node Arrangement" Value="{x:Bind Diagram.NodeArrangement, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Column Alignment" Value="{x:Bind Diagram.ColumnAlignment, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Optimize Node Order" IsOn="{x:Bind Diagram.OptimizeNodeOrder, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Links">
+                        <local:OptionPanel>
+                            <Slider Header="Link Opacity" Maximum="1" Minimum="0" StepFrequency="0.01" Value="{x:Bind Diagram.LinkOpacity, Mode=TwoWay}" />
+                            <Slider Header="Link Curvature" Maximum="1" Minimum="0" StepFrequency="0.05" Value="{x:Bind Diagram.LinkCurvature, Mode=TwoWay}" />
+                            <Slider Header="Link Gap" Maximum="40" Minimum="0" Value="{x:Bind Diagram.LinkGap, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Link Color Mode" Value="{x:Bind Diagram.LinkColorMode, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Link Labels" IsOn="{x:Bind Diagram.ShowLinkLabels, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Labels">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Show Labels" IsOn="{x:Bind Diagram.ShowLabels, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Values" IsOn="{x:Bind Diagram.ShowValues, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Values In Nodes" IsOn="{x:Bind Diagram.ShowValuesInNodes, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Empty Nodes" IsOn="{x:Bind Diagram.ShowEmptyNodes, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Hide Overlapping Labels" IsOn="{x:Bind Diagram.HideOverlappingLabels, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Label Placement" Value="{x:Bind Diagram.LabelPlacement, Mode=TwoWay}" />
+                            <Slider Header="Label Font Size" Maximum="24" Minimum="8" Value="{x:Bind Diagram.LabelFontSize, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Legend" IsOn="{x:Bind Diagram.ShowLegend, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Palette Preset" Value="{x:Bind Diagram.PalettePreset, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Selection">
+                        <local:OptionPanel Spacing="10">
+                            <local:ChoiceOption Header="Selection Mode" Value="{x:Bind Diagram.SelectionMode, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Selection Highlight" Value="{x:Bind Diagram.SelectionHighlight, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Lock Highlight On Selection" IsOn="{x:Bind Diagram.LockHighlightOnSelection, Mode=TwoWay}" />
+                            <Button HorizontalAlignment="Stretch" Click="OnSelectAllClick" Content="Select all" />
+                            <Button HorizontalAlignment="Stretch" Click="OnClearSelectionClick" Content="Clear selection" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel Spacing="10">
+                            <ToggleSwitch Header="Allow Node Dragging" IsOn="{x:Bind Diagram.AllowNodeDragging, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Animations Enabled" IsOn="{x:Bind Diagram.AnimationsEnabled, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Flow Shimmer" IsOn="{x:Bind Diagram.ShowFlowShimmer, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Rich Tooltips" IsOn="{x:Bind Diagram.RichTooltips, Mode=TwoWay}" />
+                            <Button HorizontalAlignment="Stretch" Click="OnResetLayoutClick" Content="Reset layout" />
+                            <Button HorizontalAlignment="Stretch" Click="OnReplayClick" Content="Replay entrance" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="12">
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Name="StatusText" Text="Nothing selected" />
+                        <TextBlock x:Name="HoverText" MinHeight="20" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="Hover to trace a path, click to keep it highlighted, and pick a selection mode to select several items. With the diagram focused, arrow keys move, Space selects and Escape clears." TextWrapping="Wrap" />
+                    </StackPanel>
+                    <dev:SankeyDiagram x:Name="Diagram" Height="520" LinkHovered="OnLinkHovered" LinkRightTapped="OnLinkRightTapped" NodeHovered="OnNodeHovered" NodeRightTapped="OnNodeRightTapped" SelectionChanged="OnDiagramSelectionChanged" />
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

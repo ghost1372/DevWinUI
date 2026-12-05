@@ -1,0 +1,9 @@
+<dev:SankeyDiagram x:Name="Diagram"
+                   Height="520"
+                   LinkHovered="OnLinkHovered"
+                   NodeHovered="OnNodeHovered"
+                   NodePadding="14"
+                   NodeWidth="16"
+                   SelectionChanged="OnDiagramSelectionChanged"
+                   SelectionMode="Multiple"
+                   ValueFormat="N0" />
