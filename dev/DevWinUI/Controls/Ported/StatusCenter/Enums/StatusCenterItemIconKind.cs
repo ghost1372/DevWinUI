@@ -17,5 +17,6 @@ public enum StatusCenterItemIconKind
 	Successful,
 	Error,
 	Git,
-	InstallFont
+	InstallFont,
+	None
 }
