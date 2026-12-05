@@ -1,13 +1,19 @@
+﻿AC_SRC_ALPHA
+AC_SRC_OVER
 BitBlt
 ﻿ClientToScreen
 CreateCompatibleBitmap
 CreateCompatibleDC
+CreateDIBSection
+CreateWindowEx
 DefSubclassProc
 DeleteDC
 DeleteObject
+DestroyWindow
 DragDetect
 DwmGetWindowAttribute
 GetAsyncKeyState
+GetClientRect
 GetCursorPos
 GetCursorPos
 GetDC
@@ -16,6 +22,7 @@ GetDpiForMonitor
 GetForegroundWindow
 GetForegroundWindow
 GetKeyboardLayout
+GetSystemMetrics
 GetWindowRect
 IsIconic
 IsWindow
@@ -25,11 +32,15 @@ ReleaseDC
 RemoveWindowSubclass
 ScreenToClient
 SelectObject
+SelectObject
 SetActiveWindow
 SetWindowDisplayAffinity
 SetWindowPos
+SetWindowPos
 SetWindowSubclass
+ShowWindow
 ToUnicodeEx
+UpdateLayeredWindowIndirect
 
 HTCAPTION
 HTSIZEFIRST
