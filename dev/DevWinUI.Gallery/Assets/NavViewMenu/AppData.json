@@ -209,6 +209,13 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.SunburstChartHierarchyPage",
+          "Title": "Sunburst Chart Hierarchy",
+          "Subtitle": "A multi-ring hierarchy chart with drill-down zoom, hover and selection, center content and configurable labels",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.TypingIndicatorPage",
           "Title": "Typing Indicator",
           "Subtitle": "An animated typing indicator with configurable dots, bubble shape, text and animation kinds",

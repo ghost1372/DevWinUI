@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.SunburstChartHierarchyPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="SunburstChartHierarchy" CSharp="Features/SunburstChartHierarchy/SunburstChartHierarchy_cs.txt" Description="A multi-ring hierarchy chart with drill-down zoom, hover and selection, center content and configurable labels." Doc="controls/sunburstChartHierarchy" ResetRequested="ControlExample_ResetRequested" Xaml="Features/SunburstChartHierarchy/SunburstChartHierarchy_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Layout">
+                        <local:OptionPanel>
+                            <Slider x:Name="SldInnerRadius" Header="Inner Radius" Maximum="120" Minimum="20" Value="60" />
+                            <Slider x:Name="SldRingGap" Header="Ring Gap" Maximum="8" Minimum="0" StepFrequency="0.5" Value="2" />
+                            <Slider x:Name="SldSegmentSpacing" Header="Segment Spacing" Maximum="4" Minimum="0" StepFrequency="0.1" Value="0.6" />
+                            <Slider x:Name="SldStartAngle" Header="Start Angle" Maximum="180" Minimum="-180" StepFrequency="5" Value="-90" />
+                            <Slider x:Name="SldLevelTintStep" Header="Level Tint Step" Maximum="0.4" Minimum="0" StepFrequency="0.01" Value="0.16" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Segments">
+                        <local:OptionPanel>
+                            <Slider x:Name="SldStrokeThickness" Header="Segment Stroke Thickness" Maximum="4" Minimum="0" StepFrequency="0.5" Value="0" />
+                            <ToggleSwitch x:Name="TglOutline" Header="Outline The Outer Ring" IsOn="False" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Labels">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Show Labels" IsOn="{x:Bind Chart.ShowLabels, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Label Content" Value="{x:Bind Chart.LabelContent, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Label Placement" Value="{x:Bind Chart.LabelPlacement, Mode=TwoWay}" />
+                            <Slider Header="Label Font Size" Maximum="20" Minimum="8" Value="{x:Bind Chart.LabelFontSize, Mode=TwoWay}" />
+                            <Slider Header="Outer Label Margin" Maximum="160" Minimum="0" Value="{x:Bind Chart.OuterLabelMargin, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Interaction">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Drill Down Enabled" IsOn="{x:Bind Chart.DrillDownEnabled, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Is Animation Enabled" IsOn="{x:Bind Chart.IsAnimationEnabled, Mode=TwoWay}" />
+                            <Slider x:Name="SldAnimationDuration" Header="Animation Duration (ms)" Maximum="2000" Minimum="100" StepFrequency="50" Value="500" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Data">
+                        <local:OptionPanel Spacing="10">
+                            <Button HorizontalAlignment="Stretch" Click="Randomize_Click" Content="Randomize values" />
+                            <Button HorizontalAlignment="Stretch" Click="AddNode_Click" Content="Add a node" />
+                            <Button HorizontalAlignment="Stretch" Click="ZoomOut_Click" Content="Zoom out" />
+                            <Button HorizontalAlignment="Stretch" Click="ResetZoom_Click" Content="Reset zoom" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel HorizontalAlignment="Center" Spacing="12">
+                    <dev:SunburstChartHierarchy x:Name="Chart" Width="480" Height="480" AnimationDuration="{x:Bind ToMilliseconds(SldAnimationDuration.Value), Mode=OneWay}" CenterBrush="{ThemeResource CardBackgroundFillColorDefaultBrush}" CenterContent="Product mix" InnerRadius="{x:Bind SldInnerRadius.Value, Mode=OneWay}" ItemInvoked="Chart_ItemInvoked" ItemsSource="{x:Bind Data}" LevelTintStep="{x:Bind SldLevelTintStep.Value, Mode=OneWay}" OutlineFromLevel="{x:Bind GetOutlineLevel(TglOutline.IsOn), Mode=OneWay}" RingGap="{x:Bind SldRingGap.Value, Mode=OneWay}" RingWeights="1,1,1.4" SegmentSpacing="{x:Bind SldSegmentSpacing.Value, Mode=OneWay}" SegmentStroke="{ThemeResource SolidBackgroundFillColorBaseBrush}" SegmentStrokeThickness="{x:Bind SldStrokeThickness.Value, Mode=OneWay}" StartAngle="{x:Bind SldStartAngle.Value, Mode=OneWay}" />
+                    <TextBlock x:Name="SelectionText" Text="Nothing selected" TextWrapping="Wrap" />
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind GetHoverText(Chart.HoveredItem), Mode=OneWay}" />
+                    <TextBlock MaxWidth="480" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="Click: select. Double-click or Enter: zoom in. Click the center or press Esc: zoom out. Arrows: move. Space: invoke." TextWrapping="Wrap" />
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,32 @@
+public ObservableCollection<SunburstNode> Data { get; } = new()
+{
+    new SunburstNode
+    {
+        Label = "Apps",
+        Children =
+        {
+            new SunburstNode { Label = "Office", Children = { new SunburstNode { Label = "Word", Value = 8 }, new SunburstNode { Label = "Excel", Value = 12, RadialScale = 1.5 }, new SunburstNode { Label = "PPT", Value = 5 } } },
+            new SunburstNode { Label = "Dev", Children = { new SunburstNode { Label = "VS", Value = 20, RadialScale = 1.8 }, new SunburstNode { Label = "Code", Value = 15 } } }
+        }
+    },
+    new SunburstNode
+    {
+        Label = "Media",
+        Children =
+        {
+            new SunburstNode { Label = "Video", Children = { new SunburstNode { Label = "4K", Value = 18 }, new SunburstNode { Label = "HD", Value = 9 } } },
+            new SunburstNode { Label = "Music", Value = 11 }
+        }
+    },
+    new SunburstNode { Label = "Docs", Value = 14 }
+};
+
+private void Chart_ItemInvoked(object? sender, SunburstNode node)
+{
+    SelectionText.Text = $"Selected: {node.Label}";
+}
+
+private void ZoomOut_Click(object sender, RoutedEventArgs e)
+{
+    Chart.ZoomOut();
+}

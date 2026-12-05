@@ -1,0 +1,10 @@
+<dev:SunburstChartHierarchy Width="480"
+                            Height="480"
+                            CenterBrush="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            CenterContent="Product mix"
+                            InnerRadius="60"
+                            ItemInvoked="Chart_ItemInvoked"
+                            ItemsSource="{x:Bind Data}"
+                            RingWeights="1,1,1.4"
+                            SegmentStroke="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                            SegmentStrokeThickness="1" />
