@@ -42,7 +42,7 @@ public partial class ChipAutomationPeer(Chip owner) : FrameworkElementAutomation
         return Chip.IsInteractive ? AutomationControlType.Button : AutomationControlType.Group;
     }
 
-    protected override string GetClassNameCore() => nameof(DevWinUI.Chip);
+    protected override string GetClassNameCore() => nameof(Chip);
 
     protected override string GetItemStatusCore() => Chip.AccessibleStatus;
 
