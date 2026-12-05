@@ -209,6 +209,13 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.TypingIndicatorPage",
+          "Title": "Typing Indicator",
+          "Subtitle": "An animated typing indicator with configurable dots, bubble shape, text and animation kinds",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.SignalStrengthPage",
           "Title": "Signal Strength",
           "Subtitle": "A bar-style signal indicator with levels, quality states, offline mode and color by level",

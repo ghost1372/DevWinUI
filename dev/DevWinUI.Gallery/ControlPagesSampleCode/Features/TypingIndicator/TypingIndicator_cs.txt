@@ -1,0 +1,21 @@
+private void PlayButton_Click(object sender, RoutedEventArgs e)
+{
+    Indicator.Play(3);
+}
+
+private void RestartButton_Click(object sender, RoutedEventArgs e)
+{
+    Indicator.RepeatCount = 0;
+    Indicator.Start();
+    Indicator.Restart();
+}
+
+private void Indicator_IsActiveChanged(TypingIndicator sender, bool isActive)
+{
+    StatusText.Text = isActive ? "Typing…" : "Stopped";
+}
+
+private void Indicator_Completed(TypingIndicator sender, object? args)
+{
+    StatusText.Text = "Finished playing";
+}

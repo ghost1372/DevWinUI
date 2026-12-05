@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.TypingIndicatorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="TypingIndicator" CSharp="Features/TypingIndicator/TypingIndicator_cs.txt" Description="An animated typing indicator with configurable dots, bubble, text and animation kinds." Doc="controls/typingIndicator" ResetRequested="ControlExample_ResetRequested" Xaml="Features/TypingIndicator/TypingIndicator_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Text">
+                        <local:OptionPanel>
+                            <TextBox Header="Text" PlaceholderText="Alex is typing" Text="{x:Bind Indicator.Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <ToggleSwitch Header="Show Text" IsOn="{x:Bind Indicator.ShowText, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Text Placement" Value="{x:Bind Indicator.TextPlacement, Mode=TwoWay}" />
+                            <Slider Header="Text Font Size" Maximum="24" Minimum="8" Value="{x:Bind Indicator.TextFontSize, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Animation">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Is Active" IsOn="{x:Bind Indicator.IsActive, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Animation Kind" Value="{x:Bind Indicator.AnimationKind, Mode=TwoWay}" />
+                            <Slider x:Name="SldCycle" Header="Cycle Duration (seconds)" Maximum="3" Minimum="0.4" StepFrequency="0.1" Value="1.1" />
+                            <Slider Header="Bounce Height" Maximum="16" Minimum="0" Value="{x:Bind Indicator.BounceHeight, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Hide When Inactive" IsOn="{x:Bind Indicator.HideWhenInactive, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Respect System Animations" IsOn="{x:Bind Indicator.RespectSystemAnimations, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Bubble">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Show Bubble" IsOn="{x:Bind Indicator.ShowBubble, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Bubble Shape" Value="{x:Bind Indicator.BubbleShape, Mode=TwoWay}" />
+                            <Slider Header="Bubble Radius" Maximum="30" Minimum="0" Value="{x:Bind Indicator.BubbleRadius, Mode=TwoWay}" />
+                            <Slider Header="Tail Radius" Maximum="30" Minimum="0" Value="{x:Bind Indicator.TailRadius, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Dots">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Dot Shape" Value="{x:Bind Indicator.DotShape, Mode=TwoWay}" />
+                            <Slider x:Name="SldDotCount" Header="Dot Count" Maximum="8" Minimum="1" StepFrequency="1" TickFrequency="1" TickPlacement="Outside" Value="3" />
+                            <Slider Header="Dot Size" Maximum="20" Minimum="4" Value="{x:Bind Indicator.DotSize, Mode=TwoWay}" />
+                            <Slider Header="Dot Spacing" Maximum="16" Minimum="0" Value="{x:Bind Indicator.DotSpacing, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Width="300" HorizontalAlignment="Center" Spacing="16">
+                    <dev:TypingIndicator x:Name="Indicator" Completed="Indicator_Completed" CycleDuration="{x:Bind ToTimeSpan(SldCycle.Value), Mode=OneWay}" DotCount="{x:Bind (x:Int32)SldDotCount.Value, Mode=OneWay}" IsActiveChanged="Indicator_IsActiveChanged" Text="Alex is typing" />
+                    <TextBlock x:Name="StatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="Typing…" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Click="PlayButton_Click" Content="Play 3 cycles" />
+                        <Button Click="RestartButton_Click" Content="Restart" />
+                    </StackPanel>
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

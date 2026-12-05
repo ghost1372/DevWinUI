@@ -1,0 +1,10 @@
+<dev:TypingIndicator AnimationKind="Bounce"
+                     BubbleShape="TailBottomLeft"
+                     CycleDuration="0:0:1.1"
+                     DotCount="3"
+                     DotShape="Circle"
+                     DotSize="8"
+                     DotSpacing="5"
+                     ShowBubble="True"
+                     Text="Alex is typing"
+                     TextPlacement="Right" />
