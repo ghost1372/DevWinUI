@@ -250,6 +250,7 @@ Themes\Styles\Controls\ShyHeader.xaml
 Themes\Styles\Controls\SignalStrength.xaml
 Themes\Styles\Controls\SimpleSettingsGroup.xaml
 Themes\Styles\Controls\SnowFlakeEffect.xaml
+Themes\Styles\Controls\Sparkline.xaml
 Themes\Styles\Controls\SpectrumAnalyzer.xaml
 Themes\Styles\Controls\SpectrumVisualizer.xaml
 Themes\Styles\Controls\SpeedDial.xaml
@@ -278,6 +279,7 @@ Themes\Styles\Controls\TextScribble.xaml
 Themes\Styles\Controls\ThermometerGaugeLiquid.xaml
 Themes\Styles\Controls\Timeline.xaml
 Themes\Styles\Controls\Timeline2.xaml
+Themes\Styles\Controls\TimeSpanPicker.xaml
 Themes\Styles\Controls\TransitioningContentControl.xaml
 Themes\Styles\Controls\TypeFlow.xaml
 Themes\Styles\Controls\TypingIndicator.xaml
@@ -1596,6 +1598,53 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="SignalStrengthFairBrush" ResourceKey="SystemFillColorCautionBrush" />
       <StaticResource x:Key="SignalStrengthGoodBrush" ResourceKey="SystemFillColorSuccessBrush" />
       <StaticResource x:Key="SignalStrengthOfflineIconBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SparklineBackground" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="SparklineBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="SparklineBorderBrush" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="SparklineBorderBrushPointerOver" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="SparklineForeground" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="SparklineForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <LinearGradientBrush x:Key="SparklineAreaBrush" Opacity="0.45" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColor}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SparklineAreaBrushDisabled" Opacity="0.3" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="{ThemeResource TextFillColorDisabled}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <StaticResource x:Key="SparklineTrendUpBrush" ResourceKey="SystemFillColorSuccessBrush" />
+      <StaticResource x:Key="SparklineTrendDownBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SparklineTrendFlatBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <LinearGradientBrush x:Key="SparklineTrendUpAreaBrush" Opacity="0.45" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemFillColorSuccess}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SparklineTrendDownAreaBrush" Opacity="0.45" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemFillColorCritical}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SparklineTrendFlatAreaBrush" Opacity="0.35" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="{ThemeResource TextFillColorSecondary}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <StaticResource x:Key="SparklineNegativeBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SparklineBaselineBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="SparklineTargetBrush" ResourceKey="SystemFillColorCautionBrush" />
+      <SolidColorBrush x:Key="SparklineRangeBrush" Opacity="0.18" Color="{ThemeResource SystemAccentColor}" />
+      <StaticResource x:Key="SparklinePreviousBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="SparklineLastPointBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="SparklineMinPointBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SparklineMaxPointBrush" ResourceKey="SystemFillColorSuccessBrush" />
+      <StaticResource x:Key="SparklineCursorBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="SparklineMarkerStrokeBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="SparklineSelectionBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SparklineColumnHighlightBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SparklineValueLabelBackground" ResourceKey="SolidBackgroundFillColorQuarternaryBrush" />
+      <StaticResource x:Key="SparklineValueLabelBorderBrush" ResourceKey="SurfaceStrokeColorFlyoutBrush" />
+      <StaticResource x:Key="SparklineValueLabelForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SparklineValueLabelSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="SparklineFocusStrokeOuter" ResourceKey="FocusStrokeColorOuterBrush" />
+      <StaticResource x:Key="SparklineFocusStrokeInner" ResourceKey="FocusStrokeColorInnerBrush" />
       <StaticResource x:Key="SpeedDialLabelBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
       <StaticResource x:Key="SpeedDialLabelBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
       <SolidColorBrush x:Key="SplitFlapDisplayFlapBrush" Color="#FF1C1C1C" />
@@ -1771,6 +1820,27 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="Timeline2HighlightedBrush" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="Timeline2MutedBrush" ResourceKey="TextFillColorSecondaryBrush" />
       <StaticResource x:Key="Timeline2DimmedBrush" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerHeaderForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="TimeSpanPickerPlaceholderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerGlyphForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerFlyoutBackground" ResourceKey="AcrylicInAppFillColorDefaultBrush" />
+      <StaticResource x:Key="TimeSpanPickerFlyoutBorderBrush" ResourceKey="SurfaceStrokeColorFlyoutBrush" />
+      <StaticResource x:Key="TimeSpanPickerFlyoutDividerBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentHeaderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPressed" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <StaticResource x:Key="TypeFlowForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="TypeFlowForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <StaticResource x:Key="TypingIndicatorBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
@@ -3105,6 +3175,53 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="SignalStrengthFairBrush" ResourceKey="SystemFillColorCautionBrush" />
       <StaticResource x:Key="SignalStrengthGoodBrush" ResourceKey="SystemFillColorSuccessBrush" />
       <StaticResource x:Key="SignalStrengthOfflineIconBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SparklineBackground" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="SparklineBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="SparklineBorderBrush" ResourceKey="ControlFillColorTransparentBrush" />
+      <StaticResource x:Key="SparklineBorderBrushPointerOver" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="SparklineForeground" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="SparklineForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <LinearGradientBrush x:Key="SparklineAreaBrush" Opacity="0.35" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemAccentColor}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SparklineAreaBrushDisabled" Opacity="0.25" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="{ThemeResource TextFillColorDisabled}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <StaticResource x:Key="SparklineTrendUpBrush" ResourceKey="SystemFillColorSuccessBrush" />
+      <StaticResource x:Key="SparklineTrendDownBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SparklineTrendFlatBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <LinearGradientBrush x:Key="SparklineTrendUpAreaBrush" Opacity="0.35" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemFillColorSuccess}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SparklineTrendDownAreaBrush" Opacity="0.35" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="{ThemeResource SystemFillColorCritical}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SparklineTrendFlatAreaBrush" Opacity="0.25" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="{ThemeResource TextFillColorSecondary}" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+      <StaticResource x:Key="SparklineNegativeBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SparklineBaselineBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+      <StaticResource x:Key="SparklineTargetBrush" ResourceKey="SystemFillColorCautionBrush" />
+      <SolidColorBrush x:Key="SparklineRangeBrush" Opacity="0.15" Color="{ThemeResource SystemAccentColor}" />
+      <StaticResource x:Key="SparklinePreviousBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="SparklineLastPointBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="SparklineMinPointBrush" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="SparklineMaxPointBrush" ResourceKey="SystemFillColorSuccessBrush" />
+      <StaticResource x:Key="SparklineCursorBrush" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="SparklineMarkerStrokeBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="SparklineSelectionBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SparklineColumnHighlightBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SparklineValueLabelBackground" ResourceKey="SolidBackgroundFillColorQuarternaryBrush" />
+      <StaticResource x:Key="SparklineValueLabelBorderBrush" ResourceKey="SurfaceStrokeColorFlyoutBrush" />
+      <StaticResource x:Key="SparklineValueLabelForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="SparklineValueLabelSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="SparklineFocusStrokeOuter" ResourceKey="FocusStrokeColorOuterBrush" />
+      <StaticResource x:Key="SparklineFocusStrokeInner" ResourceKey="FocusStrokeColorInnerBrush" />
       <StaticResource x:Key="SpeedDialLabelBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
       <StaticResource x:Key="SpeedDialLabelBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
       <SolidColorBrush x:Key="SplitFlapDisplayFlapBrush" Color="#FF1C1C1C" />
@@ -3280,6 +3397,27 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="Timeline2HighlightedBrush" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="Timeline2MutedBrush" ResourceKey="TextFillColorSecondaryBrush" />
       <StaticResource x:Key="Timeline2DimmedBrush" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerHeaderForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="TimeSpanPickerPlaceholderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerGlyphForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerFlyoutBackground" ResourceKey="AcrylicInAppFillColorDefaultBrush" />
+      <StaticResource x:Key="TimeSpanPickerFlyoutBorderBrush" ResourceKey="SurfaceStrokeColorFlyoutBrush" />
+      <StaticResource x:Key="TimeSpanPickerFlyoutDividerBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentHeaderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPressed" ResourceKey="TextFillColorTertiaryBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <StaticResource x:Key="TypeFlowForeground" ResourceKey="TextFillColorPrimaryBrush" />
       <StaticResource x:Key="TypeFlowForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
       <StaticResource x:Key="TypingIndicatorBackground" ResourceKey="CardBackgroundFillColorSecondaryBrush" />
@@ -4413,6 +4551,38 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="SignalStrengthFairBrush" ResourceKey="SystemColorHighlightColorBrush" />
       <StaticResource x:Key="SignalStrengthGoodBrush" ResourceKey="SystemColorHighlightColorBrush" />
       <StaticResource x:Key="SignalStrengthOfflineIconBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <SolidColorBrush x:Key="SparklineBackground" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="SparklineBackgroundPointerOver" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="SparklineBorderBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="SparklineBorderBrushPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SparklineForeground" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SparklineForegroundDisabled" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="SparklineAreaBrush" Opacity="0.4" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SparklineAreaBrushDisabled" Opacity="0.4" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="SparklineTrendUpBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SparklineTrendDownBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineTrendFlatBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineTrendUpAreaBrush" Opacity="0.4" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SparklineTrendDownAreaBrush" Opacity="0.4" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineTrendFlatAreaBrush" Opacity="0.4" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineNegativeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineBaselineBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="SparklineTargetBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineRangeBrush" Opacity="0.25" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="SparklinePreviousBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="SparklineLastPointBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SparklineMinPointBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineMaxPointBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="SparklineCursorBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineMarkerStrokeBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="SparklineSelectionBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineColumnHighlightBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineValueLabelBackground" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="SparklineValueLabelBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineValueLabelForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineValueLabelSecondaryForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineFocusStrokeOuter" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="SparklineFocusStrokeInner" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="SpeedDialLabelBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="SpeedDialLabelBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="SplitFlapDisplayFlapBrush" Color="{ThemeResource SystemColorWindowColor}" />
@@ -4579,6 +4749,27 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="Timeline2HighlightedBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="Timeline2MutedBrush" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="Timeline2DimmedBrush" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerHeaderForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerHeaderForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerPlaceholderForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerGlyphForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerFlyoutBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerFlyoutBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerFlyoutDividerBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentBackground" ResourceKey="SystemColorWindowColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentBackgroundPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentForegroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSegmentHeaderForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundPressed" ResourceKey="SystemColorHighlightColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundDisabled" ResourceKey="SystemColorButtonFaceColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPressed" ResourceKey="SystemColorHighlightTextColorBrush" />
+      <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
       <StaticResource x:Key="TypeFlowForeground" ResourceKey="SystemColorWindowTextColorBrush" />
       <StaticResource x:Key="TypeFlowForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
       <StaticResource x:Key="TypingIndicatorBackground" ResourceKey="SystemColorWindowColorBrush" />
@@ -13247,6 +13438,254 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style x:Key="DefaultSparklineStyle" TargetType="local:Sparkline">
+    <Setter Property="Foreground" Value="{ThemeResource SparklineForeground}" />
+    <Setter Property="AreaBrush" Value="{ThemeResource SparklineAreaBrush}" />
+    <Setter Property="NegativeBrush" Value="{ThemeResource SparklineNegativeBrush}" />
+    <Setter Property="BaselineBrush" Value="{ThemeResource SparklineBaselineBrush}" />
+    <Setter Property="LastPointBrush" Value="{ThemeResource SparklineLastPointBrush}" />
+    <Setter Property="MinPointBrush" Value="{ThemeResource SparklineMinPointBrush}" />
+    <Setter Property="MaxPointBrush" Value="{ThemeResource SparklineMaxPointBrush}" />
+    <Setter Property="CursorBrush" Value="{ThemeResource SparklineCursorBrush}" />
+    <Setter Property="SelectionBrush" Value="{ThemeResource SparklineSelectionBrush}" />
+    <Setter Property="ColumnHighlightBrush" Value="{ThemeResource SparklineColumnHighlightBrush}" />
+    <Setter Property="TargetBrush" Value="{ThemeResource SparklineTargetBrush}" />
+    <Setter Property="RangeBrush" Value="{ThemeResource SparklineRangeBrush}" />
+    <Setter Property="PreviousBrush" Value="{ThemeResource SparklinePreviousBrush}" />
+    <Setter Property="Background" Value="{ThemeResource SparklineBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SparklineBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="MinWidth" Value="64" />
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="IsTabStop" Value="True" />
+    <Setter Property="UseSystemFocusVisuals" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:Sparkline">
+          <Grid x:Name="LayoutRoot">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="BackgroundBorder.Background" Value="{ThemeResource SparklineBackgroundPointerOver}" />
+                    <Setter Target="BackgroundBorder.BorderBrush" Value="{ThemeResource SparklineBorderBrushPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="PART_LinePath.Stroke" Value="{ThemeResource SparklineForegroundDisabled}" />
+                    <Setter Target="PART_AreaPath.Fill" Value="{ThemeResource SparklineAreaBrushDisabled}" />
+                    <Setter Target="PART_DotsPath.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                    <Setter Target="PART_PositiveColumnsPath.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                    <Setter Target="PART_NegativeColumnsPath.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                    <Setter Target="PART_LastMarker.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                    <Setter Target="PART_MinMarker.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                    <Setter Target="PART_MaxMarker.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                    <Setter Target="PART_HoverMarker.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                    <Setter Target="PART_SelectedMarker.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                    <Setter Target="PART_SelectedMarker.Stroke" Value="{ThemeResource SparklineForegroundDisabled}" />
+                    <Setter Target="PART_SelectedColumn.Stroke" Value="{ThemeResource SparklineForegroundDisabled}" />
+                    <Setter Target="PART_PreviousPath.Stroke" Value="{ThemeResource SparklineForegroundDisabled}" />
+                    <Setter Target="PART_TargetLine.Stroke" Value="{ThemeResource SparklineForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="FocusStates">
+                <VisualState x:Name="Focused">
+                  <VisualState.Setters>
+                    <Setter Target="FocusVisual.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Unfocused" />
+                <VisualState x:Name="PointerFocused" />
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="TrendStates">
+                <VisualState x:Name="TrendNone" />
+                <VisualState x:Name="TrendUp">
+                  <VisualState.Setters>
+                    <Setter Target="PART_LinePath.Stroke" Value="{ThemeResource SparklineTrendUpBrush}" />
+                    <Setter Target="PART_AreaPath.Fill" Value="{ThemeResource SparklineTrendUpAreaBrush}" />
+                    <Setter Target="PART_DotsPath.Fill" Value="{ThemeResource SparklineTrendUpBrush}" />
+                    <Setter Target="PART_LastMarker.Fill" Value="{ThemeResource SparklineTrendUpBrush}" />
+                    <Setter Target="PART_HoverMarker.Fill" Value="{ThemeResource SparklineTrendUpBrush}" />
+                    <Setter Target="PART_SelectedMarker.Fill" Value="{ThemeResource SparklineTrendUpBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="TrendDown">
+                  <VisualState.Setters>
+                    <Setter Target="PART_LinePath.Stroke" Value="{ThemeResource SparklineTrendDownBrush}" />
+                    <Setter Target="PART_AreaPath.Fill" Value="{ThemeResource SparklineTrendDownAreaBrush}" />
+                    <Setter Target="PART_DotsPath.Fill" Value="{ThemeResource SparklineTrendDownBrush}" />
+                    <Setter Target="PART_LastMarker.Fill" Value="{ThemeResource SparklineTrendDownBrush}" />
+                    <Setter Target="PART_HoverMarker.Fill" Value="{ThemeResource SparklineTrendDownBrush}" />
+                    <Setter Target="PART_SelectedMarker.Fill" Value="{ThemeResource SparklineTrendDownBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="TrendFlat">
+                  <VisualState.Setters>
+                    <Setter Target="PART_LinePath.Stroke" Value="{ThemeResource SparklineTrendFlatBrush}" />
+                    <Setter Target="PART_AreaPath.Fill" Value="{ThemeResource SparklineTrendFlatAreaBrush}" />
+                    <Setter Target="PART_DotsPath.Fill" Value="{ThemeResource SparklineTrendFlatBrush}" />
+                    <Setter Target="PART_LastMarker.Fill" Value="{ThemeResource SparklineTrendFlatBrush}" />
+                    <Setter Target="PART_HoverMarker.Fill" Value="{ThemeResource SparklineTrendFlatBrush}" />
+                    <Setter Target="PART_SelectedMarker.Fill" Value="{ThemeResource SparklineTrendFlatBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="RevealStates">
+                <VisualStateGroup.Transitions>
+                  <VisualTransition From="RevealHidden" To="RevealVisible">
+                    <Storyboard>
+                      <DoubleAnimation EnableDependentAnimation="True" Storyboard.TargetName="RevealScale" Storyboard.TargetProperty="ScaleX" From="0" To="1" Duration="0:0:0.6">
+                        <DoubleAnimation.EasingFunction>
+                          <CubicEase EasingMode="EaseOut" />
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                    </Storyboard>
+                  </VisualTransition>
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="RevealVisible" />
+                <VisualState x:Name="RevealHidden">
+                  <Storyboard>
+                    <DoubleAnimation EnableDependentAnimation="True" Storyboard.TargetName="RevealScale" Storyboard.TargetProperty="ScaleX" To="0" Duration="0" />
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CursorLineStates">
+                <VisualState x:Name="CursorLineCollapsed" />
+                <VisualState x:Name="CursorLineVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_CursorLine.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="HoverMarkerStates">
+                <VisualState x:Name="HoverMarkerCollapsed" />
+                <VisualState x:Name="HoverMarkerVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_HoverMarker.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ColumnHighlightStates">
+                <VisualState x:Name="ColumnHighlightCollapsed" />
+                <VisualState x:Name="ColumnHighlightPositive">
+                  <VisualState.Setters>
+                    <Setter Target="PART_HoverPositiveColumn.Visibility" Value="Visible" />
+                    <Setter Target="PART_PositiveColumnsPath.Opacity" Value="0.45" />
+                    <Setter Target="PART_NegativeColumnsPath.Opacity" Value="0.45" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="ColumnHighlightNegative">
+                  <VisualState.Setters>
+                    <Setter Target="PART_HoverNegativeColumn.Visibility" Value="Visible" />
+                    <Setter Target="PART_PositiveColumnsPath.Opacity" Value="0.45" />
+                    <Setter Target="PART_NegativeColumnsPath.Opacity" Value="0.45" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ValueLabelStates">
+                <VisualState x:Name="ValueLabelCollapsed" />
+                <VisualState x:Name="ValueLabelVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ValueLabel.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="ValueLabelWithCategoryVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_ValueLabel.Opacity" Value="1" />
+                    <Setter Target="PART_ValueLabelCategory.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SelectionStates">
+                <VisualState x:Name="Unselected" />
+                <VisualState x:Name="PointSelected">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SelectedMarker.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="ColumnSelected">
+                  <VisualState.Setters>
+                    <Setter Target="PART_SelectedColumn.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="RangeStates">
+                <VisualState x:Name="RangeCollapsed" />
+                <VisualState x:Name="RangeVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_RangeBand.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="TargetLineStates">
+                <VisualState x:Name="TargetLineCollapsed" />
+                <VisualState x:Name="TargetLineVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PART_TargetLine.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="PreviousLabelStates">
+                <VisualState x:Name="PreviousLabelCollapsed" />
+                <VisualState x:Name="PreviousLabelVisible">
+                  <VisualState.Setters>
+                    <Setter Target="PreviousValuePanel.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border x:Name="BackgroundBorder" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+              <Canvas x:Name="PART_Canvas" IsHitTestVisible="False">
+                <Canvas.Clip>
+                  <RectangleGeometry>
+                    <RectangleGeometry.Transform>
+                      <ScaleTransform x:Name="RevealScale" ScaleX="1" />
+                    </RectangleGeometry.Transform>
+                  </RectangleGeometry>
+                </Canvas.Clip>
+                <Rectangle x:Name="PART_RangeBand" Fill="{TemplateBinding RangeBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+                <Line x:Name="PART_BaselineLine" Stroke="{TemplateBinding BaselineBrush}" StrokeDashArray="3 3" StrokeThickness="1" Visibility="Collapsed" />
+                <Path x:Name="PART_AreaPath" Fill="{TemplateBinding AreaBrush}" />
+                <Path x:Name="PART_PositiveColumnsPath" Fill="{TemplateBinding Foreground}" />
+                <Path x:Name="PART_NegativeColumnsPath" Fill="{TemplateBinding NegativeBrush}" />
+                <Path x:Name="PART_HoverPositiveColumn" Fill="{TemplateBinding Foreground}" Stroke="{TemplateBinding ColumnHighlightBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                <Path x:Name="PART_HoverNegativeColumn" Fill="{TemplateBinding NegativeBrush}" Stroke="{TemplateBinding ColumnHighlightBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                <Path x:Name="PART_SelectedColumn" Stroke="{TemplateBinding SelectionBrush}" StrokeThickness="2" Visibility="Collapsed" />
+                <Line x:Name="PART_TargetLine" Stroke="{TemplateBinding TargetBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                <Path x:Name="PART_PreviousPath" Stroke="{TemplateBinding PreviousBrush}" StrokeDashArray="3 3" StrokeDashCap="Flat" StrokeLineJoin="Round" StrokeThickness="{TemplateBinding PreviousStrokeThickness}" />
+                <Path x:Name="PART_LinePath" Stroke="{TemplateBinding Foreground}" StrokeEndLineCap="Round" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeThickness="{TemplateBinding StrokeThickness}" />
+                <Path x:Name="PART_DotsPath" Fill="{TemplateBinding Foreground}" />
+                <Line x:Name="PART_CursorLine" Stroke="{TemplateBinding CursorBrush}" StrokeDashArray="2 2" StrokeThickness="1" Visibility="Collapsed" />
+                <Ellipse x:Name="PART_LastMarker" Width="{TemplateBinding MarkerSize}" Height="{TemplateBinding MarkerSize}" Fill="{TemplateBinding LastPointBrush}" Stroke="{ThemeResource SparklineMarkerStrokeBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                <Ellipse x:Name="PART_MinMarker" Width="{TemplateBinding MarkerSize}" Height="{TemplateBinding MarkerSize}" Fill="{TemplateBinding MinPointBrush}" Stroke="{ThemeResource SparklineMarkerStrokeBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                <Ellipse x:Name="PART_MaxMarker" Width="{TemplateBinding MarkerSize}" Height="{TemplateBinding MarkerSize}" Fill="{TemplateBinding MaxPointBrush}" Stroke="{ThemeResource SparklineMarkerStrokeBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                <Ellipse x:Name="PART_SelectedMarker" Fill="{TemplateBinding Foreground}" Stroke="{TemplateBinding SelectionBrush}" StrokeThickness="2" Visibility="Collapsed" />
+                <Ellipse x:Name="PART_HoverMarker" Width="{TemplateBinding MarkerSize}" Height="{TemplateBinding MarkerSize}" Fill="{TemplateBinding Foreground}" Stroke="{ThemeResource SparklineMarkerStrokeBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                <Border x:Name="PART_ValueLabel" Padding="6,2" Background="{ThemeResource SparklineValueLabelBackground}" BorderBrush="{ThemeResource SparklineValueLabelBorderBrush}" BorderThickness="1" CornerRadius="{ThemeResource ControlCornerRadius}" Opacity="0">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock x:Name="PART_ValueLabelCategory" FontSize="12" Foreground="{ThemeResource SparklineValueLabelSecondaryForeground}" Visibility="Collapsed" />
+                    <TextBlock x:Name="PART_ValueLabelText" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource SparklineValueLabelForeground}" />
+                    <StackPanel x:Name="PreviousValuePanel" Orientation="Horizontal" Spacing="4" Visibility="Collapsed">
+                      <Line VerticalAlignment="Center" Stroke="{TemplateBinding PreviousBrush}" StrokeDashArray="2 2" StrokeThickness="1.5" X2="10" />
+                      <TextBlock x:Name="PART_ValueLabelPreviousText" FontSize="12" Foreground="{ThemeResource SparklineValueLabelSecondaryForeground}" />
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+              </Canvas>
+            </Border>
+            <Border x:Name="FocusVisual" Margin="-3" BorderBrush="{ThemeResource SparklineFocusStrokeOuter}" BorderThickness="2" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Opacity="0">
+              <Border BorderBrush="{ThemeResource SparklineFocusStrokeInner}" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}" />
+            </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <Style x:Key="DefaultSpectrumVisualizerStyle" TargetType="local:SpectrumVisualizer">
     <Setter Property="Template">
       <Setter.Value>
@@ -14456,6 +14895,16 @@ Themes\Styles\Controls\WorldMap.xaml
         </ControlTemplate>
       </Setter.Value>
     </Setter>
+  </Style>
+  <Style x:Key="TimeSpanPickerFlyoutPresenterStyle" TargetType="FlyoutPresenter">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MaxWidth" Value="640" />
+    <Setter Property="Background" Value="{ThemeResource TimeSpanPickerFlyoutBackground}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource TimeSpanPickerFlyoutBorderBrush}" />
+    <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
   </Style>
   <Storyboard x:Key="Right2LeftTransition">
     <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)" From="50" To="0" Duration="0:0:0.4">
@@ -30413,6 +30862,7 @@ Themes\Styles\Controls\WorldMap.xaml
     </Setter>
   </Style>
   <Style BasedOn="{StaticResource DefaultSnowFlakeEffectStyle}" TargetType="local:SnowFlakeEffect" />
+  <Style BasedOn="{StaticResource DefaultSparklineStyle}" TargetType="local:Sparkline" />
   <Style x:Key="DefaultSpectrumAnalyzerStyle" TargetType="local:SpectrumAnalyzer">
     <Setter Property="Height" Value="200" />
     <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
@@ -31303,6 +31753,211 @@ Themes\Styles\Controls\WorldMap.xaml
   </Style>
   <Style BasedOn="{StaticResource DefaultTimeline2Style}" TargetType="local:Timeline2" />
   <Style BasedOn="{StaticResource DefaultTimeline2ItemStyle}" TargetType="local:Timeline2Item" />
+  <Style x:Key="TimeSpanPickerSubtleButtonStyle" TargetType="primitives:ButtonBase">
+    <Setter Property="Background" Value="{ThemeResource TimeSpanPickerSubtleButtonBackground}" />
+    <Setter Property="Foreground" Value="{ThemeResource TimeSpanPickerSubtleButtonForeground}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FontFamily" Value="{ThemeResource SymbolThemeFontFamily}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+    <Setter Property="FocusVisualMargin" Value="-3" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="primitives:ButtonBase">
+          <ContentPresenter x:Name="ContentPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" AutomationProperties.AccessibilityView="Raw" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTransitions="{TemplateBinding ContentTransitions}" CornerRadius="{TemplateBinding CornerRadius}" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Background" Value="{ThemeResource TimeSpanPickerSubtleButtonBackgroundPointerOver}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TimeSpanPickerSubtleButtonForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Background" Value="{ThemeResource TimeSpanPickerSubtleButtonBackgroundPressed}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TimeSpanPickerSubtleButtonForegroundPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Background" Value="{ThemeResource TimeSpanPickerSubtleButtonBackgroundDisabled}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TimeSpanPickerSubtleButtonForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </ContentPresenter>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DefaultTimeSpanPickerSegmentStyle" TargetType="local:TimeSpanPickerSegment">
+    <Setter Property="Background" Value="{ThemeResource TimeSpanPickerSegmentBackground}" />
+    <Setter Property="Foreground" Value="{ThemeResource TimeSpanPickerSegmentForeground}" />
+    <Setter Property="MinWidth" Value="64" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="FontSize" Value="20" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    <Setter Property="IsTabStop" Value="True" />
+    <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+    <Setter Property="FocusVisualMargin" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:TimeSpanPickerSegment">
+          <Grid x:Name="RootGrid" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" RowSpacing="2">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource TimeSpanPickerSegmentBackgroundPointerOver}" />
+                    <Setter Target="ValueText.Foreground" Value="{ThemeResource TimeSpanPickerSegmentForegroundPointerOver}" />
+                    <Setter Target="HeaderText.Foreground" Value="{ThemeResource TimeSpanPickerSegmentForegroundPointerOver}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="ValueText.Foreground" Value="{ThemeResource TimeSpanPickerSegmentForegroundDisabled}" />
+                    <Setter Target="HeaderText.Foreground" Value="{ThemeResource TimeSpanPickerSegmentForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBlock x:Name="HeaderText" HorizontalAlignment="Center" Foreground="{ThemeResource TimeSpanPickerSegmentHeaderForeground}" Style="{ThemeResource CaptionTextBlockStyle}" Text="{TemplateBinding Header}" TextTrimming="CharacterEllipsis" />
+            <RepeatButton x:Name="PART_IncrementButton" Grid.Row="1" AutomationProperties.AccessibilityView="Raw" Content="" Delay="400" FontSize="10" Interval="60" IsTabStop="False" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
+            <TextBlock x:Name="ValueText" Grid.Row="2" Margin="0,2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding DisplayValue}" TextAlignment="Center" />
+            <RepeatButton x:Name="PART_DecrementButton" Grid.Row="3" AutomationProperties.AccessibilityView="Raw" Content="" Delay="400" FontSize="10" Interval="60" IsTabStop="False" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultTimeSpanPickerSegmentStyle}" TargetType="local:TimeSpanPickerSegment" />
+  <Style x:Key="DefaultTimeSpanPickerStyle" TargetType="local:TimeSpanPicker">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="MinWidth" Value="140" />
+    <Setter Property="Padding" Value="11,5,11,6" />
+    <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+    <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+    <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Icon">
+      <Setter.Value>
+        <FontIconSource FontSize="14" Glyph="" />
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:TimeSpanPicker">
+          <Grid x:Name="LayoutRoot">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="HeaderContentPresenter.Foreground" Value="{ThemeResource TimeSpanPickerHeaderForegroundDisabled}" />
+                    <Setter Target="GlyphIcon.Foreground" Value="{ThemeResource TimeSpanPickerHeaderForegroundDisabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ValueStates">
+                <VisualState x:Name="HasValue" />
+                <VisualState x:Name="NoValue">
+                  <VisualState.Setters>
+                    <Setter Target="DisplayTextBlock.Foreground" Value="{ThemeResource TimeSpanPickerPlaceholderForeground}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="HeaderStates">
+                <VisualState x:Name="HeaderCollapsed" />
+                <VisualState x:Name="HeaderVisible">
+                  <VisualState.Setters>
+                    <Setter Target="HeaderContentPresenter.Visibility" Value="Visible" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="IconStates">
+                <VisualState x:Name="IconVisible" />
+                <VisualState x:Name="IconCollapsed">
+                  <VisualState.Setters>
+                    <Setter Target="GlyphIcon.Visibility" Value="Collapsed" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="IconPlacementStates">
+                <VisualState x:Name="IconRight" />
+                <VisualState x:Name="IconLeft">
+                  <VisualState.Setters>
+                    <Setter Target="GlyphIcon.(Grid.Column)" Value="0" />
+                    <Setter Target="GlyphIcon.Margin" Value="0,0,8,0" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter x:Name="HeaderContentPresenter" Margin="0,0,0,8" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Foreground="{ThemeResource TimeSpanPickerHeaderForeground}" TextWrapping="Wrap" Visibility="Collapsed" />
+            <Button x:Name="PART_FlyoutButton" Grid.Row="1" MinHeight="32" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" CornerRadius="{TemplateBinding CornerRadius}" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="DisplayTextBlock" Grid.Column="1" VerticalAlignment="Center" Text="{TemplateBinding DisplayText}" TextAlignment="{TemplateBinding TextAlignment}" TextTrimming="CharacterEllipsis" />
+                <IconSourceElement x:Name="GlyphIcon" Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{ThemeResource TimeSpanPickerGlyphForeground}" IconSource="{TemplateBinding Icon}" />
+              </Grid>
+              <Button.Flyout>
+                <Flyout FlyoutPresenterStyle="{StaticResource TimeSpanPickerFlyoutPresenterStyle}" Placement="Bottom">
+                  <Grid x:Name="FlyoutRoot">
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="*" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Padding="8" HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4" XYFocusKeyboardNavigation="Enabled">
+                      <local:TimeSpanPickerSegment x:Name="PART_DaysSegment" Visibility="Collapsed" />
+                      <local:TimeSpanPickerSegment x:Name="PART_HoursSegment" />
+                      <local:TimeSpanPickerSegment x:Name="PART_MinutesSegment" />
+                      <local:TimeSpanPickerSegment x:Name="PART_SecondsSegment" />
+                      <local:TimeSpanPickerSegment x:Name="PART_MillisecondsSegment" Visibility="Collapsed" />
+                    </StackPanel>
+                    <Grid Grid.Row="1" Padding="4" BorderBrush="{ThemeResource TimeSpanPickerFlyoutDividerBrush}" BorderThickness="0,1,0,0" ColumnSpacing="4">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <Button x:Name="PART_AcceptButton" Height="40" AutomationProperties.Name="Accept" Content="" FontSize="16" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
+                      <Button x:Name="PART_DismissButton" Grid.Column="1" Height="40" AutomationProperties.Name="Dismiss" Content="" FontSize="16" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
+                    </Grid>
+                  </Grid>
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style BasedOn="{StaticResource DefaultTimeSpanPickerStyle}" TargetType="local:TimeSpanPicker" />
   <Style BasedOn="{StaticResource DefaultTypeFlowStyle}" TargetType="local:TypeFlow" />
   <Style x:Key="DefaultTypingIndicatorStyle" TargetType="local:TypingIndicator">
     <Setter Property="HorizontalAlignment" Value="Left" />

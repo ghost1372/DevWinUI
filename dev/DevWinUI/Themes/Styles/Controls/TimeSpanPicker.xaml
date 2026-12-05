@@ -1,0 +1,312 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI"
+                    xmlns:primitives="using:Microsoft.UI.Xaml.Controls.Primitives">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="TimeSpanPickerHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerHeaderForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="TimeSpanPickerPlaceholderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerGlyphForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerFlyoutBackground" ResourceKey="AcrylicInAppFillColorDefaultBrush" />
+            <StaticResource x:Key="TimeSpanPickerFlyoutBorderBrush" ResourceKey="SurfaceStrokeColorFlyoutBrush" />
+            <StaticResource x:Key="TimeSpanPickerFlyoutDividerBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentHeaderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPressed" ResourceKey="TextFillColorTertiaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="TimeSpanPickerHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerHeaderForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="TimeSpanPickerPlaceholderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerGlyphForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerFlyoutBackground" ResourceKey="AcrylicInAppFillColorDefaultBrush" />
+            <StaticResource x:Key="TimeSpanPickerFlyoutBorderBrush" ResourceKey="SurfaceStrokeColorFlyoutBrush" />
+            <StaticResource x:Key="TimeSpanPickerFlyoutDividerBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentHeaderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPressed" ResourceKey="TextFillColorTertiaryBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="TimeSpanPickerHeaderForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerHeaderForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerPlaceholderForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerGlyphForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerFlyoutBackground" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerFlyoutBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerFlyoutDividerBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentBackground" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentBackgroundPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentForegroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSegmentHeaderForeground" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonBackground" ResourceKey="SystemColorButtonFaceColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundPressed" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonBackgroundDisabled" ResourceKey="SystemColorButtonFaceColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonForeground" ResourceKey="SystemColorButtonTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundPressed" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="TimeSpanPickerSubtleButtonForegroundDisabled" ResourceKey="SystemColorGrayTextColorBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="TimeSpanPickerSubtleButtonStyle" TargetType="primitives:ButtonBase">
+        <Setter Property="Background" Value="{ThemeResource TimeSpanPickerSubtleButtonBackground}" />
+        <Setter Property="Foreground" Value="{ThemeResource TimeSpanPickerSubtleButtonForeground}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FontFamily" Value="{ThemeResource SymbolThemeFontFamily}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+        <Setter Property="FocusVisualMargin" Value="-3" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="primitives:ButtonBase">
+                    <ContentPresenter x:Name="ContentPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" AutomationProperties.AccessibilityView="Raw" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTransitions="{TemplateBinding ContentTransitions}" CornerRadius="{TemplateBinding CornerRadius}" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource TimeSpanPickerSubtleButtonBackgroundPointerOver}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TimeSpanPickerSubtleButtonForegroundPointerOver}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource TimeSpanPickerSubtleButtonBackgroundPressed}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TimeSpanPickerSubtleButtonForegroundPressed}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Background" Value="{ThemeResource TimeSpanPickerSubtleButtonBackgroundDisabled}" />
+                                        <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TimeSpanPickerSubtleButtonForegroundDisabled}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </ContentPresenter>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="TimeSpanPickerFlyoutPresenterStyle" TargetType="FlyoutPresenter">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MaxWidth" Value="640" />
+        <Setter Property="Background" Value="{ThemeResource TimeSpanPickerFlyoutBackground}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource TimeSpanPickerFlyoutBorderBrush}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+    </Style>
+
+    <Style x:Key="DefaultTimeSpanPickerSegmentStyle" TargetType="local:TimeSpanPickerSegment">
+        <Setter Property="Background" Value="{ThemeResource TimeSpanPickerSegmentBackground}" />
+        <Setter Property="Foreground" Value="{ThemeResource TimeSpanPickerSegmentForeground}" />
+        <Setter Property="MinWidth" Value="64" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="UseSystemFocusVisuals" Value="{StaticResource UseSystemFocusVisuals}" />
+        <Setter Property="FocusVisualMargin" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:TimeSpanPickerSegment">
+                    <Grid x:Name="RootGrid" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" RowSpacing="2">
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="RootGrid.Background" Value="{ThemeResource TimeSpanPickerSegmentBackgroundPointerOver}" />
+                                        <Setter Target="ValueText.Foreground" Value="{ThemeResource TimeSpanPickerSegmentForegroundPointerOver}" />
+                                        <Setter Target="HeaderText.Foreground" Value="{ThemeResource TimeSpanPickerSegmentForegroundPointerOver}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="ValueText.Foreground" Value="{ThemeResource TimeSpanPickerSegmentForegroundDisabled}" />
+                                        <Setter Target="HeaderText.Foreground" Value="{ThemeResource TimeSpanPickerSegmentForegroundDisabled}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <TextBlock x:Name="HeaderText" HorizontalAlignment="Center" Foreground="{ThemeResource TimeSpanPickerSegmentHeaderForeground}" Style="{ThemeResource CaptionTextBlockStyle}" Text="{TemplateBinding Header}" TextTrimming="CharacterEllipsis" />
+
+                        <RepeatButton x:Name="PART_IncrementButton" Grid.Row="1" AutomationProperties.AccessibilityView="Raw" Content="&#xE70E;" Delay="400" FontSize="10" Interval="60" IsTabStop="False" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
+
+                        <TextBlock x:Name="ValueText" Grid.Row="2" Margin="0,2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding DisplayValue}" TextAlignment="Center" />
+
+                        <RepeatButton x:Name="PART_DecrementButton" Grid.Row="3" AutomationProperties.AccessibilityView="Raw" Content="&#xE70D;" Delay="400" FontSize="10" Interval="60" IsTabStop="False" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultTimeSpanPickerSegmentStyle}" TargetType="local:TimeSpanPickerSegment" />
+
+    <Style x:Key="DefaultTimeSpanPickerStyle" TargetType="local:TimeSpanPicker">
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="MinWidth" Value="140" />
+        <Setter Property="Padding" Value="11,5,11,6" />
+        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Icon">
+            <Setter.Value>
+                <FontIconSource FontSize="14" Glyph="&#xE916;" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:TimeSpanPicker">
+                    <Grid x:Name="LayoutRoot">
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="HeaderContentPresenter.Foreground" Value="{ThemeResource TimeSpanPickerHeaderForegroundDisabled}" />
+                                        <Setter Target="GlyphIcon.Foreground" Value="{ThemeResource TimeSpanPickerHeaderForegroundDisabled}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="ValueStates">
+                                <VisualState x:Name="HasValue" />
+                                <VisualState x:Name="NoValue">
+                                    <VisualState.Setters>
+                                        <Setter Target="DisplayTextBlock.Foreground" Value="{ThemeResource TimeSpanPickerPlaceholderForeground}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="HeaderStates">
+                                <VisualState x:Name="HeaderCollapsed" />
+                                <VisualState x:Name="HeaderVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="HeaderContentPresenter.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="IconStates">
+                                <VisualState x:Name="IconVisible" />
+                                <VisualState x:Name="IconCollapsed">
+                                    <VisualState.Setters>
+                                        <Setter Target="GlyphIcon.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="IconPlacementStates">
+                                <VisualState x:Name="IconRight" />
+                                <VisualState x:Name="IconLeft">
+                                    <VisualState.Setters>
+                                        <Setter Target="GlyphIcon.(Grid.Column)" Value="0" />
+                                        <Setter Target="GlyphIcon.Margin" Value="0,0,8,0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <ContentPresenter x:Name="HeaderContentPresenter" Margin="0,0,0,8" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Foreground="{ThemeResource TimeSpanPickerHeaderForeground}" TextWrapping="Wrap" Visibility="Collapsed" />
+
+                        <Button x:Name="PART_FlyoutButton" Grid.Row="1" MinHeight="32" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" CornerRadius="{TemplateBinding CornerRadius}" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="DisplayTextBlock" Grid.Column="1" VerticalAlignment="Center" Text="{TemplateBinding DisplayText}" TextAlignment="{TemplateBinding TextAlignment}" TextTrimming="CharacterEllipsis" />
+                                <IconSourceElement x:Name="GlyphIcon" Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{ThemeResource TimeSpanPickerGlyphForeground}" IconSource="{TemplateBinding Icon}" />
+                            </Grid>
+
+                            <Button.Flyout>
+                                <Flyout FlyoutPresenterStyle="{StaticResource TimeSpanPickerFlyoutPresenterStyle}" Placement="Bottom">
+                                    <Grid x:Name="FlyoutRoot">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Padding="8" HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4" XYFocusKeyboardNavigation="Enabled">
+                                            <local:TimeSpanPickerSegment x:Name="PART_DaysSegment" Visibility="Collapsed" />
+                                            <local:TimeSpanPickerSegment x:Name="PART_HoursSegment" />
+                                            <local:TimeSpanPickerSegment x:Name="PART_MinutesSegment" />
+                                            <local:TimeSpanPickerSegment x:Name="PART_SecondsSegment" />
+                                            <local:TimeSpanPickerSegment x:Name="PART_MillisecondsSegment" Visibility="Collapsed" />
+                                        </StackPanel>
+
+                                        <Grid Grid.Row="1" Padding="4" BorderBrush="{ThemeResource TimeSpanPickerFlyoutDividerBrush}" BorderThickness="0,1,0,0" ColumnSpacing="4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Button x:Name="PART_AcceptButton" Height="40" AutomationProperties.Name="Accept" Content="&#xE8FB;" FontSize="16" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
+                                            <Button x:Name="PART_DismissButton" Grid.Column="1" Height="40" AutomationProperties.Name="Dismiss" Content="&#xE711;" FontSize="16" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
+                                        </Grid>
+                                    </Grid>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultTimeSpanPickerStyle}" TargetType="local:TimeSpanPicker" />
+
+</ResourceDictionary>
