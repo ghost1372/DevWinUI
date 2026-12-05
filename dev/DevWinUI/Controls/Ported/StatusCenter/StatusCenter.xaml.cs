@@ -102,12 +102,13 @@ public sealed partial class StatusCenter : Control
         string header,
         string subHeader,
         string message,
-        StatusCenterItemIconKind iconKind,
+        StatusCenterItemIconKind iconKind = StatusCenterItemIconKind.None,
         bool canProvideProgress = true,
         long itemsCount = 0,
         long totalSize = 0,
-        Func<StatusCenterItem, StatusCenterItemProgressModel, (string Header, string SubHeader, string Message)>? update = null)
-        => _viewModel.AddCard(status, header, subHeader, message, iconKind, canProvideProgress, itemsCount, totalSize, update);
+        Func<StatusCenterItem, StatusCenterItemProgressModel, (string Header, string SubHeader, string Message)>? update = null,
+        IconSource? iconSource = null)
+        => _viewModel.AddCard(status, header, subHeader, message, iconKind, canProvideProgress, itemsCount, totalSize, update, iconSource);
 
     public bool RemoveItem(StatusCenterItem item)
         => _viewModel.RemoveItem(item);
