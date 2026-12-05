@@ -117,8 +117,9 @@ public sealed partial class StatusCenterButton : Control
 		bool canProvideProgress = true,
 		long itemsCount = 0,
 		long totalSize = 0,
-		Func<StatusCenterItem, StatusCenterItemProgressModel, (string Header, string SubHeader, string Message)>? update = null)
-		=> ViewModel.AddCard(status, header, subHeader, message, iconKind, canProvideProgress, itemsCount, totalSize, update);
+		Func<StatusCenterItem, StatusCenterItemProgressModel, (string Header, string SubHeader, string Message)>? update = null,
+		IconSource? iconSource = null)
+		=> ViewModel.AddCard(status, header, subHeader, message, iconKind, canProvideProgress, itemsCount, totalSize, update, iconSource);
 
 	public bool RemoveItem(StatusCenterItem item)
 		=> ViewModel.RemoveItem(item);
