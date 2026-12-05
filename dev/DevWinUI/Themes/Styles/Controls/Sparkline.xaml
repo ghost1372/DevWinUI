@@ -1,0 +1,406 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="SparklineBackground" ResourceKey="ControlFillColorTransparentBrush" />
+            <StaticResource x:Key="SparklineBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SparklineBorderBrush" ResourceKey="ControlFillColorTransparentBrush" />
+            <StaticResource x:Key="SparklineBorderBrushPointerOver" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SparklineForeground" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="SparklineForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <LinearGradientBrush x:Key="SparklineAreaBrush" Opacity="0.45" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="{ThemeResource SystemAccentColor}" />
+                <GradientStop Offset="1" Color="Transparent" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="SparklineAreaBrushDisabled" Opacity="0.3" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="{ThemeResource TextFillColorDisabled}" />
+                <GradientStop Offset="1" Color="Transparent" />
+            </LinearGradientBrush>
+            <StaticResource x:Key="SparklineTrendUpBrush" ResourceKey="SystemFillColorSuccessBrush" />
+            <StaticResource x:Key="SparklineTrendDownBrush" ResourceKey="SystemFillColorCriticalBrush" />
+            <StaticResource x:Key="SparklineTrendFlatBrush" ResourceKey="TextFillColorSecondaryBrush" />
+            <LinearGradientBrush x:Key="SparklineTrendUpAreaBrush" Opacity="0.45" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="{ThemeResource SystemFillColorSuccess}" />
+                <GradientStop Offset="1" Color="Transparent" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="SparklineTrendDownAreaBrush" Opacity="0.45" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="{ThemeResource SystemFillColorCritical}" />
+                <GradientStop Offset="1" Color="Transparent" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="SparklineTrendFlatAreaBrush" Opacity="0.35" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="{ThemeResource TextFillColorSecondary}" />
+                <GradientStop Offset="1" Color="Transparent" />
+            </LinearGradientBrush>
+            <StaticResource x:Key="SparklineNegativeBrush" ResourceKey="SystemFillColorCriticalBrush" />
+            <StaticResource x:Key="SparklineBaselineBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SparklineTargetBrush" ResourceKey="SystemFillColorCautionBrush" />
+            <SolidColorBrush x:Key="SparklineRangeBrush" Opacity="0.18" Color="{ThemeResource SystemAccentColor}" />
+            <StaticResource x:Key="SparklinePreviousBrush" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SparklineLastPointBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="SparklineMinPointBrush" ResourceKey="SystemFillColorCriticalBrush" />
+            <StaticResource x:Key="SparklineMaxPointBrush" ResourceKey="SystemFillColorSuccessBrush" />
+            <StaticResource x:Key="SparklineCursorBrush" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SparklineMarkerStrokeBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <StaticResource x:Key="SparklineSelectionBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SparklineColumnHighlightBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SparklineValueLabelBackground" ResourceKey="SolidBackgroundFillColorQuarternaryBrush" />
+            <StaticResource x:Key="SparklineValueLabelBorderBrush" ResourceKey="SurfaceStrokeColorFlyoutBrush" />
+            <StaticResource x:Key="SparklineValueLabelForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SparklineValueLabelSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SparklineFocusStrokeOuter" ResourceKey="FocusStrokeColorOuterBrush" />
+            <StaticResource x:Key="SparklineFocusStrokeInner" ResourceKey="FocusStrokeColorInnerBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="SparklineBackground" ResourceKey="ControlFillColorTransparentBrush" />
+            <StaticResource x:Key="SparklineBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SparklineBorderBrush" ResourceKey="ControlFillColorTransparentBrush" />
+            <StaticResource x:Key="SparklineBorderBrushPointerOver" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SparklineForeground" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="SparklineForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <LinearGradientBrush x:Key="SparklineAreaBrush" Opacity="0.35" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="{ThemeResource SystemAccentColor}" />
+                <GradientStop Offset="1" Color="Transparent" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="SparklineAreaBrushDisabled" Opacity="0.25" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="{ThemeResource TextFillColorDisabled}" />
+                <GradientStop Offset="1" Color="Transparent" />
+            </LinearGradientBrush>
+            <StaticResource x:Key="SparklineTrendUpBrush" ResourceKey="SystemFillColorSuccessBrush" />
+            <StaticResource x:Key="SparklineTrendDownBrush" ResourceKey="SystemFillColorCriticalBrush" />
+            <StaticResource x:Key="SparklineTrendFlatBrush" ResourceKey="TextFillColorSecondaryBrush" />
+            <LinearGradientBrush x:Key="SparklineTrendUpAreaBrush" Opacity="0.35" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="{ThemeResource SystemFillColorSuccess}" />
+                <GradientStop Offset="1" Color="Transparent" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="SparklineTrendDownAreaBrush" Opacity="0.35" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="{ThemeResource SystemFillColorCritical}" />
+                <GradientStop Offset="1" Color="Transparent" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="SparklineTrendFlatAreaBrush" Opacity="0.25" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="{ThemeResource TextFillColorSecondary}" />
+                <GradientStop Offset="1" Color="Transparent" />
+            </LinearGradientBrush>
+            <StaticResource x:Key="SparklineNegativeBrush" ResourceKey="SystemFillColorCriticalBrush" />
+            <StaticResource x:Key="SparklineBaselineBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SparklineTargetBrush" ResourceKey="SystemFillColorCautionBrush" />
+            <SolidColorBrush x:Key="SparklineRangeBrush" Opacity="0.15" Color="{ThemeResource SystemAccentColor}" />
+            <StaticResource x:Key="SparklinePreviousBrush" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SparklineLastPointBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="SparklineMinPointBrush" ResourceKey="SystemFillColorCriticalBrush" />
+            <StaticResource x:Key="SparklineMaxPointBrush" ResourceKey="SystemFillColorSuccessBrush" />
+            <StaticResource x:Key="SparklineCursorBrush" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SparklineMarkerStrokeBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <StaticResource x:Key="SparklineSelectionBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SparklineColumnHighlightBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SparklineValueLabelBackground" ResourceKey="SolidBackgroundFillColorQuarternaryBrush" />
+            <StaticResource x:Key="SparklineValueLabelBorderBrush" ResourceKey="SurfaceStrokeColorFlyoutBrush" />
+            <StaticResource x:Key="SparklineValueLabelForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SparklineValueLabelSecondaryForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SparklineFocusStrokeOuter" ResourceKey="FocusStrokeColorOuterBrush" />
+            <StaticResource x:Key="SparklineFocusStrokeInner" ResourceKey="FocusStrokeColorInnerBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="SparklineBackground" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SparklineBackgroundPointerOver" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SparklineBorderBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SparklineBorderBrushPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SparklineForeground" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SparklineForegroundDisabled" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="SparklineAreaBrush" Opacity="0.4" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SparklineAreaBrushDisabled" Opacity="0.4" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="SparklineTrendUpBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SparklineTrendDownBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineTrendFlatBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineTrendUpAreaBrush" Opacity="0.4" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SparklineTrendDownAreaBrush" Opacity="0.4" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineTrendFlatAreaBrush" Opacity="0.4" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineNegativeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineBaselineBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="SparklineTargetBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineRangeBrush" Opacity="0.25" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="SparklinePreviousBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="SparklineLastPointBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SparklineMinPointBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineMaxPointBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SparklineCursorBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineMarkerStrokeBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SparklineSelectionBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineColumnHighlightBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineValueLabelBackground" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SparklineValueLabelBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineValueLabelForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineValueLabelSecondaryForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineFocusStrokeOuter" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SparklineFocusStrokeInner" Color="{ThemeResource SystemColorWindowColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Style x:Key="DefaultSparklineStyle" TargetType="local:Sparkline">
+        <Setter Property="Foreground" Value="{ThemeResource SparklineForeground}" />
+        <Setter Property="AreaBrush" Value="{ThemeResource SparklineAreaBrush}" />
+        <Setter Property="NegativeBrush" Value="{ThemeResource SparklineNegativeBrush}" />
+        <Setter Property="BaselineBrush" Value="{ThemeResource SparklineBaselineBrush}" />
+        <Setter Property="LastPointBrush" Value="{ThemeResource SparklineLastPointBrush}" />
+        <Setter Property="MinPointBrush" Value="{ThemeResource SparklineMinPointBrush}" />
+        <Setter Property="MaxPointBrush" Value="{ThemeResource SparklineMaxPointBrush}" />
+        <Setter Property="CursorBrush" Value="{ThemeResource SparklineCursorBrush}" />
+        <Setter Property="SelectionBrush" Value="{ThemeResource SparklineSelectionBrush}" />
+        <Setter Property="ColumnHighlightBrush" Value="{ThemeResource SparklineColumnHighlightBrush}" />
+        <Setter Property="TargetBrush" Value="{ThemeResource SparklineTargetBrush}" />
+        <Setter Property="RangeBrush" Value="{ThemeResource SparklineRangeBrush}" />
+        <Setter Property="PreviousBrush" Value="{ThemeResource SparklinePreviousBrush}" />
+        <Setter Property="Background" Value="{ThemeResource SparklineBackground}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SparklineBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="MinWidth" Value="64" />
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="UseSystemFocusVisuals" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:Sparkline">
+                    <Grid x:Name="LayoutRoot">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="BackgroundBorder.Background" Value="{ThemeResource SparklineBackgroundPointerOver}" />
+                                        <Setter Target="BackgroundBorder.BorderBrush" Value="{ThemeResource SparklineBorderBrushPointerOver}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_LinePath.Stroke" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                        <Setter Target="PART_AreaPath.Fill" Value="{ThemeResource SparklineAreaBrushDisabled}" />
+                                        <Setter Target="PART_DotsPath.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                        <Setter Target="PART_PositiveColumnsPath.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                        <Setter Target="PART_NegativeColumnsPath.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                        <Setter Target="PART_LastMarker.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                        <Setter Target="PART_MinMarker.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                        <Setter Target="PART_MaxMarker.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                        <Setter Target="PART_HoverMarker.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                        <Setter Target="PART_SelectedMarker.Fill" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                        <Setter Target="PART_SelectedMarker.Stroke" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                        <Setter Target="PART_SelectedColumn.Stroke" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                        <Setter Target="PART_PreviousPath.Stroke" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                        <Setter Target="PART_TargetLine.Stroke" Value="{ThemeResource SparklineForegroundDisabled}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Focused">
+                                    <VisualState.Setters>
+                                        <Setter Target="FocusVisual.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Unfocused" />
+                                <VisualState x:Name="PointerFocused" />
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="TrendStates">
+                                <VisualState x:Name="TrendNone" />
+                                <VisualState x:Name="TrendUp">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_LinePath.Stroke" Value="{ThemeResource SparklineTrendUpBrush}" />
+                                        <Setter Target="PART_AreaPath.Fill" Value="{ThemeResource SparklineTrendUpAreaBrush}" />
+                                        <Setter Target="PART_DotsPath.Fill" Value="{ThemeResource SparklineTrendUpBrush}" />
+                                        <Setter Target="PART_LastMarker.Fill" Value="{ThemeResource SparklineTrendUpBrush}" />
+                                        <Setter Target="PART_HoverMarker.Fill" Value="{ThemeResource SparklineTrendUpBrush}" />
+                                        <Setter Target="PART_SelectedMarker.Fill" Value="{ThemeResource SparklineTrendUpBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="TrendDown">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_LinePath.Stroke" Value="{ThemeResource SparklineTrendDownBrush}" />
+                                        <Setter Target="PART_AreaPath.Fill" Value="{ThemeResource SparklineTrendDownAreaBrush}" />
+                                        <Setter Target="PART_DotsPath.Fill" Value="{ThemeResource SparklineTrendDownBrush}" />
+                                        <Setter Target="PART_LastMarker.Fill" Value="{ThemeResource SparklineTrendDownBrush}" />
+                                        <Setter Target="PART_HoverMarker.Fill" Value="{ThemeResource SparklineTrendDownBrush}" />
+                                        <Setter Target="PART_SelectedMarker.Fill" Value="{ThemeResource SparklineTrendDownBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="TrendFlat">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_LinePath.Stroke" Value="{ThemeResource SparklineTrendFlatBrush}" />
+                                        <Setter Target="PART_AreaPath.Fill" Value="{ThemeResource SparklineTrendFlatAreaBrush}" />
+                                        <Setter Target="PART_DotsPath.Fill" Value="{ThemeResource SparklineTrendFlatBrush}" />
+                                        <Setter Target="PART_LastMarker.Fill" Value="{ThemeResource SparklineTrendFlatBrush}" />
+                                        <Setter Target="PART_HoverMarker.Fill" Value="{ThemeResource SparklineTrendFlatBrush}" />
+                                        <Setter Target="PART_SelectedMarker.Fill" Value="{ThemeResource SparklineTrendFlatBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="RevealStates">
+                                <VisualStateGroup.Transitions>
+                                    <VisualTransition From="RevealHidden" To="RevealVisible">
+                                        <Storyboard>
+                                            <DoubleAnimation EnableDependentAnimation="True" Storyboard.TargetName="RevealScale" Storyboard.TargetProperty="ScaleX" From="0" To="1" Duration="0:0:0.6">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut" />
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </VisualTransition>
+                                </VisualStateGroup.Transitions>
+                                <VisualState x:Name="RevealVisible" />
+                                <VisualState x:Name="RevealHidden">
+                                    <Storyboard>
+                                        <DoubleAnimation EnableDependentAnimation="True" Storyboard.TargetName="RevealScale" Storyboard.TargetProperty="ScaleX" To="0" Duration="0" />
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="CursorLineStates">
+                                <VisualState x:Name="CursorLineCollapsed" />
+                                <VisualState x:Name="CursorLineVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_CursorLine.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="HoverMarkerStates">
+                                <VisualState x:Name="HoverMarkerCollapsed" />
+                                <VisualState x:Name="HoverMarkerVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_HoverMarker.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="ColumnHighlightStates">
+                                <VisualState x:Name="ColumnHighlightCollapsed" />
+                                <VisualState x:Name="ColumnHighlightPositive">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_HoverPositiveColumn.Visibility" Value="Visible" />
+                                        <Setter Target="PART_PositiveColumnsPath.Opacity" Value="0.45" />
+                                        <Setter Target="PART_NegativeColumnsPath.Opacity" Value="0.45" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="ColumnHighlightNegative">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_HoverNegativeColumn.Visibility" Value="Visible" />
+                                        <Setter Target="PART_PositiveColumnsPath.Opacity" Value="0.45" />
+                                        <Setter Target="PART_NegativeColumnsPath.Opacity" Value="0.45" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="ValueLabelStates">
+                                <VisualState x:Name="ValueLabelCollapsed" />
+                                <VisualState x:Name="ValueLabelVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_ValueLabel.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="ValueLabelWithCategoryVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_ValueLabel.Opacity" Value="1" />
+                                        <Setter Target="PART_ValueLabelCategory.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="SelectionStates">
+                                <VisualState x:Name="Unselected" />
+                                <VisualState x:Name="PointSelected">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_SelectedMarker.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="ColumnSelected">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_SelectedColumn.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="RangeStates">
+                                <VisualState x:Name="RangeCollapsed" />
+                                <VisualState x:Name="RangeVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_RangeBand.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="TargetLineStates">
+                                <VisualState x:Name="TargetLineCollapsed" />
+                                <VisualState x:Name="TargetLineVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_TargetLine.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="PreviousLabelStates">
+                                <VisualState x:Name="PreviousLabelCollapsed" />
+                                <VisualState x:Name="PreviousLabelVisible">
+                                    <VisualState.Setters>
+                                        <Setter Target="PreviousValuePanel.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Border x:Name="BackgroundBorder" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                            <Canvas x:Name="PART_Canvas" IsHitTestVisible="False">
+                                <Canvas.Clip>
+                                    <RectangleGeometry>
+                                        <RectangleGeometry.Transform>
+                                            <ScaleTransform x:Name="RevealScale" ScaleX="1" />
+                                        </RectangleGeometry.Transform>
+                                    </RectangleGeometry>
+                                </Canvas.Clip>
+                                <Rectangle x:Name="PART_RangeBand" Fill="{TemplateBinding RangeBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+                                <Line x:Name="PART_BaselineLine" Stroke="{TemplateBinding BaselineBrush}" StrokeDashArray="3 3" StrokeThickness="1" Visibility="Collapsed" />
+                                <Path x:Name="PART_AreaPath" Fill="{TemplateBinding AreaBrush}" />
+                                <Path x:Name="PART_PositiveColumnsPath" Fill="{TemplateBinding Foreground}" />
+                                <Path x:Name="PART_NegativeColumnsPath" Fill="{TemplateBinding NegativeBrush}" />
+                                <Path x:Name="PART_HoverPositiveColumn" Fill="{TemplateBinding Foreground}" Stroke="{TemplateBinding ColumnHighlightBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                                <Path x:Name="PART_HoverNegativeColumn" Fill="{TemplateBinding NegativeBrush}" Stroke="{TemplateBinding ColumnHighlightBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                                <Path x:Name="PART_SelectedColumn" Stroke="{TemplateBinding SelectionBrush}" StrokeThickness="2" Visibility="Collapsed" />
+                                <Line x:Name="PART_TargetLine" Stroke="{TemplateBinding TargetBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                                <Path x:Name="PART_PreviousPath" Stroke="{TemplateBinding PreviousBrush}" StrokeDashArray="3 3" StrokeDashCap="Flat" StrokeLineJoin="Round" StrokeThickness="{TemplateBinding PreviousStrokeThickness}" />
+                                <Path x:Name="PART_LinePath" Stroke="{TemplateBinding Foreground}" StrokeEndLineCap="Round" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeThickness="{TemplateBinding StrokeThickness}" />
+                                <Path x:Name="PART_DotsPath" Fill="{TemplateBinding Foreground}" />
+                                <Line x:Name="PART_CursorLine" Stroke="{TemplateBinding CursorBrush}" StrokeDashArray="2 2" StrokeThickness="1" Visibility="Collapsed" />
+                                <Ellipse x:Name="PART_LastMarker" Width="{TemplateBinding MarkerSize}" Height="{TemplateBinding MarkerSize}" Fill="{TemplateBinding LastPointBrush}" Stroke="{ThemeResource SparklineMarkerStrokeBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                                <Ellipse x:Name="PART_MinMarker" Width="{TemplateBinding MarkerSize}" Height="{TemplateBinding MarkerSize}" Fill="{TemplateBinding MinPointBrush}" Stroke="{ThemeResource SparklineMarkerStrokeBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                                <Ellipse x:Name="PART_MaxMarker" Width="{TemplateBinding MarkerSize}" Height="{TemplateBinding MarkerSize}" Fill="{TemplateBinding MaxPointBrush}" Stroke="{ThemeResource SparklineMarkerStrokeBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                                <Ellipse x:Name="PART_SelectedMarker" Fill="{TemplateBinding Foreground}" Stroke="{TemplateBinding SelectionBrush}" StrokeThickness="2" Visibility="Collapsed" />
+                                <Ellipse x:Name="PART_HoverMarker" Width="{TemplateBinding MarkerSize}" Height="{TemplateBinding MarkerSize}" Fill="{TemplateBinding Foreground}" Stroke="{ThemeResource SparklineMarkerStrokeBrush}" StrokeThickness="1" Visibility="Collapsed" />
+                                <Border x:Name="PART_ValueLabel" Padding="6,2" Background="{ThemeResource SparklineValueLabelBackground}" BorderBrush="{ThemeResource SparklineValueLabelBorderBrush}" BorderThickness="1" CornerRadius="{ThemeResource ControlCornerRadius}" Opacity="0">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock x:Name="PART_ValueLabelCategory" FontSize="12" Foreground="{ThemeResource SparklineValueLabelSecondaryForeground}" Visibility="Collapsed" />
+                                        <TextBlock x:Name="PART_ValueLabelText" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource SparklineValueLabelForeground}" />
+                                        <StackPanel x:Name="PreviousValuePanel" Orientation="Horizontal" Spacing="4" Visibility="Collapsed">
+                                            <Line VerticalAlignment="Center" Stroke="{TemplateBinding PreviousBrush}" StrokeDashArray="2 2" StrokeThickness="1.5" X2="10" />
+                                            <TextBlock x:Name="PART_ValueLabelPreviousText" FontSize="12" Foreground="{ThemeResource SparklineValueLabelSecondaryForeground}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Canvas>
+                        </Border>
+
+                        <Border x:Name="FocusVisual" Margin="-3" BorderBrush="{ThemeResource SparklineFocusStrokeOuter}" BorderThickness="2" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Opacity="0">
+                            <Border BorderBrush="{ThemeResource SparklineFocusStrokeInner}" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}" />
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultSparklineStyle}" TargetType="local:Sparkline" />
+
+</ResourceDictionary>
