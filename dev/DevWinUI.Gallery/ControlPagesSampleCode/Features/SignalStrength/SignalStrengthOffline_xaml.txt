@@ -1,0 +1,12 @@
+<StackPanel Orientation="Horizontal"
+            Spacing="20">
+    <dev:SignalStrength Width="44"
+                        Height="32"
+                        IsOffline="True"
+                        Level="3" />
+    <dev:SignalStrength Width="44"
+                        Height="32"
+                        ColorByLevel="True"
+                        IsOffline="True"
+                        Level="4" />
+</StackPanel>

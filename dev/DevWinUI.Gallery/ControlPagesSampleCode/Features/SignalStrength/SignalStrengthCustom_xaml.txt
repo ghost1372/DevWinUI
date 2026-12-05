@@ -1,0 +1,14 @@
+<dev:SignalStrength Width="44"
+                    Height="32"
+                    BarCount="5"
+                    Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                    Level="4" />
+
+<dev:SignalStrength Width="72"
+                    Height="36"
+                    BarCount="8"
+                    BarSpacing="4"
+                    ColorByLevel="True"
+                    FairThreshold="0.75"
+                    Level="5"
+                    WeakThreshold="0.4" />

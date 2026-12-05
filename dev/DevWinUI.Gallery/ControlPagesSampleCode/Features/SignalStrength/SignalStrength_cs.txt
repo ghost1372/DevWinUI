@@ -1,0 +1,19 @@
+private void OnMainLevelChanged(SignalStrength sender, SignalLevelChangedEventArgs e)
+{
+    Log($"LevelChanged {e.OldLevel} -> {e.NewLevel}");
+}
+
+private void OnMainQualityChanged(SignalStrength sender, SignalQualityChangedEventArgs e)
+{
+    Log($"QualityChanged {e.OldQuality} -> {e.NewQuality}");
+}
+
+private void OnMainOfflineChanged(SignalStrength sender, bool isOffline)
+{
+    Log($"IsOfflineChanged {isOffline}");
+}
+
+// XAML
+// <dev:SignalStrength IsOfflineChanged="OnMainOfflineChanged"
+//                     LevelChanged="OnMainLevelChanged"
+//                     QualityChanged="OnMainQualityChanged" />

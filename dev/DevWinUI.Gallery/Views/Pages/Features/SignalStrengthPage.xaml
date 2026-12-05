@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.SignalStrengthPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="SignalStrength" CSharp="Features/SignalStrength/SignalStrength_cs.txt" Description="A bar-style signal indicator with levels, quality states, offline mode and color by level." Doc="controls/signalStrength" ResetRequested="ControlExample_ResetRequested" Xaml="Features/SignalStrength/SignalStrength_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Signal">
+                        <local:OptionPanel>
+                            <Slider x:Name="SldLevel" Header="Level" Maximum="{x:Bind SldBarCount.Value, Mode=OneWay}" Minimum="0" StepFrequency="1" TickFrequency="1" TickPlacement="Outside" Value="3" />
+                            <Slider x:Name="SldBarCount" Header="Bar Count" Maximum="8" Minimum="2" StepFrequency="1" TickFrequency="1" TickPlacement="Outside" Value="4" />
+                            <ToggleSwitch x:Name="TglOffline" Header="Is Offline" IsOn="False" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <Slider x:Name="SldBarSpacing" Header="Bar Spacing" Maximum="8" Minimum="0" StepFrequency="1" Value="2" />
+                            <Slider x:Name="SldInactiveOpacity" Header="Inactive Opacity" Maximum="1" Minimum="0" StepFrequency="0.05" Value="0.28" />
+                            <ToggleSwitch x:Name="TglColorByLevel" Header="Color By Level" IsOn="False" />
+                            <Slider x:Name="SldWeakThreshold" Header="Weak Threshold" Maximum="1" Minimum="0" StepFrequency="0.05" Value="0.25" />
+                            <Slider x:Name="SldFairThreshold" Header="Fair Threshold" Maximum="1" Minimum="0" StepFrequency="0.05" Value="0.5" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="TglAnimated" Header="Is Animated" IsOn="True" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel HorizontalAlignment="Center" Spacing="24">
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <dev:SignalStrength x:Name="Main" Width="56" Height="40" BarCount="{x:Bind (x:Int32)SldBarCount.Value, Mode=OneWay}" BarSpacing="{x:Bind SldBarSpacing.Value, Mode=OneWay}" ColorByLevel="{x:Bind TglColorByLevel.IsOn, Mode=OneWay}" FairThreshold="{x:Bind SldFairThreshold.Value, Mode=OneWay}" InactiveOpacity="{x:Bind SldInactiveOpacity.Value, Mode=OneWay}" IsAnimated="{x:Bind TglAnimated.IsOn, Mode=OneWay}" IsOffline="{x:Bind TglOffline.IsOn, Mode=OneWay}" IsOfflineChanged="OnMainOfflineChanged" Level="{x:Bind (x:Int32)SldLevel.Value, Mode=OneWay}" LevelChanged="OnMainLevelChanged" QualityChanged="OnMainQualityChanged" WeakThreshold="{x:Bind SldWeakThreshold.Value, Mode=OneWay}" />
+                        <TextBlock VerticalAlignment="Center" Text="{x:Bind GetStatus(Main.Level, Main.BarCount, Main.IsOffline, Main.Quality), Mode=OneWay}" />
+                    </StackPanel>
+
+                    <StackPanel MinWidth="240" Spacing="4">
+                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Events" />
+                        <TextBlock x:Name="EventLog" Style="{StaticResource CaptionTextBlockStyle}" Text="No events yet" />
+                    </StackPanel>
+                </StackPanel>
+            </local:ControlExample>
+
+            <local:ControlExample Title="Examples">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Levels" Xaml="Features/SignalStrength/SignalStrengthLevels_xaml.txt">
+                        <StackPanel Orientation="Horizontal" Spacing="20">
+                            <dev:SignalStrength Level="0" />
+                            <dev:SignalStrength Level="1" />
+                            <dev:SignalStrength Level="2" />
+                            <dev:SignalStrength Level="3" />
+                            <dev:SignalStrength Level="4" />
+                        </StackPanel>
+                    </local:Sample>
+                    <local:Sample Title="Color By Level" Xaml="Features/SignalStrength/SignalStrengthColors_xaml.txt">
+                        <StackPanel Orientation="Horizontal" Spacing="20">
+                            <dev:SignalStrength ColorByLevel="True" Level="1" />
+                            <dev:SignalStrength ColorByLevel="True" Level="2" />
+                            <dev:SignalStrength ColorByLevel="True" Level="3" />
+                            <dev:SignalStrength ColorByLevel="True" Level="4" />
+                        </StackPanel>
+                    </local:Sample>
+                    <local:Sample Title="Offline" Xaml="Features/SignalStrength/SignalStrengthOffline_xaml.txt">
+                        <StackPanel Orientation="Horizontal" Spacing="20">
+                            <dev:SignalStrength Width="44" Height="32" IsOffline="True" Level="3" />
+                            <dev:SignalStrength Width="44" Height="32" ColorByLevel="True" IsOffline="True" Level="4" />
+                        </StackPanel>
+                    </local:Sample>
+                    <local:Sample Title="Custom" Xaml="Features/SignalStrength/SignalStrengthCustom_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="5 bars, custom color" />
+                            <dev:SignalStrength Width="44" Height="32" HorizontalAlignment="Left" BarCount="5" Foreground="{ThemeResource SystemFillColorSuccessBrush}" Level="4" />
+                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="8 bars, wide spacing, custom thresholds" />
+                            <dev:SignalStrength Width="72" Height="36" HorizontalAlignment="Left" BarCount="8" BarSpacing="4" ColorByLevel="True" FairThreshold="0.75" Level="5" WeakThreshold="0.4" />
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

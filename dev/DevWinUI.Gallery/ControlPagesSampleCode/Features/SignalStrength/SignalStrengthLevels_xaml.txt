@@ -1,0 +1,8 @@
+<StackPanel Orientation="Horizontal"
+            Spacing="20">
+    <dev:SignalStrength Level="0" />
+    <dev:SignalStrength Level="1" />
+    <dev:SignalStrength Level="2" />
+    <dev:SignalStrength Level="3" />
+    <dev:SignalStrength Level="4" />
+</StackPanel>

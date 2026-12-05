@@ -209,6 +209,13 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.SignalStrengthPage",
+          "Title": "Signal Strength",
+          "Subtitle": "A bar-style signal indicator with levels, quality states, offline mode and color by level",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressBar.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.SpotlightOverlayPage",
           "Title": "Spotlight Overlay",
           "Subtitle": "A dimmed overlay that spotlights any element with animated cutouts, shapes and a guided step-by-step tour",

@@ -1,0 +1,9 @@
+<dev:SignalStrength Width="56"
+                    Height="40"
+                    BarCount="4"
+                    BarSpacing="2"
+                    ColorByLevel="False"
+                    InactiveOpacity="0.28"
+                    IsAnimated="True"
+                    IsOffline="False"
+                    Level="3" />

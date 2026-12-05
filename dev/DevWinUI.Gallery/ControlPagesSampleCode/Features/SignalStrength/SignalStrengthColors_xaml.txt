@@ -1,0 +1,11 @@
+<StackPanel Orientation="Horizontal"
+            Spacing="20">
+    <dev:SignalStrength ColorByLevel="True"
+                        Level="1" />
+    <dev:SignalStrength ColorByLevel="True"
+                        Level="2" />
+    <dev:SignalStrength ColorByLevel="True"
+                        Level="3" />
+    <dev:SignalStrength ColorByLevel="True"
+                        Level="4" />
+</StackPanel>
