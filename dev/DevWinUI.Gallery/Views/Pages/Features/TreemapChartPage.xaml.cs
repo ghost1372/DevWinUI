@@ -1,4 +1,4 @@
-namespace DevWinUIGallery.Views;
+﻿namespace DevWinUIGallery.Views;
 
 public sealed partial class TreemapChartPage : Page
 {
@@ -101,7 +101,7 @@ public sealed partial class TreemapChartPage : Page
         }
     }
 
-    private static int ToDepth(double value)
+    private int ToDepth(double value)
     {
         return double.IsNaN(value) ? 1 : Math.Max(1, (int)value);
     }
@@ -199,7 +199,7 @@ public sealed partial class TreemapChartPage : Page
 
     private void Highlight_TextChanged(object sender, TextChangedEventArgs e)
     {
-        var text = ((TextBox)sender).Text;
+        var text = ((Microsoft.UI.Xaml.Controls.TextBox)sender).Text;
 
         InteractiveChart.HighlightPredicate = string.IsNullOrWhiteSpace(text)
             ? null
