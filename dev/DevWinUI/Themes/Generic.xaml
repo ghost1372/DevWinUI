@@ -7845,10 +7845,6 @@ Themes\Styles\Controls\WorldMap.xaml
       </Setter.Value>
     </Setter>
   </Style>
-  <Style x:Key="DefaultFontPickerFlyoutPresenterStyle" TargetType="FlyoutPresenter">
-    <Setter Property="Padding" Value="4" />
-    <Setter Property="MaxWidth" Value="Infinity" />
-  </Style>
   <Style x:Key="DefaultForegroundFocusEffectsStyle" TargetType="local:ForegroundFocusEffects">
     <Setter Property="Template">
       <Setter.Value>
@@ -15961,14 +15957,6 @@ Themes\Styles\Controls\WorldMap.xaml
         <ControlTemplate TargetType="local:TreemapChart">
           <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
             <VisualStateManager.VisualStateGroups>
-              <VisualStateGroup x:Name="BreadcrumbStates">
-                <VisualState x:Name="BreadcrumbVisible" />
-                <VisualState x:Name="BreadcrumbHidden">
-                  <VisualState.Setters>
-                    <Setter Target="PART_BreadcrumbBar.Visibility" Value="Collapsed" />
-                  </VisualState.Setters>
-                </VisualState>
-              </VisualStateGroup>
               <VisualStateGroup x:Name="DataStates">
                 <VisualState x:Name="Ready" />
                 <VisualState x:Name="Empty">
@@ -15991,7 +15979,7 @@ Themes\Styles\Controls\WorldMap.xaml
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
               </Grid.RowDefinitions>
-              <BreadcrumbBar x:Name="PART_BreadcrumbBar" Margin="4,0,4,8" />
+              <BreadcrumbBar x:Name="PART_BreadcrumbBar" Margin="4,0,4,8" Visibility="Collapsed" />
               <local:TreemapChartPanel x:Name="PART_Panel" Grid.Row="1" />
               <StackPanel x:Name="EmptyRoot" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Visibility="Collapsed">
                 <FontIcon HorizontalAlignment="Center" FontSize="36" Foreground="{ThemeResource TreemapChartPlaceholderForeground}" Glyph="" />
@@ -28683,6 +28671,10 @@ Themes\Styles\Controls\WorldMap.xaml
         </ControlTemplate>
       </Setter.Value>
     </Setter>
+  </Style>
+  <Style x:Key="DefaultFontPickerFlyoutPresenterStyle" BasedOn="{StaticResource DefaultFlyoutPresenterStyle}" TargetType="FlyoutPresenter">
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="MaxWidth" Value="Infinity" />
   </Style>
   <Style x:Key="DefaultFontPickerItemStyle" BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />

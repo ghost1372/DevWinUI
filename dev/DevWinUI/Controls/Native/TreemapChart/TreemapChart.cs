@@ -1413,7 +1413,21 @@ public partial class TreemapChart : Control
 
     private void UpdateBreadcrumbState()
     {
+        if (_breadcrumbBar is null)
+        {
+            return;
+        }
+
         var visible = ShowBreadcrumb && IsDrillDownEnabled && (_hasHierarchy || _path.Count > 0);
-        VisualStateManager.GoToState(this, visible ? "BreadcrumbVisible" : "BreadcrumbHidden", false);
+        var wasVisible = _breadcrumbBar.Visibility == Visibility.Visible;
+
+        _breadcrumbBar.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+
+        if (visible && !wasVisible)
+        {
+            _breadcrumbLabels = null;
+            _breadcrumbBar.ItemsSource = null;
+            UpdateBreadcrumb();
+        }
     }
 }
