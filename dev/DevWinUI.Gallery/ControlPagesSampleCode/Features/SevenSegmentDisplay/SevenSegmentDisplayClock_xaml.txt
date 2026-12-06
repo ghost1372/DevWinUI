@@ -1,0 +1,4 @@
+﻿<dev:SevenSegmentDisplay x:Name="ClockDisplay"
+                         Height="120"
+                         BlinkColons="True"
+                         DigitCount="6" />

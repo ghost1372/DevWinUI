@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.DotMatrixDisplayPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="DotMatrixDisplay" Description="An LED dot-matrix board with scrolling, typewriter, blink, slide and ping-pong animations. Text supports inline markup: colors such as {red}, {green}, {#RRGGBB}, {/} and icons such as {icon:heart}, {icon:star}, {icon:check}, {icon:bell}." Doc="controls/dotMatrixDisplay" ResetRequested="ControlExample_ResetRequested">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Text">
+                        <local:OptionPanel>
+                            <TextBox Header="Text" PlaceholderText="Message" Text="{x:Bind Board.Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <local:ChoiceOption Header="Animation" Value="{x:Bind Board.Animation, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Direction" Value="{x:Bind Board.Direction, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Static Alignment" Value="{x:Bind Board.StaticAlignment, Mode=TwoWay}" />
+                            <Slider Header="Speed (columns/second)" Maximum="40" Minimum="1" Value="{x:Bind Board.Speed, Mode=TwoWay}" />
+                            <Slider Header="Hold Time (seconds)" Maximum="5" Minimum="0" StepFrequency="0.25" Value="{x:Bind Board.HoldTime, Mode=TwoWay}" />
+                            <Slider x:Name="SldColumns" Header="Columns" Maximum="120" Minimum="8" StepFrequency="1" Value="48" />
+                            <Slider x:Name="SldGap" Header="Gap (columns)" Maximum="120" Minimum="0" StepFrequency="1" Value="0" />
+                            <Slider x:Name="SldEdgeFade" Header="Edge Fade (columns)" Maximum="20" Minimum="0" StepFrequency="1" Value="0" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="LED Shape" Value="{x:Bind Board.LedShape, Mode=TwoWay}" />
+                            <local:BrushOption Header="LED Color" Value="{x:Bind Board.OnBrush, Mode=TwoWay}">
+                                <local:BrushOption.Items>
+                                    <local:BrushItem Title="Amber" Brush="#FFFF7800" />
+                                    <local:BrushItem Title="Red" Brush="#FFFF2828" />
+                                    <local:BrushItem Title="Green" Brush="#FF3CFF3C" />
+                                    <local:BrushItem Title="Cyan" Brush="#FF00E6FF" />
+                                </local:BrushOption.Items>
+                            </local:BrushOption>
+                            <Slider Header="Afterglow (seconds)" Maximum="1" Minimum="0" StepFrequency="0.05" Value="{x:Bind Board.Afterglow, Mode=TwoWay}" />
+                            <Slider Header="Brightness" Maximum="1" Minimum="0.1" StepFrequency="0.05" Value="{x:Bind Board.Brightness, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Is Glow Enabled" IsOn="{x:Bind Board.IsGlowEnabled, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Is Inverted" IsOn="{x:Bind Board.IsInverted, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Is Scrolling" IsOn="{x:Bind Board.IsScrolling, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Loop" IsOn="{x:Bind Board.Loop, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Pause On Pointer Over" IsOn="{x:Bind Board.PauseOnPointerOver, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Is Interactive (drag to scrub, click to pause)" IsOn="{x:Bind Board.IsInteractive, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Is Markup Enabled" IsOn="{x:Bind Board.IsMarkupEnabled, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Scrolling" CSharp="Win2d/DotMatrixDisplay/DotMatrixDisplayScrolling_cs.txt" Xaml="Win2d/DotMatrixDisplay/DotMatrixDisplayScrolling_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+                                <dev:DotMatrixDisplay x:Name="Board" Width="640" HorizontalAlignment="Left" Columns="{x:Bind (x:Int32)SldColumns.Value, Mode=OneWay}" EdgeFade="{x:Bind (x:Int32)SldEdgeFade.Value, Mode=OneWay}" Gap="{x:Bind (x:Int32)SldGap.Value, Mode=OneWay}" LoopCompleted="Board_LoopCompleted" MessageChanged="Board_MessageChanged" ScrollCompleted="Board_ScrollCompleted" Speed="14" Text="{}{icon:heart} {green}Hello{/} from {cyan}WinUI 3{/} {icon:star} Café crème, über ñandu €5" />
+                            </ScrollViewer>
+                            <TextBlock x:Name="StatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" />
+                        </StackPanel>
+                    </local:Sample>
+                    <local:Sample Title="Message queue" CSharp="Win2d/DotMatrixDisplay/DotMatrixDisplayQueue_cs.txt" Xaml="Win2d/DotMatrixDisplay/DotMatrixDisplayQueue_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+                                <dev:DotMatrixDisplay x:Name="QueueBoard" Width="640" HorizontalAlignment="Left" Animation="Typewriter" Columns="48" MessageChanged="QueueBoard_MessageChanged" />
+                            </ScrollViewer>
+                            <TextBlock x:Name="QueueStatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" />
+                        </StackPanel>
+                    </local:Sample>
+                    <local:Sample Title="Bitmap sprite" CSharp="Win2d/DotMatrixDisplay/DotMatrixDisplaySprite_cs.txt" Xaml="Win2d/DotMatrixDisplay/DotMatrixDisplaySprite_xaml.txt">
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+                            <dev:DotMatrixDisplay x:Name="SpriteBoard" Width="640" HorizontalAlignment="Left" Columns="48" Loaded="SpriteBoard_Loaded" Speed="10" />
+                        </ScrollViewer>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

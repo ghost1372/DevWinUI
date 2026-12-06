@@ -1,0 +1,14 @@
+﻿<dev:DotMatrixDisplay Width="640"
+                      HorizontalAlignment="Left"
+                      Columns="48"
+                      Speed="14"
+                      Text="{}{icon:heart} {green}Hello{/} from {cyan}WinUI 3{/} {icon:star}" />
+
+<!-- Other animations, shapes and colors -->
+<dev:DotMatrixDisplay Width="640"
+                      Animation="PingPong"
+                      Direction="LeftToRight"
+                      EdgeFade="4"
+                      Gap="8"
+                      LedShape="RoundedSquare"
+                      Text="PING PONG" />

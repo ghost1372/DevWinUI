@@ -1,0 +1,6 @@
+﻿<dev:DotMatrixDisplay x:Name="QueueBoard"
+                      Width="640"
+                      HorizontalAlignment="Left"
+                      Animation="Typewriter"
+                      Columns="48"
+                      MessageChanged="QueueBoard_MessageChanged" />

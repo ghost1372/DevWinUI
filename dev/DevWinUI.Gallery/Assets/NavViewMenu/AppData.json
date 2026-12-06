@@ -209,6 +209,20 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.DotMatrixDisplayPage",
+          "Title": "Dot Matrix Display",
+          "Subtitle": "An LED dot-matrix board with scrolling, typewriter, blink and slide animations, inline color and icon markup, message queues and bitmap sprites",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SevenSegmentDisplayPage",
+          "Title": "Seven Segment Display",
+          "Subtitle": "A seven-segment LED display for numbers, letters and clocks, with overflow handling, slant, glow and fade",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Countdown.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.WeekStripPage",
           "Title": "Week Strip",
           "Subtitle": "A horizontal week picker with navigation and support for other calendars, languages and numerals",

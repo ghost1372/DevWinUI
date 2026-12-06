@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.SevenSegmentDisplayPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="SevenSegmentDisplay" Description="A seven-segment LED display for numbers, letters and clocks, with digit count, overflow handling, slant, glow and fade." Doc="controls/sevenSegmentDisplay">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Display">
+                        <local:OptionPanel>
+                            <TextBox Header="Text (0-9, letters, - _ = ' &quot;, '.' and ':')" PlaceholderText="Try HELLO, 12:34, Err" Text="{x:Bind Display.Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <Slider x:Name="SldDigitCount" Header="Digit Count" Maximum="16" Minimum="1" StepFrequency="1" Value="6" />
+                            <local:ChoiceOption Header="Overflow Mode" Value="{x:Bind Display.OverflowMode, Mode=TwoWay}" />
+                            <Slider Header="Digit Spacing" Maximum="24" Minimum="0" StepFrequency="1" Value="{x:Bind Display.DigitSpacing, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Blink Colons" IsOn="{x:Bind Display.BlinkColons, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <local:BrushOption Header="Segment Color" Value="{x:Bind Display.OnBrush, Mode=TwoWay}">
+                                <local:BrushOption.Items>
+                                    <local:BrushItem Title="Green" Brush="#FF2E9E2E" />
+                                    <local:BrushItem Title="Cyan" Brush="#FF0099B8" />
+                                    <local:BrushItem Title="Amber" Brush="#FFE08A00" />
+                                    <local:BrushItem Title="Red" Brush="#FFD13438" />
+                                </local:BrushOption.Items>
+                            </local:BrushOption>
+                            <Slider x:Name="SldSlant" Header="Slant (degrees)" Maximum="25" Minimum="0" StepFrequency="1" Value="0" />
+                            <Slider x:Name="SldGlow" Header="Glow Radius" Maximum="30" Minimum="0" StepFrequency="1" Value="0" />
+                            <Slider x:Name="SldFade" Header="Fade (ms)" Maximum="500" Minimum="0" StepFrequency="25" Value="0" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Display" Xaml="Features/SevenSegmentDisplay/SevenSegmentDisplay_xaml.txt">
+                        <dev:SevenSegmentDisplay x:Name="Display" Height="160" DigitCount="{x:Bind (x:Int32)SldDigitCount.Value, Mode=OneWay}" FadeDuration="{x:Bind ToFadeDuration(SldFade.Value), Mode=OneWay}" GlowRadius="{x:Bind SldGlow.Value, Mode=OneWay}" Slant="{x:Bind SldSlant.Value, Mode=OneWay}" Text="12.3456" />
+                    </local:Sample>
+                    <local:Sample Title="Clock" CSharp="Features/SevenSegmentDisplay/SevenSegmentDisplayClock_cs.txt" Xaml="Features/SevenSegmentDisplay/SevenSegmentDisplayClock_xaml.txt">
+                        <dev:SevenSegmentDisplay x:Name="ClockDisplay" Height="120" BlinkColons="True" DigitCount="6" />
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,21 @@
+﻿// Ticks faster than once a second so the shown second never lags or skips.
+private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(250) };
+
+public MainPage()
+{
+    InitializeComponent();
+
+    _timer.Tick += (s, e) => ShowTime();
+    Loaded += (s, e) =>
+    {
+        ShowTime();
+        _timer.Start();
+    };
+    Unloaded += (s, e) => _timer.Stop();
+}
+
+private void ShowTime()
+{
+    // InvariantCulture keeps the digits 0-9 on every system language.
+    ClockDisplay.Text = DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
+}

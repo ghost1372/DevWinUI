@@ -1,0 +1,12 @@
+﻿// When Messages is not empty, the board plays them one after another and ignores Text.
+QueueBoard.Messages.Add("{icon:check} {green}Build passed{/} - 128 tests");
+QueueBoard.Messages.Add("{icon:bell} {yellow}Warning:{/} 3 nullable warnings");
+QueueBoard.Messages.Add("{icon:cross} {red}Deploy failed{/} - retrying in 5 min");
+
+private void QueueBoard_MessageChanged(object? sender, int index)
+{
+    QueueStatusText.Text = $"Message {index + 1} of {QueueBoard.Messages.Count}";
+}
+
+// Clear the queue to go back to Text
+QueueBoard.Messages.Clear();

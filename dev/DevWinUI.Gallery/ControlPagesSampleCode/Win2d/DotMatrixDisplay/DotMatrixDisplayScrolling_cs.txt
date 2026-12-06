@@ -1,0 +1,18 @@
+﻿// Events
+Board.MessageChanged += (s, index) => StatusText.Text = $"Message {index + 1} of {Board.Messages.Count}";
+Board.LoopCompleted += (s, e) => StatusText.Text = "Loop completed";
+Board.ScrollCompleted += (s, e) => StatusText.Text = "Scroll completed";
+
+// Change the text at runtime
+// Colors: {red} {green} {blue} {cyan} {yellow} {amber} {magenta} {white} {#RRGGBB} and {/} to reset
+// Icons: {icon:heart} star smile sad up down left right check cross bell bolt
+Board.Text = "{icon:heart} {green}Hello{/} from {cyan}WinUI 3{/}";
+
+// Animation, direction and look
+Board.Animation = DotMatrixDisplayAnimation.Typewriter;
+Board.Direction = DotMatrixDisplayScrollDirection.LeftToRight;
+Board.LedShape = DotMatrixDisplayLedShape.RoundedSquare;
+Board.StaticAlignment = HorizontalAlignment.Center;
+
+// Start over from the beginning
+Board.Restart();

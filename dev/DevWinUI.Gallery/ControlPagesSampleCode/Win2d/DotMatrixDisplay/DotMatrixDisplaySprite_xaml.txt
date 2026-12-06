@@ -1,0 +1,5 @@
+﻿<dev:DotMatrixDisplay x:Name="SpriteBoard"
+                      Width="640"
+                      HorizontalAlignment="Left"
+                      Columns="48"
+                      Speed="10" />

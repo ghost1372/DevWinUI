@@ -1,0 +1,12 @@
+﻿<dev:SevenSegmentDisplay Height="160"
+                         DigitCount="6"
+                         Text="12.3456" />
+
+<!-- Overflow, slant, glow and fade -->
+<dev:SevenSegmentDisplay Height="160"
+                         DigitCount="4"
+                         FadeDuration="0:0:0.25"
+                         GlowRadius="12"
+                         OverflowMode="Dashes"
+                         Slant="10"
+                         Text="HELLO" />
