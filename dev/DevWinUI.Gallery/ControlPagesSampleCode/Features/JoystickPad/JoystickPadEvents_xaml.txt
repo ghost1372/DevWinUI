@@ -1,0 +1,9 @@
+<dev:JoystickPad x:Name="EventPad"
+                 Width="180"
+                 Height="180"
+                 InteractionEnded="EventPad_InteractionEnded"
+                 InteractionStarted="EventPad_InteractionStarted"
+                 ValueChanged="EventPad_ValueChanged" />
+
+<Button Click="Recenter_Click"
+        Content="Recenter" />

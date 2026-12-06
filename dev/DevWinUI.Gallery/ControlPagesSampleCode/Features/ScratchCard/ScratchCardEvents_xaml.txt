@@ -1,0 +1,19 @@
+<dev:ScratchCard x:Name="EventCard"
+                 Width="260"
+                 Height="160"
+                 CardReset="EventCard_CardReset"
+                 CoverBrush="Goldenrod"
+                 ProgressChanged="EventCard_ProgressChanged"
+                 Revealed="EventCard_Revealed"
+                 ScratchStarted="EventCard_ScratchStarted">
+    <Grid Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}">
+        <TextBlock HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Text="WINNER" />
+    </Grid>
+</dev:ScratchCard>
+
+<Button Click="EventCardReset_Click"
+        Content="Reset" />

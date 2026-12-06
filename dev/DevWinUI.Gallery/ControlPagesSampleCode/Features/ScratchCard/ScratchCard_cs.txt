@@ -1,0 +1,22 @@
+// Cover appearance
+Demo.CoverStyle = ScratchCardCoverStyle.Noise;      // Foil, Noise or Pattern
+Demo.CoverBrush = new SolidColorBrush(Colors.Goldenrod);
+Demo.HintText = "SCRATCH HERE";
+
+// Use an image as the cover instead of a style.
+Demo.CoverImageUri = new Uri("ms-appx:///Assets/AppIcon.png");
+Demo.CoverImageUri = null;                          // back to the style
+
+// Scratching
+Demo.BrushSize = 32;
+Demo.RevealThreshold = 0.5;                         // part of the card to clear before it reveals
+Demo.AutoReveal = true;                             // false: reveal only with Reveal()
+
+// Reveal effects can be combined.
+Demo.RevealEffect = ScratchCardRevealEffects.Bounce | ScratchCardRevealEffects.Confetti;
+Demo.ConfettiCount = 120;
+
+// Reveal now (pass false to skip the animation and effects) or start over.
+Demo.Reveal();
+Demo.Reveal(false);
+Demo.Reset();

@@ -1,0 +1,28 @@
+<dev:ScratchCard x:Name="CouponCard"
+                 Width="340"
+                 Height="120"
+                 BrushSize="28"
+                 CoverBrush="Peru"
+                 CoverStyle="Pattern"
+                 HintText="SCRATCH FOR YOUR CODE"
+                 RevealEffect="Confetti"
+                 Revealed="CouponCard_Revealed">
+    <Grid Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="2">
+            <TextBlock HorizontalAlignment="Center"
+                       Text="20% OFF" />
+            <TextBlock HorizontalAlignment="Center"
+                       FontFamily="Consolas"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Text="DEVWIN-2026" />
+        </StackPanel>
+    </Grid>
+</dev:ScratchCard>
+
+<Button x:Name="CopyCodeButton"
+        Click="CopyCode_Click"
+        Content="Copy code"
+        IsEnabled="False" />

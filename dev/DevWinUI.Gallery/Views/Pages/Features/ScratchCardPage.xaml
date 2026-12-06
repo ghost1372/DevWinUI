@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.ScratchCardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="DemoGoldBrush" Color="#FFD4AF37" />
+                    <SolidColorBrush x:Key="DemoCopperBrush" Color="#FFB87333" />
+                    <SolidColorBrush x:Key="DemoBlueBrush" Color="#FF466EB4" />
+                    <SolidColorBrush x:Key="DemoOrangeBrush" Color="#FFFFAA32" />
+                    <LinearGradientBrush x:Key="DemoPrizeBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FF6A11CB" />
+                        <GradientStop Offset="1" Color="#FF2575FC" />
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="DemoPrizeTitleBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="DemoPrizeAmountBrush" Color="#FFFFE066" />
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="DemoGoldBrush" Color="#FFC9A227" />
+                    <SolidColorBrush x:Key="DemoCopperBrush" Color="#FFAD6A2E" />
+                    <SolidColorBrush x:Key="DemoBlueBrush" Color="#FF3E64A8" />
+                    <SolidColorBrush x:Key="DemoOrangeBrush" Color="#FFF29A1F" />
+                    <LinearGradientBrush x:Key="DemoPrizeBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FF7A2FD6" />
+                        <GradientStop Offset="1" Color="#FF3A82F7" />
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="DemoPrizeTitleBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="DemoPrizeAmountBrush" Color="#FFFFE066" />
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="DemoGoldBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="DemoCopperBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="DemoBlueBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="DemoOrangeBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="DemoPrizeBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="DemoPrizeTitleBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="DemoPrizeAmountBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="ScratchCard" CSharp="Features/ScratchCard/ScratchCard_cs.txt" Description="A scratch-off card that hides any content under a foil, noise, pattern or image cover. It tracks progress, reveals automatically and can bounce and launch confetti." Doc="controls/scratchCard" ResetRequested="ControlExample_ResetRequested" Xaml="Features/ScratchCard/ScratchCard_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Scratching">
+                        <local:OptionPanel>
+                            <Slider Header="Brush size" Maximum="64" Minimum="8" StepFrequency="2" Value="{x:Bind Demo.BrushSize, Mode=TwoWay}" />
+                            <Slider Header="Reveal threshold" Maximum="0.95" Minimum="0.2" SmallChange="0.05" StepFrequency="0.05" Value="{x:Bind Demo.RevealThreshold, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Auto reveal" IsOn="{x:Bind Demo.AutoReveal, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Allow keyboard reveal" IsOn="{x:Bind Demo.AllowKeyboardReveal, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Cover">
+                        <local:OptionPanel>
+                            <local:BrushOption Header="Cover color" SelectedIndex="0" Value="{x:Bind Demo.CoverBrush, Mode=TwoWay}">
+                                <local:BrushOption.Items>
+                                    <local:BrushItem Title="Silver" Brush="#FFC0C0C8" />
+                                    <local:BrushItem Title="Gold" Brush="#FFD4AF37" />
+                                    <local:BrushItem Title="Copper" Brush="#FFB87333" />
+                                    <local:BrushItem Title="Blue" Brush="#FF466EB4" />
+                                    <local:BrushItem Title="Orange" Brush="#FFFFAA32" />
+                                </local:BrushOption.Items>
+                            </local:BrushOption>
+                            <local:ChoiceOption Header="Cover style" Value="{x:Bind Demo.CoverStyle, Mode=TwoWay}" />
+                            <ToggleSwitch x:Name="ImageCoverSwitch" Header="Use an image cover" Toggled="ImageCoverSwitch_Toggled" />
+                            <TextBox Header="Hint text" Text="{x:Bind Demo.HintText, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Reveal">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Reveal effect" Value="{x:Bind Demo.RevealEffect, Mode=TwoWay}" />
+                            <Slider Header="Confetti count" Maximum="200" Minimum="10" StepFrequency="10" Value="{x:Bind Demo.ConfettiCount, Mode=TwoWay}" />
+                            <Button HorizontalAlignment="Stretch" Click="Reveal_Click" Content="Reveal" IsEnabled="{x:Bind IsNotRevealed(Demo.IsRevealed), Mode=OneWay}" />
+                            <Button HorizontalAlignment="Stretch" Click="Reset_Click" Content="Reset card" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="12">
+                    <dev:ScratchCard x:Name="Demo" Width="420" Height="260" HorizontalAlignment="Left" HintText="SCRATCH HERE">
+                        <Grid Background="{ThemeResource DemoPrizeBackgroundBrush}">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock HorizontalAlignment="Center" FontSize="28" FontWeight="SemiBold" Foreground="{ThemeResource DemoPrizeTitleBrush}" Text="YOU WIN!" />
+                                <TextBlock HorizontalAlignment="Center" FontSize="72" FontWeight="Bold" Foreground="{ThemeResource DemoPrizeAmountBrush}" Text="$100" />
+                            </StackPanel>
+                        </Grid>
+                    </dev:ScratchCard>
+                    <TextBlock Text="{x:Bind GetStatus(Demo.IsRevealed, Demo.ScratchProgress), Mode=OneWay}" />
+                    <ProgressBar Width="420" HorizontalAlignment="Left" Maximum="1" Minimum="0" Value="{x:Bind Demo.ScratchProgress, Mode=OneWay}" />
+                </StackPanel>
+            </local:ControlExample>
+
+            <local:ControlExample Title="ScratchCard Examples" Description="A set of cards, events, and a coupon you copy after it is revealed." Doc="controls/scratchCard">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Card gallery" Xaml="Features/ScratchCard/ScratchCardGallery_xaml.txt">
+                        <VariableSizedWrapGrid Orientation="Horizontal">
+                            <dev:ScratchCard Width="220" Height="130" Margin="0,0,16,16" BrushSize="20" CoverBrush="{ThemeResource DemoGoldBrush}" HintText="SCRATCH">
+                                <Grid Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}">
+                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="32" FontWeight="Bold" Foreground="{ThemeResource SystemFillColorSuccessBrush}" Text="LUCKY 7" />
+                                </Grid>
+                            </dev:ScratchCard>
+
+                            <dev:ScratchCard Width="220" Height="130" Margin="0,0,16,16" BrushSize="32" CoverBrush="{ThemeResource DemoCopperBrush}" HintText="TRY ME" RevealThreshold="0.4">
+                                <Grid Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Better luck next time" />
+                                </Grid>
+                            </dev:ScratchCard>
+
+                            <dev:ScratchCard Width="220" Height="130" Margin="0,0,16,16" BrushSize="26" CoverBrush="{ThemeResource DemoOrangeBrush}" CoverStyle="Pattern" HintText="" RevealEffect="BounceAndConfetti">
+                                <Grid Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
+                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="{ThemeResource SystemFillColorCautionBrush}" Text="SURPRISE!" />
+                                </Grid>
+                            </dev:ScratchCard>
+
+                            <dev:ScratchCard Width="220" Height="130" Margin="0,0,16,16" BrushSize="26" CoverBrush="{ThemeResource DemoBlueBrush}" CoverStyle="Noise" HintText="NOISY" RevealEffect="Bounce">
+                                <Grid Background="{ThemeResource SystemFillColorAttentionBackgroundBrush}">
+                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" FontWeight="SemiBold" Foreground="{ThemeResource SystemFillColorAttentionBrush}" Text="Noise cover" />
+                                </Grid>
+                            </dev:ScratchCard>
+                        </VariableSizedWrapGrid>
+                    </local:Sample>
+
+                    <local:Sample Title="Events" CSharp="Features/ScratchCard/ScratchCardEvents_cs.txt" Xaml="Features/ScratchCard/ScratchCardEvents_xaml.txt">
+                        <StackPanel Orientation="Horizontal" Spacing="24">
+                            <dev:ScratchCard x:Name="EventCard" Width="260" Height="160" CardReset="EventCard_CardReset" CoverBrush="{ThemeResource DemoGoldBrush}" ProgressChanged="EventCard_ProgressChanged" Revealed="EventCard_Revealed" ScratchStarted="EventCard_ScratchStarted">
+                                <Grid Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}">
+                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="{ThemeResource SystemFillColorSuccessBrush}" Text="WINNER" />
+                                </Grid>
+                            </dev:ScratchCard>
+                            <StackPanel Spacing="8">
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Events" />
+                                <TextBlock x:Name="EventLog" MinWidth="200" Style="{StaticResource CaptionTextBlockStyle}" Text="No events yet" />
+                                <Button Click="EventCardReset_Click" Content="Reset" />
+                            </StackPanel>
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Coupon" CSharp="Features/ScratchCard/ScratchCardCoupon_cs.txt" Xaml="Features/ScratchCard/ScratchCardCoupon_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <dev:ScratchCard x:Name="CouponCard" Width="340" Height="120" HorizontalAlignment="Left" BrushSize="28" CoverBrush="{ThemeResource DemoCopperBrush}" CoverStyle="Pattern" HintText="SCRATCH FOR YOUR CODE" RevealEffect="Confetti" Revealed="CouponCard_Revealed">
+                                <Grid Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="20% OFF" />
+                                        <TextBlock HorizontalAlignment="Center" FontFamily="Consolas" FontSize="26" FontWeight="Bold" Text="DEVWIN-2026" />
+                                    </StackPanel>
+                                </Grid>
+                            </dev:ScratchCard>
+                            <Button x:Name="CopyCodeButton" Click="CopyCode_Click" Content="Copy code" IsEnabled="False" />
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

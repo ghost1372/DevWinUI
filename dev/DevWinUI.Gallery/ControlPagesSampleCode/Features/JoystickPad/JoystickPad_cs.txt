@@ -1,0 +1,32 @@
+// Use the stick to move something every frame.
+// X and Y go from -1 to 1. Y is positive when the stick is pushed up.
+private const double Speed = 180;
+private long _last = Stopwatch.GetTimestamp();
+private double _x = 160;
+private double _y = 110;
+
+private void OnRendering(object? sender, object e)
+{
+    var now = Stopwatch.GetTimestamp();
+    var dt = Math.Min((now - _last) / (double)Stopwatch.Frequency, 0.05);
+    _last = now;
+
+    _x = Math.Clamp(_x + Pad.X * Speed * dt, 10, Arena.Width - 10);
+    _y = Math.Clamp(_y - Pad.Y * Speed * dt, 10, Arena.Height - 10);
+
+    Canvas.SetLeft(Dot, _x - 10);
+    Canvas.SetTop(Dot, _y - 10);
+}
+
+// Subscribe while the page is loaded.
+Loaded += (s, e) => CompositionTarget.Rendering += OnRendering;
+Unloaded += (s, e) => CompositionTarget.Rendering -= OnRendering;
+
+// Change behavior from code.
+Pad.Mode = JoystickPadMode.EightWay;
+Pad.DeadZone = 0.15;
+Pad.ReturnToCenter = false;
+Pad.ThumbBrush = new SolidColorBrush(Colors.SeaGreen);
+
+// Put the thumb back in the middle (pass false to skip the animation).
+Pad.Recenter();

@@ -1,0 +1,5 @@
+// Both sticks share one handler. Read each pad's X and Y directly.
+private void DualPad_ValueChanged(JoystickPad sender, Vector2 value)
+{
+    DualText.Text = $"Move: {MovePad.X:0.00}, {MovePad.Y:0.00}   Look: {LookPad.X:0.00}, {LookPad.Y:0.00}";
+}

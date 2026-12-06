@@ -1,0 +1,65 @@
+<dev:ScratchCard Width="220"
+                 Height="130"
+                 BrushSize="20"
+                 CoverBrush="Goldenrod"
+                 HintText="SCRATCH">
+    <Grid Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}">
+        <TextBlock HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                   Text="LUCKY 7" />
+    </Grid>
+</dev:ScratchCard>
+
+<!-- A lower threshold reveals the card sooner. -->
+<dev:ScratchCard Width="220"
+                 Height="130"
+                 BrushSize="32"
+                 CoverBrush="Peru"
+                 HintText="TRY ME"
+                 RevealThreshold="0.4">
+    <Grid Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+        <TextBlock HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontSize="18"
+                   Text="Better luck next time" />
+    </Grid>
+</dev:ScratchCard>
+
+<!-- Pattern cover with bounce and confetti, and no hint text. -->
+<dev:ScratchCard Width="220"
+                 Height="130"
+                 BrushSize="26"
+                 CoverBrush="Orange"
+                 CoverStyle="Pattern"
+                 HintText=""
+                 RevealEffect="BounceAndConfetti">
+    <Grid Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
+        <TextBlock HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                   Text="SURPRISE!" />
+    </Grid>
+</dev:ScratchCard>
+
+<!-- Noise cover with bounce. -->
+<dev:ScratchCard Width="220"
+                 Height="130"
+                 BrushSize="26"
+                 CoverBrush="SteelBlue"
+                 CoverStyle="Noise"
+                 HintText="NOISY"
+                 RevealEffect="Bounce">
+    <Grid Background="{ThemeResource SystemFillColorAttentionBackgroundBrush}">
+        <TextBlock HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontSize="24"
+                   FontWeight="SemiBold"
+                   Foreground="{ThemeResource SystemFillColorAttentionBrush}"
+                   Text="Noise cover" />
+    </Grid>
+</dev:ScratchCard>

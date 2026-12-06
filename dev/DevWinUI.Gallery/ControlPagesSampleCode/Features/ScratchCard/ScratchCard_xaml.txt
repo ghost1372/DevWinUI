@@ -1,0 +1,32 @@
+<!-- Anything you put inside the card is the hidden content. -->
+<dev:ScratchCard x:Name="Demo"
+                 Width="420"
+                 Height="260"
+                 AllowKeyboardReveal="True"
+                 AutoReveal="True"
+                 BrushSize="24"
+                 CoverBrush="Silver"
+                 CoverStyle="Foil"
+                 HintText="SCRATCH HERE"
+                 RevealEffect="BounceAndConfetti"
+                 RevealThreshold="0.55">
+    <Grid Background="{ThemeResource AccentFillColorDefaultBrush}">
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="2">
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="28"
+                       FontWeight="SemiBold"
+                       Text="YOU WIN!" />
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="72"
+                       FontWeight="Bold"
+                       Text="$100" />
+        </StackPanel>
+    </Grid>
+</dev:ScratchCard>
+
+<!-- IsRevealed and ScratchProgress (0 to 1) are bindable. -->
+<ProgressBar Maximum="1"
+             Minimum="0"
+             Value="{x:Bind Demo.ScratchProgress, Mode=OneWay}" />

@@ -1,0 +1,19 @@
+<dev:JoystickPad x:Name="Pad"
+                 Width="220"
+                 Height="220"
+                 DeadZone="0.1"
+                 Mode="Analog"
+                 ReturnToCenter="True"
+                 ShowAxes="True"
+                 ShowDeadZoneRing="True"
+                 SpringDamping="12"
+                 SpringStiffness="200"
+                 ThumbSizeRatio="0.4" />
+
+<!-- Live values are available as bindable properties: X, Y, Magnitude, Angle, IsActive -->
+<TextBlock>
+    <Run Text="X " />
+    <Run Text="{x:Bind Pad.X, Mode=OneWay}" />
+    <Run Text=" Y " />
+    <Run Text="{x:Bind Pad.Y, Mode=OneWay}" />
+</TextBlock>

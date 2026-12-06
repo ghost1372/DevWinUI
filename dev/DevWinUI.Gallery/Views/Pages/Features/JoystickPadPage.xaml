@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.JoystickPadPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="JoystickPad" CSharp="Features/JoystickPad/JoystickPad_cs.txt" Description="A virtual joystick with analog, four-way and eight-way modes, a dead zone, spring-back animation and live X, Y, magnitude and angle values." Doc="controls/joystickPad" ResetRequested="ControlExample_ResetRequested" Xaml="Features/JoystickPad/JoystickPad_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Mode" Value="{x:Bind Pad.Mode, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Return to center" IsOn="{x:Bind Pad.ReturnToCenter, Mode=TwoWay}" />
+                            <Slider Header="Dead zone" Maximum="0.5" Minimum="0" StepFrequency="0.01" Value="{x:Bind Pad.DeadZone, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Is enabled" IsOn="{x:Bind Pad.IsEnabled, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Spring">
+                        <local:OptionPanel>
+                            <Slider Header="Spring stiffness" Maximum="600" Minimum="20" Value="{x:Bind Pad.SpringStiffness, Mode=TwoWay}" />
+                            <Slider Header="Spring damping" Maximum="40" Minimum="1" Value="{x:Bind Pad.SpringDamping, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Show axes" IsOn="{x:Bind Pad.ShowAxes, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show dead zone ring" IsOn="{x:Bind Pad.ShowDeadZoneRing, Mode=TwoWay}" />
+                            <Slider Header="Thumb size" Maximum="0.8" Minimum="0.1" StepFrequency="0.05" Value="{x:Bind Pad.ThumbSizeRatio, Mode=TwoWay}" />
+                            <local:BrushOption Header="Thumb color" Value="{x:Bind Pad.ThumbBrush, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="16">
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+                        <StackPanel Orientation="Horizontal" Spacing="24">
+                            <dev:JoystickPad x:Name="Pad" Width="220" Height="220" />
+
+                            <Border BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="{StaticResource ControlCornerRadius}">
+                                <Canvas x:Name="Arena" Width="320" Height="220" FlowDirection="LeftToRight">
+                                    <Ellipse x:Name="Dot" Width="20" Height="20" Fill="{ThemeResource AccentFillColorDefaultBrush}" />
+                                </Canvas>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <StackPanel Orientation="Horizontal" Spacing="24">
+                        <TextBlock>
+                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="X " />
+                            <Run Text="{x:Bind FormatValue(Pad.X), Mode=OneWay}" />
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Y " />
+                            <Run Text="{x:Bind FormatValue(Pad.Y), Mode=OneWay}" />
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Magnitude " />
+                            <Run Text="{x:Bind FormatValue(Pad.Magnitude), Mode=OneWay}" />
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Angle " />
+                            <Run Text="{x:Bind FormatAngle(Pad.Angle), Mode=OneWay}" />
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Active " />
+                            <Run Text="{x:Bind FormatBool(Pad.IsActive), Mode=OneWay}" />
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </local:ControlExample>
+
+            <local:ControlExample Title="JoystickPad Examples" Description="Direction pads, events, two sticks side by side and different spring feels." Doc="controls/joystickPad">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Four-way and eight-way" CSharp="Features/JoystickPad/JoystickPadDirections_cs.txt" Xaml="Features/JoystickPad/JoystickPadDirections_xaml.txt">
+                        <StackPanel Orientation="Horizontal" Spacing="48">
+                            <StackPanel Spacing="8">
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Four-way" />
+                                <dev:JoystickPad x:Name="FourWayPad" Width="160" Height="160" Mode="FourWay" ValueChanged="FourWayPad_ValueChanged" />
+                                <TextBlock x:Name="FourWayText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Center" />
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Eight-way" />
+                                <dev:JoystickPad x:Name="EightWayPad" Width="160" Height="160" Mode="EightWay" ValueChanged="EightWayPad_ValueChanged" />
+                                <TextBlock x:Name="EightWayText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Center" />
+                            </StackPanel>
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Events" CSharp="Features/JoystickPad/JoystickPadEvents_cs.txt" Xaml="Features/JoystickPad/JoystickPadEvents_xaml.txt">
+                        <StackPanel Orientation="Horizontal" Spacing="32">
+                            <dev:JoystickPad x:Name="EventPad" Width="180" Height="180" InteractionEnded="EventPad_InteractionEnded" InteractionStarted="EventPad_InteractionStarted" ValueChanged="EventPad_ValueChanged" />
+                            <StackPanel Spacing="8">
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Events" />
+                                <TextBlock x:Name="EventLog" MinWidth="240" Style="{StaticResource CaptionTextBlockStyle}" Text="No events yet" />
+                                <Button Click="Recenter_Click" Content="Recenter" />
+                            </StackPanel>
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Two sticks" CSharp="Features/JoystickPad/JoystickPadDual_cs.txt" Xaml="Features/JoystickPad/JoystickPadDual_xaml.txt">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="24">
+                            <StackPanel Spacing="8">
+                                <dev:JoystickPad x:Name="MovePad" Width="170" Height="170" ValueChanged="DualPad_ValueChanged" />
+                                <TextBlock HorizontalAlignment="Center" Text="Move" />
+                            </StackPanel>
+                            <TextBlock x:Name="DualText" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Move: 0.00, 0.00   Look: 0.00, 0.00" TextAlignment="Center" />
+                            <StackPanel Grid.Column="2" Spacing="8">
+                                <dev:JoystickPad x:Name="LookPad" Width="170" Height="170" ThumbBrush="{ThemeResource SystemFillColorCautionBrush}" ValueChanged="DualPad_ValueChanged" />
+                                <TextBlock HorizontalAlignment="Center" Text="Look" />
+                            </StackPanel>
+                        </Grid>
+                    </local:Sample>
+
+                    <local:Sample Title="Spring feel" Xaml="Features/JoystickPad/JoystickPadSpring_xaml.txt">
+                        <StackPanel Orientation="Horizontal" Spacing="32">
+                            <StackPanel Spacing="8">
+                                <dev:JoystickPad Width="150" Height="150" SpringDamping="20" SpringStiffness="400" />
+                                <TextBlock HorizontalAlignment="Center" Text="Snappy" />
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <dev:JoystickPad Width="150" Height="150" SpringDamping="4" SpringStiffness="120" />
+                                <TextBlock HorizontalAlignment="Center" Text="Bouncy" />
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <dev:JoystickPad Width="150" Height="150" ReturnToCenter="False" ShowAxes="False" ThumbSizeRatio="0.3" />
+                                <TextBlock HorizontalAlignment="Center" Text="Stays where you leave it" />
+                            </StackPanel>
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

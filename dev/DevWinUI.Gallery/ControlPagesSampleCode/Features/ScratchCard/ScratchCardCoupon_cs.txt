@@ -1,0 +1,12 @@
+// Enable the button once the code is visible.
+private void CouponCard_Revealed(ScratchCard sender, object args)
+{
+    CopyCodeButton.IsEnabled = true;
+}
+
+private void CopyCode_Click(object sender, RoutedEventArgs e)
+{
+    var package = new DataPackage();
+    package.SetText("DEVWIN-2026");
+    Clipboard.SetContent(package);
+}

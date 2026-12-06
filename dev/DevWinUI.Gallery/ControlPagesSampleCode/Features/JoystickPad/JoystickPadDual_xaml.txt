@@ -1,0 +1,19 @@
+<Grid ColumnDefinitions="Auto,*,Auto"
+      ColumnSpacing="24">
+    <dev:JoystickPad x:Name="MovePad"
+                     Width="170"
+                     Height="170"
+                     ValueChanged="DualPad_ValueChanged" />
+
+    <TextBlock x:Name="DualText"
+               Grid.Column="1"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center" />
+
+    <dev:JoystickPad x:Name="LookPad"
+                     Grid.Column="2"
+                     Width="170"
+                     Height="170"
+                     ThumbBrush="{ThemeResource SystemFillColorCautionBrush}"
+                     ValueChanged="DualPad_ValueChanged" />
+</Grid>

@@ -209,6 +209,20 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.JoystickPadPage",
+          "Title": "Joystick Pad",
+          "Subtitle": "A virtual joystick with analog, four-way and eight-way modes, dead zone, spring-back and live X, Y, magnitude and angle values",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Slider.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ScratchCardPage",
+          "Title": "Scratch Card",
+          "Subtitle": "A scratch-off card with foil, noise, pattern or image covers, progress tracking, auto reveal, bounce and confetti",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/InkToolbar.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.RadialMenuPiePage",
           "Title": "Radial Menu Pie",
           "Subtitle": "A radial context menu with nested submenus, sub-rings, an outer ring, icons and images, node layouts and keyboard support",

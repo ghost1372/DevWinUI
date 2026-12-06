@@ -1,0 +1,17 @@
+<!-- Higher stiffness is faster, lower damping is bouncier. -->
+<dev:JoystickPad Width="150"
+                 Height="150"
+                 SpringDamping="20"
+                 SpringStiffness="400" />
+
+<dev:JoystickPad Width="150"
+                 Height="150"
+                 SpringDamping="4"
+                 SpringStiffness="120" />
+
+<!-- Without ReturnToCenter the thumb stays where you leave it. -->
+<dev:JoystickPad Width="150"
+                 Height="150"
+                 ReturnToCenter="False"
+                 ShowAxes="False"
+                 ThumbSizeRatio="0.3" />

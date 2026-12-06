@@ -1,0 +1,12 @@
+<!-- FourWay snaps to up, down, left and right. EightWay adds the diagonals. -->
+<dev:JoystickPad x:Name="FourWayPad"
+                 Width="160"
+                 Height="160"
+                 Mode="FourWay"
+                 ValueChanged="FourWayPad_ValueChanged" />
+
+<dev:JoystickPad x:Name="EightWayPad"
+                 Width="160"
+                 Height="160"
+                 Mode="EightWay"
+                 ValueChanged="EightWayPad_ValueChanged" />

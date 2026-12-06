@@ -1,0 +1,20 @@
+private static string Direction(Vector2 value)
+{
+    const float threshold = 0.3f;
+
+    var vertical = value.Y > threshold ? "Up" : value.Y < -threshold ? "Down" : "";
+    var horizontal = value.X > threshold ? "Right" : value.X < -threshold ? "Left" : "";
+    var text = $"{vertical} {horizontal}".Trim();
+
+    return text.Length == 0 ? "Center" : text;
+}
+
+private void FourWayPad_ValueChanged(JoystickPad sender, Vector2 value)
+{
+    FourWayText.Text = Direction(value);
+}
+
+private void EightWayPad_ValueChanged(JoystickPad sender, Vector2 value)
+{
+    EightWayText.Text = Direction(value);
+}
