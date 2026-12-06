@@ -199,6 +199,9 @@ dotnet add package DevWinUI.Shader
 ### SignalStrength
 ![SignalStrength](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SignalStrength.gif)
 
+### BatteryIndicator
+![BatteryIndicator](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/BatteryIndicator.gif)
+
 ### SevenSegmentDisplay
 ![SevenSegmentDisplay](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SevenSegmentDisplay.gif)
 
