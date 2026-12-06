@@ -115,7 +115,7 @@
 
                 <ItemsRepeater ItemTemplate="{StaticResource CardTemplate}" ItemsSource="{x:Bind}">
                     <ItemsRepeater.Layout>
-                        <UniformGridLayout ItemsStretch="Fill" MinColumnSpacing="12" MinItemHeight="96" MinItemWidth="340" MinRowSpacing="12" />
+                        <UniformGridLayout ItemsStretch="Fill" MinColumnSpacing="12" MinItemHeight="104" MinItemWidth="340" MinRowSpacing="12" />
                     </ItemsRepeater.Layout>
                 </ItemsRepeater>
             </StackPanel>
