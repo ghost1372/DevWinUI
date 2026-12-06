@@ -56,7 +56,7 @@
                     <local:Sample Title="Scrolling" CSharp="Win2d/DotMatrixDisplay/DotMatrixDisplayScrolling_cs.txt" Xaml="Win2d/DotMatrixDisplay/DotMatrixDisplayScrolling_xaml.txt">
                         <StackPanel Spacing="12">
                             <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
-                                <dev:DotMatrixDisplay x:Name="Board" Width="640" HorizontalAlignment="Left" Columns="{x:Bind (x:Int32)SldColumns.Value, Mode=OneWay}" EdgeFade="{x:Bind (x:Int32)SldEdgeFade.Value, Mode=OneWay}" Gap="{x:Bind (x:Int32)SldGap.Value, Mode=OneWay}" LoopCompleted="Board_LoopCompleted" MessageChanged="Board_MessageChanged" ScrollCompleted="Board_ScrollCompleted" Speed="14" Text="{}{icon:heart} {green}Hello{/} from {cyan}WinUI 3{/} {icon:star} Café crème, über ñandu €5" />
+                                <dev:DotMatrixDisplay x:Name="Board" Width="640" HorizontalAlignment="Left" Columns="{x:Bind (x:Int32)SldColumns.Value, Mode=OneWay}" EdgeFade="{x:Bind (x:Int32)SldEdgeFade.Value, Mode=OneWay}" Gap="{x:Bind (x:Int32)SldGap.Value, Mode=OneWay}" LoopCompleted="Board_LoopCompleted" MessageChanged="Board_MessageChanged" ScrollCompleted="Board_ScrollCompleted" Speed="14" Text="{}{icon:heart} {green}Hello{/} from {cyan}DevWinUI{/} {icon:star} Café crème, über ñandu €5" />
                             </ScrollViewer>
                             <TextBlock x:Name="StatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" />
                         </StackPanel>

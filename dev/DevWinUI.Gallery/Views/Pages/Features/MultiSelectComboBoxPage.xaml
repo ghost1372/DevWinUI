@@ -89,11 +89,6 @@
                     </local:Sample>
                 </local:ControlExample.Samples>
             </local:ControlExample>
-
-            <!--  Localization  -->
-            <local:ControlExample Title="Localization" CSharp="Features/MultiSelectComboBox/MultiSelectComboBoxLocalization_cs.txt" Description="Every string the control shows, including the format strings used for chips and screen reader announcements, can be replaced." Doc="controls/multiSelectComboBox" Xaml="Features/MultiSelectComboBox/MultiSelectComboBoxLocalization_xaml.txt">
-                <dev:MultiSelectComboBox x:Name="GermanBox" MaxWidth="520" HorizontalAlignment="Left" ApplyButtonText="Übernehmen" ClearAllText="Alle löschen" ClearButtonAutomationName="Auswahl löschen" CollapseItemFormat="{}{0} einklappen" CountFormat="{}{0} von {1} ausgewählt" ExpandItemFormat="{}{0} ausklappen" Header="Custom strings (German)" MaxVisibleChips="2" NoItemsText="Keine Einträge" NoMatchesText="Keine Treffer" PartlySelectedItemFormat="{}{0}, teilweise ausgewählt" PlaceholderText="Länder wählen…" RemoveChipFormat="{}{0} entfernen" SearchBoxAutomationName="Einträge durchsuchen" SearchPlaceholderText="Suchen…" SelectAllResultsText="Alle Treffer auswählen" SelectAllText="Alle auswählen" SelectedItemFormat="{}{0}, ausgewählt" ShowApplyButton="True" SummaryChipFormat="{}{0} ausgewählt" UnselectedItemFormat="{}{0}, nicht ausgewählt" />
-            </local:ControlExample>
         </StackPanel>
     </ScrollViewer>
 </Page>

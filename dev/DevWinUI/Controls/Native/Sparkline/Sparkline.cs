@@ -4,7 +4,6 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Shapes;
 using Windows.System;
-using Windows.UI.ViewManagement;
 using DispatcherQueuePriority = Microsoft.UI.Dispatching.DispatcherQueuePriority;
 using Path = Microsoft.UI.Xaml.Shapes.Path;
 
@@ -98,9 +97,6 @@ public partial class Sparkline : Control
     private const double AutoPointsPerDip = 2;
     private const double AutoColumnMinWidth = 2;
     private const int MinimumPointBudget = 4;
-
-    private static readonly UISettings _uiSettings = new();
-
     private Canvas? _canvas;
     private Rectangle? _rangeBand;
     private Line? _baselineLine;
@@ -173,7 +169,7 @@ public partial class Sparkline : Control
 
     public void PlayEntranceAnimation()
     {
-        if (_canvas is null || !IsLoaded || _data.Length == 0 || !IsEntranceAnimationEnabled || !_uiSettings.AnimationsEnabled)
+        if (_canvas is null || !IsLoaded || _data.Length == 0 || !IsEntranceAnimationEnabled)
         {
             return;
         }

@@ -9,8 +9,6 @@ namespace DevWinUI;
 
 public partial class Chip : Control
 {
-    private static readonly Windows.UI.ViewManagement.UISettings SystemSettings = new();
-
     private const string TextBlockPartName = "PART_TextBlock";
     private const string RemoveButtonPartName = "PART_RemoveButton";
     private const string EditBoxPartName = "PART_EditBox";
@@ -653,7 +651,7 @@ public partial class Chip : Control
         var showCheck = IsSelected && ShowsSelectedIcon && !HasAvatar;
         UpdateIcon();
         UpdateAvatar();
-        var animateCheck = (_owner?.AreAnimationsEnabled ?? true) && SystemSettings.AnimationsEnabled;
+        var animateCheck = (_owner?.AreAnimationsEnabled ?? true);
         VisualStateManager.GoToState(this, showCheck ? "CheckVisible" : "CheckCollapsed", animateCheck);
         UpdateExtraVisualStates(animateCheck);
         VisualStateManager.GoToState(this, GetPointerState(), false);

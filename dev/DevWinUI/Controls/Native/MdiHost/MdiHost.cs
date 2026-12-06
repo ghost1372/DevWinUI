@@ -70,7 +70,7 @@ public partial class MdiHost : Control
     }
 
     public static readonly DependencyProperty ConfineToHostProperty =
-        DependencyProperty.Register(nameof(ConfineToHost), typeof(bool), typeof(MdiHost), new PropertyMetadata(false, OnConfineToHostChanged));
+        DependencyProperty.Register(nameof(ConfineToHost), typeof(bool), typeof(MdiHost), new PropertyMetadata(true, OnConfineToHostChanged));
 
     public bool ShowTaskbar
     {

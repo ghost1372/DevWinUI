@@ -22,7 +22,7 @@
                     </local:OptionGroup>
                     <local:OptionGroup Title="Behavior">
                         <local:OptionPanel>
-                            <ToggleSwitch Header="Confine To Host" IsOn="{x:Bind Mdi.ConfineToHost, Mode=TwoWay}" />
+                            <ToggleSwitch x:Name="TGBound" Header="Confine To Host" IsOn="True" />
                             <ToggleSwitch Header="Show Taskbar" IsOn="{x:Bind Mdi.ShowTaskbar, Mode=TwoWay}" />
                             <local:ChoiceOption Header="Minimize Style" Value="{x:Bind Mdi.MinimizeStyle, Mode=TwoWay}" />
                             <TextBox Header="Empty Text" Text="{x:Bind Mdi.EmptyText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -31,7 +31,7 @@
                 </local:ControlExample.OptionGroups>
 
                 <StackPanel Spacing="12">
-                    <dev:MdiHost x:Name="Mdi" Height="360" ActiveWindowChanged="Mdi_ActiveWindowChanged" BorderThickness="1" CornerRadius="{ThemeResource OverlayCornerRadius}" EmptyText="Child windows are real windows owned by this one" />
+                    <dev:MdiHost x:Name="Mdi" Height="360" ActiveWindowChanged="Mdi_ActiveWindowChanged" BorderThickness="1" ConfineToHost="{x:Bind TGBound.IsOn, Mode=OneWay}" CornerRadius="{ThemeResource OverlayCornerRadius}" EmptyText="Child windows are real windows owned by this one" />
 
                     <TextBlock x:Name="ActiveText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="No child window active" />
                 </StackPanel>

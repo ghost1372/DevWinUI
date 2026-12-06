@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <Page x:Class="DevWinUIGallery.Views.BackToTopPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -87,14 +87,6 @@
                         <local:OptionPanel>
                             <local:ChoiceOption Header="When idle" Value="{x:Bind MainBackToTop.IdleMode, Mode=TwoWay}" />
                             <NumberBox x:Name="IdleSecondsBox" Header="Idle after (s)" Maximum="30" Minimum="1" SpinButtonPlacementMode="Inline" Value="3" />
-                        </local:OptionPanel>
-                    </local:OptionGroup>
-                    <local:OptionGroup Title="Localization">
-                        <local:OptionPanel>
-                            <ComboBox x:Name="LanguageBox" Header="Language" SelectedIndex="0">
-                                <ComboBoxItem Content="English (default)" />
-                                <ComboBoxItem Content="Deutsch (properties)" />
-                            </ComboBox>
                         </local:OptionPanel>
                     </local:OptionGroup>
                 </local:ControlExample.OptionGroups>

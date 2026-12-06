@@ -1,25 +1,9 @@
-using Microsoft.UI.Dispatching;
+﻿using Microsoft.UI.Dispatching;
 
 namespace DevWinUIGallery.Views;
 
 public sealed partial class BackToTopPage : Page
 {
-    private static readonly DependencyProperty[] LocalizedProperties =
-    [
-        BackToTop.BackToTopTextProperty,
-        BackToTop.GoToBottomTextProperty,
-        BackToTop.BackToStartTextProperty,
-        BackToTop.GoToEndTextProperty,
-        BackToTop.ReturnToolTipTextProperty,
-        BackToTop.ProgressAnnouncementFormatProperty,
-        BackToTop.TopShortcutTextProperty,
-        BackToTop.BottomShortcutTextProperty,
-        BackToTop.BadgeNameFormatProperty,
-        BackToTop.NewContentAnnouncementFormatProperty,
-        BackToTop.ReadingTimeFormatProperty,
-        BackToTop.ReadingTimeLessThanMinuteTextProperty
-    ];
-
     private int _clicks;
     private int _messageNumber;
 
@@ -32,7 +16,6 @@ public sealed partial class BackToTopPage : Page
 
         MainBackToTop.Invoked += OnInvoked;
         MainBackToTop.ScrollCompleted += OnScrollCompleted;
-        LanguageBox.SelectionChanged += OnLanguageChanged;
 
         // The chat sample is only in the visual tree while its tab is selected.
         // Jump to the newest message every time it becomes visible.
@@ -79,41 +62,7 @@ public sealed partial class BackToTopPage : Page
     {
         return TimeSpan.FromSeconds(double.IsNaN(value) ? 3 : value);
     }
-
-    private void OnLanguageChanged(object sender, SelectionChangedEventArgs e)
-    {
-        ApplyLanguage(MainBackToTop);
-        ApplyLanguage(GalleryBackToTop);
-        ApplyLanguage(ChatBackToTop);
-    }
-
-    private void ApplyLanguage(BackToTop button)
-    {
-        // Clearing the values brings back the built-in English texts.
-        foreach (DependencyProperty property in LocalizedProperties)
-        {
-            button.ClearValue(property);
-        }
-
-        if (LanguageBox.SelectedIndex != 1)
-        {
-            return;
-        }
-
-        button.BackToTopText = "Nach oben";
-        button.GoToBottomText = "Nach unten";
-        button.BackToStartText = "Zum Anfang";
-        button.GoToEndText = "Zum Ende";
-        button.ReturnToolTipText = "Zurück zur vorherigen Stelle";
-        button.ProgressAnnouncementFormat = "{0:P0} gescrollt";
-        button.TopShortcutText = "Strg+Pos1";
-        button.BottomShortcutText = "Strg+Ende";
-        button.BadgeNameFormat = "{0}, {1} neu";
-        button.NewContentAnnouncementFormat = "{0} neue Einträge";
-        button.ReadingTimeFormat = "ca. {0} Min. übrig";
-        button.ReadingTimeLessThanMinuteText = "weniger als eine Minute übrig";
-    }
-
+    
     private void OnReceiveMessageClick(object sender, RoutedEventArgs e)
     {
         ReceiveMessages(1);
@@ -197,7 +146,5 @@ public sealed partial class BackToTopPage : Page
         // Idle
         MainBackToTop.IdleMode = BackToTopIdleMode.None;
         IdleSecondsBox.Value = 3;
-
-        LanguageBox.SelectedIndex = 0;
     }
 }

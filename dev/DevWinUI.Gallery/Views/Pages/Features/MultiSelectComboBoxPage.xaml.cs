@@ -73,9 +73,6 @@ public sealed partial class MultiSelectComboBoxPage : Page
             new("mobility-as-a-service", 1),
             new("nutrition", 4),
         };
-
-        GermanBox.DisplayMemberSelector = o => ((Country)o).Name;
-        GermanBox.ItemsSource = _countries;
     }
 
     private int ToInt(double value)
