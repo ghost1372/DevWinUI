@@ -12,7 +12,7 @@ public sealed partial class SpoilerBlockPage : Page
         StatusText.Text = e ? "Revealed" : "Hidden";
     }
 
-    private async void WarningSpoiler_Revealing(object? sender, SpoilerRevealingEventArgs e)
+    private async void WarningSpoiler_Revealing(object? sender, SpoilerBlockRevealingEventArgs e)
     {
         var deferral = e.GetDeferral();
 
