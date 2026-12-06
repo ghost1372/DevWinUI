@@ -1,0 +1,58 @@
+// Give the graph one series per layer, every Values array has the same length
+var series = new ObservableCollection<StreamGraphSeries>
+{
+    new() { Name = "Rock", Values = [1, 2, 4, 3, 2, 1] },
+    new() { Name = "Jazz", Values = [2, 3, 2, 1, 2, 3] },
+    new() { Name = "Pop",  Values = [1, 1, 2, 4, 5, 3] }
+};
+
+Graph.XLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+Graph.Series = series;
+
+// Layout
+Graph.Baseline = StreamGraphBaseline.Wiggle;
+Graph.LayerOrder = StreamGraphOrder.InsideOut;
+Graph.CurveType = StreamGraphCurve.Smooth;
+Graph.AnimationDuration = TimeSpan.FromMilliseconds(650);
+
+// After editing a Values array in place
+series[0].Values = [4, 3, 2, 1, 2, 3];
+Graph.Refresh();
+
+// Live feed: keep the last 60 points and push one value per layer
+Graph.MaxPoints = 60;
+Graph.Push(new double[] { 1.2, 0.8, 2.4 }, DateTime.Now.ToString("HH:mm:ss"));
+
+// Custom age labels for the fixed axis, agePoints is 0 for the newest point
+Graph.FixedLabelFormatter = agePoints => agePoints < 0.5 ? "now" : $"-{agePoints / 5:0.#}s";
+
+// Focus a layer from code
+Graph.SelectedSeries = series[1];
+
+// Legend: one tinted Chip per layer, the chip color is the layer color
+foreach (var s in series)
+{
+    var fill = Graph.GetSeriesFill(s) as SolidColorBrush;
+    Legend.Items.Add(new Chip { Text = s.Name, Tag = s, TintColor = fill?.Color ?? Colors.Transparent });
+}
+
+// Chip -> graph
+private void Legend_SelectionChanged(object? sender, ChipSelectionChangedEventArgs e)
+{
+    Graph.SelectedSeries = (Legend.SelectedItem as Chip)?.Tag as StreamGraphSeries;
+}
+
+// Graph -> chip, dim the other chips while one layer is focused
+private void Graph_SelectedSeriesChanged(object? sender, StreamGraphSeries? series)
+{
+    var selected = Legend.Items.OfType<Chip>().FirstOrDefault(c => ReferenceEquals(c.Tag, series));
+    Legend.SelectedItem = selected;
+
+    foreach (var chip in Legend.Items.OfType<Chip>())
+    {
+        chip.Opacity = series != null && !ReferenceEquals(chip, selected) ? 0.5 : 1;
+    }
+}
+
+// Switch palette, then re-tint the chips
+Graph.Palette = (StreamGraphPalette)Application.Current.Resources["StreamGraphSunsetPalette"];

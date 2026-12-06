@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.StreamGraphPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <DataTemplate x:Key="PaletteItemTemplate" x:DataType="dev:StreamGraphPalette">
+            <TextBlock Text="{x:Bind DisplayName}" />
+        </DataTemplate>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="StreamGraph" CSharp="Features/StreamGraph/StreamGraph_cs.txt" Description="A stacked area chart whose layers flow around a moving baseline. Hover a layer for details, click it or its legend chip to focus it, and click again to release. Turn on the live feed to stream new points in." Doc="controls/streamGraph" Xaml="Features/StreamGraph/StreamGraph_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Layout">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Baseline" Value="{x:Bind Graph.Baseline, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Layer order" Value="{x:Bind Graph.LayerOrder, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Curve" Value="{x:Bind Graph.CurveType, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Palette" ItemTemplate="{StaticResource PaletteItemTemplate}" ItemsSource="{x:Bind Palettes}" ValueChanged="PaletteOption_ValueChanged" Value="{x:Bind Graph.Palette, Mode=OneWay}" />
+                            <Slider Header="Smoothness" Maximum="1" Minimum="0" StepFrequency="0.05" Value="{x:Bind Graph.Smoothness, Mode=TwoWay}" />
+                            <Slider x:Name="CountSlider" Header="Layers" Maximum="16" Minimum="2" StepFrequency="1" ValueChanged="CountSlider_ValueChanged" Value="8" />
+                            <Button HorizontalAlignment="Stretch" Click="Randomize_Click" Content="Randomize" Style="{StaticResource AccentButtonStyle}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Animate" IsOn="True" Toggled="AnimateSwitch_Toggled" />
+                            <ToggleSwitch Header="Gradient fill" IsOn="{x:Bind Graph.GradientFill, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Layer labels" IsOn="{x:Bind Graph.ShowLayerLabels, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Axis" IsOn="{x:Bind Graph.ShowAxis, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Gridlines" IsOn="{x:Bind Graph.ShowGrid, Mode=TwoWay}" />
+                            <Slider Header="Gradient fade" Maximum="1" Minimum="0.1" StepFrequency="0.05" Value="{x:Bind Graph.GradientBottomOpacity, Mode=TwoWay}" />
+                            <Slider Header="Top highlight" Maximum="0.6" Minimum="0" StepFrequency="0.02" Value="{x:Bind Graph.GradientHighlightAmount, Mode=TwoWay}" />
+                            <Slider Header="Bottom shade" Maximum="0.6" Minimum="0" StepFrequency="0.02" Value="{x:Bind Graph.GradientShadeAmount, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+
+                    <local:OptionGroup Title="Live feed">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="LiveSwitch" Header="Live feed" OffContent="Off" OnContent="Streaming" Toggled="LiveSwitch_Toggled" />
+                            <local:ChoiceOption Header="Axis labels" Value="{x:Bind Graph.AxisMode, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Scroll direction" Value="{x:Bind Graph.ScrollDirection, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Live labels" Value="{x:Bind Graph.LiveLabelMode, Mode=TwoWay}" />
+                            <Slider x:Name="RateSlider" Header="Updates per second" Maximum="30" Minimum="1" StepFrequency="1" ValueChanged="RateSlider_ValueChanged" Value="5" />
+                            <Slider x:Name="WindowSlider" Header="Window (points)" Maximum="240" Minimum="20" StepFrequency="10" ValueChanged="WindowSlider_ValueChanged" Value="60" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <Grid RowSpacing="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <dev:ChipGroup x:Name="Legend" DefaultSelectionStyle="Matching" IsWrapping="True" SelectionChanged="Legend_SelectionChanged" SelectionMode="Single" />
+
+                    <Border Grid.Row="1" Height="440" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="{ThemeResource OverlayCornerRadius}">
+                        <Grid>
+                            <dev:StreamGraph x:Name="Graph" Padding="20,44,20,12" AutomationProperties.Name="Stream graph" Baseline="Wiggle" HoveredSeriesChanged="Graph_HoveredSeriesChanged" LayerOrder="InsideOut" SelectedSeriesChanged="Graph_SelectedSeriesChanged" />
+
+                            <TextBlock x:Name="HoverText" Margin="20,14,20,0" VerticalAlignment="Top" Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsHitTestVisible="False" Style="{StaticResource SubtitleTextBlockStyle}" Text="Hover a layer" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

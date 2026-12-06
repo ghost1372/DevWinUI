@@ -209,6 +209,13 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.StreamGraphPage",
+          "Title": "Stream Graph",
+          "Subtitle": "A stacked area chart with flowing layers, live data, palettes, gradients and hover or click focus",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.TreemapChartPage",
           "Title": "Treemap Chart",
           "Subtitle": "A hierarchical treemap with layouts, drill-down, color by metric, palettes, icon tiles, selection and legends",

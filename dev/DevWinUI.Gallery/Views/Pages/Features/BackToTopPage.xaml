@@ -38,7 +38,7 @@
     <ScrollViewer>
         <StackPanel Padding="24" Spacing="16">
 
-            <local:ControlExample Title="BackToTop" Description="A round scroll-to-edge button. Its ring shows your reading progress, ticks mark chapters, and it can scrub, remember where you were and announce new content. The options apply to all three samples." Doc="controls/backToTop" ResetRequested="ControlExample_ResetRequested" PaneMaxHeight="560">
+            <local:ControlExample Title="BackToTop" Description="A round scroll-to-edge button. Its ring shows your reading progress, ticks mark chapters, and it can scrub, remember where you were and announce new content. The options apply to all three samples." Doc="controls/backToTop" PaneMaxHeight="560" ResetRequested="ControlExample_ResetRequested">
                 <local:ControlExample.OptionGroups>
                     <local:OptionGroup Title="Appearance">
                         <local:OptionPanel>

@@ -1,0 +1,23 @@
+<!-- Legend: a ChipGroup, one tinted Chip per layer. Single selection focuses a layer. -->
+<dev:ChipGroup x:Name="Legend"
+               DefaultSelectionStyle="Matching"
+               IsWrapping="True"
+               SelectionChanged="Legend_SelectionChanged"
+               SelectionMode="Single" />
+
+<dev:StreamGraph x:Name="Graph"
+                 Height="440"
+                 Baseline="Wiggle"
+                 CurveType="Smooth"
+                 GradientFill="True"
+                 HoveredSeriesChanged="Graph_HoveredSeriesChanged"
+                 LayerOrder="InsideOut"
+                 SelectedSeriesChanged="Graph_SelectedSeriesChanged"
+                 ShowAxis="True"
+                 ShowGrid="True"
+                 ShowLayerLabels="True"
+                 Smoothness="0.5" />
+
+<!-- Built-in palettes: StreamGraphVividPalette, StreamGraphPastelPalette, StreamGraphOceanPalette,
+     StreamGraphSunsetPalette, StreamGraphAuroraPalette, StreamGraphMonoPalette -->
+<dev:StreamGraph Palette="{StaticResource StreamGraphOceanPalette}" />
