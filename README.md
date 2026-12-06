@@ -51,7 +51,7 @@ DevWinUI is a comprehensive collection of libraries, components, styles, shaders
 - **Native AOT Compatible:** 99% full compatible with Native AOT. DevWinUI adapts to system capabilities to ensure consistent functionality and a great user experience wherever your app runs.
 - **Designed for developers:** Whether you’re an experienced professional or just starting out, DevWinUI provides a unified and productive foundation to help you transform your ideas into powerful applications.
 - **Build faster:** Create smarter. Deliver extraordinary experiences.
-- **318+ controls** for WinUI
+- **315+ controls** for WinUI
 
 ## 📚 Getting started with DevWinUI
 * [Developer documentation](https://Ghost1372.github.io/DevWinUI/)
@@ -149,6 +149,131 @@ dotnet add package DevWinUI.Shader
 
 ## 🕰️ History
 
+### StreamGraph
+![StreamGraph](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/StreamGraph.gif)
+
+### SegmentedToggle
+![SegmentedToggle](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SegmentedToggle.gif)
+
+### RadialMenu
+![RadialMenu](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/RadialMenu.gif)
+![RadialMenu](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/RadialMenu2.gif)
+
+### SpeedDial
+![SpeedDial](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SpeedDial.gif)
+
+### FontPicker
+![FontPicker](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/FontPicker.gif)
+
+### PatternBackground
+![PatternBackground](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/PatternBackground.gif)
+
+### WeekStrip
+![WeekStrip](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/WeekStrip.gif)
+
+### TypingIndicator
+![TypingIndicator](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/TypingIndicator.gif)
+
+### TreemapChart
+![TreemapChart](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/TreemapChart.gif)
+![TreemapChart](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/TreemapChart2.gif)
+
+### TimeSpanPicker
+![TimeSpanPicker](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/TimeSpanPicker.gif)
+
+### ThermometerGaugeLiquid
+![ThermometerGaugeLiquid](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/ThermometerGaugeLiquid.gif)
+
+### SunburstChartHierarchy
+![SunburstChartHierarchy](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SunburstChartHierarchy.gif)
+
+### StoriesViewer
+![StoriesViewer](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/StoriesViewer.gif)
+
+### SplitFlapDisplay
+![SplitFlapDisplay](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SplitFlapDisplay.gif)
+
+### Sparkline
+![Sparkline](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Sparkline.gif)
+
+### SignalStrength
+![SignalStrength](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SignalStrength.gif)
+
+### SevenSegmentDisplay
+![SevenSegmentDisplay](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SevenSegmentDisplay.gif)
+
+### ScratchCard
+![ScratchCard](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/ScratchCard.gif)
+
+### SankeyDiagram
+![SankeyDiagram](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SankeyDiagram.gif)
+
+### SpotlightOverlay
+![SpotlightOverlay](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SpotlightOverlay.gif)
+
+### PointerOverlay
+![PointerOverlay](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/PointerOverlay.gif)
+
+### NetworkGraphForce
+![NetworkGraphForce](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/NetworkGraphForce.gif)
+
+### MultiSelectComboBox
+![MultiSelectComboBox](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/MultiSelectComboBox.gif)
+
+### DotMatrixDisplay
+![DotMatrixDisplay](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/DotMatrixDisplay.gif)
+
+### MinimapScrollViewer
+![MinimapScrollViewer](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/MinimapScrollViewer.gif)
+
+### MdiHost
+![MdiHost](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/MdiHost.gif)
+
+### KeyframeTimeline
+![KeyframeTimeline](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/KeyframeTimeline.gif)
+
+### JoystickPad
+![JoystickPad](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/JoystickPad.gif)
+
+### HotkeyBox
+![HotkeyBox](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/HotkeyBox.gif)
+
+### Heatmap
+![Heatmap](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Heatmap.gif)
+![Heatmap](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Heatmap2.gif)
+
+### GradientEditor
+![GradientEditor](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/GradientEditor.gif)
+
+### EasingPicker
+![EasingPicker](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/EasingPicker.gif)
+
+### DropCapTextLarge
+![DropCapTextLarge](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/DropCapTextLarge.gif)
+
+### Drawer
+![Drawer](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Drawer.gif)
+
+### ChordDiagramGroup
+![ChordDiagramGroup](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/ChordDiagramGroup.gif)
+
+### Chip
+![Chip](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Chip.gif)
+![Chip](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Chip2.gif)
+![Chip](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Chip3.gif)
+![Chip](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Chip4.gif)
+![Chip](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Chip5.gif)
+![Chip](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Chip6.gif)
+![Chip](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Chip7.gif)
+
+### BottomSheet
+![BottomSheet](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/BottomSheet.gif)
+
+### BackToTop
+![BackToTop](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/BackToTop.gif)
+
+### AlignmentPicker
+![AlignmentPicker](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/AlignmentPicker.gif)
 
 ### StatusCenter
 ![StatusCenter](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/StatusCenter.gif)
