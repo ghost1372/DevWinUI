@@ -207,14 +207,7 @@
       "Title": "Features",
       "ImagePath": "ms-appx:///Assets/Fluent/RatingControl.png",
       "IsSpecialSection": false,
-      "Items": [
-        {
-          "UniqueId": "DevWinUIGallery.Views.DotMatrixDisplayPage",
-          "Title": "Dot Matrix Display",
-          "Subtitle": "An LED dot-matrix board with scrolling, typewriter, blink and slide animations, inline color and icon markup, message queues and bitmap sprites",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
-        },
+      "Items": [        
         {
           "UniqueId": "DevWinUIGallery.Views.SevenSegmentDisplayPage",
           "Title": "Seven Segment Display",
@@ -1346,6 +1339,13 @@
       "Title": "Features (Win2D)",
       "ImagePath": "ms-appx:///Assets/Fluent/Canvas.png",
       "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.DotMatrixDisplayPage",
+          "Title": "Dot Matrix Display",
+          "Subtitle": "An LED dot-matrix board with scrolling, typewriter, blink and slide animations, inline color and icon markup, message queues and bitmap sprites",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
         {
           "UniqueId": "DevWinUIGallery.Views.PatternBackgroundPage",
           "Title": "Pattern Background",
