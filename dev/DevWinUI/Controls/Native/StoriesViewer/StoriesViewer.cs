@@ -1072,7 +1072,7 @@ public partial class StoriesViewer : Control
 
     private void OnFooterGotFocus(object sender, RoutedEventArgs e)
     {
-        if (e.OriginalSource is TextBox or PasswordBox or RichEditBox)
+        if (e.OriginalSource is Microsoft.UI.Xaml.Controls.TextBox or PasswordBox or RichEditBox)
         {
             _footerFocused = true;
         }

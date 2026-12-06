@@ -27,7 +27,7 @@ public sealed partial class MultiSelectComboBoxDropDown : Control
     private static readonly DataTemplate DefaultDropDownStateItemTemplate =
         (DataTemplate)DefaultMultiSelectComboBoxTemplateResources["DefaultDropDownStateItemTemplate"];
 
-    private TextBox? _searchBox;
+    private Microsoft.UI.Xaml.Controls.TextBox? _searchBox;
     private CheckBox? _selectAllBox;
     private ListView? _itemList;
     private HyperlinkButton? _clearButton;
@@ -129,7 +129,7 @@ public sealed partial class MultiSelectComboBoxDropDown : Control
         base.OnApplyTemplate();
         DetachParts();
 
-        _searchBox = GetTemplateChild(SearchBoxPartName) as TextBox;
+        _searchBox = GetTemplateChild(SearchBoxPartName) as Microsoft.UI.Xaml.Controls.TextBox;
         _selectAllBox = GetTemplateChild(SelectAllBoxPartName) as CheckBox;
         _itemList = GetTemplateChild(ItemListPartName) as ListView;
         _clearButton = GetTemplateChild(ClearButtonPartName) as HyperlinkButton;

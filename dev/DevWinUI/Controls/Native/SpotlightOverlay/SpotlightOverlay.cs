@@ -328,12 +328,12 @@ public sealed partial class SpotlightOverlay : Control
                 Close();
                 break;
 
-            case VirtualKey.Right when NavigateWithArrowKeys && CurrentStep != null && e.OriginalSource is not TextBox:
+            case VirtualKey.Right when NavigateWithArrowKeys && CurrentStep != null && e.OriginalSource is not Microsoft.UI.Xaml.Controls.TextBox:
                 e.Handled = true;
                 Next();
                 break;
 
-            case VirtualKey.Left when NavigateWithArrowKeys && CurrentStep != null && e.OriginalSource is not TextBox:
+            case VirtualKey.Left when NavigateWithArrowKeys && CurrentStep != null && e.OriginalSource is not Microsoft.UI.Xaml.Controls.TextBox:
                 e.Handled = true;
                 Previous();
                 break;

@@ -6,7 +6,7 @@ namespace DevWinUI;
 [TemplatePart(Name = PartButton, Type = typeof(DropDownButton))]
 [TemplatePart(Name = PartLabel, Type = typeof(TextBlock))]
 [TemplatePart(Name = PartDropDown, Type = typeof(Grid))]
-[TemplatePart(Name = PartSearch, Type = typeof(TextBox))]
+[TemplatePart(Name = PartSearch, Type = typeof(Microsoft.UI.Xaml.Controls.TextBox))]
 [TemplatePart(Name = PartList, Type = typeof(ListView))]
 [TemplatePart(Name = PartEmptyText, Type = typeof(TextBlock))]
 public sealed partial class FontPicker : Control
@@ -29,7 +29,7 @@ public sealed partial class FontPicker : Control
     private TextBlock? _label;
     private Flyout? _flyout;
     private Grid? _dropDown;
-    private TextBox? _search;
+    private Microsoft.UI.Xaml.Controls.TextBox? _search;
     private ListView? _list;
     private TextBlock? _emptyText;
     private List<FontItem>? _items;
@@ -267,7 +267,7 @@ public sealed partial class FontPicker : Control
         _label = GetTemplateChild(PartLabel) as TextBlock;
         _flyout = _button?.Flyout as Flyout;
         _dropDown = _flyout?.Content as Grid;
-        _search = FindPart<TextBox>(PartSearch);
+        _search = FindPart<Microsoft.UI.Xaml.Controls.TextBox>(PartSearch);
         _list = FindPart<ListView>(PartList);
         _emptyText = FindPart<TextBlock>(PartEmptyText);
 

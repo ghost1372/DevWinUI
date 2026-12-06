@@ -24,7 +24,7 @@ public partial class Chip : Control
     private bool _ownsTabStop;
     private bool _ownsCanDrag;
     private bool _ownsStretch;
-    private TextBox? _editBox;
+    private Microsoft.UI.Xaml.Controls.TextBox? _editBox;
 
     public Chip()
     {
@@ -154,7 +154,7 @@ public partial class Chip : Control
             _editBox.LostFocus -= OnEditBoxLostFocus;
         }
 
-        _editBox = GetTemplateChild(EditBoxPartName) as TextBox;
+        _editBox = GetTemplateChild(EditBoxPartName) as Microsoft.UI.Xaml.Controls.TextBox;
         AttachVisualParts();
         AttachSelectionParts();
 

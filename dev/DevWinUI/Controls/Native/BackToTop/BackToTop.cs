@@ -1795,7 +1795,7 @@ public sealed partial class BackToTop : Control
 
     private void OnAcceleratorInvoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
-        if (XamlRoot is not null && FocusManager.GetFocusedElement(XamlRoot) is TextBox or PasswordBox or RichEditBox)
+        if (XamlRoot is not null && FocusManager.GetFocusedElement(XamlRoot) is Microsoft.UI.Xaml.Controls.TextBox or PasswordBox or RichEditBox)
         {
             return;
         }
