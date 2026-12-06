@@ -16,7 +16,7 @@
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
-    <Style x:Key="DefaultFontPickerFlyoutPresenterStyle" TargetType="FlyoutPresenter">
+    <Style x:Key="DefaultFontPickerFlyoutPresenterStyle" BasedOn="{StaticResource DefaultFlyoutPresenterStyle}" TargetType="FlyoutPresenter">
         <Setter Property="Padding" Value="4" />
         <Setter Property="MaxWidth" Value="Infinity" />
     </Style>
