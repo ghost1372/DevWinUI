@@ -1,0 +1,3 @@
+<!-- While charging the color stays green unless GreenWhenCharging is False -->
+<dev:BatteryIndicator BoltPosition="Center" GreenWhenCharging="False" IsCharging="True" Level="12" ShowPercentage="True" />
+<dev:BatteryIndicator BoltPosition="Center" DisplayMode="Segments" GreenWhenCharging="False" IsCharging="True" Level="38" ShowPercentage="True" />

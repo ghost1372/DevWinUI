@@ -1,0 +1,23 @@
+private void Main_LevelChanged(BatteryIndicator sender, BatteryLevelChangedEventArgs e)
+{
+    Log($"LevelChanged {e.OldLevel:0} -> {e.NewLevel:0}");
+}
+
+private void Main_StateChanged(BatteryIndicator sender, BatteryStateChangedEventArgs e)
+{
+    Log($"StateChanged {e.OldState} -> {e.NewState}");
+}
+
+private void Main_IsChargingChanged(BatteryIndicator sender, bool isCharging)
+{
+    Log($"IsChargingChanged {isCharging}");
+}
+
+// Set everything from code
+Main.Level = 72;
+Main.IsCharging = true;
+Main.GreenWhenCharging = false;
+Main.ShowPercentage = true;
+Main.DisplayMode = BatteryDisplayMode.Segments;
+Main.Orientation = Orientation.Vertical;
+Main.BoltPosition = BatteryBoltPosition.Center;

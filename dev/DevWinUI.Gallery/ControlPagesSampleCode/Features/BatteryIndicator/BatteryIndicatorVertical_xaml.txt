@@ -1,0 +1,6 @@
+<StackPanel Orientation="Horizontal" Spacing="28">
+    <dev:BatteryIndicator Level="12" Orientation="Vertical" />
+    <dev:BatteryIndicator Level="38" Orientation="Vertical" />
+    <dev:BatteryIndicator Level="85" Orientation="Vertical" ShowPercentage="True" />
+    <dev:BatteryIndicator DisplayMode="Segments" Level="60" Orientation="Vertical" />
+</StackPanel>

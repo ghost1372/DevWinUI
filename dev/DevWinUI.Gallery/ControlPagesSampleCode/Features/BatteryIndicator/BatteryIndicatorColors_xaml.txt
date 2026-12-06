@@ -1,0 +1,10 @@
+<dev:BatteryIndicator GoodBrush="#3B82F6"
+                      Level="85"
+                      LowBrush="#A855F7"
+                      MediumBrush="#06B6D4"
+                      ShowPercentage="True" />
+<dev:BatteryIndicator GoodBrush="#3B82F6"
+                      Level="10"
+                      LowBrush="#A855F7"
+                      MediumBrush="#06B6D4"
+                      ShowPercentage="True" />

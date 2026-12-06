@@ -1,0 +1,6 @@
+<dev:BatteryIndicator DisplayMode="Segments" Level="12" ShowPercentage="True" />
+<dev:BatteryIndicator DisplayMode="Segments" Level="38" ShowPercentage="True" />
+<dev:BatteryIndicator DisplayMode="Segments" Level="85" ShowPercentage="True" />
+
+<!-- Change the number of segments -->
+<dev:BatteryIndicator DisplayMode="Segments" Level="60" SegmentCount="4" ShowPercentage="True" />

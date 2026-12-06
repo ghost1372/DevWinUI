@@ -1,0 +1,3 @@
+<!-- Default: LowThreshold 20, MediumThreshold 50 -->
+<dev:BatteryIndicator Level="25" ShowPercentage="True" />
+<dev:BatteryIndicator Level="25" LowThreshold="30" MediumThreshold="60" ShowPercentage="True" />

@@ -1,0 +1,5 @@
+<StackPanel Orientation="Horizontal" Spacing="28">
+    <dev:BatteryIndicator BoltPosition="Center" DisplayMode="Segments" IsCharging="True" Level="60" Orientation="Vertical" />
+    <dev:BatteryIndicator BoltPosition="Top" IsCharging="True" Level="40" Orientation="Vertical" />
+    <dev:BatteryIndicator BoltPosition="Beside" IsCharging="True" Level="40" Orientation="Vertical" ShowPercentage="True" />
+</StackPanel>

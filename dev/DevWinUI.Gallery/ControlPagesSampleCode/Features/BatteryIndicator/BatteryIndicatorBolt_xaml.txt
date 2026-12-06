@@ -1,0 +1,5 @@
+<!-- BoltPosition: Beside, Center or Top -->
+<dev:BatteryIndicator BoltPosition="Beside" IsCharging="True" Level="40" ShowPercentage="True" />
+<dev:BatteryIndicator BoltPosition="Center" IsCharging="True" Level="40" ShowPercentage="True" />
+<dev:BatteryIndicator BoltPosition="Top" IsCharging="True" Level="40" ShowPercentage="True" />
+<dev:BatteryIndicator BoltPosition="Center" DisplayMode="Segments" IsCharging="True" Level="60" ShowPercentage="True" />

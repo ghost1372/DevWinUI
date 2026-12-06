@@ -1,0 +1,4 @@
+<!-- Red up to 20, amber up to 50, green above -->
+<dev:BatteryIndicator Level="12" ShowPercentage="True" />
+<dev:BatteryIndicator Level="38" ShowPercentage="True" />
+<dev:BatteryIndicator Level="85" ShowPercentage="True" />

@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.BatteryIndicatorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="BatteryIndicator" CSharp="Features/BatteryIndicator/BatteryIndicator_cs.txt" Description="A battery gauge that turns red, amber or green by level. It can show a percentage, a charging bolt, segments, or a vertical layout, and it raises events when the level, state or charging flag changes." Doc="controls/batteryIndicator" ResetRequested="BatteryIndicator_ResetRequested" Xaml="Features/BatteryIndicator/BatteryIndicator_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Level">
+                        <local:OptionPanel>
+                            <Slider Header="Level" Maximum="100" Minimum="0" Value="{x:Bind Main.Level, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Charging" IsOn="{x:Bind Main.IsCharging, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Green while charging" IsOn="{x:Bind Main.GreenWhenCharging, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Show percentage" IsOn="{x:Bind Main.ShowPercentage, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Display mode" Value="{x:Bind Main.DisplayMode, Mode=TwoWay}" />
+                            <Slider x:Name="SldSegmentCount" Header="Segment count" Maximum="10" Minimum="2" StepFrequency="1" Value="5" />
+                            <local:ChoiceOption Header="Orientation" Value="{x:Bind Main.Orientation, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Bolt position" Value="{x:Bind Main.BoltPosition, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Playground">
+                        <StackPanel Margin="10" HorizontalAlignment="Left" Spacing="16">
+                            <dev:BatteryIndicator x:Name="Main" IsCharging="False" IsChargingChanged="Main_IsChargingChanged" Level="72" LevelChanged="Main_LevelChanged" SegmentCount="{x:Bind (x:Int32)SldSegmentCount.Value, Mode=OneWay}" ShowPercentage="True" StateChanged="Main_StateChanged" />
+                            <StackPanel Spacing="4">
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Events" />
+                                <TextBlock x:Name="EventLog" MinWidth="240" Style="{StaticResource CaptionTextBlockStyle}" Text="No events yet" />
+                            </StackPanel>
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <local:ControlExample Title="Display modes" Description="Bar fills continuously. Segments shows a fixed number of cells. Both support a vertical orientation. Colors switch at LowThreshold (20) and MediumThreshold (50)." Doc="controls/batteryIndicator">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Bar" Xaml="Features/BatteryIndicator/BatteryIndicatorBar_xaml.txt">
+                        <StackPanel Margin="10" HorizontalAlignment="Left" Spacing="12">
+                            <dev:BatteryIndicator Level="12" ShowPercentage="True" />
+                            <dev:BatteryIndicator Level="38" ShowPercentage="True" />
+                            <dev:BatteryIndicator Level="85" ShowPercentage="True" />
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Segments" Xaml="Features/BatteryIndicator/BatteryIndicatorSegments_xaml.txt">
+                        <StackPanel Margin="10" HorizontalAlignment="Left" Spacing="12">
+                            <dev:BatteryIndicator DisplayMode="Segments" Level="12" ShowPercentage="True" />
+                            <dev:BatteryIndicator DisplayMode="Segments" Level="38" ShowPercentage="True" />
+                            <dev:BatteryIndicator DisplayMode="Segments" Level="85" ShowPercentage="True" />
+                            <dev:BatteryIndicator DisplayMode="Segments" Level="60" SegmentCount="4" ShowPercentage="True" />
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Vertical" Xaml="Features/BatteryIndicator/BatteryIndicatorVertical_xaml.txt">
+                        <StackPanel Margin="10" HorizontalAlignment="Left" Spacing="28">
+                            <StackPanel Orientation="Horizontal" Spacing="28">
+                                <dev:BatteryIndicator Level="12" Orientation="Vertical" />
+                                <dev:BatteryIndicator Level="38" Orientation="Vertical" />
+                                <dev:BatteryIndicator Level="85" Orientation="Vertical" ShowPercentage="True" />
+                                <dev:BatteryIndicator DisplayMode="Segments" Level="60" Orientation="Vertical" />
+                            </StackPanel>
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <local:ControlExample Title="Charging" Description="Set IsCharging to show a bolt. BoltPosition places it beside, over the center of, or above the battery. While charging the color is green unless GreenWhenCharging is false." Doc="controls/batteryIndicator">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Bolt position" Xaml="Features/BatteryIndicator/BatteryIndicatorBolt_xaml.txt">
+                        <StackPanel Margin="10" HorizontalAlignment="Left" Spacing="12">
+                            <dev:BatteryIndicator BoltPosition="Beside" IsCharging="True" Level="40" ShowPercentage="True" />
+                            <dev:BatteryIndicator BoltPosition="Center" IsCharging="True" Level="40" ShowPercentage="True" />
+                            <dev:BatteryIndicator BoltPosition="Top" IsCharging="True" Level="40" ShowPercentage="True" />
+                            <dev:BatteryIndicator BoltPosition="Center" DisplayMode="Segments" IsCharging="True" Level="60" ShowPercentage="True" />
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Vertical bolt" Xaml="Features/BatteryIndicator/BatteryIndicatorVerticalBolt_xaml.txt">
+                        <StackPanel Margin="10" HorizontalAlignment="Left" Orientation="Horizontal" Spacing="28">
+                            <dev:BatteryIndicator BoltPosition="Center" DisplayMode="Segments" IsCharging="True" Level="60" Orientation="Vertical" />
+                            <dev:BatteryIndicator BoltPosition="Top" IsCharging="True" Level="40" Orientation="Vertical" />
+                            <dev:BatteryIndicator BoltPosition="Beside" IsCharging="True" Level="40" Orientation="Vertical" ShowPercentage="True" />
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Color follows level" Xaml="Features/BatteryIndicator/BatteryIndicatorChargingColor_xaml.txt">
+                        <StackPanel Margin="10" HorizontalAlignment="Left" Spacing="12">
+                            <dev:BatteryIndicator BoltPosition="Center" GreenWhenCharging="False" IsCharging="True" Level="12" ShowPercentage="True" />
+                            <dev:BatteryIndicator BoltPosition="Center" DisplayMode="Segments" GreenWhenCharging="False" IsCharging="True" Level="38" ShowPercentage="True" />
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <local:ControlExample Title="Thresholds and colors" Description="Change where the color switches with LowThreshold and MediumThreshold, or replace the colors with LowBrush, MediumBrush and GoodBrush." Doc="controls/batteryIndicator">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Custom thresholds" Xaml="Features/BatteryIndicator/BatteryIndicatorThresholds_xaml.txt">
+                        <StackPanel Margin="10" HorizontalAlignment="Left" Spacing="12">
+                            <dev:BatteryIndicator Level="25" ShowPercentage="True" />
+                            <dev:BatteryIndicator Level="25" LowThreshold="30" MediumThreshold="60" ShowPercentage="True" />
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Custom colors" Xaml="Features/BatteryIndicator/BatteryIndicatorColors_xaml.txt">
+                        <StackPanel Margin="10" HorizontalAlignment="Left" Spacing="12">
+                            <dev:BatteryIndicator GoodBrush="#3B82F6" Level="85" LowBrush="#A855F7" MediumBrush="#06B6D4" ShowPercentage="True" />
+                            <dev:BatteryIndicator GoodBrush="#3B82F6" Level="10" LowBrush="#A855F7" MediumBrush="#06B6D4" ShowPercentage="True" />
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

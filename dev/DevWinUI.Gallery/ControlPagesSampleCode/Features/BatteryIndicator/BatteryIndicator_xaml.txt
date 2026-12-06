@@ -1,0 +1,17 @@
+<dev:BatteryIndicator x:Name="Main"
+                      IsCharging="False"
+                      IsChargingChanged="Main_IsChargingChanged"
+                      Level="72"
+                      LevelChanged="Main_LevelChanged"
+                      ShowPercentage="True"
+                      StateChanged="Main_StateChanged" />
+
+<!-- Appearance -->
+<dev:BatteryIndicator BoltPosition="Center"
+                      DisplayMode="Segments"
+                      GreenWhenCharging="True"
+                      IsCharging="True"
+                      Level="60"
+                      Orientation="Horizontal"
+                      SegmentCount="5"
+                      ShowPercentage="True" />
