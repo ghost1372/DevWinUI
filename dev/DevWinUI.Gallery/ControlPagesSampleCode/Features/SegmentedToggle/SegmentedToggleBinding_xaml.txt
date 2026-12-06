@@ -1,0 +1,37 @@
+<StackPanel Spacing="12">
+
+    <!--  ItemsSource: plain strings become the labels  -->
+    <dev:SegmentedToggle MaxWidth="480"
+                         HorizontalAlignment="Stretch"
+                         AutomationProperties.Name="Size"
+                         ItemsSource="{x:Bind Sizes}"
+                         SelectedIndex="1" />
+
+    <StackPanel Orientation="Horizontal"
+                Spacing="8">
+        <Button Click="SelectGrid_Click"
+                Content="Select 'grid' by value" />
+        <Button Click="ClearView_Click"
+                Content="Clear selection" />
+    </StackPanel>
+
+    <!--  SelectedValuePath picks the property used as the value, Command runs on every change  -->
+    <dev:SegmentedToggle x:Name="ViewToggle"
+                         AutomationProperties.Name="View mode"
+                         Command="{x:Bind ViewChangedCommand}"
+                         ItemsSource="{x:Bind Views}"
+                         SelectedValue="list"
+                         SelectedValuePath="Key" />
+
+    <!--  Two controls stay in sync through a TwoWay SelectedValue binding  -->
+    <dev:SegmentedToggle AutomationProperties.Name="View mode (linked)"
+                         IndicatorStyle="Underline"
+                         IsCompact="True"
+                         ItemsSource="{x:Bind Views}"
+                         SelectedValue="{x:Bind ViewToggle.SelectedValue, Mode=TwoWay}"
+                         SelectedValuePath="Key" />
+
+    <TextBlock x:Name="CommandStatus"
+               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+               Style="{ThemeResource CaptionTextBlockStyle}" />
+</StackPanel>

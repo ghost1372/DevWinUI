@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.ScreenRulerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="ScreenRuler" CSharp="Features/ScreenRuler/ScreenRuler_cs.txt" Description="Measure anything on screen, including other apps. Pick a mode, a unit and a line color, then start it. Press Esc or right-click to exit." Doc="controls/screenRuler" ResetRequested="ControlExample_ResetRequested" Xaml="Features/Others/ScreenRuler_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Measurement">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Mode" Value="{x:Bind Ruler.Mode, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Unit" Value="{x:Bind Ruler.Unit, Mode=TwoWay}" />
+                            <local:BrushOption x:Name="LineOption" Header="Line color" SelectedIndex="0" Value="{x:Bind Ruler.LineBrush, Mode=TwoWay}">
+                                <local:BrushOption.Items>
+                                    <local:BrushItem Title="Red" Brush="#FFFF3B30" />
+                                    <local:BrushItem Title="Blue" Brush="#FF0078D4" />
+                                    <local:BrushItem Title="Green" Brush="#FF10893E" />
+                                    <local:BrushItem Title="Orange" Brush="#FFF7630C" />
+                                </local:BrushOption.Items>
+                            </local:BrushOption>
+                            <NumberBox x:Name="ToleranceBox" Header="Pixel tolerance" Maximum="255" Minimum="0" SpinButtonPlacementMode="Compact" ValueChanged="ToleranceBox_ValueChanged" Value="10" />
+                            <NumberBox x:Name="LiveIntervalBox" Header="Live update interval (ms, 0 = off)" Maximum="2000" Minimum="0" SmallChange="50" SpinButtonPlacementMode="Compact" ValueChanged="LiveIntervalBox_ValueChanged" Value="100" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Continuous capture" IsOn="{x:Bind Ruler.IsContinuousCapture, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Copy measurement to clipboard" IsOn="{x:Bind Ruler.CopyToClipboard, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Copy position (X, Y) to clipboard" IsOn="{x:Bind Ruler.CopyPosition, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show toolbar (press T to toggle)" IsOn="{x:Bind Ruler.IsToolbarVisible, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Click="OnStartClick" Content="Start Screen Ruler" Style="{StaticResource AccentButtonStyle}" />
+                        <Button Click="OnStopClick" Content="Stop" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Name="LiveTextBlock" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Live: -" />
+                        <TextBlock x:Name="ResultTextBlock" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="No measurement yet" />
+                        <TextBlock x:Name="CopiedTextBlock" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Clipboard: -" />
+                    </StackPanel>
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

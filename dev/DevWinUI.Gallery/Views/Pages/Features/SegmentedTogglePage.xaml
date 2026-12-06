@@ -1,0 +1,339 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.SegmentedTogglePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="SegmentedToggle" Description="A segmented switch with a sliding indicator in three styles (fill, underline and raised). It supports icons, badges, a vertical rail, drag to select, binding by value and commands. The options apply to the Playground sample." Doc="controls/segmentedToggle" PaneMaxHeight="560" ResetRequested="ControlExample_ResetRequested">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Indicator style" Value="{x:Bind MainToggle.IndicatorStyle, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Icon placement" Value="{x:Bind MainToggle.IconPlacement, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Underline / rail placement" Value="{x:Bind MainToggle.UnderlinePlacement, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Orientation" Value="{x:Bind MainToggle.Orientation, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Compact" IsOn="{x:Bind MainToggle.IsCompact, Mode=TwoWay}" />
+                            <local:BrushOption x:Name="IndicatorBrushOption" Header="Indicator color" Value="{x:Bind MainToggle.SelectionIndicatorBrush, Mode=TwoWay}">
+                                <local:BrushOption.Items>
+                                    <local:BrushItem Title="Blue" Brush="#FF0078D4" />
+                                    <local:BrushItem Title="Green" Brush="#FF10893E" />
+                                    <local:BrushItem Title="Orange" Brush="#FFF7630C" />
+                                    <local:BrushItem Title="Red" Brush="#FFC42B1C" />
+                                </local:BrushOption.Items>
+                            </local:BrushOption>
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Selection animation" IsOn="{x:Bind MainToggle.IsSelectionAnimationEnabled, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Elastic indicator" IsOn="{x:Bind MainToggle.IsElasticIndicatorEnabled, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Pointer spotlight" IsOn="{x:Bind MainToggle.IsSpotlightEnabled, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Drag to select" IsOn="{x:Bind MainToggle.IsDragSelectionEnabled, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Tracks">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Underline track" IsOn="{x:Bind MainToggle.IsUnderlineTrackVisible, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Rail track (vertical)" IsOn="{x:Bind MainToggle.IsRailTrackVisible, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <local:ControlExample.Samples>
+
+                    <!--  Playground  -->
+                    <local:Sample Title="Playground" CSharp="Features/SegmentedToggle/SegmentedToggle_cs.txt" Xaml="Features/SegmentedToggle/SegmentedToggle_xaml.txt">
+                        <Grid MinHeight="260">
+                            <dev:SegmentedToggle x:Name="MainToggle" HorizontalAlignment="Left" VerticalAlignment="Top" AutomationProperties.Name="View" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="Home">
+                                    <dev:SegmentedToggleItem.Icon>
+                                        <FontIconSource FontSize="16" Glyph="&#xE80F;" />
+                                    </dev:SegmentedToggleItem.Icon>
+                                </dev:SegmentedToggleItem>
+                                <dev:SegmentedToggleItem Content="Search">
+                                    <dev:SegmentedToggleItem.Icon>
+                                        <FontIconSource FontSize="16" Glyph="&#xE721;" />
+                                    </dev:SegmentedToggleItem.Icon>
+                                </dev:SegmentedToggleItem>
+                                <dev:SegmentedToggleItem Badge="3" Content="Inbox">
+                                    <dev:SegmentedToggleItem.Icon>
+                                        <FontIconSource FontSize="16" Glyph="&#xE715;" />
+                                    </dev:SegmentedToggleItem.Icon>
+                                </dev:SegmentedToggleItem>
+                                <dev:SegmentedToggleItem Content="Settings">
+                                    <dev:SegmentedToggleItem.Icon>
+                                        <FontIconSource FontSize="16" Glyph="&#xE713;" />
+                                    </dev:SegmentedToggleItem.Icon>
+                                </dev:SegmentedToggleItem>
+                            </dev:SegmentedToggle>
+                        </Grid>
+                    </local:Sample>
+
+                    <!--  Selection  -->
+                    <local:Sample Title="Selection" CSharp="Features/SegmentedToggle/SegmentedToggleSelection_cs.txt" Xaml="Features/SegmentedToggle/SegmentedToggleSelection_xaml.txt">
+                        <StackPanel Spacing="8">
+                            <dev:SegmentedToggle x:Name="ModeToggle" AutomationProperties.Name="Mode" SelectedIndex="2" SelectionChanged="ModeToggle_SelectionChanged">
+                                <dev:SegmentedToggleItem Content="Off" />
+                                <dev:SegmentedToggleItem Content="Auto" />
+                                <dev:SegmentedToggleItem Content="On" />
+                            </dev:SegmentedToggle>
+                            <TextBlock x:Name="ModeStatus" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" />
+                        </StackPanel>
+                    </local:Sample>
+
+                    <!--  Badges  -->
+                    <local:Sample Title="Badges" CSharp="Features/SegmentedToggle/SegmentedToggleBadges_cs.txt" Xaml="Features/SegmentedToggle/SegmentedToggleBadges_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Click="AddMessage_Click" Content="New message" />
+                                <Button Click="ClearMessages_Click" Content="Clear inbox" />
+                            </StackPanel>
+                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox" SelectedIndex="0">
+                                <dev:SegmentedToggleItem x:Name="InboxItem" Badge="3" Content="Inbox" />
+                                <dev:SegmentedToggleItem Content="Sent" />
+                                <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
+                                <dev:SegmentedToggleItem Badge="128" Content="Spam" />
+                            </dev:SegmentedToggle>
+                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (underline)" IndicatorStyle="Underline" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
+                                <dev:SegmentedToggleItem Content="Sent" />
+                                <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
+                                <dev:SegmentedToggleItem Badge="128" Content="Spam" />
+                            </dev:SegmentedToggle>
+                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (raised)" IndicatorStyle="Raised" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
+                                <dev:SegmentedToggleItem Content="Sent" />
+                                <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
+                                <dev:SegmentedToggleItem Badge="128" Content="Spam" />
+                            </dev:SegmentedToggle>
+                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (compact)" IsCompact="True" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
+                                <dev:SegmentedToggleItem Content="Sent" />
+                                <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
+                            </dev:SegmentedToggle>
+                        </StackPanel>
+                    </local:Sample>
+
+                    <!--  Icons  -->
+                    <local:Sample Title="Icons" Xaml="Features/SegmentedToggle/SegmentedToggleIcons_xaml.txt">
+                        <StackPanel Spacing="24">
+                            <StackPanel Spacing="8">
+                                <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Icon and SelectedIcon" />
+                                <dev:SegmentedToggle AutomationProperties.Name="Collection" SelectedIndex="0">
+                                    <dev:SegmentedToggleItem Content="Favorites">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <FontIconSource FontSize="16" Glyph="&#xE734;" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                        <dev:SegmentedToggleItem.SelectedIcon>
+                                            <FontIconSource FontSize="16" Glyph="&#xE735;" />
+                                        </dev:SegmentedToggleItem.SelectedIcon>
+                                    </dev:SegmentedToggleItem>
+                                    <dev:SegmentedToggleItem Content="Liked">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <FontIconSource FontSize="16" Glyph="&#xEB51;" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                        <dev:SegmentedToggleItem.SelectedIcon>
+                                            <FontIconSource FontSize="16" Glyph="&#xEB52;" />
+                                        </dev:SegmentedToggleItem.SelectedIcon>
+                                    </dev:SegmentedToggleItem>
+                                    <dev:SegmentedToggleItem Content="Pinned">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <FontIconSource FontSize="16" Glyph="&#xE718;" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                        <dev:SegmentedToggleItem.SelectedIcon>
+                                            <FontIconSource FontSize="16" Glyph="&#xE841;" />
+                                        </dev:SegmentedToggleItem.SelectedIcon>
+                                    </dev:SegmentedToggleItem>
+                                </dev:SegmentedToggle>
+                            </StackPanel>
+
+                            <StackPanel Spacing="8">
+                                <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Icon only (compact)" />
+                                <dev:SegmentedToggle AutomationProperties.Name="Alignment" IsCompact="True" SelectedIndex="0">
+                                    <dev:SegmentedToggleItem AutomationProperties.Name="Align left" ToolTipService.ToolTip="Align left">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <SymbolIconSource Symbol="AlignLeft" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                    </dev:SegmentedToggleItem>
+                                    <dev:SegmentedToggleItem AutomationProperties.Name="Align center" ToolTipService.ToolTip="Align center">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <SymbolIconSource Symbol="AlignCenter" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                    </dev:SegmentedToggleItem>
+                                    <dev:SegmentedToggleItem AutomationProperties.Name="Align right" ToolTipService.ToolTip="Align right">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <SymbolIconSource Symbol="AlignRight" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                    </dev:SegmentedToggleItem>
+                                </dev:SegmentedToggle>
+                            </StackPanel>
+
+                            <StackPanel Spacing="8">
+                                <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Stacked icons (bottom bar)" />
+                                <dev:SegmentedToggle MaxWidth="480" HorizontalAlignment="Stretch" AutomationProperties.Name="Navigation (underline)" IconPlacement="Top" IndicatorStyle="Underline" SelectedIndex="0" UnderlinePlacement="Top">
+                                    <dev:SegmentedToggleItem Content="Home">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <FontIconSource FontSize="20" Glyph="&#xE80F;" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                    </dev:SegmentedToggleItem>
+                                    <dev:SegmentedToggleItem Content="Search">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <FontIconSource FontSize="20" Glyph="&#xE721;" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                    </dev:SegmentedToggleItem>
+                                    <dev:SegmentedToggleItem Badge="3" Content="Inbox">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <FontIconSource FontSize="20" Glyph="&#xE715;" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                    </dev:SegmentedToggleItem>
+                                    <dev:SegmentedToggleItem Content="Settings">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <FontIconSource FontSize="20" Glyph="&#xE713;" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                    </dev:SegmentedToggleItem>
+                                </dev:SegmentedToggle>
+                                <dev:SegmentedToggle MaxWidth="480" HorizontalAlignment="Stretch" AutomationProperties.Name="Navigation (raised)" IconPlacement="Top" IndicatorStyle="Raised" SelectedIndex="2">
+                                    <dev:SegmentedToggleItem Content="Home">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <FontIconSource FontSize="20" Glyph="&#xE80F;" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                    </dev:SegmentedToggleItem>
+                                    <dev:SegmentedToggleItem Content="Search">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <FontIconSource FontSize="20" Glyph="&#xE721;" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                    </dev:SegmentedToggleItem>
+                                    <dev:SegmentedToggleItem Badge="3" Content="Inbox">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <FontIconSource FontSize="20" Glyph="&#xE715;" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                    </dev:SegmentedToggleItem>
+                                    <dev:SegmentedToggleItem Content="Settings">
+                                        <dev:SegmentedToggleItem.Icon>
+                                            <FontIconSource FontSize="20" Glyph="&#xE713;" />
+                                        </dev:SegmentedToggleItem.Icon>
+                                    </dev:SegmentedToggleItem>
+                                </dev:SegmentedToggle>
+                            </StackPanel>
+                        </StackPanel>
+                    </local:Sample>
+
+                    <!--  Vertical rail  -->
+                    <local:Sample Title="Vertical rail" Xaml="Features/SegmentedToggle/SegmentedToggleRail_xaml.txt">
+                        <StackPanel Orientation="Horizontal" Spacing="32">
+                            <dev:SegmentedToggle AutomationProperties.Name="Rail (underline)" IndicatorStyle="Underline" Orientation="Vertical" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="Home">
+                                    <dev:SegmentedToggleItem.Icon>
+                                        <FontIconSource FontSize="16" Glyph="&#xE80F;" />
+                                    </dev:SegmentedToggleItem.Icon>
+                                </dev:SegmentedToggleItem>
+                                <dev:SegmentedToggleItem Content="Search">
+                                    <dev:SegmentedToggleItem.Icon>
+                                        <FontIconSource FontSize="16" Glyph="&#xE721;" />
+                                    </dev:SegmentedToggleItem.Icon>
+                                </dev:SegmentedToggleItem>
+                                <dev:SegmentedToggleItem Badge="3" Content="Inbox">
+                                    <dev:SegmentedToggleItem.Icon>
+                                        <FontIconSource FontSize="16" Glyph="&#xE715;" />
+                                    </dev:SegmentedToggleItem.Icon>
+                                </dev:SegmentedToggleItem>
+                                <dev:SegmentedToggleItem Content="Settings">
+                                    <dev:SegmentedToggleItem.Icon>
+                                        <FontIconSource FontSize="16" Glyph="&#xE713;" />
+                                    </dev:SegmentedToggleItem.Icon>
+                                </dev:SegmentedToggleItem>
+                            </dev:SegmentedToggle>
+                            <dev:SegmentedToggle AutomationProperties.Name="Rail (right, no track)" IndicatorStyle="Underline" IsRailTrackVisible="False" Orientation="Vertical" SelectedIndex="0" UnderlinePlacement="Right">
+                                <dev:SegmentedToggleItem Content="Overview" />
+                                <dev:SegmentedToggleItem Content="Activity" />
+                                <dev:SegmentedToggleItem Content="Settings" />
+                            </dev:SegmentedToggle>
+                            <dev:SegmentedToggle AutomationProperties.Name="Rail (fill)" Orientation="Vertical" SelectedIndex="1">
+                                <dev:SegmentedToggleItem Content="Home" />
+                                <dev:SegmentedToggleItem Content="Search" />
+                                <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
+                                <dev:SegmentedToggleItem Content="Settings" />
+                            </dev:SegmentedToggle>
+                            <dev:SegmentedToggle AutomationProperties.Name="Rail (raised)" IndicatorStyle="Raised" Orientation="Vertical" SelectedIndex="2">
+                                <dev:SegmentedToggleItem Content="Home" />
+                                <dev:SegmentedToggleItem Content="Search" />
+                                <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
+                                <dev:SegmentedToggleItem Content="Settings" />
+                            </dev:SegmentedToggle>
+                        </StackPanel>
+                    </local:Sample>
+
+                    <!--  Binding and command  -->
+                    <local:Sample Title="Binding and command" CSharp="Features/SegmentedToggle/SegmentedToggleBinding_cs.txt" Xaml="Features/SegmentedToggle/SegmentedToggleBinding_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="ItemsSource, stretched" />
+                            <dev:SegmentedToggle MaxWidth="480" HorizontalAlignment="Stretch" AutomationProperties.Name="Size" ItemsSource="{x:Bind Sizes}" SelectedIndex="1" />
+
+                            <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="SelectedValue, SelectedValuePath and Command" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Click="SelectGrid_Click" Content="Select 'grid' by value" />
+                                <Button Click="ClearView_Click" Content="Clear selection" />
+                            </StackPanel>
+                            <dev:SegmentedToggle x:Name="ViewToggle" AutomationProperties.Name="View mode" Command="{x:Bind ViewChangedCommand}" ItemsSource="{x:Bind Views}" SelectedValue="list" SelectedValuePath="Key" />
+                            <dev:SegmentedToggle AutomationProperties.Name="View mode (linked)" IndicatorStyle="Underline" IsCompact="True" ItemsSource="{x:Bind Views}" SelectedValue="{x:Bind ViewToggle.SelectedValue, Mode=TwoWay}" SelectedValuePath="Key" />
+                            <TextBlock x:Name="CommandStatus" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" />
+                        </StackPanel>
+                    </local:Sample>
+
+                    <!--  States and styling  -->
+                    <local:Sample Title="States and styling" Xaml="Features/SegmentedToggle/SegmentedToggleStates_xaml.txt">
+                        <StackPanel Spacing="24">
+                            <StackPanel Spacing="8">
+                                <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Custom indicator brush" />
+                                <dev:SegmentedToggle AutomationProperties.Name="Status" SelectedIndex="1" SelectionIndicatorBrush="{ThemeResource SystemFillColorSuccessBrush}">
+                                    <dev:SegmentedToggleItem Content="Paused" />
+                                    <dev:SegmentedToggleItem Content="Running" />
+                                    <dev:SegmentedToggleItem Content="Stopped" />
+                                </dev:SegmentedToggle>
+                            </StackPanel>
+
+                            <StackPanel Spacing="8">
+                                <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Selection animation off and a disabled item" />
+                                <dev:SegmentedToggle AutomationProperties.Name="Quality" IsSelectionAnimationEnabled="False" SelectedIndex="0">
+                                    <dev:SegmentedToggleItem Content="Low" />
+                                    <dev:SegmentedToggleItem Content="High" />
+                                    <dev:SegmentedToggleItem Content="Ultra" IsEnabled="False" />
+                                </dev:SegmentedToggle>
+                            </StackPanel>
+
+                            <StackPanel Spacing="8">
+                                <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Disabled control" />
+                                <dev:SegmentedToggle AutomationProperties.Name="Mode (disabled)" IsEnabled="False" SelectedIndex="1">
+                                    <dev:SegmentedToggleItem Content="Off" />
+                                    <dev:SegmentedToggleItem Content="Auto" />
+                                    <dev:SegmentedToggleItem Content="On" />
+                                </dev:SegmentedToggle>
+                                <dev:SegmentedToggle AutomationProperties.Name="Mode (disabled, underline)" IndicatorStyle="Underline" IsEnabled="False" SelectedIndex="1">
+                                    <dev:SegmentedToggleItem Content="Off" />
+                                    <dev:SegmentedToggleItem Content="Auto" />
+                                    <dev:SegmentedToggleItem Content="On" />
+                                </dev:SegmentedToggle>
+                            </StackPanel>
+
+                            <StackPanel Spacing="8">
+                                <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Stable width on selection" />
+                                <dev:SegmentedToggle AutomationProperties.Name="Label length" SelectedIndex="0">
+                                    <dev:SegmentedToggleItem Content="Short" />
+                                    <dev:SegmentedToggleItem Content="Medium length" />
+                                    <dev:SegmentedToggleItem Content="The longest label" />
+                                </dev:SegmentedToggle>
+                            </StackPanel>
+                        </StackPanel>
+                    </local:Sample>
+
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,68 @@
+<StackPanel Orientation="Horizontal"
+            Spacing="32">
+
+    <!--  Orientation="Vertical" turns the control into a side rail  -->
+    <dev:SegmentedToggle AutomationProperties.Name="Rail (underline)"
+                         IndicatorStyle="Underline"
+                         Orientation="Vertical"
+                         SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Home">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="16"
+                                Glyph="&#xE80F;" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem Content="Search">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="16"
+                                Glyph="&#xE721;" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem Badge="3"
+                                 Content="Inbox">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="16"
+                                Glyph="&#xE715;" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem Content="Settings">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="16"
+                                Glyph="&#xE713;" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+    </dev:SegmentedToggle>
+
+    <!--  Indicator on the right side, without the rail track  -->
+    <dev:SegmentedToggle AutomationProperties.Name="Rail (right, no track)"
+                         IndicatorStyle="Underline"
+                         IsRailTrackVisible="False"
+                         Orientation="Vertical"
+                         SelectedIndex="0"
+                         UnderlinePlacement="Right">
+        <dev:SegmentedToggleItem Content="Overview" />
+        <dev:SegmentedToggleItem Content="Activity" />
+        <dev:SegmentedToggleItem Content="Settings" />
+    </dev:SegmentedToggle>
+
+    <dev:SegmentedToggle AutomationProperties.Name="Rail (fill)"
+                         Orientation="Vertical"
+                         SelectedIndex="1">
+        <dev:SegmentedToggleItem Content="Home" />
+        <dev:SegmentedToggleItem Content="Search" />
+        <dev:SegmentedToggleItem Badge="3"
+                                 Content="Inbox" />
+        <dev:SegmentedToggleItem Content="Settings" />
+    </dev:SegmentedToggle>
+
+    <dev:SegmentedToggle AutomationProperties.Name="Rail (raised)"
+                         IndicatorStyle="Raised"
+                         Orientation="Vertical"
+                         SelectedIndex="2">
+        <dev:SegmentedToggleItem Content="Home" />
+        <dev:SegmentedToggleItem Content="Search" />
+        <dev:SegmentedToggleItem Badge="3"
+                                 Content="Inbox" />
+        <dev:SegmentedToggleItem Content="Settings" />
+    </dev:SegmentedToggle>
+</StackPanel>

@@ -209,6 +209,20 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.ScreenRulerPage",
+          "Title": "Screen Ruler",
+          "Subtitle": "Measure anything on screen, including other apps, with bounds and spacing modes",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/InkToolbar.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SegmentedTogglePage",
+          "Title": "Segmented Toggle",
+          "Subtitle": "A segmented switch with a sliding indicator, icons, badges, a vertical rail and drag to select",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/segmented.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.ChipPage",
           "Title": "Chip",
           "Subtitle": "Tags, filters, actions and statuses with kinds, selection, input, reordering and inline editing",

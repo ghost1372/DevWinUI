@@ -1,0 +1,14 @@
+<StackPanel Spacing="8">
+    <dev:SegmentedToggle x:Name="ModeToggle"
+                         AutomationProperties.Name="Mode"
+                         SelectedIndex="2"
+                         SelectionChanged="ModeToggle_SelectionChanged">
+        <dev:SegmentedToggleItem Content="Off" />
+        <dev:SegmentedToggleItem Content="Auto" />
+        <dev:SegmentedToggleItem Content="On" />
+    </dev:SegmentedToggle>
+
+    <TextBlock x:Name="ModeStatus"
+               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+               Style="{ThemeResource CaptionTextBlockStyle}" />
+</StackPanel>

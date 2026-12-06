@@ -1,0 +1,56 @@
+<StackPanel Spacing="12">
+    <StackPanel Orientation="Horizontal"
+                Spacing="8">
+        <Button Click="AddMessage_Click"
+                Content="New message" />
+        <Button Click="ClearMessages_Click"
+                Content="Clear inbox" />
+    </StackPanel>
+
+    <!--  Badge accepts a number or True (a plain dot)  -->
+    <dev:SegmentedToggle AutomationProperties.Name="Mailbox"
+                         SelectedIndex="0">
+        <dev:SegmentedToggleItem x:Name="InboxItem"
+                                 Badge="3"
+                                 Content="Inbox" />
+        <dev:SegmentedToggleItem Content="Sent" />
+        <dev:SegmentedToggleItem Badge="True"
+                                 Content="Drafts" />
+        <dev:SegmentedToggleItem Badge="128"
+                                 Content="Spam" />
+    </dev:SegmentedToggle>
+
+    <dev:SegmentedToggle AutomationProperties.Name="Mailbox (underline)"
+                         IndicatorStyle="Underline"
+                         SelectedIndex="0">
+        <dev:SegmentedToggleItem Badge="3"
+                                 Content="Inbox" />
+        <dev:SegmentedToggleItem Content="Sent" />
+        <dev:SegmentedToggleItem Badge="True"
+                                 Content="Drafts" />
+        <dev:SegmentedToggleItem Badge="128"
+                                 Content="Spam" />
+    </dev:SegmentedToggle>
+
+    <dev:SegmentedToggle AutomationProperties.Name="Mailbox (raised)"
+                         IndicatorStyle="Raised"
+                         SelectedIndex="0">
+        <dev:SegmentedToggleItem Badge="3"
+                                 Content="Inbox" />
+        <dev:SegmentedToggleItem Content="Sent" />
+        <dev:SegmentedToggleItem Badge="True"
+                                 Content="Drafts" />
+        <dev:SegmentedToggleItem Badge="128"
+                                 Content="Spam" />
+    </dev:SegmentedToggle>
+
+    <dev:SegmentedToggle AutomationProperties.Name="Mailbox (compact)"
+                         IsCompact="True"
+                         SelectedIndex="0">
+        <dev:SegmentedToggleItem Badge="3"
+                                 Content="Inbox" />
+        <dev:SegmentedToggleItem Content="Sent" />
+        <dev:SegmentedToggleItem Badge="True"
+                                 Content="Drafts" />
+    </dev:SegmentedToggle>
+</StackPanel>

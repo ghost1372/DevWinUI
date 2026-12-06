@@ -1,0 +1,66 @@
+// ScreenRuler is not placed in XAML. Create it in code and call Start().
+private readonly ScreenRuler _ruler = new();
+
+public MainPage()
+{
+    InitializeComponent();
+
+    _ruler.MeasurementChanged += OnMeasurementChanged;
+    _ruler.MeasurementCompleted += OnMeasurementCompleted;
+    _ruler.Copied += OnCopied;
+
+    // Stop the ruler when the page goes away.
+    Unloaded += (_, _) => _ruler.Stop();
+}
+
+private void OnStartClick(object sender, RoutedEventArgs e)
+{
+    // What to measure: Bounds, Spacing, HorizontalSpacing or VerticalSpacing
+    _ruler.Mode = ScreenRulerMode.Spacing;
+
+    // Pixel, Dip, Inch, Millimeter or Centimeter
+    _ruler.Unit = ScreenRulerUnit.Pixel;
+
+    // Leave LineBrush unset to use the theme color
+    _ruler.LineBrush = new SolidColorBrush(Colors.OrangeRed);
+
+    // How different two pixels may be and still count as the same edge
+    _ruler.Tolerance = 10;
+
+    // Keep capturing while the ruler is open, and refresh the live value
+    // every 100 ms (TimeSpan.Zero turns live updates off)
+    _ruler.IsContinuousCapture = true;
+    _ruler.LiveCaptureInterval = TimeSpan.FromMilliseconds(100);
+
+    // Copy the result (and optionally the X, Y position) to the clipboard
+    _ruler.CopyToClipboard = true;
+    _ruler.CopyPosition = false;
+
+    // The toolbar can also be toggled with the T key while measuring
+    _ruler.IsToolbarVisible = true;
+
+    // Press Esc or right-click to exit
+    _ruler.Start();
+}
+
+private void OnStopClick(object sender, RoutedEventArgs e)
+{
+    _ruler.Stop();
+}
+
+private void OnMeasurementChanged(object? sender, EventArgs e)
+{
+    // Raised while the pointer moves
+    LiveTextBlock.Text = $"Live: {_ruler.MeasuredText} at {_ruler.MeasuredBounds.X}, {_ruler.MeasuredBounds.Y}";
+}
+
+private void OnMeasurementCompleted(object? sender, EventArgs e)
+{
+    // Raised when a measurement is captured
+    ResultTextBlock.Text = $"{_ruler.MeasuredMode}: {_ruler.MeasuredText} at {_ruler.MeasuredBounds.X}, {_ruler.MeasuredBounds.Y}";
+}
+
+private void OnCopied(object? sender, string text)
+{
+    CopiedTextBlock.Text = $"Clipboard: {text}";
+}

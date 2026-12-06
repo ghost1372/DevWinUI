@@ -1,0 +1,129 @@
+<StackPanel Spacing="24">
+
+    <!--  Icon and SelectedIcon: the icon changes when the item is selected  -->
+    <dev:SegmentedToggle AutomationProperties.Name="Collection"
+                         SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Favorites">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="16"
+                                Glyph="&#xE734;" />
+            </dev:SegmentedToggleItem.Icon>
+            <dev:SegmentedToggleItem.SelectedIcon>
+                <FontIconSource FontSize="16"
+                                Glyph="&#xE735;" />
+            </dev:SegmentedToggleItem.SelectedIcon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem Content="Liked">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="16"
+                                Glyph="&#xEB51;" />
+            </dev:SegmentedToggleItem.Icon>
+            <dev:SegmentedToggleItem.SelectedIcon>
+                <FontIconSource FontSize="16"
+                                Glyph="&#xEB52;" />
+            </dev:SegmentedToggleItem.SelectedIcon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem Content="Pinned">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="16"
+                                Glyph="&#xE718;" />
+            </dev:SegmentedToggleItem.Icon>
+            <dev:SegmentedToggleItem.SelectedIcon>
+                <FontIconSource FontSize="16"
+                                Glyph="&#xE841;" />
+            </dev:SegmentedToggleItem.SelectedIcon>
+        </dev:SegmentedToggleItem>
+    </dev:SegmentedToggle>
+
+    <!--  Icon only: give each item a name and a tooltip  -->
+    <dev:SegmentedToggle AutomationProperties.Name="Alignment"
+                         IsCompact="True"
+                         SelectedIndex="0">
+        <dev:SegmentedToggleItem AutomationProperties.Name="Align left"
+                                 ToolTipService.ToolTip="Align left">
+            <dev:SegmentedToggleItem.Icon>
+                <SymbolIconSource Symbol="AlignLeft" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem AutomationProperties.Name="Align center"
+                                 ToolTipService.ToolTip="Align center">
+            <dev:SegmentedToggleItem.Icon>
+                <SymbolIconSource Symbol="AlignCenter" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem AutomationProperties.Name="Align right"
+                                 ToolTipService.ToolTip="Align right">
+            <dev:SegmentedToggleItem.Icon>
+                <SymbolIconSource Symbol="AlignRight" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+    </dev:SegmentedToggle>
+
+    <!--  Stacked icons: IconPlacement="Top" gives a bottom bar look  -->
+    <dev:SegmentedToggle MaxWidth="480"
+                         HorizontalAlignment="Stretch"
+                         AutomationProperties.Name="Navigation (underline)"
+                         IconPlacement="Top"
+                         IndicatorStyle="Underline"
+                         SelectedIndex="0"
+                         UnderlinePlacement="Top">
+        <dev:SegmentedToggleItem Content="Home">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="20"
+                                Glyph="&#xE80F;" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem Content="Search">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="20"
+                                Glyph="&#xE721;" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem Badge="3"
+                                 Content="Inbox">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="20"
+                                Glyph="&#xE715;" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem Content="Settings">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="20"
+                                Glyph="&#xE713;" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+    </dev:SegmentedToggle>
+
+    <dev:SegmentedToggle MaxWidth="480"
+                         HorizontalAlignment="Stretch"
+                         AutomationProperties.Name="Navigation (raised)"
+                         IconPlacement="Top"
+                         IndicatorStyle="Raised"
+                         SelectedIndex="2">
+        <dev:SegmentedToggleItem Content="Home">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="20"
+                                Glyph="&#xE80F;" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem Content="Search">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="20"
+                                Glyph="&#xE721;" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem Badge="3"
+                                 Content="Inbox">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="20"
+                                Glyph="&#xE715;" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+        <dev:SegmentedToggleItem Content="Settings">
+            <dev:SegmentedToggleItem.Icon>
+                <FontIconSource FontSize="20"
+                                Glyph="&#xE713;" />
+            </dev:SegmentedToggleItem.Icon>
+        </dev:SegmentedToggleItem>
+    </dev:SegmentedToggle>
+</StackPanel>

@@ -1,0 +1,36 @@
+<dev:SegmentedToggle x:Name="MainToggle"
+                     AutomationProperties.Name="View"
+                     IconPlacement="Left"
+                     IndicatorStyle="Fill"
+                     IsCompact="False"
+                     IsDragSelectionEnabled="True"
+                     IsElasticIndicatorEnabled="True"
+                     IsSelectionAnimationEnabled="True"
+                     IsSpotlightEnabled="True"
+                     SelectedIndex="0">
+    <dev:SegmentedToggleItem Content="Home">
+        <dev:SegmentedToggleItem.Icon>
+            <FontIconSource FontSize="16"
+                            Glyph="&#xE80F;" />
+        </dev:SegmentedToggleItem.Icon>
+    </dev:SegmentedToggleItem>
+    <dev:SegmentedToggleItem Content="Search">
+        <dev:SegmentedToggleItem.Icon>
+            <FontIconSource FontSize="16"
+                            Glyph="&#xE721;" />
+        </dev:SegmentedToggleItem.Icon>
+    </dev:SegmentedToggleItem>
+    <dev:SegmentedToggleItem Badge="3"
+                             Content="Inbox">
+        <dev:SegmentedToggleItem.Icon>
+            <FontIconSource FontSize="16"
+                            Glyph="&#xE715;" />
+        </dev:SegmentedToggleItem.Icon>
+    </dev:SegmentedToggleItem>
+    <dev:SegmentedToggleItem Content="Settings">
+        <dev:SegmentedToggleItem.Icon>
+            <FontIconSource FontSize="16"
+                            Glyph="&#xE713;" />
+        </dev:SegmentedToggleItem.Icon>
+    </dev:SegmentedToggleItem>
+</dev:SegmentedToggle>

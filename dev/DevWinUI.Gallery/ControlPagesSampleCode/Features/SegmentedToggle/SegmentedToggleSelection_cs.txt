@@ -1,0 +1,11 @@
+private void ModeToggle_SelectionChanged(object sender, SelectionChangedEventArgs e)
+{
+    UpdateModeStatus();
+}
+
+private void UpdateModeStatus()
+{
+    // SelectedItem is the SegmentedToggleItem, SelectedIndex is its position
+    string selected = (ModeToggle.SelectedItem as ContentControl)?.Content?.ToString() ?? "None";
+    ModeStatus.Text = $"Selected: {selected} (index {ModeToggle.SelectedIndex})";
+}

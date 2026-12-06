@@ -1,0 +1,47 @@
+<StackPanel Spacing="24">
+
+    <!--  Custom indicator brush  -->
+    <dev:SegmentedToggle AutomationProperties.Name="Status"
+                         SelectedIndex="1"
+                         SelectionIndicatorBrush="{ThemeResource SystemFillColorSuccessBrush}">
+        <dev:SegmentedToggleItem Content="Paused" />
+        <dev:SegmentedToggleItem Content="Running" />
+        <dev:SegmentedToggleItem Content="Stopped" />
+    </dev:SegmentedToggle>
+
+    <!--  Selection animation off and a disabled item  -->
+    <dev:SegmentedToggle AutomationProperties.Name="Quality"
+                         IsSelectionAnimationEnabled="False"
+                         SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Low" />
+        <dev:SegmentedToggleItem Content="High" />
+        <dev:SegmentedToggleItem Content="Ultra"
+                                 IsEnabled="False" />
+    </dev:SegmentedToggle>
+
+    <!--  Disabled control  -->
+    <dev:SegmentedToggle AutomationProperties.Name="Mode (disabled)"
+                         IsEnabled="False"
+                         SelectedIndex="1">
+        <dev:SegmentedToggleItem Content="Off" />
+        <dev:SegmentedToggleItem Content="Auto" />
+        <dev:SegmentedToggleItem Content="On" />
+    </dev:SegmentedToggle>
+
+    <dev:SegmentedToggle AutomationProperties.Name="Mode (disabled, underline)"
+                         IndicatorStyle="Underline"
+                         IsEnabled="False"
+                         SelectedIndex="1">
+        <dev:SegmentedToggleItem Content="Off" />
+        <dev:SegmentedToggleItem Content="Auto" />
+        <dev:SegmentedToggleItem Content="On" />
+    </dev:SegmentedToggle>
+
+    <!--  The width stays the same when the selected label turns bold  -->
+    <dev:SegmentedToggle AutomationProperties.Name="Label length"
+                         SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Short" />
+        <dev:SegmentedToggleItem Content="Medium length" />
+        <dev:SegmentedToggleItem Content="The longest label" />
+    </dev:SegmentedToggle>
+</StackPanel>

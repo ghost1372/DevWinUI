@@ -1,0 +1,33 @@
+// Indicator style: Fill (default), Underline or Raised
+MainToggle.IndicatorStyle = SegmentedToggleIndicatorStyle.Underline;
+
+// Where the underline sits: Bottom or Top (horizontal), Left or Right (vertical rail)
+MainToggle.UnderlinePlacement = SegmentedToggleUnderlinePlacement.Top;
+
+// Put the icon above the label (bottom bar style)
+MainToggle.IconPlacement = SegmentedToggleIconPlacement.Top;
+
+// Lay the items out as a vertical rail
+MainToggle.Orientation = Orientation.Vertical;
+
+// Smaller items and tighter spacing
+MainToggle.IsCompact = true;
+
+// Change the indicator color
+MainToggle.SelectionIndicatorBrush = new SolidColorBrush(Colors.SeaGreen);
+
+// The indicator stretches like rubber while it moves
+MainToggle.IsElasticIndicatorEnabled = true;
+
+// A soft highlight follows the pointer
+MainToggle.IsSpotlightEnabled = true;
+
+// Press and drag across the items to change the selection
+MainToggle.IsDragSelectionEnabled = true;
+
+// Turn the sliding animation off
+MainToggle.IsSelectionAnimationEnabled = false;
+
+// Show or hide the track behind the underline or the rail
+MainToggle.IsUnderlineTrackVisible = false;
+MainToggle.IsRailTrackVisible = false;

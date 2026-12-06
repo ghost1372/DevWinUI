@@ -1,0 +1,55 @@
+public IReadOnlyList<string> Sizes { get; } = ["Small", "Medium", "Large"];
+
+public IReadOnlyList<ViewOption> Views { get; } =
+[
+    new ViewOption("List", "list"),
+    new ViewOption("Grid", "grid"),
+    new ViewOption("Details", "details")
+];
+
+public IDelegateCommand ViewChangedCommand { get; }
+
+public MainPage()
+{
+    // The command receives the selected value as its parameter
+    ViewChangedCommand = DelegateCommand.Create(OnViewChanged);
+
+    InitializeComponent();
+}
+
+private void OnViewChanged(object? parameter)
+{
+    CommandStatus.Text = $"Command executed with '{parameter}'";
+}
+
+private void SelectGrid_Click(object sender, RoutedEventArgs e)
+{
+    // Select an item by its value instead of its index
+    ViewToggle.SelectedValue = "grid";
+}
+
+private void ClearView_Click(object sender, RoutedEventArgs e)
+{
+    // null clears the selection
+    ViewToggle.SelectedValue = null;
+}
+
+public sealed partial class ViewOption
+{
+    public ViewOption(string name, string key)
+    {
+        Name = name;
+        Key = key;
+    }
+
+    public string Name { get; }
+
+    // SelectedValuePath="Key"
+    public string Key { get; }
+
+    // The label shown in the toggle
+    public override string ToString()
+    {
+        return Name;
+    }
+}
