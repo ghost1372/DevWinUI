@@ -1,0 +1,19 @@
+<StackPanel Spacing="16">
+    <Border x:Name="PreviewCard"
+            Width="96"
+            Height="96"
+            HorizontalAlignment="Left"
+            Background="{ThemeResource AccentFillColorDefaultBrush}"
+            CornerRadius="{ThemeResource OverlayCornerRadius}"
+            RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform>
+            <CompositeTransform x:Name="PreviewTransform" />
+        </Border.RenderTransform>
+    </Border>
+
+    <dev:KeyframeTimeline x:Name="Timeline"
+                          DefaultEasing="EaseInOut"
+                          Duration="12"
+                          IsLooping="True"
+                          PositionChanged="Timeline_PositionChanged" />
+</StackPanel>

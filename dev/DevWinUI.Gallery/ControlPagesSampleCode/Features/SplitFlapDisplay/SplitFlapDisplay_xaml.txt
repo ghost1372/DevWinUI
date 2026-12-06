@@ -1,0 +1,15 @@
+<StackPanel Spacing="10">
+    <dev:SplitFlapDisplay x:Name="HeaderRow"
+                          CharacterCount="24"
+                          GroupBreaks="5,14,17"
+                          GroupGap="30" />
+
+    <dev:SplitFlapDisplay x:Name="Row0"
+                          CharacterBrush="#FFFFB000"
+                          CharacterCount="24"
+                          FlipDuration="45"
+                          GroupBreaks="5,14,17"
+                          GroupGap="30"
+                          StaggerMs="35"
+                          Use3DFlip="True" />
+</StackPanel>

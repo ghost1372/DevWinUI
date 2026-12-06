@@ -1,0 +1,11 @@
+private static string FormatRow(string flight, string destination, string gate, string status)
+{
+    // Pad every column to a fixed width so the groups line up with GroupBreaks.
+    return $"{flight,-5}{destination,-9}{gate,-3}{status,-7}";
+}
+
+private void ShowFlights()
+{
+    HeaderRow.Text = FormatRow("FLT", "DEST", "GT", "STATUS");
+    Row0.Text = FormatRow("SQ321", "TOKYO", "B12", "ON TIME");
+}

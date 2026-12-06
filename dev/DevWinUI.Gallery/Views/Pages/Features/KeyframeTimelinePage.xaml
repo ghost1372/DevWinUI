@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.KeyframeTimelinePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="KeyframeTimeline" CSharp="Features/KeyframeTimeline/KeyframeTimeline_cs.txt" Description="Edit animation keyframes on a multi-track timeline with snapping, multi-select, grouping, a work area and undo." Doc="controls/keyframeTimeline" ResetRequested="ControlExample_ResetRequested" Xaml="Features/KeyframeTimeline/KeyframeTimeline_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Playback">
+                        <local:OptionPanel>
+                            <Button HorizontalAlignment="Stretch" Click="PlayButton_Click" Style="{StaticResource AccentButtonStyle}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon FontSize="14" Glyph="{x:Bind GetPlayGlyph(Timeline.IsPlaying), Mode=OneWay}" />
+                                    <TextBlock Text="{x:Bind GetPlayText(Timeline.IsPlaying), Mode=OneWay}" />
+                                </StackPanel>
+                            </Button>
+                            <Button HorizontalAlignment="Stretch" Click="StopButton_Click" Content="Stop" />
+                            <ToggleSwitch Header="Loop" IsOn="{x:Bind Timeline.IsLooping, Mode=TwoWay}" />
+                            <NumberBox Header="Playback Rate" LargeChange="1" Maximum="4" Minimum="-4" SmallChange="0.25" SpinButtonPlacementMode="Inline" Value="{x:Bind Timeline.PlaybackRate, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Keyframes">
+                        <local:OptionPanel>
+                            <ComboBox x:Name="TrackPicker" HorizontalAlignment="Stretch" DisplayMemberPath="Name" Header="Track" />
+                            <Button HorizontalAlignment="Stretch" Click="AddButton_Click" Content="Add keyframe at playhead" />
+                            <Button x:Name="DeleteButton" HorizontalAlignment="Stretch" Click="DeleteButton_Click" Content="Delete keyframe" IsEnabled="False" />
+                            <Button x:Name="UndoButton" HorizontalAlignment="Stretch" Click="UndoButton_Click" Content="Undo" IsEnabled="False">
+                                <Button.KeyboardAccelerators>
+                                    <KeyboardAccelerator Key="Z" Modifiers="Control" />
+                                </Button.KeyboardAccelerators>
+                            </Button>
+                            <CheckBox x:Name="KeepOrderBox" Content="Keep keyframe order while dragging" IsChecked="True" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Selected Keyframe">
+                        <local:OptionPanel>
+                            <NumberBox x:Name="ValueBox" Header="Value" IsEnabled="False" SmallChange="0.1" SpinButtonPlacementMode="Compact" ValueChanged="ValueBox_ValueChanged" />
+                            <ComboBox x:Name="EasingPicker" HorizontalAlignment="Stretch" Header="Easing" IsEnabled="False" SelectionChanged="EasingPicker_SelectionChanged" />
+                            <Grid x:Name="BezierPanel" ColumnSpacing="8" RowSpacing="8" Visibility="Collapsed">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <NumberBox x:Name="X1Box" Header="X1" Maximum="1" Minimum="0" SmallChange="0.05" ValueChanged="BezierBox_ValueChanged" />
+                                <NumberBox x:Name="Y1Box" Grid.Column="1" Header="Y1" SmallChange="0.05" ValueChanged="BezierBox_ValueChanged" />
+                                <NumberBox x:Name="X2Box" Grid.Row="1" Header="X2" Maximum="1" Minimum="0" SmallChange="0.05" ValueChanged="BezierBox_ValueChanged" />
+                                <NumberBox x:Name="Y2Box" Grid.Row="1" Grid.Column="1" Header="Y2" SmallChange="0.05" ValueChanged="BezierBox_ValueChanged" />
+                            </Grid>
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Snapping">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Snap to playhead" IsOn="{x:Bind Timeline.SnapToPlayhead, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Snap to keyframes" IsOn="{x:Bind Timeline.SnapToKeyframes, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Time">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Time Display" Value="{x:Bind Timeline.TimeFormat, Mode=TwoWay}" />
+                            <NumberBox Header="Frames Per Second" Maximum="240" Minimum="1" SpinButtonPlacementMode="Compact" Value="{x:Bind Timeline.FramesPerSecond, Mode=TwoWay}" />
+                            <Slider Header="Zoom (px/s)" Maximum="{x:Bind dev:KeyframeTimeline.MaximumPixelsPerSecond}" Minimum="{x:Bind dev:KeyframeTimeline.MinimumPixelsPerSecond}" Value="{x:Bind Timeline.PixelsPerSecond, Mode=TwoWay}" />
+                            <Button HorizontalAlignment="Stretch" Click="FitButton_Click" Content="Zoom to fit" />
+                            <Button HorizontalAlignment="Stretch" Click="ResetWorkAreaButton_Click" Content="Reset work area" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="16">
+                    <Grid Height="180" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="{ThemeResource OverlayCornerRadius}">
+                        <Border x:Name="PreviewCard" Width="96" Height="96" Margin="48,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="{ThemeResource OverlayCornerRadius}" RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <CompositeTransform x:Name="PreviewTransform" />
+                            </Border.RenderTransform>
+                            <FontIcon FontSize="36" Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" Glyph="&#xE734;" />
+                        </Border>
+                    </Grid>
+
+                    <dev:KeyframeTimeline x:Name="Timeline" DefaultEasing="EaseInOut" IsLooping="True" KeyframeMoving="Timeline_KeyframeMoving" KeyframesAdded="Timeline_KeyframesAdded" KeyframesEasingChanged="Timeline_KeyframesEasingChanged" KeyframesMoved="Timeline_KeyframesMoved" KeyframesRemoved="Timeline_KeyframesRemoved" PositionChanged="Timeline_PositionChanged" SelectedKeyframeChanged="Timeline_SelectedKeyframeChanged" SelectionChanged="Timeline_SelectionChanged" WorkAreaChanged="Timeline_WorkAreaChanged" Duration="12" />
+
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Name="PositionText" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Name="SelectedText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock x:Name="WorkAreaText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock x:Name="EventText" Foreground="{ThemeResource TextFillColorTertiaryBrush}" Text="No edits yet" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap">
+                        <Run Text="Double-click a track to add a keyframe, drag to retime it, and Ctrl/Shift + click to multi-select. Right-click a keyframe for Delete, Duplicate, Copy, Paste and easing. Press Space to play, I and O to set the work area, Ctrl + wheel to zoom and Ctrl + Z to undo." />
+                    </TextBlock>
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -209,6 +209,20 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.SplitFlapDisplayPage",
+          "Title": "Split Flap Display",
+          "Subtitle": "A mechanical split-flap board that flips each character into place, like an airport departures display",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.KeyframeTimelinePage",
+          "Title": "Keyframe Timeline",
+          "Subtitle": "A multi-track timeline for editing animation keyframes with snapping, multi-select, a work area and undo",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Slider.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.JoystickPadPage",
           "Title": "Joystick Pad",
           "Subtitle": "A virtual joystick with analog, four-way and eight-way modes, dead zone, spring-back and live X, Y, magnitude and angle values",

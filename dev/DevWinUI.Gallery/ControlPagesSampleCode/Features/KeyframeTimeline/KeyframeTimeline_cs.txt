@@ -1,0 +1,39 @@
+public MainPage()
+{
+    InitializeComponent();
+
+    var offset = CreateTrack("Offset X", 0,
+        (0, 0, KeyframeTimelineEasing.EaseInOut),
+        (3, 420, KeyframeTimelineEasing.Hold),
+        (10, 0, KeyframeTimelineEasing.Linear));
+
+    var scale = CreateTrack("Scale", 1,
+        (0, 1, KeyframeTimelineEasing.EaseOut),
+        (4, 1.4, KeyframeTimelineEasing.EaseInOut));
+
+    // Tracks can share a group, which collapses to a summary row.
+    var transform = new KeyframeTimelineTrackGroup("Transform");
+    offset.Group = transform;
+    scale.Group = transform;
+
+    Timeline.Tracks.Add(offset);
+    Timeline.Tracks.Add(scale);
+}
+
+private static KeyframeTimelineTrack CreateTrack(string name, double defaultValue, params (double Time, double Value, KeyframeTimelineEasing Easing)[] keys)
+{
+    var track = new KeyframeTimelineTrack(name) { DefaultValue = defaultValue };
+
+    foreach (var (time, value, easing) in keys)
+    {
+        track.Keyframes.Add(new KeyframeTimelineKeyframe(time, value, easing));
+    }
+
+    return track;
+}
+
+private void Timeline_PositionChanged(KeyframeTimeline sender, double position)
+{
+    // Evaluate a track at the playhead to drive your own element.
+    PreviewTransform.TranslateX = offsetTrack.Evaluate(position);
+}

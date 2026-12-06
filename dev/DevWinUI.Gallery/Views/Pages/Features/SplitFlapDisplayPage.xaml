@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.SplitFlapDisplayPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="SplitFlapBoardBackgroundBrush" Color="#FF0B0B0B" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="SplitFlapBoardBackgroundBrush" Color="#FF0B0B0B" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="SplitFlapBoardBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="SplitFlapDisplay" CSharp="Features/SplitFlapDisplay/SplitFlapDisplay_cs.txt" Description="A mechanical split-flap board that flips each character into place, like an airport departures display." Doc="controls/splitFlapDisplay" ResetRequested="ControlExample_ResetRequested" Xaml="Features/SplitFlapDisplay/SplitFlapDisplay_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Animation">
+                        <local:OptionPanel>
+                            <Slider x:Name="SldFlipDuration" Header="Flip Duration (ms per half-flip)" Maximum="150" Minimum="10" Value="45" />
+                            <Slider x:Name="SldStagger" Header="Stagger (ms)" Maximum="200" Minimum="0" StepFrequency="5" Value="35" />
+                            <ToggleSwitch x:Name="Tg3DFlip" Header="3D Flip" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <local:BrushOption x:Name="CharacterColor" Header="Character Color" SelectedIndex="0">
+                                <local:BrushItem Title="Warm white">
+                                    <local:BrushItem.Brush>
+                                        <SolidColorBrush Color="#FFF5EBC8" />
+                                    </local:BrushItem.Brush>
+                                </local:BrushItem>
+                                <local:BrushItem Title="Amber">
+                                    <local:BrushItem.Brush>
+                                        <SolidColorBrush Color="#FFFFB000" />
+                                    </local:BrushItem.Brush>
+                                </local:BrushItem>
+                                <local:BrushItem Title="Green">
+                                    <local:BrushItem.Brush>
+                                        <SolidColorBrush Color="#FF3CFF3C" />
+                                    </local:BrushItem.Brush>
+                                </local:BrushItem>
+                                <local:BrushItem Title="Cyan">
+                                    <local:BrushItem.Brush>
+                                        <SolidColorBrush Color="#FF00E6FF" />
+                                    </local:BrushItem.Brush>
+                                </local:BrushItem>
+                            </local:BrushOption>
+                            <Slider x:Name="SldCellSpacing" Header="Cell Spacing" Maximum="16" Minimum="0" Value="6" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Content">
+                        <local:OptionPanel>
+                            <Button HorizontalAlignment="Stretch" Click="NextFlights_Click" Content="Next flights" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+                    <Border Padding="20" HorizontalAlignment="Left" Background="{ThemeResource SplitFlapBoardBackgroundBrush}" CornerRadius="10">
+                        <StackPanel Spacing="10">
+                            <dev:SplitFlapDisplay x:Name="HeaderRow" CellSpacing="{x:Bind SldCellSpacing.Value, Mode=OneWay}" CharacterBrush="{x:Bind CharacterColor.Value, Mode=OneWay}" CharacterCount="24" FlipDuration="{x:Bind SldFlipDuration.Value, Mode=OneWay}" GroupBreaks="5,14,17" GroupGap="30" StaggerMs="{x:Bind (x:Int32)SldStagger.Value, Mode=OneWay}" Use3DFlip="{x:Bind Tg3DFlip.IsOn, Mode=OneWay}" />
+                            <dev:SplitFlapDisplay x:Name="Row0" CellSpacing="{x:Bind SldCellSpacing.Value, Mode=OneWay}" CharacterBrush="{x:Bind CharacterColor.Value, Mode=OneWay}" CharacterCount="24" FlipDuration="{x:Bind SldFlipDuration.Value, Mode=OneWay}" GroupBreaks="5,14,17" GroupGap="30" StaggerMs="{x:Bind (x:Int32)SldStagger.Value, Mode=OneWay}" Use3DFlip="{x:Bind Tg3DFlip.IsOn, Mode=OneWay}" />
+                            <dev:SplitFlapDisplay x:Name="Row1" CellSpacing="{x:Bind SldCellSpacing.Value, Mode=OneWay}" CharacterBrush="{x:Bind CharacterColor.Value, Mode=OneWay}" CharacterCount="24" FlipDuration="{x:Bind SldFlipDuration.Value, Mode=OneWay}" GroupBreaks="5,14,17" GroupGap="30" StaggerMs="{x:Bind (x:Int32)SldStagger.Value, Mode=OneWay}" Use3DFlip="{x:Bind Tg3DFlip.IsOn, Mode=OneWay}" />
+                            <dev:SplitFlapDisplay x:Name="Row2" CellSpacing="{x:Bind SldCellSpacing.Value, Mode=OneWay}" CharacterBrush="{x:Bind CharacterColor.Value, Mode=OneWay}" CharacterCount="24" FlipDuration="{x:Bind SldFlipDuration.Value, Mode=OneWay}" GroupBreaks="5,14,17" GroupGap="30" StaggerMs="{x:Bind (x:Int32)SldStagger.Value, Mode=OneWay}" Use3DFlip="{x:Bind Tg3DFlip.IsOn, Mode=OneWay}" />
+                            <dev:SplitFlapDisplay x:Name="Row3" CellSpacing="{x:Bind SldCellSpacing.Value, Mode=OneWay}" CharacterBrush="{x:Bind CharacterColor.Value, Mode=OneWay}" CharacterCount="24" FlipDuration="{x:Bind SldFlipDuration.Value, Mode=OneWay}" GroupBreaks="5,14,17" GroupGap="30" StaggerMs="{x:Bind (x:Int32)SldStagger.Value, Mode=OneWay}" Use3DFlip="{x:Bind Tg3DFlip.IsOn, Mode=OneWay}" />
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
