@@ -11,7 +11,7 @@ namespace DevWinUI;
 
 [ContentProperty(Name = nameof(Items))]
 [TemplatePart(Name = "PART_Panel", Type = typeof(TreemapChartPanel))]
-[TemplatePart(Name = "PART_BreadcrumbBar", Type = typeof(BreadcrumbBar))]
+[TemplatePart(Name = "PART_BreadcrumbBar", Type = typeof(Microsoft.UI.Xaml.Controls.BreadcrumbBar))]
 public partial class TreemapChart : Control
 {
     private const string PanelPartName = "PART_Panel";
@@ -27,7 +27,7 @@ public partial class TreemapChart : Control
     private List<TreemapChartItem> _path = [];
     private List<string>? _breadcrumbLabels;
     private TreemapChartPanel? _panel;
-    private BreadcrumbBar? _breadcrumbBar;
+    private Microsoft.UI.Xaml.Controls.BreadcrumbBar? _breadcrumbBar;
     private INotifyCollectionChanged? _sourceNotifier;
     private double _colorMinimum;
     private double _colorMaximum;
@@ -118,7 +118,7 @@ public partial class TreemapChart : Control
         ResetTiles();
 
         _panel = GetTemplateChild(PanelPartName) as TreemapChartPanel;
-        _breadcrumbBar = GetTemplateChild(BreadcrumbBarPartName) as BreadcrumbBar;
+        _breadcrumbBar = GetTemplateChild(BreadcrumbBarPartName) as Microsoft.UI.Xaml.Controls.BreadcrumbBar;
         _breadcrumbLabels = null;
 
         _breadcrumbBar?.ItemClicked += OnBreadcrumbItemClicked;
@@ -306,7 +306,7 @@ public partial class TreemapChart : Control
         ScheduleRebuild();
     }
 
-    private void OnBreadcrumbItemClicked(BreadcrumbBar sender, BreadcrumbBarItemClickedEventArgs args)
+    private void OnBreadcrumbItemClicked(Microsoft.UI.Xaml.Controls.BreadcrumbBar sender, Microsoft.UI.Xaml.Controls.BreadcrumbBarItemClickedEventArgs args)
     {
         if (args.Index >= _path.Count)
         {
