@@ -1,0 +1,14 @@
+<!-- Any content can be hidden -->
+<dev:SpoilerBlock HintText="Tap to see the ending" ParticleDensity="1.5">
+    <Border Padding="16"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="{ThemeResource OverlayCornerRadius}">
+        <StackPanel Spacing="6">
+            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Season finale" />
+            <TextBlock Text="The two rival crews join forces." TextWrapping="Wrap" />
+            <Button Content="Rate this episode" />
+        </StackPanel>
+    </Border>
+</dev:SpoilerBlock>

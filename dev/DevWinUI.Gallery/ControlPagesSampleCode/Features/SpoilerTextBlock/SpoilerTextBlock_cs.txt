@@ -1,0 +1,13 @@
+// Reveal or hide every spoiler in the text
+InlineSpoiler.Reveal();
+InlineSpoiler.Hide();
+
+// Change the text from code
+InlineSpoiler.Text = "The answer is ||42||.";
+
+// Open links yourself instead of launching the default browser
+InlineSpoiler.LinkClicked += (s, e) =>
+{
+    // e.Uri is the clicked link
+    e.Handled = true;
+};

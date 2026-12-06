@@ -1,0 +1,11 @@
+<!-- Content is visible only while the pointer or Enter/Space is held -->
+<dev:SpoilerBlock Padding="18,16"
+                  CoverStyle="Acrylic"
+                  HiddenAutomationName="Wi-Fi password"
+                  HintText="Hold to peek"
+                  RevealMode="PressAndHold">
+    <StackPanel Spacing="4">
+        <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Wi-Fi password" />
+        <TextBlock FontFamily="Consolas" Text="correct-horse-battery-staple" />
+    </StackPanel>
+</dev:SpoilerBlock>

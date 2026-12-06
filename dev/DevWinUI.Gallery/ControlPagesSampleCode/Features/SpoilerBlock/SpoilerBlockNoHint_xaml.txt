@@ -1,0 +1,4 @@
+<!-- An empty HintText shows only the particles -->
+<dev:SpoilerBlock Padding="18,16" HintText="">
+    <TextBlock Text="Only particles are visible." />
+</dev:SpoilerBlock>

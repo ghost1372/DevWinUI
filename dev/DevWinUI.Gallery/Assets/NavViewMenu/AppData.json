@@ -209,6 +209,20 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.SpoilerBlockPage",
+          "Title": "Spoiler Block",
+          "Subtitle": "Hide any content behind twinkling particles until the user reveals it",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SpoilerTextBlockPage",
+          "Title": "Spoiler TextBlock",
+          "Subtitle": "Hide parts of a sentence with || || markers and reveal them one by one or together",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.BatteryIndicatorPage",
           "Title": "Battery Indicator",
           "Subtitle": "A battery gauge with level colors, charging bolt, segments, percentage and vertical layout",

@@ -1,0 +1,163 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.SpoilerBlockPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="SpoilerBlock" Description="Hides any content behind a cover of twinkling particles. Click or press Enter or Space to reveal it, the burst starts where you click. Escape hides it again unless CanUserHide is false." Doc="controls/spoilerBlock" ResetRequested="SpoilerBlock_ResetRequested" Xaml="Features/SpoilerBlock/SpoilerBlock_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Reveal mode" Value="{x:Bind Main.RevealMode, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Can user hide" IsOn="{x:Bind Main.CanUserHide, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Hide when window deactivated" IsOn="{x:Bind Main.HideWhenWindowDeactivated, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Enabled" IsOn="{x:Bind Main.IsEnabled, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Cover style" Value="{x:Bind Main.CoverStyle, Mode=TwoWay}" />
+                            <TextBox Header="Hint text" Text="{x:Bind Main.HintText, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Particles">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Animated" IsOn="{x:Bind Main.IsAnimated, Mode=TwoWay}" />
+                            <Slider Header="Density" Maximum="4" Minimum="0.1" StepFrequency="0.1" Value="{x:Bind Main.ParticleDensity, Mode=TwoWay}" />
+                            <Slider Header="Min size" Maximum="8" Minimum="0.5" StepFrequency="0.1" Value="{x:Bind Main.ParticleMinSize, Mode=TwoWay}" />
+                            <Slider Header="Max size" Maximum="8" Minimum="0.5" StepFrequency="0.1" Value="{x:Bind Main.ParticleMaxSize, Mode=TwoWay}" />
+                            <Slider Header="Accent ratio" Maximum="1" Minimum="0" StepFrequency="0.01" Value="{x:Bind Main.AccentParticleRatio, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Playground" CSharp="Features/SpoilerBlock/SpoilerBlock_cs.txt" Xaml="Features/SpoilerBlock/SpoilerBlock_xaml.txt">
+                        <StackPanel Margin="10" Spacing="12">
+                            <dev:SpoilerBlock x:Name="Main" Padding="18,16" IsRevealedChanged="Main_IsRevealedChanged">
+                                <TextBlock Style="{ThemeResource BodyTextBlockStyle}" Text="The butler did it. He had the key to the library the whole time, and the missing letter was never stolen: he burned it before anyone arrived." TextWrapping="Wrap" />
+                            </dev:SpoilerBlock>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Command="{x:Bind Main.RevealCommand}" Content="Reveal" />
+                                <Button Command="{x:Bind Main.HideCommand}" Content="Hide" />
+                                <TextBlock x:Name="StatusText" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Hidden" />
+                            </StackPanel>
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Any content" Xaml="Features/SpoilerBlock/SpoilerBlockContent_xaml.txt">
+                        <dev:SpoilerBlock Margin="10" HintText="Tap to see the ending" ParticleDensity="1.5">
+                            <Border Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="{ThemeResource OverlayCornerRadius}">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Season finale" />
+                                    <TextBlock Text="The two rival crews join forces, and the final scene reveals that the narrator was the lighthouse keeper all along." TextWrapping="Wrap" />
+                                    <Button Margin="0,6,0,0" Content="Rate this episode" />
+                                </StackPanel>
+                            </Border>
+                        </dev:SpoilerBlock>
+                    </local:Sample>
+
+                    <local:Sample Title="No hint" Xaml="Features/SpoilerBlock/SpoilerBlockNoHint_xaml.txt">
+                        <dev:SpoilerBlock Margin="10" Padding="18,16" HintText="">
+                            <TextBlock Text="Set HintText to an empty string to show only the particles." TextWrapping="Wrap" />
+                        </dev:SpoilerBlock>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <local:ControlExample Title="Reveal modes" Description="RevealMode decides how a block opens. Click reveals once, PressAndHold and Hover only peek while the pointer or key is held. Cover styles: Particles, Solid and Acrylic." Doc="controls/spoilerBlock">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Press and hold" Xaml="Features/SpoilerBlock/SpoilerBlockPeek_xaml.txt">
+                        <dev:SpoilerBlock Margin="10" Padding="18,16" CoverStyle="Acrylic" HiddenAutomationName="Wi-Fi password" HintText="Hold to peek" RevealMode="PressAndHold">
+                            <StackPanel Spacing="4">
+                                <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Wi-Fi password" />
+                                <TextBlock FontFamily="Consolas" Text="correct-horse-battery-staple" />
+                            </StackPanel>
+                        </dev:SpoilerBlock>
+                    </local:Sample>
+
+                    <local:Sample Title="Hover" Xaml="Features/SpoilerBlock/SpoilerBlockHover_xaml.txt">
+                        <dev:SpoilerBlock Margin="10" Padding="18,16" CoverStyle="Solid" HintText="Hover to reveal" RevealMode="Hover">
+                            <TextBlock Text="Tomorrow's surprise: the whole team is going to the coast for the day." TextWrapping="Wrap" />
+                        </dev:SpoilerBlock>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <local:ControlExample Title="Sensitive data" Description="Use AutoHideDelay to hide the content again after a while, HideWhenWindowDeactivated to hide it when the window loses focus, and CanUserHide to make a reveal one-way." Doc="controls/spoilerBlock" Xaml="Features/SpoilerBlock/SpoilerBlockSensitive_xaml.txt">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Auto hide">
+                        <dev:SpoilerBlock Margin="10" Padding="18,16" AutoHideDelay="0:0:10" CanUserHide="False" HiddenAutomationName="Recovery code" HideWhenWindowDeactivated="True" HintText="Reveal code">
+                            <StackPanel Spacing="8">
+                                <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Recovery code" />
+                                <TextBlock FontFamily="Consolas" IsTextSelectionEnabled="True" Text="7KQ2-M9XD-44PL-ZT8V" />
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Hides after 10 seconds or when you switch windows." TextWrapping="Wrap" />
+                            </StackPanel>
+                        </dev:SpoilerBlock>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <local:ControlExample Title="Content warning" CSharp="Features/SpoilerBlock/SpoilerBlockWarning_cs.txt" Description="The Revealing event can cancel a reveal. Take a deferral to ask the user first, for example with a ContentDialog." Doc="controls/spoilerBlock" Xaml="Features/SpoilerBlock/SpoilerBlockWarning_xaml.txt">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Confirm before reveal">
+                        <dev:SpoilerBlock Margin="10" Padding="18,16" HintText="Contains intense scenes" Revealing="WarningSpoiler_Revealing">
+                            <TextBlock Text="The storm sequence in chapter nine is long and frightening, and one of the main characters does not survive it." TextWrapping="Wrap" />
+                        </dev:SpoilerBlock>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <local:ControlExample Title="Groups" CSharp="Features/SpoilerBlock/SpoilerBlockGroups_cs.txt" Description="Blocks with the same GroupName reveal together (Shared) or one at a time (Exclusive), like a quiz." Doc="controls/spoilerBlock" ResetRequested="Groups_ResetRequested">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Shared" Xaml="Features/SpoilerBlock/SpoilerBlockShared_xaml.txt">
+                        <StackPanel Margin="10" Spacing="8">
+                            <dev:SpoilerBlock x:Name="Episode1" Padding="12,8" GroupName="Episode4" HintText="Reveal all spoilers for episode 4">
+                                <TextBlock Text="The mentor was the villain all along." TextWrapping="Wrap" />
+                            </dev:SpoilerBlock>
+                            <dev:SpoilerBlock x:Name="Episode2" Padding="12,8" GroupName="Episode4" HintText="Reveal all spoilers for episode 4">
+                                <TextBlock Text="The final shot is a flashback to the opening scene." TextWrapping="Wrap" />
+                            </dev:SpoilerBlock>
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Exclusive (quiz)" Xaml="Features/SpoilerBlock/SpoilerBlockExclusive_xaml.txt">
+                        <StackPanel Margin="10" Spacing="8">
+                            <TextBlock Text="What is the largest planet in the solar system?" />
+                            <dev:SpoilerBlock x:Name="Answer1" MinHeight="40" Padding="12,8" GroupMode="Exclusive" GroupName="Quiz" HintText="Answer">
+                                <TextBlock Text="Jupiter" />
+                            </dev:SpoilerBlock>
+
+                            <TextBlock Margin="0,8,0,0" Text="What is the chemical symbol for gold?" />
+                            <dev:SpoilerBlock x:Name="Answer2" MinHeight="40" Padding="12,8" GroupMode="Exclusive" GroupName="Quiz" HintText="Answer">
+                                <TextBlock Text="Au" />
+                            </dev:SpoilerBlock>
+
+                            <TextBlock Margin="0,8,0,0" Text="Which star is closest to Earth?" />
+                            <dev:SpoilerBlock x:Name="Answer3" MinHeight="40" Padding="12,8" GroupMode="Exclusive" GroupName="Quiz" HintText="Answer">
+                                <TextBlock Text="The Sun" />
+                            </dev:SpoilerBlock>
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <local:ControlExample Title="Custom particles" Description="Particle colors and sizes can be set without retemplating. The accent ratio decides how many particles use the accent color." Doc="controls/spoilerBlock" Xaml="Features/SpoilerBlock/SpoilerBlockParticles_xaml.txt">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Branded">
+                        <dev:SpoilerBlock Margin="10" Padding="18,16" HintText="Branded particles" ParticleAccentBrush="#FFFFB300" ParticleBrush="#FFE91E63" ParticleDensity="1.4" ParticleMaxSize="4" ParticleMinSize="2">
+                            <TextBlock Text="Particle colors and sizes can be set without retemplating." TextWrapping="Wrap" />
+                        </dev:SpoilerBlock>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

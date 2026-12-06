@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.SpoilerTextBlockPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="SpoilerTextBlock" Description="Hides parts of a sentence. Wrap the secret in double vertical bars. Click a hidden part to reveal it, or press Enter or Space to reveal the next one. Markdown style links work inside a spoiler." Doc="controls/spoilerTextBlock" ResetRequested="Inline_ResetRequested">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Reveal together" IsOn="{x:Bind InlineSpoiler.RevealTogether, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Hover highlight" IsOn="{x:Bind InlineSpoiler.IsHoverEnabled, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Text selection" IsOn="{x:Bind InlineSpoiler.IsTextSelectionEnabled, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Particles">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Animated" IsOn="{x:Bind InlineSpoiler.IsAnimated, Mode=TwoWay}" />
+                            <Slider Header="Density" Maximum="4" Minimum="0.1" StepFrequency="0.1" Value="{x:Bind InlineSpoiler.ParticleDensity, Mode=TwoWay}" />
+                            <Slider Header="Accent ratio" Maximum="1" Minimum="0" StepFrequency="0.01" Value="{x:Bind InlineSpoiler.AccentParticleRatio, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Inline spoilers" CSharp="Features/SpoilerTextBlock/SpoilerTextBlock_cs.txt" Xaml="Features/SpoilerTextBlock/SpoilerTextBlock_xaml.txt">
+                        <StackPanel Margin="10" Spacing="12">
+                            <dev:SpoilerTextBlock x:Name="InlineSpoiler" Text="The killer was ||the gardener|| all along, and the missing letter was ||burned before anyone arrived|| so nobody could ever prove it, which is why the detective only worked it out in the very last chapter." />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Command="{x:Bind InlineSpoiler.RevealCommand}" Content="Reveal" />
+                                <Button Command="{x:Bind InlineSpoiler.HideCommand}" Content="Hide" />
+                            </StackPanel>
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Reveal together" Xaml="Features/SpoilerTextBlock/SpoilerTextBlockTogether_xaml.txt">
+                        <dev:SpoilerTextBlock Margin="10" RevealTogether="True" Text="Reveal one and the rest follow: ||Jupiter||, ||Au|| and ||the Sun||." />
+                    </local:Sample>
+
+                    <local:Sample Title="Links" Xaml="Features/SpoilerTextBlock/SpoilerTextBlockLink_xaml.txt">
+                        <StackPanel Margin="10" Spacing="12">
+                            <dev:SpoilerTextBlock x:Name="LinkSpoiler" IsTextSelectionEnabled="True" Text="Read the ||[full recap](https://learn.microsoft.com)|| before the finale. Once everything is revealed you can select and copy this text." />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Command="{x:Bind LinkSpoiler.RevealCommand}" Content="Reveal link" />
+                                <Button Command="{x:Bind LinkSpoiler.HideCommand}" Content="Hide link" />
+                            </StackPanel>
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

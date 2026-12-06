@@ -1,0 +1,12 @@
+<!-- One-way reveal that hides again after 10 seconds or when the window is deactivated -->
+<dev:SpoilerBlock Padding="18,16"
+                  AutoHideDelay="0:0:10"
+                  CanUserHide="False"
+                  HiddenAutomationName="Recovery code"
+                  HideWhenWindowDeactivated="True"
+                  HintText="Reveal code">
+    <StackPanel Spacing="8">
+        <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Recovery code" />
+        <TextBlock FontFamily="Consolas" IsTextSelectionEnabled="True" Text="7KQ2-M9XD-44PL-ZT8V" />
+    </StackPanel>
+</dev:SpoilerBlock>

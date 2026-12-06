@@ -1,0 +1,7 @@
+<!-- Touch input falls back to press and hold -->
+<dev:SpoilerBlock Padding="18,16"
+                  CoverStyle="Solid"
+                  HintText="Hover to reveal"
+                  RevealMode="Hover">
+    <TextBlock Text="Tomorrow's surprise." />
+</dev:SpoilerBlock>

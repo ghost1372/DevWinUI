@@ -1,0 +1,11 @@
+<!-- Revealing one block reveals every block with the same GroupName -->
+<dev:SpoilerBlock Padding="12,8"
+                  GroupName="Episode4"
+                  HintText="Reveal all spoilers for episode 4">
+    <TextBlock Text="The mentor was the villain all along." />
+</dev:SpoilerBlock>
+<dev:SpoilerBlock Padding="12,8"
+                  GroupName="Episode4"
+                  HintText="Reveal all spoilers for episode 4">
+    <TextBlock Text="The final shot is a flashback to the opening scene." />
+</dev:SpoilerBlock>

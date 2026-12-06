@@ -1,0 +1,4 @@
+<!-- Use [label](url) inside a spoiler to add a link -->
+<dev:SpoilerTextBlock x:Name="LinkSpoiler"
+                      IsTextSelectionEnabled="True"
+                      Text="Read the ||[full recap](https://learn.microsoft.com)|| before the finale." />

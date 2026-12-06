@@ -1,0 +1,6 @@
+<!-- Wrap the secret part in || || -->
+<dev:SpoilerTextBlock x:Name="InlineSpoiler"
+                      Text="The killer was ||the gardener|| all along, and the missing letter was ||burned before anyone arrived||." />
+
+<Button Command="{x:Bind InlineSpoiler.RevealCommand}" Content="Reveal" />
+<Button Command="{x:Bind InlineSpoiler.HideCommand}" Content="Hide" />

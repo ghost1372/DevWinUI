@@ -1,0 +1,18 @@
+<!-- Only one block of the group is revealed at a time -->
+<TextBlock Text="What is the largest planet in the solar system?" />
+<dev:SpoilerBlock MinHeight="40"
+                  Padding="12,8"
+                  GroupMode="Exclusive"
+                  GroupName="Quiz"
+                  HintText="Answer">
+    <TextBlock Text="Jupiter" />
+</dev:SpoilerBlock>
+
+<TextBlock Text="What is the chemical symbol for gold?" />
+<dev:SpoilerBlock MinHeight="40"
+                  Padding="12,8"
+                  GroupMode="Exclusive"
+                  GroupName="Quiz"
+                  HintText="Answer">
+    <TextBlock Text="Au" />
+</dev:SpoilerBlock>

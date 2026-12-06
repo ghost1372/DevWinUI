@@ -1,0 +1,9 @@
+// Hide every block of a group from code
+foreach (var spoiler in new[] { Episode1, Episode2 })
+{
+    spoiler.Hide();
+}
+
+// Set the group from code
+spoiler.GroupName = "Quiz";
+spoiler.GroupMode = SpoilerGroupMode.Exclusive;

@@ -1,0 +1,3 @@
+<!-- Revealing one spoiler reveals all of them -->
+<dev:SpoilerTextBlock RevealTogether="True"
+                      Text="Reveal one and the rest follow: ||Jupiter||, ||Au|| and ||the Sun||." />

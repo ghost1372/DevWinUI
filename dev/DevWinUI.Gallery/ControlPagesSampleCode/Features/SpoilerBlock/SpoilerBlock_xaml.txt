@@ -1,0 +1,17 @@
+<dev:SpoilerBlock x:Name="Main"
+                  Padding="18,16"
+                  IsRevealedChanged="Main_IsRevealedChanged">
+    <TextBlock Text="The butler did it." />
+</dev:SpoilerBlock>
+
+<!-- Reveal and hide from buttons -->
+<Button Command="{x:Bind Main.RevealCommand}" Content="Reveal" />
+<Button Command="{x:Bind Main.HideCommand}" Content="Hide" />
+
+<!-- Appearance and behavior -->
+<dev:SpoilerBlock CanUserHide="True"
+                  CoverStyle="Particles"
+                  HintText="Reveal spoiler"
+                  RevealMode="Click">
+    <TextBlock Text="The butler did it." />
+</dev:SpoilerBlock>

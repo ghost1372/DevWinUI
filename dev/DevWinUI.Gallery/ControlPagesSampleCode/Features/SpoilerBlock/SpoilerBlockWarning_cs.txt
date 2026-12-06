@@ -1,0 +1,25 @@
+private async void WarningSpoiler_Revealing(object? sender, SpoilerRevealingEventArgs e)
+{
+    // Take a deferral so the reveal waits for the dialog
+    var deferral = e.GetDeferral();
+
+    try
+    {
+        var dialog = new ContentDialog
+        {
+            XamlRoot = XamlRoot,
+            Title = "Content warning",
+            Content = "This spoiler describes intense scenes. Show it anyway?",
+            PrimaryButtonText = "Show",
+            CloseButtonText = "Cancel",
+            DefaultButton = ContentDialogButton.Close
+        };
+
+        // e.Source tells you how the reveal started: Pointer, Keyboard, Automation or Programmatic
+        e.Cancel = await dialog.ShowAsync() != ContentDialogResult.Primary;
+    }
+    finally
+    {
+        deferral.Complete();
+    }
+}

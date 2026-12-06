@@ -1,0 +1,11 @@
+private void Main_IsRevealedChanged(object? sender, bool e)
+{
+    StatusText.Text = e ? "Revealed" : "Hidden";
+}
+
+// Reveal or hide from code
+Main.Reveal();
+Main.Hide();
+
+// Or set the state directly
+Main.IsRevealed = true;

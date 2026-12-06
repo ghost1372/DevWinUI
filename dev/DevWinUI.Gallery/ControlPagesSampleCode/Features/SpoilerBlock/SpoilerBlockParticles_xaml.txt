@@ -1,0 +1,10 @@
+<dev:SpoilerBlock Padding="18,16"
+                  AccentParticleRatio="0.2"
+                  HintText="Branded particles"
+                  ParticleAccentBrush="#FFFFB300"
+                  ParticleBrush="#FFE91E63"
+                  ParticleDensity="1.4"
+                  ParticleMaxSize="4"
+                  ParticleMinSize="2">
+    <TextBlock Text="Particle colors and sizes can be set without retemplating." TextWrapping="Wrap" />
+</dev:SpoilerBlock>

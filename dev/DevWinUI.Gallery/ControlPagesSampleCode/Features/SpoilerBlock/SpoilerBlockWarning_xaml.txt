@@ -1,0 +1,5 @@
+<dev:SpoilerBlock Padding="18,16"
+                  HintText="Contains intense scenes"
+                  Revealing="WarningSpoiler_Revealing">
+    <TextBlock Text="The storm sequence in chapter nine is long and frightening." TextWrapping="Wrap" />
+</dev:SpoilerBlock>
