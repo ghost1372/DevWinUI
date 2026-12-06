@@ -1,7 +1,6 @@
 ﻿using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Globalization;
-using System.Threading;
 using System.Windows.Input;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml.Automation;
@@ -84,8 +83,11 @@ public sealed partial class BackToTop : Control
     private const float PulseOpacity = 0.6f;
 
     private static readonly Dictionary<string, double> ResumeOffsets = [];
-    private static readonly Lock ResumeLock = new();
-
+#if NET9_0_OR_GREATER
+    private static readonly System.Threading.Lock ResumeLock = new();
+#else
+    private static readonly object ResumeLock = new();
+#endif
     private static event EventHandler? SectionTitlesChanged;
     private readonly List<BackToTopSection> _hookedSections = [];
     private readonly List<BackToTopSection> _detectedSections = [];
