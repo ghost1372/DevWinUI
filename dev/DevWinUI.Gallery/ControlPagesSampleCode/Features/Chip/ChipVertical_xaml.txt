@@ -1,0 +1,21 @@
+<StackPanel Orientation="Horizontal" Spacing="32">
+    <dev:ChipGroup Orientation="Vertical" SelectionMode="Single">
+        <dev:Chip Text="Inbox" />
+        <dev:Chip Badge="3" Text="Drafts" />
+        <dev:Chip Text="Archive" />
+    </dev:ChipGroup>
+
+    <!-- Stretched, reorderable and removable -->
+    <dev:ChipGroup AreChipsStretched="True"
+                   CanReorderChips="True"
+                   ChipRemoveRequested="VerticalTags_ChipRemoveRequested"
+                   DefaultIsRemovable="True"
+                   ItemsSource="{x:Bind VerticalTags}"
+                   Orientation="Vertical" />
+
+    <!-- Limit to four chips per column -->
+    <dev:ChipGroup ItemsSource="{x:Bind ManyTags}" MaxRows="4" Orientation="Vertical" />
+
+    <!-- A fixed height wraps into more columns -->
+    <dev:ChipGroup Height="100" ItemsSource="{x:Bind ManyTags}" Orientation="Vertical" />
+</StackPanel>

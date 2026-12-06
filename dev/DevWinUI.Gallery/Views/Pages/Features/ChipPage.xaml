@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.ChipPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+
+            <!--  Kinds, colors and sizes  -->
+            <local:ControlExample Title="Chip" Description="A compact element for tags, filters, actions and statuses. Pick from twelve kinds, three sizes and three shapes, or tint a chip with your own colors." Doc="controls/chip">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Kinds" Xaml="Features/Chip/ChipKinds_xaml.txt">
+                        <dev:ChipGroup>
+                            <dev:Chip Text="Standard" />
+                            <dev:Chip Kind="Accent" Text="3 selected" />
+                            <dev:Chip Kind="Stacked" Text="+4" />
+                            <dev:Chip Kind="Solid" Text="Solid" />
+                            <dev:Chip Kind="Light" Text="Light" />
+                            <dev:Chip Kind="Fade" Text="Fade" />
+                        </dev:ChipGroup>
+                    </local:Sample>
+                    <local:Sample Title="Semantic colors" Xaml="Features/Chip/ChipSemantic_xaml.txt">
+                        <StackPanel Spacing="16">
+                            <dev:ChipGroup>
+                                <dev:Chip Kind="Success" Text="Passed">
+                                    <dev:Chip.IconSource>
+                                        <FontIconSource Glyph="&#xE73E;" />
+                                    </dev:Chip.IconSource>
+                                </dev:Chip>
+                                <dev:Chip Kind="Warning" Text="Pending">
+                                    <dev:Chip.IconSource>
+                                        <FontIconSource Glyph="&#xE7BA;" />
+                                    </dev:Chip.IconSource>
+                                </dev:Chip>
+                                <dev:Chip Kind="Critical" Text="Failed">
+                                    <dev:Chip.IconSource>
+                                        <FontIconSource Glyph="&#xEA39;" />
+                                    </dev:Chip.IconSource>
+                                </dev:Chip>
+                                <dev:Chip Kind="Info" Text="Info">
+                                    <dev:Chip.IconSource>
+                                        <FontIconSource Glyph="&#xE946;" />
+                                    </dev:Chip.IconSource>
+                                </dev:Chip>
+                            </dev:ChipGroup>
+                            <dev:ChipGroup DefaultShape="Pill">
+                                <dev:Chip Kind="Success" Status="Auto" StatusDescription="Passed" Text="Passed" />
+                                <dev:Chip Kind="Warning" Status="Auto" StatusDescription="Pending" Text="Pending" />
+                                <dev:Chip IsStatusPulsing="True" Kind="Critical" Status="Auto" StatusDescription="Failed" Text="Failed" />
+                                <dev:Chip Kind="Info" Status="Auto" StatusDescription="Information" Text="Info" />
+                            </dev:ChipGroup>
+                        </StackPanel>
+                    </local:Sample>
+                    <local:Sample Title="Outline and dashed" Xaml="Features/Chip/ChipOutline_xaml.txt">
+                        <dev:ChipGroup>
+                            <dev:Chip Kind="Outline" Text="Outline" />
+                            <dev:Chip IsClickEnabled="True" Kind="Dashed" Shape="Pill" Text="Add">
+                                <dev:Chip.IconSource>
+                                    <FontIconSource Glyph="&#xE710;" />
+                                </dev:Chip.IconSource>
+                            </dev:Chip>
+                        </dev:ChipGroup>
+                    </local:Sample>
+                    <local:Sample Title="Custom tint" Xaml="Features/Chip/ChipTint_xaml.txt">
+                        <dev:ChipGroup SelectionMode="Multiple">
+                            <dev:Chip Text="Pink" TintColor="#E3008C" />
+                            <dev:Chip Text="Teal" TintColor="#00B7C3" />
+                            <dev:Chip Kind="Dashed" Text="Orange" TintColor="#F7630C" />
+                        </dev:ChipGroup>
+                    </local:Sample>
+                    <local:Sample Title="Colorful fade" Xaml="Features/Chip/ChipFade_xaml.txt">
+                        <dev:ChipGroup>
+                            <dev:Chip FadeBrush="#E3008C" Kind="Fade" Text="Pink" />
+                            <dev:Chip FadeBrush="#0078D4" Kind="Fade" Text="Blue" />
+                            <dev:Chip Kind="Fade" Text="Sunset">
+                                <dev:Chip.FadeBrush>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Offset="0" Color="#F7630C" />
+                                        <GradientStop Offset="0.5" Color="#E3008C" />
+                                        <GradientStop Offset="1" Color="#008764B8" />
+                                    </LinearGradientBrush>
+                                </dev:Chip.FadeBrush>
+                            </dev:Chip>
+                        </dev:ChipGroup>
+                    </local:Sample>
+                    <local:Sample Title="Colored stack and overflow" Xaml="Features/Chip/ChipStack_xaml.txt">
+                        <StackPanel Spacing="16">
+                            <dev:ChipGroup>
+                                <dev:Chip Foreground="White" Kind="Stacked" StackedBackLayerBrush="#665C2D91" StackedBrush="#5C2D91" StackedLayerBrush="#AA5C2D91" Text="+4" />
+                                <dev:Chip Foreground="White" Kind="Stacked" StackedBackLayerBrush="#FFB900" StackedBrush="#0078D4" StackedLayerBrush="#E3008C" Text="+9" />
+                            </dev:ChipGroup>
+                            <dev:ChipGroup ItemsSource="{x:Bind ManyTags}" MaxRows="1" OverflowBackLayerBrush="#6610893E" OverflowBrush="#10893E" OverflowForeground="White" OverflowLayerBrush="#AA10893E" />
+                        </StackPanel>
+                    </local:Sample>
+                    <local:Sample Title="Sizes and shapes" Xaml="Features/Chip/ChipSizes_xaml.txt">
+                        <StackPanel Spacing="16">
+                            <dev:ChipGroup>
+                                <dev:Chip Size="Small" Text="Small" />
+                                <dev:Chip Text="Medium" />
+                                <dev:Chip Size="Large" Text="Large" />
+                            </dev:ChipGroup>
+                            <dev:ChipGroup>
+                                <dev:Chip Shape="Rounded" Text="Rounded" />
+                                <dev:Chip Shape="Pill" Text="Pill" />
+                                <dev:Chip Shape="Square" Text="Square" />
+                            </dev:ChipGroup>
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <!--  Group defaults  -->
+            <local:ControlExample Title="Group defaults" CSharp="Features/Chip/ChipGroupDefaults_cs.txt" Description="A ChipGroup can set the kind, shape, size and removable state for every chip inside it. A chip can still override each value on its own." Doc="controls/chip" ResetRequested="GroupDefaults_ResetRequested" Xaml="Features/Chip/ChipGroupDefaults_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Defaults">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Default kind" Value="{x:Bind DefaultsGroup.DefaultKind, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Default shape" Value="{x:Bind DefaultsGroup.DefaultShape, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Default size" Value="{x:Bind DefaultsGroup.DefaultSize, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Removable by default" IsOn="{x:Bind DefaultsGroup.DefaultIsRemovable, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Layout">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Orientation" Value="{x:Bind DefaultsGroup.Orientation, Mode=TwoWay}" />
+                            <Slider Header="Chip spacing" Maximum="24" Minimum="0" Value="{x:Bind DefaultsGroup.ChipSpacing, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Stretch chips" IsOn="{x:Bind DefaultsGroup.AreChipsStretched, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Chips enabled" IsOn="{x:Bind DefaultsGroup.IsEnabled, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <dev:ChipGroup x:Name="DefaultsGroup" ChipRemoveRequested="StaticChips_ChipRemoveRequested" ChipSpacing="10" DefaultIsRemovable="True" DefaultKind="Outline" DefaultShape="Pill">
+                    <dev:Chip Text="Inherits" />
+                    <dev:Chip Kind="Accent" Text="Own kind" />
+                    <dev:Chip IsRemovable="False" Text="Not removable" />
+                </dev:ChipGroup>
+            </local:ControlExample>
+
+            <!--  Icons, badges, avatars and status  -->
+            <local:ControlExample Title="Icons, badges, avatars and status" Description="Add an icon, a badge counter, an avatar, a status dot or a progress state to a chip." Doc="controls/chip" ResetRequested="Decorations_ResetRequested">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Icons, badges and trimming" Xaml="Features/Chip/ChipIcons_xaml.txt">
+                        <dev:ChipGroup ChipRemoveRequested="StaticChips_ChipRemoveRequested">
+                            <dev:Chip Badge="12" Text="Design">
+                                <dev:Chip.IconSource>
+                                    <FontIconSource Glyph="&#xE8EC;" />
+                                </dev:Chip.IconSource>
+                            </dev:Chip>
+                            <dev:Chip Kind="Accent" Text="Worldwide">
+                                <dev:Chip.IconSource>
+                                    <FontIconSource Glyph="&#xE774;" />
+                                </dev:Chip.IconSource>
+                            </dev:Chip>
+                            <dev:Chip Badge="2" IsRemovable="True" Text="Atlas" />
+                            <dev:Chip MaxTextWidth="120" Text="A very long chip label that gets trimmed" />
+                        </dev:ChipGroup>
+                    </local:Sample>
+                    <local:Sample Title="Avatars" Xaml="Features/Chip/ChipAvatars_xaml.txt">
+                        <dev:ChipGroup ChipRemoveRequested="StaticChips_ChipRemoveRequested" DefaultIsRemovable="True" DefaultShape="Pill" SelectionMode="Multiple">
+                            <dev:Chip AvatarDisplayName="Sara Ahmadi" Text="Sara Ahmadi" />
+                            <dev:Chip AvatarDisplayName="John Smith" Text="John Smith" />
+                        </dev:ChipGroup>
+                    </local:Sample>
+                    <local:Sample Title="Status dot" Xaml="Features/Chip/ChipStatusDot_xaml.txt">
+                        <dev:ChipGroup>
+                            <dev:Chip IsStatusPulsing="True" Status="Success" StatusDescription="Online" Text="Live" />
+                            <dev:Chip Status="Warning" StatusDescription="Degraded" Text="Build" />
+                            <dev:Chip Status="Critical" StatusDescription="Offline" Text="Server" />
+                            <dev:Chip Status="Neutral" StatusDescription="Idle" Text="Idle" />
+                        </dev:ChipGroup>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <!--  Progress  -->
+            <local:ControlExample Title="Progress" Description="A chip can show the progress of a task as a fill behind its text." Doc="controls/chip" ResetRequested="Progress_ResetRequested" Xaml="Features/Chip/ChipProgress_xaml.txt">
+                <local:ControlExample.Options>
+                    <local:OptionPanel>
+                        <Slider x:Name="ProgressSlider" Header="Progress" Maximum="100" Minimum="0" Value="40" />
+                    </local:OptionPanel>
+                </local:ControlExample.Options>
+
+                <dev:ChipGroup>
+                    <dev:Chip Progress="{x:Bind ProgressSlider.Value, Mode=OneWay}" StatusDescription="Uploading" Text="report.pdf" />
+                    <dev:Chip Progress="{x:Bind ProgressSlider.Value, Mode=OneWay}" Shape="Pill" Text="photos.zip" TintColor="#10893E" />
+                </dev:ChipGroup>
+            </local:ControlExample>
+
+            <!--  Removable tags  -->
+            <local:ControlExample Title="Removable tags" CSharp="Features/Chip/ChipRemovable_cs.txt" Description="Click the x, or move to a chip with Tab and the arrow keys and press Delete or Backspace. Removing is up to you: handle ChipRemoveRequested and update your collection." Doc="controls/chip" ResetRequested="Tags_ResetRequested" Xaml="Features/Chip/ChipRemovable_xaml.txt">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="NewTagBox" KeyDown="NewTagBox_KeyDown" PlaceholderText="Add a tag" />
+                        <Button Grid.Column="1" Click="AddTag_Click" Content="Add" Style="{ThemeResource AccentButtonStyle}" />
+                    </Grid>
+
+                    <dev:ChipGroup ChipRemoveRequested="Tags_ChipRemoveRequested" ItemsSource="{x:Bind Tags}">
+                        <dev:ChipGroup.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <dev:Chip IsRemovable="True" Text="{x:Bind}" />
+                            </DataTemplate>
+                        </dev:ChipGroup.ItemTemplate>
+                    </dev:ChipGroup>
+
+                    <TextBlock x:Name="StatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </local:ControlExample>
+
+            <!--  Selection  -->
+            <local:ControlExample Title="Selection" Description="Use SelectionMode Single or Multiple to turn a group into a filter. Static chips report themselves, bound groups report the data item." Doc="controls/chip" ResetRequested="Selection_ResetRequested">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Single and multiple" CSharp="Features/Chip/ChipSelection_cs.txt" Xaml="Features/Chip/ChipSelection_xaml.txt">
+                        <StackPanel Spacing="16">
+                            <dev:ChipGroup SelectionChanged="Filters_SelectionChanged" SelectionMode="Single">
+                                <dev:Chip IsSelected="True" Text="All" />
+                                <dev:Chip Text="Unread" />
+                                <dev:Chip Text="Flagged" />
+                            </dev:ChipGroup>
+                            <dev:ChipGroup x:Name="TopicsGroup" ItemsSource="{x:Bind Topics}" SelectionChanged="Filters_SelectionChanged" SelectionMode="Multiple" />
+                            <TextBlock x:Name="SelectionText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </local:Sample>
+                    <local:Sample Title="Selection icon" Xaml="Features/Chip/ChipSelectionIcon_xaml.txt">
+                        <StackPanel Spacing="16">
+                            <dev:ChipGroup SelectionMode="Multiple">
+                                <dev:ChipGroup.DefaultSelectedIconSource>
+                                    <SymbolIconSource Symbol="Favorite" />
+                                </dev:ChipGroup.DefaultSelectedIconSource>
+                                <dev:Chip Text="Group icon" />
+                                <dev:Chip Text="Own icon">
+                                    <dev:Chip.SelectedIconSource>
+                                        <FontIconSource Glyph="&#xE718;" />
+                                    </dev:Chip.SelectedIconSource>
+                                </dev:Chip>
+                                <dev:Chip IsSelectedIconVisible="False" Text="No icon" />
+                            </dev:ChipGroup>
+                            <dev:ChipGroup DefaultIsSelectedIconVisible="False" SelectionMode="Multiple">
+                                <dev:Chip Text="Hidden for" />
+                                <dev:Chip Text="the whole group" />
+                            </dev:ChipGroup>
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <!--  Selection styles  -->
+            <local:ControlExample Title="Selection styles" CSharp="Features/Chip/ChipSelectionStyles_cs.txt" Description="Choose how a selected chip looks: Accent, Matching its kind, Soft or Outline. A chip can also bring its own selected colors." Doc="controls/chip" ResetRequested="SelectionStyles_ResetRequested" Xaml="Features/Chip/ChipSelectionStyles_xaml.txt">
+                <local:ControlExample.Options>
+                    <local:OptionPanel>
+                        <local:ChoiceOption Header="Selection style" Value="{x:Bind StyledGroup.DefaultSelectionStyle, Mode=TwoWay}" />
+                    </local:OptionPanel>
+                </local:ControlExample.Options>
+
+                <StackPanel Spacing="16">
+                    <dev:ChipGroup x:Name="StyledGroup" DefaultSelectionStyle="Matching" SelectionMode="Multiple">
+                        <dev:Chip Text="Standard" />
+                        <dev:Chip Kind="Accent" Text="Accent" />
+                        <dev:Chip Kind="Solid" Text="Solid" />
+                        <dev:Chip Kind="Light" Text="Light" />
+                        <dev:Chip Kind="Fade" Text="Fade" />
+                        <dev:Chip FadeBrush="#E3008C" Kind="Fade" Text="Pink fade" />
+                        <dev:Chip Kind="Stacked" Text="Stacked" />
+                        <dev:Chip Kind="Outline" Text="Outline" />
+                        <dev:Chip Kind="Dashed" Text="Dashed" />
+                        <dev:Chip Text="Tinted" TintColor="#00B7C3" />
+                        <dev:Chip Status="Success" Text="Status" />
+                        <dev:Chip Kind="Success" Status="Auto" Text="Success" />
+                        <dev:Chip Kind="Warning" Text="Warning" />
+                        <dev:Chip Kind="Critical" Text="Critical" />
+                        <dev:Chip Kind="Info" Text="Info" />
+                    </dev:ChipGroup>
+                    <dev:ChipGroup SelectionMode="Multiple">
+                        <dev:Chip SelectedBackground="#5C2D91" SelectedBorderBrush="#E3008C" SelectedForeground="White" Text="My own colors" />
+                    </dev:ChipGroup>
+                </StackPanel>
+            </local:ControlExample>
+
+            <!--  Clickable  -->
+            <local:ControlExample Title="Clickable" CSharp="Features/Chip/ChipClickable_cs.txt" Description="Set IsClickEnabled to use a chip as a button. The group raises ChipClick." Doc="controls/chip" ResetRequested="Clickable_ResetRequested" Xaml="Features/Chip/ChipClickable_xaml.txt">
+                <StackPanel Spacing="12">
+                    <dev:ChipGroup ChipClick="Actions_ChipClick">
+                        <dev:Chip IsClickEnabled="True" Text="Open" />
+                        <dev:Chip IsClickEnabled="True" Text="Share" />
+                    </dev:ChipGroup>
+                    <TextBlock x:Name="ClickText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </local:ControlExample>
+
+            <!--  Overflow and animation  -->
+            <local:ControlExample Title="Overflow and animation" CSharp="Features/Chip/ChipOverflow_cs.txt" Description="Limit a group to a number of rows with MaxRows. The rest collapse into an overflow chip. Appear animations play when chips are added." Doc="controls/chip" ResetRequested="Overflow_ResetRequested" Xaml="Features/Chip/ChipOverflow_xaml.txt">
+                <local:ControlExample.Options>
+                    <local:OptionPanel>
+                        <NumberBox x:Name="MaxRowsBox" Header="Max rows (0 = unlimited)" Maximum="6" Minimum="0" SpinButtonPlacementMode="Inline" Value="1" />
+                        <local:ChoiceOption Header="Appear animation" Value="{x:Bind OverflowGroup.AppearAnimation, Mode=TwoWay}" />
+                        <ToggleSwitch Header="Animations enabled" IsOn="{x:Bind OverflowGroup.AreAnimationsEnabled, Mode=TwoWay}" />
+                    </local:OptionPanel>
+                </local:ControlExample.Options>
+
+                <dev:ChipGroup x:Name="OverflowGroup" ItemsSource="{x:Bind ManyTags}" MaxRows="{x:Bind ToInt(MaxRowsBox.Value), Mode=OneWay}" SelectionMode="Multiple" />
+            </local:ControlExample>
+
+            <!--  Input  -->
+            <local:ControlExample Title="Input" CSharp="Features/Chip/ChipInput_cs.txt" Description="Turn a group into a tag input. Press Enter or comma to add a tag, and Backspace in the empty box to remove the last one." Doc="controls/chip" ResetRequested="Input_ResetRequested" Xaml="Features/Chip/ChipInput_xaml.txt">
+                <local:ControlExample.Options>
+                    <local:OptionPanel>
+                        <ToggleSwitch Header="Input enabled" IsOn="{x:Bind InputGroup.IsInputEnabled, Mode=TwoWay}" />
+                        <ToggleSwitch Header="Allow duplicates" IsOn="{x:Bind InputGroup.AllowDuplicates, Mode=TwoWay}" />
+                        <TextBox Header="Placeholder text" Text="{x:Bind InputGroup.InputPlaceholderText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </local:OptionPanel>
+                </local:ControlExample.Options>
+
+                <dev:ChipGroup x:Name="InputGroup" ChipRemoveRequested="InputTags_ChipRemoveRequested" InputPlaceholderText="Add a tag" IsInputEnabled="True" ItemsSource="{x:Bind InputTags}" Suggestions="{x:Bind SuggestedTags}">
+                    <dev:ChipGroup.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <dev:Chip IsRemovable="True" Text="{x:Bind}" />
+                        </DataTemplate>
+                    </dev:ChipGroup.ItemTemplate>
+                </dev:ChipGroup>
+            </local:ControlExample>
+
+            <!--  Reorder and move  -->
+            <local:ControlExample Title="Reorder and move" CSharp="Features/Chip/ChipReorder_cs.txt" Description="Drag chips within or between the rows, or focus one and press Ctrl with an arrow key." Doc="controls/chip" ResetRequested="Reorder_ResetRequested" Xaml="Features/Chip/ChipReorder_xaml.txt">
+                <local:ControlExample.Options>
+                    <local:OptionPanel>
+                        <ToggleSwitch Header="Can reorder chips" IsOn="{x:Bind BacklogGroup.CanReorderChips, Mode=TwoWay}" />
+                        <ToggleSwitch Header="Allow chip transfer" IsOn="{x:Bind BacklogGroup.AllowChipTransfer, Mode=TwoWay}" />
+                    </local:OptionPanel>
+                </local:ControlExample.Options>
+
+                <StackPanel Spacing="12">
+                    <dev:ChipGroup x:Name="BacklogGroup" AllowChipTransfer="True" CanReorderChips="True" ItemsSource="{x:Bind Backlog}" />
+                    <dev:ChipGroup AllowChipTransfer="{x:Bind BacklogGroup.AllowChipTransfer, Mode=OneWay}" CanReorderChips="{x:Bind BacklogGroup.CanReorderChips, Mode=OneWay}" ItemsSource="{x:Bind Done}" />
+                </StackPanel>
+            </local:ControlExample>
+
+            <!--  Inline editing  -->
+            <local:ControlExample Title="Inline editing" CSharp="Features/Chip/ChipEditing_cs.txt" Description="Double-click a chip or press F2 to rename it. Enter saves, Escape cancels." Doc="controls/chip" ResetRequested="Editing_ResetRequested" Xaml="Features/Chip/ChipEditing_xaml.txt">
+                <local:ControlExample.Options>
+                    <local:OptionPanel>
+                        <ToggleSwitch Header="Editable by default" IsOn="{x:Bind EditableGroup.DefaultIsEditable, Mode=TwoWay}" />
+                    </local:OptionPanel>
+                </local:ControlExample.Options>
+
+                <dev:ChipGroup x:Name="EditableGroup" DefaultIsEditable="True" ItemsSource="{x:Bind EditableTags}" />
+            </local:ControlExample>
+
+            <!--  Vertical  -->
+            <local:ControlExample Title="Vertical" CSharp="Features/Chip/ChipVertical_cs.txt" Description="Set Orientation to Vertical to stack chips in a column. MaxRows, a fixed Height and AreChipsStretched work here too." Doc="controls/chip" ResetRequested="Vertical_ResetRequested" Xaml="Features/Chip/ChipVertical_xaml.txt">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+                    <StackPanel Orientation="Horizontal" Spacing="32">
+                        <dev:ChipGroup Orientation="Vertical" SelectionMode="Single">
+                            <dev:Chip Text="Inbox" />
+                            <dev:Chip Badge="3" Text="Drafts" />
+                            <dev:Chip Text="Archive" />
+                        </dev:ChipGroup>
+                        <dev:ChipGroup AreChipsStretched="True" CanReorderChips="True" ChipRemoveRequested="VerticalTags_ChipRemoveRequested" DefaultIsRemovable="True" ItemsSource="{x:Bind VerticalTags}" Orientation="Vertical" />
+                        <dev:ChipGroup ItemsSource="{x:Bind ManyTags}" MaxRows="4" Orientation="Vertical" />
+                        <dev:ChipGroup Height="100" ItemsSource="{x:Bind ManyTags}" Orientation="Vertical" />
+                    </StackPanel>
+                </ScrollViewer>
+            </local:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

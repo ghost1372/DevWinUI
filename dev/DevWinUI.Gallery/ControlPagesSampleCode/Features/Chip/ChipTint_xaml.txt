@@ -1,0 +1,5 @@
+<dev:ChipGroup SelectionMode="Multiple">
+    <dev:Chip Text="Pink" TintColor="#E3008C" />
+    <dev:Chip Text="Teal" TintColor="#00B7C3" />
+    <dev:Chip Kind="Dashed" Text="Orange" TintColor="#F7630C" />
+</dev:ChipGroup>

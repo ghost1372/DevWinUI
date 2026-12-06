@@ -1,0 +1,23 @@
+public ObservableCollection<string> ChatMessages { get; } = [];
+
+private void ReceiveMessages(int count)
+{
+    // Tell the button about new content. It returns true when the reader is away
+    // from the bottom. The badge then counts the new messages until the reader
+    // scrolls back down.
+    bool isAway = ChatBackToTop.NotifyNewContent(count);
+
+    for (int i = 0; i < count; i++)
+    {
+        ChatMessages.Add($"Message {ChatMessages.Count + 1}");
+    }
+
+    // At the bottom, follow the new messages instead
+    if (!isAway)
+    {
+        DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
+        {
+            ChatList.ScrollIntoView(ChatMessages[^1]);
+        });
+    }
+}

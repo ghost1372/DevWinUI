@@ -1,0 +1,9 @@
+<dev:ChipGroup>
+    <dev:Chip Progress="{x:Bind ProgressSlider.Value, Mode=OneWay}"
+              StatusDescription="Uploading"
+              Text="report.pdf" />
+    <dev:Chip Progress="{x:Bind ProgressSlider.Value, Mode=OneWay}"
+              Shape="Pill"
+              Text="photos.zip"
+              TintColor="#10893E" />
+</dev:ChipGroup>

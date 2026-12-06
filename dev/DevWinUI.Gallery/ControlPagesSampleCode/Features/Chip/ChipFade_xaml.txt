@@ -1,0 +1,13 @@
+<dev:ChipGroup>
+    <dev:Chip FadeBrush="#E3008C" Kind="Fade" Text="Pink" />
+    <dev:Chip FadeBrush="#0078D4" Kind="Fade" Text="Blue" />
+    <dev:Chip Kind="Fade" Text="Sunset">
+        <dev:Chip.FadeBrush>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Offset="0" Color="#F7630C" />
+                <GradientStop Offset="0.5" Color="#E3008C" />
+                <GradientStop Offset="1" Color="#008764B8" />
+            </LinearGradientBrush>
+        </dev:Chip.FadeBrush>
+    </dev:Chip>
+</dev:ChipGroup>

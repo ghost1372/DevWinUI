@@ -207,7 +207,21 @@
       "Title": "Features",
       "ImagePath": "ms-appx:///Assets/Fluent/RatingControl.png",
       "IsSpecialSection": false,
-      "Items": [        
+      "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.ChipPage",
+          "Title": "Chip",
+          "Subtitle": "Tags, filters, actions and statuses with kinds, selection, input, reordering and inline editing",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/ToggleButton.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.BackToTopPage",
+          "Title": "Back To Top",
+          "Subtitle": "A round scroll-to-edge button with a progress ring, chapter ticks, scrubbing and a new-content badge",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/ScrollViewer.png"
+        },
         {
           "UniqueId": "DevWinUIGallery.Views.SevenSegmentDisplayPage",
           "Title": "Seven Segment Display",

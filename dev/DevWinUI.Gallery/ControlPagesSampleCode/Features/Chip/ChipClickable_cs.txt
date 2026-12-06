@@ -1,0 +1,7 @@
+private void Actions_ChipClick(object? sender, ChipClickEventArgs e)
+{
+    ClickText.Text = $"Clicked {e.Chip.Text}";
+}
+
+// A single chip also raises its own event
+chip.Click += (s, e) => { };

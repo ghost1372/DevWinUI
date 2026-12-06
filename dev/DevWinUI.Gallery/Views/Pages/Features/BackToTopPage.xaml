@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.BackToTopPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <DataTemplate x:Key="CardTemplate" x:DataType="x:String">
+            <Border Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                <StackPanel Spacing="4">
+                    <TextBlock FontWeight="SemiBold" Text="{x:Bind}" />
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Scroll down: the round button appears, its ring fills with your progress, and ticks mark where each chapter starts. Right-click the button to jump to a chapter, or press the ring and drag around it to scrub." TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="GalleryCardTemplate" x:DataType="x:String">
+            <Border Width="240" Height="160" Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                <TextBlock FontWeight="SemiBold" Text="{x:Bind}" />
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ChatMessageTemplate" x:DataType="x:String">
+            <Border Margin="0,4" Padding="12,8" HorizontalAlignment="Left" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                <TextBlock Text="{x:Bind}" TextWrapping="Wrap" />
+            </Border>
+        </DataTemplate>
+
+        <ItemsPanelTemplate x:Key="CardsPanel">
+            <StackPanel Spacing="12" />
+        </ItemsPanelTemplate>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+
+            <local:ControlExample Title="BackToTop" Description="A round scroll-to-edge button. Its ring shows your reading progress, ticks mark chapters, and it can scrub, remember where you were and announce new content. The options apply to all three samples." Doc="controls/backToTop" ResetRequested="ControlExample_ResetRequested" PaneMaxHeight="560">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Scroll to" Value="{x:Bind MainBackToTop.Edge, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Expand" Value="{x:Bind MainBackToTop.ExpandMode, Mode=TwoWay}" />
+                            <local:BrushOption x:Name="RingOption" Header="Ring color" SelectedIndex="0" Value="{x:Bind MainBackToTop.RingBrush, Mode=TwoWay}">
+                                <local:BrushOption.Items>
+                                    <local:BrushItem Title="Blue" Brush="#FF0078D4" />
+                                    <local:BrushItem Title="Green" Brush="#FF10893E" />
+                                    <local:BrushItem Title="Orange" Brush="#FFF7630C" />
+                                    <local:BrushItem Title="Red" Brush="#FFC42B1C" />
+                                </local:BrushOption.Items>
+                            </local:BrushOption>
+                            <ToggleSwitch Header="Show percentage" IsOn="{x:Bind MainBackToTop.ShowPercentage, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Reading time left" IsOn="{x:Bind MainBackToTop.ShowReadingTime, Mode=TwoWay}" />
+                            <NumberBox x:Name="BadgeBox" Header="Badge count" Maximum="99" Minimum="0" SpinButtonPlacementMode="Inline" Value="0" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Ticks">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Show ticks" IsOn="{x:Bind MainBackToTop.ShowTicks, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Tick size" Value="{x:Bind MainBackToTop.TickSize, Mode=TwoWay}" />
+                            <NumberBox x:Name="TickCountBox" Header="Tick count (0 = chapters)" Maximum="12" Minimum="0" SpinButtonPlacementMode="Inline" Value="0" />
+                            <ToggleSwitch Header="Snap to ticks" IsOn="{x:Bind MainBackToTop.SnapToTicks, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Pulse on ticks" IsOn="{x:Bind MainBackToTop.EnableTickPulse, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Detect XAML sections" IsOn="{x:Bind MainBackToTop.AutoDetectSections, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Animated scroll" IsOn="{x:Bind MainBackToTop.ScrollAnimated, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Return to position" IsOn="{x:Bind MainBackToTop.EnableReturnToPosition, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Ctrl+Home / Ctrl+End" IsOn="{x:Bind MainBackToTop.EnableKeyboardShortcut, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Drag ring to scrub" IsOn="{x:Bind MainBackToTop.EnableScrubbing, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Visibility">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Auto hide" IsOn="{x:Bind MainBackToTop.AutoHiding, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Only when scrolling toward edge" IsOn="{x:Bind MainBackToTop.ShowOnlyWhenScrollingUp, Mode=TwoWay}" />
+                            <Slider Header="Show after (px)" Maximum="800" Minimum="50" StepFrequency="50" Value="{x:Bind MainBackToTop.ShowThreshold, Mode=TwoWay}" />
+                            <Slider Header="Hide hysteresis (px)" Maximum="200" Minimum="0" StepFrequency="10" Value="{x:Bind MainBackToTop.HideHysteresis, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Idle">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="When idle" Value="{x:Bind MainBackToTop.IdleMode, Mode=TwoWay}" />
+                            <NumberBox x:Name="IdleSecondsBox" Header="Idle after (s)" Maximum="30" Minimum="1" SpinButtonPlacementMode="Inline" Value="3" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Localization">
+                        <local:OptionPanel>
+                            <ComboBox x:Name="LanguageBox" Header="Language" SelectedIndex="0">
+                                <ComboBoxItem Content="English (default)" />
+                                <ComboBoxItem Content="Deutsch (properties)" />
+                            </ComboBox>
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <local:ControlExample.Samples>
+
+                    <!--  Vertical list  -->
+                    <local:Sample Title="Vertical list" CSharp="Features/BackToTop/BackToTop_cs.txt" Xaml="Features/BackToTop/BackToTop_xaml.txt">
+                        <Grid Height="480" RowSpacing="8">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Orientation="Horizontal" Spacing="24">
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind FormatProgress(MainBackToTop.Progress), Mode=OneWay}" />
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind FormatState(MainBackToTop.IsShown, MainBackToTop.IsReturning), Mode=OneWay}" />
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind FormatSection(MainBackToTop.CurrentSection), Mode=OneWay}" />
+                                <TextBlock x:Name="ClickText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Clicks: 0" />
+                                <TextBlock x:Name="ScrollText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Scroll: idle" />
+                            </StackPanel>
+
+                            <Grid Grid.Row="1">
+                                <ScrollViewer x:Name="MainScroll">
+                                    <StackPanel MaxWidth="800" Padding="0,8,16,24" HorizontalAlignment="Left" Spacing="12">
+                                        <TextBlock dev:BackToTop.SectionTitle="Chapter 1" Style="{StaticResource TitleTextBlockStyle}" Text="Chapter 1" />
+                                        <ItemsControl ItemTemplate="{StaticResource CardTemplate}" ItemsPanel="{StaticResource CardsPanel}" ItemsSource="{x:Bind ChapterItems}" />
+                                        <TextBlock dev:BackToTop.SectionTitle="Chapter 2" Style="{StaticResource TitleTextBlockStyle}" Text="Chapter 2" />
+                                        <ItemsControl ItemTemplate="{StaticResource CardTemplate}" ItemsPanel="{StaticResource CardsPanel}" ItemsSource="{x:Bind ChapterItems}" />
+                                        <TextBlock dev:BackToTop.SectionTitle="Chapter 3" Style="{StaticResource TitleTextBlockStyle}" Text="Chapter 3" />
+                                        <ItemsControl ItemTemplate="{StaticResource CardTemplate}" ItemsPanel="{StaticResource CardsPanel}" ItemsSource="{x:Bind ChapterItems}" />
+                                        <TextBlock dev:BackToTop.SectionTitle="Chapter 4" Style="{StaticResource TitleTextBlockStyle}" Text="Chapter 4" />
+                                        <ItemsControl ItemTemplate="{StaticResource CardTemplate}" ItemsPanel="{StaticResource CardsPanel}" ItemsSource="{x:Bind ChapterItems}" />
+                                        <TextBlock dev:BackToTop.SectionTitle="Chapter 5" Style="{StaticResource TitleTextBlockStyle}" Text="Chapter 5" />
+                                        <ItemsControl ItemTemplate="{StaticResource CardTemplate}" ItemsPanel="{StaticResource CardsPanel}" ItemsSource="{x:Bind ChapterItems}" />
+                                        <TextBlock x:Name="AppendixHeader" Style="{StaticResource TitleTextBlockStyle}" Text="Appendix (added in code)" />
+                                        <ItemsControl ItemTemplate="{StaticResource CardTemplate}" ItemsPanel="{StaticResource CardsPanel}" ItemsSource="{x:Bind ChapterItems}" />
+                                    </StackPanel>
+                                </ScrollViewer>
+
+                                <dev:BackToTop x:Name="MainBackToTop" Margin="0,0,32,24" HorizontalAlignment="Right" VerticalAlignment="Bottom" BadgeCount="{x:Bind ToInt(BadgeBox.Value), Mode=OneWay}" IdleTimeout="{x:Bind ToSeconds(IdleSecondsBox.Value), Mode=OneWay}" ResumeKey="DevWinUIGallery.Views.BackToTopPage.Main" ShowReadingTime="True" Target="{x:Bind MainScroll}" TickCount="{x:Bind ToInt(TickCountBox.Value), Mode=OneWay}" />
+                            </Grid>
+                        </Grid>
+                    </local:Sample>
+
+                    <!--  Horizontal gallery  -->
+                    <local:Sample Title="Horizontal gallery" Xaml="Features/BackToTop/BackToTopGallery_xaml.txt">
+                        <Grid Height="320">
+                            <ScrollViewer x:Name="GalleryScroll" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+                                <ItemsControl Padding="0,0,0,24" ItemTemplate="{StaticResource GalleryCardTemplate}" ItemsSource="{x:Bind GalleryItems}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" Spacing="12" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                </ItemsControl>
+                            </ScrollViewer>
+
+                            <dev:BackToTop x:Name="GalleryBackToTop" Margin="24,0,0,32" HorizontalAlignment="Left" VerticalAlignment="Bottom" EnableScrubbing="{x:Bind MainBackToTop.EnableScrubbing, Mode=OneWay}" ExpandMode="{x:Bind MainBackToTop.ExpandMode, Mode=OneWay}" IdleMode="{x:Bind MainBackToTop.IdleMode, Mode=OneWay}" IdleTimeout="{x:Bind MainBackToTop.IdleTimeout, Mode=OneWay}" Orientation="Horizontal" RingBrush="{x:Bind MainBackToTop.RingBrush, Mode=OneWay}" ShowPercentage="{x:Bind MainBackToTop.ShowPercentage, Mode=OneWay}" ShowThreshold="{x:Bind MainBackToTop.ShowThreshold, Mode=OneWay}" ShowTicks="{x:Bind MainBackToTop.ShowTicks, Mode=OneWay}" SnapToTicks="{x:Bind MainBackToTop.SnapToTicks, Mode=OneWay}" Target="{x:Bind GalleryScroll}" TickCount="{x:Bind MainBackToTop.TickCount, Mode=OneWay}" TickSize="{x:Bind MainBackToTop.TickSize, Mode=OneWay}">
+                                <dev:BackToTop.ExpandedContent>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock FontWeight="SemiBold" Text="Gallery" />
+                                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind FormatProgress(GalleryBackToTop.Progress), Mode=OneWay}" />
+                                    </StackPanel>
+                                </dev:BackToTop.ExpandedContent>
+                            </dev:BackToTop>
+                        </Grid>
+                    </local:Sample>
+
+                    <!--  Chat  -->
+                    <local:Sample Title="Chat (new content)" CSharp="Features/BackToTop/BackToTopChat_cs.txt" Xaml="Features/BackToTop/BackToTopChat_xaml.txt">
+                        <Grid Height="480" RowSpacing="8">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <Button Click="OnReceiveMessageClick" Content="Receive message" Style="{StaticResource AccentButtonStyle}" />
+                                    <Button Click="OnReceiveBurstClick" Content="Receive 5 messages" />
+                                </StackPanel>
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Scroll up, then receive messages: the badge counts them and clears when you reach the bottom. At the bottom the list follows new messages instead." TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <Grid Grid.Row="1">
+                                <ListView x:Name="ChatList" Padding="0,0,16,24" ItemTemplate="{StaticResource ChatMessageTemplate}" ItemsSource="{x:Bind ChatMessages}" SelectionMode="None" />
+
+                                <dev:BackToTop x:Name="ChatBackToTop" Margin="0,0,32,24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Edge="Bottom" EnableScrubbing="{x:Bind MainBackToTop.EnableScrubbing, Mode=OneWay}" ExpandMode="{x:Bind MainBackToTop.ExpandMode, Mode=OneWay}" IdleMode="{x:Bind MainBackToTop.IdleMode, Mode=OneWay}" IdleTimeout="{x:Bind MainBackToTop.IdleTimeout, Mode=OneWay}" RingBrush="{x:Bind MainBackToTop.RingBrush, Mode=OneWay}" ShowPercentage="{x:Bind MainBackToTop.ShowPercentage, Mode=OneWay}" ShowThreshold="120" ShowTicks="{x:Bind MainBackToTop.ShowTicks, Mode=OneWay}" SnapToTicks="{x:Bind MainBackToTop.SnapToTicks, Mode=OneWay}" TargetElement="{x:Bind ChatList}" TickSize="{x:Bind MainBackToTop.TickSize, Mode=OneWay}" />
+                            </Grid>
+                        </Grid>
+                    </local:Sample>
+
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

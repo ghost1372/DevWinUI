@@ -1,0 +1,4 @@
+// Both groups must use an ObservableCollection so chips can move between them.
+public ObservableCollection<string> Backlog { get; } = ["Research", "Prototype", "Review"];
+
+public ObservableCollection<string> Done { get; } = ["Setup"];

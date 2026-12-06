@@ -1,0 +1,8 @@
+<dev:ChipGroup>
+    <dev:Chip Text="Standard" />
+    <dev:Chip Kind="Accent" Text="3 selected" />
+    <dev:Chip Kind="Stacked" Text="+4" />
+    <dev:Chip Kind="Solid" Text="Solid" />
+    <dev:Chip Kind="Light" Text="Light" />
+    <dev:Chip Kind="Fade" Text="Fade" />
+</dev:ChipGroup>

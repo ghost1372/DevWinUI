@@ -1,0 +1,11 @@
+<dev:ChipGroup>
+    <dev:Chip Size="Small" Text="Small" />
+    <dev:Chip Text="Medium" />
+    <dev:Chip Size="Large" Text="Large" />
+</dev:ChipGroup>
+
+<dev:ChipGroup>
+    <dev:Chip Shape="Rounded" Text="Rounded" />
+    <dev:Chip Shape="Pill" Text="Pill" />
+    <dev:Chip Shape="Square" Text="Square" />
+</dev:ChipGroup>

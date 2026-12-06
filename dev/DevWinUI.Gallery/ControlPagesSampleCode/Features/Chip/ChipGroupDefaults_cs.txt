@@ -1,0 +1,19 @@
+// Change the defaults from code
+group.DefaultKind = ChipKind.Solid;
+group.DefaultShape = ChipShape.Pill;
+group.DefaultSize = ChipSize.Large;
+group.DefaultIsRemovable = true;
+
+// Layout
+group.Orientation = Orientation.Vertical;
+group.ChipSpacing = 12;
+group.AreChipsStretched = true;
+
+// The group never removes a chip by itself. Remove it when asked.
+private void ChipGroup_ChipRemoveRequested(object? sender, ChipRemoveRequestedEventArgs e)
+{
+    if (sender is ChipGroup group && e.Item is not null)
+    {
+        group.Items.Remove(e.Item);
+    }
+}

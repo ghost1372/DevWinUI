@@ -1,0 +1,6 @@
+// Show at most two rows. The remaining chips collapse into a "+N" chip.
+group.MaxRows = 2;
+
+// None, Fade, Scale, Pop, SlideUp, SlideIn
+group.AppearAnimation = ChipAnimation.SlideUp;
+group.AreAnimationsEnabled = true;

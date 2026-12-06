@@ -1,0 +1,7 @@
+<dev:ChipGroup ChipRemoveRequested="ChipGroup_ChipRemoveRequested"
+               DefaultIsRemovable="True"
+               DefaultShape="Pill"
+               SelectionMode="Multiple">
+    <dev:Chip AvatarDisplayName="Sara Ahmadi" Text="Sara Ahmadi" />
+    <dev:Chip AvatarDisplayName="John Smith" Text="John Smith" />
+</dev:ChipGroup>

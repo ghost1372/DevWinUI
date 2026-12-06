@@ -1,0 +1,14 @@
+public ObservableCollection<string> InputTags { get; } = ["WinUI", "XAML"];
+
+public string[] SuggestedTags { get; } = ["Accessibility", "Animation", "Composition", "Fluent", "Performance"];
+
+private void InputTags_ChipRemoveRequested(object? sender, ChipRemoveRequestedEventArgs e)
+{
+    if (e.Item is string tag)
+    {
+        InputTags.Remove(tag);
+    }
+}
+
+// Allow the same tag twice
+group.AllowDuplicates = true;

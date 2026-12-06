@@ -1,0 +1,4 @@
+public ObservableCollection<string> EditableTags { get; } = ["Rename me", "And me"];
+
+// Make a single chip editable
+chip.IsEditable = true;

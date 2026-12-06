@@ -1,0 +1,4 @@
+<dev:ChipGroup ChipClick="Actions_ChipClick">
+    <dev:Chip IsClickEnabled="True" Text="Open" />
+    <dev:Chip IsClickEnabled="True" Text="Share" />
+</dev:ChipGroup>

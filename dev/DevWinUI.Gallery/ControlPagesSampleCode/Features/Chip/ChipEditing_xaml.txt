@@ -1,0 +1,1 @@
+<dev:ChipGroup DefaultIsEditable="True" ItemsSource="{x:Bind EditableTags}" />

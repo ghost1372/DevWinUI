@@ -1,0 +1,7 @@
+<dev:ChipGroup AllowChipTransfer="True"
+               CanReorderChips="True"
+               ItemsSource="{x:Bind Backlog}" />
+
+<dev:ChipGroup AllowChipTransfer="True"
+               CanReorderChips="True"
+               ItemsSource="{x:Bind Done}" />

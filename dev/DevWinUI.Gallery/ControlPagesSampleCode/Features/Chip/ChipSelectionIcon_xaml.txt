@@ -1,0 +1,24 @@
+<dev:ChipGroup SelectionMode="Multiple">
+    <!-- Icon used by every chip in the group -->
+    <dev:ChipGroup.DefaultSelectedIconSource>
+        <SymbolIconSource Symbol="Favorite" />
+    </dev:ChipGroup.DefaultSelectedIconSource>
+
+    <dev:Chip Text="Group icon" />
+
+    <!-- Own icon -->
+    <dev:Chip Text="Own icon">
+        <dev:Chip.SelectedIconSource>
+            <FontIconSource Glyph="&#xE718;" />
+        </dev:Chip.SelectedIconSource>
+    </dev:Chip>
+
+    <!-- No icon for this chip -->
+    <dev:Chip IsSelectedIconVisible="False" Text="No icon" />
+</dev:ChipGroup>
+
+<!-- No selection icon for the whole group -->
+<dev:ChipGroup DefaultIsSelectedIconVisible="False" SelectionMode="Multiple">
+    <dev:Chip Text="Hidden for" />
+    <dev:Chip Text="the whole group" />
+</dev:ChipGroup>

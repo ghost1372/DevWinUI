@@ -1,0 +1,4 @@
+<dev:ChipGroup AppearAnimation="Scale"
+               ItemsSource="{x:Bind ManyTags}"
+               MaxRows="1"
+               SelectionMode="Multiple" />

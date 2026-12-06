@@ -1,0 +1,16 @@
+<Grid>
+    <ListView x:Name="ChatList"
+              ItemTemplate="{StaticResource ChatMessageTemplate}"
+              ItemsSource="{x:Bind ChatMessages}"
+              SelectionMode="None" />
+
+    <!-- Edge="Bottom": the button scrolls to the newest message.
+         TargetElement works with any scrollable control, such as a ListView. -->
+    <dev:BackToTop x:Name="ChatBackToTop"
+                   Margin="0,0,32,24"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Bottom"
+                   Edge="Bottom"
+                   ShowThreshold="120"
+                   TargetElement="{x:Bind ChatList}" />
+</Grid>

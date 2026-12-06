@@ -1,0 +1,21 @@
+// Add a section from code
+MainBackToTop.Sections.Add(new BackToTopSection { Title = "Appendix", Element = AppendixHeader });
+
+// Scroll to the bottom instead of the top
+MainBackToTop.Edge = BackToTopScrollEdge.Bottom;
+
+// Events
+MainBackToTop.Invoked += (s, e) => { /* the button was pressed */ };
+MainBackToTop.ScrollCompleted += (s, e) => { /* the scroll animation finished */ };
+
+// Read the current state
+double progress = MainBackToTop.Progress;
+bool isShown = MainBackToTop.IsShown;
+BackToTopSection? section = MainBackToTop.CurrentSection;
+
+// Localize the texts. ClearValue brings back the built-in English text.
+MainBackToTop.BackToTopText = "Nach oben";
+MainBackToTop.GoToBottomText = "Nach unten";
+MainBackToTop.ReturnToolTipText = "Zurück zur vorherigen Stelle";
+MainBackToTop.ProgressAnnouncementFormat = "{0:P0} gescrollt";
+MainBackToTop.ClearValue(BackToTop.BackToTopTextProperty);

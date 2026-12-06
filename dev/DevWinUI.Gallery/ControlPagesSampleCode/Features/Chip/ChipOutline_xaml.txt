@@ -1,0 +1,8 @@
+<dev:ChipGroup>
+    <dev:Chip Kind="Outline" Text="Outline" />
+    <dev:Chip IsClickEnabled="True" Kind="Dashed" Shape="Pill" Text="Add">
+        <dev:Chip.IconSource>
+            <FontIconSource Glyph="&#xE710;" />
+        </dev:Chip.IconSource>
+    </dev:Chip>
+</dev:ChipGroup>

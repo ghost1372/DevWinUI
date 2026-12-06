@@ -1,0 +1,17 @@
+<!-- Stacked chips with custom layer colors -->
+<dev:ChipGroup>
+    <dev:Chip Foreground="White"
+              Kind="Stacked"
+              StackedBackLayerBrush="#665C2D91"
+              StackedBrush="#5C2D91"
+              StackedLayerBrush="#AA5C2D91"
+              Text="+4" />
+</dev:ChipGroup>
+
+<!-- Overflow chip with custom colors -->
+<dev:ChipGroup ItemsSource="{x:Bind ManyTags}"
+               MaxRows="1"
+               OverflowBackLayerBrush="#6610893E"
+               OverflowBrush="#10893E"
+               OverflowForeground="White"
+               OverflowLayerBrush="#AA10893E" />

@@ -1,0 +1,13 @@
+<dev:ChipGroup ChipRemoveRequested="ChipGroup_ChipRemoveRequested"
+               ChipSpacing="10"
+               DefaultIsRemovable="True"
+               DefaultKind="Outline"
+               DefaultShape="Pill"
+               DefaultSize="Medium">
+    <!-- Inherits everything from the group -->
+    <dev:Chip Text="Inherits" />
+    <!-- Overrides the kind -->
+    <dev:Chip Kind="Accent" Text="Own kind" />
+    <!-- Overrides the removable state -->
+    <dev:Chip IsRemovable="False" Text="Not removable" />
+</dev:ChipGroup>

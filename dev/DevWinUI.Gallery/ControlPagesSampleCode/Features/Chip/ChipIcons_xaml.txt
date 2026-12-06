@@ -1,0 +1,20 @@
+<dev:ChipGroup ChipRemoveRequested="ChipGroup_ChipRemoveRequested">
+    <!-- Icon and badge -->
+    <dev:Chip Badge="12" Text="Design">
+        <dev:Chip.IconSource>
+            <FontIconSource Glyph="&#xE8EC;" />
+        </dev:Chip.IconSource>
+    </dev:Chip>
+
+    <dev:Chip Kind="Accent" Text="Worldwide">
+        <dev:Chip.IconSource>
+            <FontIconSource Glyph="&#xE774;" />
+        </dev:Chip.IconSource>
+    </dev:Chip>
+
+    <!-- Badge and remove button -->
+    <dev:Chip Badge="2" IsRemovable="True" Text="Atlas" />
+
+    <!-- Long text is trimmed -->
+    <dev:Chip MaxTextWidth="120" Text="A very long chip label that gets trimmed" />
+</dev:ChipGroup>

@@ -1,0 +1,7 @@
+group.DefaultSelectionStyle = ChipSelectionStyle.Accent;
+group.DefaultSelectionStyle = ChipSelectionStyle.Matching;
+group.DefaultSelectionStyle = ChipSelectionStyle.Soft;
+group.DefaultSelectionStyle = ChipSelectionStyle.Outline;
+
+// One chip can also override the group style
+chip.SelectionStyle = ChipSelectionStyle.Outline;

@@ -1,0 +1,18 @@
+public ObservableCollection<string> Tags { get; } = ["WinUI", "XAML", "C#", "Fluent"];
+
+private void Tags_ChipRemoveRequested(object? sender, ChipRemoveRequestedEventArgs e)
+{
+    // e.Item is the data item for bound groups, or the Chip itself for static chips.
+    if (e.Item is string tag)
+    {
+        Tags.Remove(tag);
+    }
+}
+
+private void AddTag(string text)
+{
+    if (!Tags.Contains(text))
+    {
+        Tags.Add(text);
+    }
+}

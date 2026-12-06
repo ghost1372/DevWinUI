@@ -1,0 +1,35 @@
+<Grid>
+    <ScrollViewer x:Name="MainScroll">
+        <StackPanel Spacing="12">
+            <!-- Each title becomes a tick on the ring and an entry in the right-click menu -->
+            <TextBlock dev:BackToTop.SectionTitle="Chapter 1"
+                       Style="{StaticResource TitleTextBlockStyle}"
+                       Text="Chapter 1" />
+            <!-- content -->
+            <TextBlock dev:BackToTop.SectionTitle="Chapter 2"
+                       Style="{StaticResource TitleTextBlockStyle}"
+                       Text="Chapter 2" />
+            <!-- content -->
+        </StackPanel>
+    </ScrollViewer>
+
+    <dev:BackToTop x:Name="MainBackToTop"
+                   Margin="0,0,32,24"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Bottom"
+                   AutoDetectSections="True"
+                   EnableKeyboardShortcut="False"
+                   EnableReturnToPosition="True"
+                   EnableScrubbing="True"
+                   ExpandMode="OnHover"
+                   IdleMode="None"
+                   IdleTimeout="0:0:3"
+                   ResumeKey="MyApp.MainPage.Scroll"
+                   ShowPercentage="False"
+                   ShowReadingTime="True"
+                   ShowThreshold="200"
+                   ShowTicks="True"
+                   SnapToTicks="True"
+                   Target="{x:Bind MainScroll}"
+                   TickSize="Large" />
+</Grid>

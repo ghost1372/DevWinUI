@@ -1,0 +1,31 @@
+<Grid>
+    <ScrollViewer x:Name="GalleryScroll"
+                  HorizontalScrollBarVisibility="Auto"
+                  HorizontalScrollMode="Enabled"
+                  VerticalScrollBarVisibility="Disabled"
+                  VerticalScrollMode="Disabled">
+        <ItemsControl ItemTemplate="{StaticResource GalleryCardTemplate}" ItemsSource="{x:Bind GalleryItems}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="12" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+    </ScrollViewer>
+
+    <!-- Horizontal orientation for a horizontally scrolling target -->
+    <dev:BackToTop x:Name="GalleryBackToTop"
+                   Margin="24,0,0,32"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Bottom"
+                   Orientation="Horizontal"
+                   Target="{x:Bind GalleryScroll}">
+        <!-- Shown while the button is expanded -->
+        <dev:BackToTop.ExpandedContent>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock FontWeight="SemiBold" Text="Gallery" />
+                <TextBlock Text="{x:Bind FormatProgress(GalleryBackToTop.Progress), Mode=OneWay}" />
+            </StackPanel>
+        </dev:BackToTop.ExpandedContent>
+    </dev:BackToTop>
+</Grid>

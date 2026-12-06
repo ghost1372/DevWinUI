@@ -1,0 +1,6 @@
+<dev:ChipGroup>
+    <dev:Chip IsStatusPulsing="True" Status="Success" StatusDescription="Online" Text="Live" />
+    <dev:Chip Status="Warning" StatusDescription="Degraded" Text="Build" />
+    <dev:Chip Status="Critical" StatusDescription="Offline" Text="Server" />
+    <dev:Chip Status="Neutral" StatusDescription="Idle" Text="Idle" />
+</dev:ChipGroup>

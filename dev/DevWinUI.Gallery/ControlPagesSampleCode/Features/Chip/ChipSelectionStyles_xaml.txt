@@ -1,0 +1,17 @@
+<!-- Accent, Matching, Soft or Outline -->
+<dev:ChipGroup DefaultSelectionStyle="Matching" SelectionMode="Multiple">
+    <dev:Chip Text="Standard" />
+    <dev:Chip Kind="Accent" Text="Accent" />
+    <dev:Chip Kind="Solid" Text="Solid" />
+    <dev:Chip Kind="Outline" Text="Outline" />
+    <dev:Chip Kind="Success" Status="Auto" Text="Success" />
+    <dev:Chip Text="Tinted" TintColor="#00B7C3" />
+</dev:ChipGroup>
+
+<!-- A chip with its own selected colors -->
+<dev:ChipGroup SelectionMode="Multiple">
+    <dev:Chip SelectedBackground="#5C2D91"
+              SelectedBorderBrush="#E3008C"
+              SelectedForeground="White"
+              Text="My own colors" />
+</dev:ChipGroup>

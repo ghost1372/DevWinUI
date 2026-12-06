@@ -1,0 +1,11 @@
+<!-- Single selection with static chips -->
+<dev:ChipGroup SelectionChanged="Filters_SelectionChanged" SelectionMode="Single">
+    <dev:Chip IsSelected="True" Text="All" />
+    <dev:Chip Text="Unread" />
+    <dev:Chip Text="Flagged" />
+</dev:ChipGroup>
+
+<!-- Multiple selection with a bound collection -->
+<dev:ChipGroup ItemsSource="{x:Bind Topics}"
+               SelectionChanged="Filters_SelectionChanged"
+               SelectionMode="Multiple" />

@@ -1,0 +1,19 @@
+<!-- Semantic kinds with an icon -->
+<dev:ChipGroup>
+    <dev:Chip Kind="Success" Text="Passed">
+        <dev:Chip.IconSource>
+            <FontIconSource Glyph="&#xE73E;" />
+        </dev:Chip.IconSource>
+    </dev:Chip>
+    <dev:Chip Kind="Warning" Text="Pending" />
+    <dev:Chip Kind="Critical" Text="Failed" />
+    <dev:Chip Kind="Info" Text="Info" />
+</dev:ChipGroup>
+
+<!-- Semantic kinds with an automatic status dot -->
+<dev:ChipGroup DefaultShape="Pill">
+    <dev:Chip Kind="Success" Status="Auto" StatusDescription="Passed" Text="Passed" />
+    <dev:Chip Kind="Warning" Status="Auto" StatusDescription="Pending" Text="Pending" />
+    <dev:Chip IsStatusPulsing="True" Kind="Critical" Status="Auto" StatusDescription="Failed" Text="Failed" />
+    <dev:Chip Kind="Info" Status="Auto" StatusDescription="Information" Text="Info" />
+</dev:ChipGroup>

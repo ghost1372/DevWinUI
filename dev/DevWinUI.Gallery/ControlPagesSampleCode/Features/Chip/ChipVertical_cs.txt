@@ -1,0 +1,9 @@
+public ObservableCollection<string> VerticalTags { get; } = ["Design", "Development", "QA"];
+
+private void VerticalTags_ChipRemoveRequested(object? sender, ChipRemoveRequestedEventArgs e)
+{
+    if (e.Item is string tag)
+    {
+        VerticalTags.Remove(tag);
+    }
+}

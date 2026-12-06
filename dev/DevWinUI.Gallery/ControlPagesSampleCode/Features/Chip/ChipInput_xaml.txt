@@ -1,0 +1,11 @@
+<dev:ChipGroup ChipRemoveRequested="InputTags_ChipRemoveRequested"
+               InputPlaceholderText="Add a tag"
+               IsInputEnabled="True"
+               ItemsSource="{x:Bind InputTags}"
+               Suggestions="{x:Bind SuggestedTags}">
+    <dev:ChipGroup.ItemTemplate>
+        <DataTemplate x:DataType="x:String">
+            <dev:Chip IsRemovable="True" Text="{x:Bind}" />
+        </DataTemplate>
+    </dev:ChipGroup.ItemTemplate>
+</dev:ChipGroup>

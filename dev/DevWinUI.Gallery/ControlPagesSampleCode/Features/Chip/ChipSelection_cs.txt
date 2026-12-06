@@ -1,0 +1,12 @@
+private void Filters_SelectionChanged(object? sender, ChipSelectionChangedEventArgs e)
+{
+    // Static chips are their own items. Bound groups report the data item.
+    if (sender is ChipGroup group)
+    {
+        var names = group.SelectedItems.Select(item => item is Chip chip ? chip.Text : item.ToString());
+        SelectionText.Text = $"Selected: {string.Join(", ", names)}";
+    }
+}
+
+// Clear the selection
+group.SelectedItems.Clear();
