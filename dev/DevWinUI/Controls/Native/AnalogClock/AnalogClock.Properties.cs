@@ -1,4 +1,4 @@
-﻿using Microsoft.UI.Text;
+using Microsoft.UI.Text;
 
 namespace DevWinUI;
 
@@ -83,7 +83,7 @@ public partial class AnalogClock
     }
 
     public static readonly DependencyProperty NumeralStyleProperty =
-        DependencyProperty.Register(nameof(NumeralStyle), typeof(AnalogClockNumeralStyle), typeof(AnalogClock), new PropertyMetadata(AnalogClockNumeralStyle.Arabic, OnFaceChanged));
+        DependencyProperty.Register(nameof(NumeralStyle), typeof(AnalogClockNumeralStyle), typeof(AnalogClock), new PropertyMetadata(AnalogClockNumeralStyle.English, OnFaceChanged));
 
     public AnalogClockNumeralPlacement NumeralPlacement
     {

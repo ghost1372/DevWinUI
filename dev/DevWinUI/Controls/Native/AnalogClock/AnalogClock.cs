@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Shapes;
@@ -41,6 +41,8 @@ public partial class AnalogClock : Control
 {
     private static readonly string[] RomanNumerals =
         ["XII", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
+
+    private const string PersianDigits = "۰۱۲۳۴۵۶۷۸۹";
 
     private readonly DispatcherTimer _timer = new();
     private bool _isLoaded;
@@ -425,7 +427,7 @@ public partial class AnalogClock : Control
 
             var text = new TextBlock
             {
-                Text = roman ? RomanNumerals[h] : (h == 0 ? 12 : h).ToString(CultureInfo.InvariantCulture),
+                Text = roman ? RomanNumerals[h] : FormatNumeral(h == 0 ? 12 : h),
                 Width = 40,
                 TextAlignment = TextAlignment.Center,
                 FontSize = fontSize,
@@ -445,6 +447,15 @@ public partial class AnalogClock : Control
 
             _faceMarks.Children.Add(text);
         }
+    }
+
+    private string FormatNumeral(int value)
+    {
+        var text = value.ToString(CultureInfo.InvariantCulture);
+
+        return NumeralStyle == AnalogClockNumeralStyle.Persian
+            ? string.Concat(text.Select(c => PersianDigits[c - '0']))
+            : text;
     }
 
     private void BuildBezel(Brush? textBrush)

@@ -1,4 +1,4 @@
-﻿namespace DevWinUIGallery.Views;
+namespace DevWinUIGallery.Views;
 
 public sealed partial class MultiSelectComboBoxPage : Page
 {
@@ -18,6 +18,7 @@ public sealed partial class MultiSelectComboBoxPage : Page
         new("Kenya", "KE"),
         new("Norway", "NO"),
         new("Singapore", "SG"),
+        new("Iran", "IR"),
     ];
 
     public MultiSelectComboBoxPage()
@@ -34,7 +35,7 @@ public sealed partial class MultiSelectComboBoxPage : Page
         ChipLimitBox.ItemsSource = _countries;
         ChipLimitBox.SelectItems(_countries.Take(4));
 
-        var cities = new List<string> { "Tokyo", "New York", "London", "Madrid", "Los Angeles", "Paris", "Beijing", "Singapore" };
+        var cities = new List<string> { "Tokyo", "New York", "London", "Madrid", "Los Angeles", "Paris", "Beijing", "Singapore", "Tehran" };
         CityBox.ItemsSource = cities;
         CityBox.SelectItems(cities.Take(4));
 

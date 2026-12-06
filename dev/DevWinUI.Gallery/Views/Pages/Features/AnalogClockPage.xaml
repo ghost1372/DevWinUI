@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Page x:Class="DevWinUIGallery.Views.AnalogClockPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -72,8 +72,9 @@
             <local:ControlExample Title="World Clocks" CSharp="Features/AnalogClock/AnalogClockWorld_cs.txt" Description="Show the time in other time zones. Daylight saving time is taken into account." Doc="controls/analogClock" Xaml="Features/AnalogClock/AnalogClockWorld_xaml.txt">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="16">
                     <dev:AnalogClock Width="150" Height="150" Label="SINGAPORE" NumeralStyle="Quarters" ShowMinuteTicks="False" TimeZoneId="Singapore Standard Time" />
-                    <dev:AnalogClock Width="150" Height="150" BezelThickness="10" HandStyle="Tapered" Label="LONDON" NumeralPlacement="Outside" NumeralStyle="Arabic" SmoothSecondHand="True" TimeZoneId="GMT Standard Time" />
+                    <dev:AnalogClock Width="150" Height="150" BezelThickness="10" HandStyle="Tapered" Label="LONDON" NumeralPlacement="Outside" NumeralStyle="English" SmoothSecondHand="True" TimeZoneId="GMT Standard Time" />
                     <dev:AnalogClock Width="150" Height="150" Label="NEW YORK" NumeralStyle="None" RightInfoFormat="ddd d" ShowSecondHand="False" TimeZoneId="Eastern Standard Time" />
+                    <dev:AnalogClock Width="150" Height="150" BezelThickness="8" Label="TEHRAN" NumeralStyle="Persian" ShowMinuteTicks="False" TimeZoneId="Iran Standard Time" />
                 </StackPanel>
             </local:ControlExample>
         </StackPanel>

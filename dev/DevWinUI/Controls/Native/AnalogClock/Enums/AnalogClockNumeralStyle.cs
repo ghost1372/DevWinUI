@@ -1,10 +1,11 @@
-﻿namespace DevWinUI;
+namespace DevWinUI;
 
 public enum AnalogClockNumeralStyle
 {
     None,
     Quarters,
-    Arabic,
+    English,
+    Persian,
     Roman,
     Even
 }
