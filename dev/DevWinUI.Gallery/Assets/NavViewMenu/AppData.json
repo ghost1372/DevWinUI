@@ -209,6 +209,20 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.WeekStripPage",
+          "Title": "Week Strip",
+          "Subtitle": "A horizontal week picker with navigation and support for other calendars, languages and numerals",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/CalendarView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.MdiHostPage",
+          "Title": "Mdi Host",
+          "Subtitle": "Host real child windows inside a parent area with cascade, tile, confinement and minimize styles",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/CreateMultipleWindows.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.SplitFlapDisplayPage",
           "Title": "Split Flap Display",
           "Subtitle": "A mechanical split-flap board that flips each character into place, like an airport departures display",

@@ -1,0 +1,14 @@
+public MainPage()
+{
+    InitializeComponent();
+
+    Strip.SelectedDate = DateTimeOffset.Now;
+}
+
+private void Strip_SelectedDateChanged(WeekStrip sender, WeekStripSelectedDateChangedEventArgs args)
+{
+    // NewDate is null when the selection is cleared.
+    SelectedText.Text = args.NewDate.HasValue
+        ? sender.FormatLongDate(args.NewDate.Value)
+        : "None";
+}

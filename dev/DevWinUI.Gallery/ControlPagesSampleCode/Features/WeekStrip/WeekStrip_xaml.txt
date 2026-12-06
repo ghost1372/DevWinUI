@@ -1,0 +1,6 @@
+<dev:WeekStrip x:Name="Strip"
+               MaxWidth="560"
+               HorizontalAlignment="Left"
+               CalendarIdentifier="PersianCalendar"
+               NumeralMode="Persian"
+               SelectedDateChanged="Strip_SelectedDateChanged" />

@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.MdiHostPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="MdiHost" CSharp="Features/MdiHost/MdiHost_cs.txt" Description="Host real child windows inside a parent area, with cascade, tile, confinement and a docked or taskbar minimize style." Doc="controls/mdiHost" ResetRequested="ControlExample_ResetRequested" Xaml="Features/MdiHost/MdiHost_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Windows">
+                        <local:OptionPanel>
+                            <Button HorizontalAlignment="Stretch" Click="NewButton_Click" Content="New window" Style="{StaticResource AccentButtonStyle}" />
+                            <Button HorizontalAlignment="Stretch" Click="CascadeButton_Click" Content="Cascade" />
+                            <Button HorizontalAlignment="Stretch" Click="TileButton_Click" Content="Tile" />
+                            <Button HorizontalAlignment="Stretch" Click="CloseAllButton_Click" Content="Close all" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Confine To Host" IsOn="{x:Bind Mdi.ConfineToHost, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show Taskbar" IsOn="{x:Bind Mdi.ShowTaskbar, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Minimize Style" Value="{x:Bind Mdi.MinimizeStyle, Mode=TwoWay}" />
+                            <TextBox Header="Empty Text" Text="{x:Bind Mdi.EmptyText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="12">
+                    <dev:MdiHost x:Name="Mdi" Height="360" ActiveWindowChanged="Mdi_ActiveWindowChanged" BorderThickness="1" CornerRadius="{ThemeResource OverlayCornerRadius}" EmptyText="Child windows are real windows owned by this one" />
+
+                    <TextBlock x:Name="ActiveText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="No child window active" />
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

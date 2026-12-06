@@ -1,0 +1,6 @@
+<dev:MdiHost x:Name="Mdi"
+             Height="360"
+             ActiveWindowChanged="Mdi_ActiveWindowChanged"
+             ConfineToHost="True"
+             EmptyText="Child windows are real windows owned by this one"
+             MinimizeStyle="Docked" />

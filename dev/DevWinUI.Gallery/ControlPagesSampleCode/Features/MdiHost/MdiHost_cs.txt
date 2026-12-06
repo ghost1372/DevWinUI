@@ -1,0 +1,23 @@
+private int _count;
+
+private void NewButton_Click(object sender, RoutedEventArgs e)
+{
+    var window = new Window
+    {
+        Title = $"Window {++_count}",
+        SystemBackdrop = new MicaBackdrop { Kind = MicaKind.BaseAlt },
+        Content = new TextBlock { Text = "Hello from a child window", Margin = new Thickness(20) }
+    };
+
+    // Child windows are real windows owned by the host's window.
+    Mdi.Open(window, 420, 300);
+}
+
+private void CascadeButton_Click(object sender, RoutedEventArgs e) => Mdi.Cascade();
+
+private void TileButton_Click(object sender, RoutedEventArgs e) => Mdi.Tile();
+
+private void Mdi_ActiveWindowChanged(MdiHost sender, Window? window)
+{
+    ActiveText.Text = window is null ? "No child window active" : $"Active: {window.Title}";
+}
