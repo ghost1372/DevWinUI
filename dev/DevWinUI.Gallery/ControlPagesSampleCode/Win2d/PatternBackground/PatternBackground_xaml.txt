@@ -1,0 +1,26 @@
+<Grid x:Name="DemoHost"
+      Height="340"
+      Background="Transparent">
+    <dev:PatternBackground x:Name="Demo"
+                           DotRadius="1.5"
+                           DriftX="0"
+                           DriftY="0"
+                           FadeCurve="Smoothstep"
+                           FadeEnd="1"
+                           FadeMask="Radial"
+                           FadeStart="0.3"
+                           FollowPointer="False"
+                           Halftone="False"
+                           Pattern="Dots"
+                           PulseMode="None"
+                           Spacing="24" />
+
+    <StackPanel HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                IsHitTestVisible="False"
+                Spacing="4">
+        <TextBlock HorizontalAlignment="Center"
+                   Style="{StaticResource TitleLargeTextBlockStyle}"
+                   Text="PatternBackground" />
+    </StackPanel>
+</Grid>

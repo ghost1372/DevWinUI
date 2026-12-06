@@ -1,0 +1,300 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.PatternBackgroundPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="SampleNeutralSurfaceBrush" Color="#FF0F1115" />
+                    <SolidColorBrush x:Key="SampleNeutralPatternBrush" Color="#80A0AABE" />
+                    <SolidColorBrush x:Key="SampleNeutralStrongPatternBrush" Color="#C0A0AABE" />
+                    <SolidColorBrush x:Key="SampleAccentSurfaceBrush" Color="#FF0B1E3F" />
+                    <SolidColorBrush x:Key="SampleAccentPatternBrush" Color="#9050C8FF" />
+                    <SolidColorBrush x:Key="SampleAccentStrongPatternBrush" Color="#D050C8FF" />
+                    <SolidColorBrush x:Key="SampleGradientStartBrush" Color="#D03B82F6" />
+                    <SolidColorBrush x:Key="SampleGradientEndBrush" Color="#D0A855F7" />
+                    <SolidColorBrush x:Key="SampleOnSurfaceBrush" Color="#FFFFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="SampleNeutralSurfaceBrush" Color="#FFFAFAFA" />
+                    <SolidColorBrush x:Key="SampleNeutralPatternBrush" Color="#50000000" />
+                    <SolidColorBrush x:Key="SampleNeutralStrongPatternBrush" Color="#90000000" />
+                    <SolidColorBrush x:Key="SampleAccentSurfaceBrush" Color="#FFEAF2FF" />
+                    <SolidColorBrush x:Key="SampleAccentPatternBrush" Color="#900A5FB4" />
+                    <SolidColorBrush x:Key="SampleAccentStrongPatternBrush" Color="#D00A5FB4" />
+                    <SolidColorBrush x:Key="SampleGradientStartBrush" Color="#D02563EB" />
+                    <SolidColorBrush x:Key="SampleGradientEndBrush" Color="#D09333EA" />
+                    <SolidColorBrush x:Key="SampleOnSurfaceBrush" Color="#FF1B1B1B" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="SampleNeutralSurfaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="SampleNeutralPatternBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="SampleNeutralStrongPatternBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="SampleAccentSurfaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="SampleAccentPatternBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="SampleAccentStrongPatternBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="SampleGradientStartBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="SampleGradientEndBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="SampleOnSurfaceBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <Style x:Key="PresetCardStyle" TargetType="Border">
+                <Setter Property="Width" Value="260" />
+                <Setter Property="Height" Value="160" />
+                <Setter Property="Margin" Value="0,0,16,16" />
+                <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadius}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+
+            <Style x:Key="PresetLabelStyle" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="IsHitTestVisible" Value="False" />
+                <Setter Property="Foreground" Value="{ThemeResource SampleOnSurfaceBrush}" />
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="GradientStates">
+                <VisualState x:Name="GradientOff" />
+                <VisualState x:Name="GradientOn">
+                    <VisualState.Setters>
+                        <Setter Target="Demo.PatternBrush" Value="{ThemeResource SampleGradientStartBrush}" />
+                        <Setter Target="Demo.PatternBrushEnd" Value="{ThemeResource SampleGradientEndBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="PatternBackground" CSharp="Win2d/PatternBackground/PatternBackground_cs.txt" Description="A lightweight pattern background with 23 pattern kinds, fade masks and curves, halftone, color gradients, drifting, pulsing and pointer-following effects." Doc="controls/patternBackground" ResetRequested="ControlExample_ResetRequested" Xaml="Win2d/PatternBackground/PatternBackground_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Pattern">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Pattern" Value="{x:Bind Demo.Pattern, Mode=TwoWay}" />
+                            <TextBox Header="Glyph (Pattern = Glyph)" Text="{x:Bind Demo.Glyph, Mode=TwoWay}" />
+                            <Slider Header="Glyph size" Maximum="40" Minimum="6" StepFrequency="1" Value="{x:Bind Demo.GlyphSize, Mode=TwoWay}" />
+                            <TextBox Header="Tile path data (Pattern = CustomPath)" Text="{x:Bind Demo.TilePathData, Mode=TwoWay}" />
+                            <Slider Header="Tile size" Maximum="40" Minimum="6" StepFrequency="1" Value="{x:Bind Demo.TileSize, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Tile filled" IsOn="{x:Bind Demo.TileFilled, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Geometry">
+                        <local:OptionPanel>
+                            <Slider Header="Spacing" Maximum="64" Minimum="8" StepFrequency="2" Value="{x:Bind Demo.Spacing, Mode=TwoWay}" />
+                            <Slider Header="Dot radius" Maximum="12" Minimum="0.5" StepFrequency="0.5" Value="{x:Bind Demo.DotRadius, Mode=TwoWay}" />
+                            <Slider Header="Line thickness" Maximum="4" Minimum="1" StepFrequency="1" Value="{x:Bind Demo.LineThickness, Mode=TwoWay}" />
+                            <Slider Header="Dash length" Maximum="24" Minimum="2" StepFrequency="1" Value="{x:Bind Demo.DashLength, Mode=TwoWay}" />
+                            <Slider Header="Offset X" Maximum="64" Minimum="0" StepFrequency="1" Value="{x:Bind Demo.OffsetX, Mode=TwoWay}" />
+                            <Slider Header="Offset Y" Maximum="64" Minimum="0" StepFrequency="1" Value="{x:Bind Demo.OffsetY, Mode=TwoWay}" />
+                            <Slider x:Name="SeedSlider" Header="Seed (Stipple, Halftone)" Maximum="20" Minimum="0" StepFrequency="1" ValueChanged="SeedSlider_ValueChanged" Value="0" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Fade">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Fade mask" Value="{x:Bind Demo.FadeMask, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Fade curve" Value="{x:Bind Demo.FadeCurve, Mode=TwoWay}" />
+                            <Slider Header="Fade start" Maximum="1" Minimum="0" StepFrequency="0.05" Value="{x:Bind Demo.FadeStart, Mode=TwoWay}" />
+                            <Slider Header="Fade end" Maximum="1" Minimum="0" StepFrequency="0.05" Value="{x:Bind Demo.FadeEnd, Mode=TwoWay}" />
+                            <Slider Header="Fade center X" Maximum="1" Minimum="0" StepFrequency="0.05" Value="{x:Bind Demo.FadeCenterX, Mode=TwoWay}" />
+                            <Slider Header="Fade center Y" Maximum="1" Minimum="0" StepFrequency="0.05" Value="{x:Bind Demo.FadeCenterY, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Color">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="GradientSwitch" Header="Color gradient" Toggled="GradientSwitch_Toggled" />
+                            <ToggleSwitch Header="Halftone" IsOn="{x:Bind Demo.Halftone, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Animation">
+                        <local:OptionPanel>
+                            <Slider Header="Drift X (px/s)" Maximum="120" Minimum="-120" StepFrequency="5" Value="{x:Bind Demo.DriftX, Mode=TwoWay}" />
+                            <Slider Header="Drift Y (px/s)" Maximum="120" Minimum="-120" StepFrequency="5" Value="{x:Bind Demo.DriftY, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Pulse mode" Value="{x:Bind Demo.PulseMode, Mode=TwoWay}" />
+                            <Slider Header="Pulse period (s)" Maximum="12" Minimum="1" StepFrequency="0.5" Value="{x:Bind Demo.PulsePeriod, Mode=TwoWay}" />
+                            <Slider Header="Pulse amount" Maximum="1" Minimum="0" StepFrequency="0.05" Value="{x:Bind Demo.PulseAmount, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Follow pointer" IsOn="{x:Bind Demo.FollowPointer, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <Border Height="340" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="{StaticResource OverlayCornerRadius}">
+                    <Grid x:Name="DemoHost" Background="Transparent">
+                        <dev:PatternBackground x:Name="Demo" FadeMask="Radial" Pattern="Dots" />
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Spacing="4">
+                            <TextBlock HorizontalAlignment="Center" Style="{StaticResource TitleLargeTextBlockStyle}" Text="PatternBackground" />
+                            <TextBlock HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Dots, grids and lines with fade masks" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </local:ControlExample>
+
+            <local:ControlExample Title="PatternBackground Examples" Description="Ready-made looks: static patterns, animated backgrounds, color and halftone variations, and a pattern behind real content." Doc="controls/patternBackground">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Static patterns" Xaml="Win2d/PatternBackground/PatternBackgroundStatic_xaml.txt">
+                        <VariableSizedWrapGrid Orientation="Horizontal">
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" FadeMask="Radial" Pattern="Dots" PatternBrush="{ThemeResource SampleNeutralPatternBrush}" Spacing="16" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Dots + radial" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" FadeMask="Edges" Pattern="Grid" PatternBrush="{ThemeResource SampleNeutralPatternBrush}" Spacing="24" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Grid + edges" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}" FadeMask="TopToBottom" Pattern="DiagonalLines" PatternBrush="{ThemeResource SampleAccentPatternBrush}" Spacing="12" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Diagonal + top to bottom" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" FadeMask="Radial" Pattern="Crosses" PatternBrush="{ThemeResource SampleNeutralPatternBrush}" Spacing="20" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Crosses + radial" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" FadeMask="Edges" Pattern="DiagonalGrid" PatternBrush="{ThemeResource SampleNeutralPatternBrush}" Spacing="14" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Diagonal grid + edges" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}" FadeMask="Radial" Pattern="Hexagons" PatternBrush="{ThemeResource SampleAccentPatternBrush}" Spacing="22" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Hexagons + radial" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" DashLength="10" FadeMask="TopToBottom" Pattern="DashedLines" PatternBrush="{ThemeResource SampleNeutralPatternBrush}" Spacing="14" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Dashed + top to bottom" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" FadeMask="Edges" Pattern="Zigzag" PatternBrush="{ThemeResource SampleNeutralPatternBrush}" Spacing="18" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Zigzag + edges" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}" FadeMask="Radial" Pattern="Chevrons" PatternBrush="{ThemeResource SampleAccentPatternBrush}" Spacing="20" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Chevrons + radial" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" FadeMask="Edges" Pattern="ConcentricSquares" PatternBrush="{ThemeResource SampleNeutralPatternBrush}" Spacing="28" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Concentric squares" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}" FadeMask="Radial" Glyph="&#x2726;" GlyphSize="14" Pattern="Glyph" PatternBrush="{ThemeResource SampleAccentStrongPatternBrush}" Spacing="26" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Glyph" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" FadeCurve="Step" FadeMask="Radial" FadeStart="0.4" Pattern="Grid" PatternBrush="{ThemeResource SampleNeutralPatternBrush}" Spacing="16" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Hard fade edge" />
+                                </Grid>
+                            </Border>
+                        </VariableSizedWrapGrid>
+                    </local:Sample>
+
+                    <local:Sample Title="Animated" Xaml="Win2d/PatternBackground/PatternBackgroundAnimated_xaml.txt">
+                        <VariableSizedWrapGrid Orientation="Horizontal">
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}" DriftX="30" DriftY="12" FadeCenterY="0" FadeMask="Radial" FadeStart="0.1" Pattern="Dots" PatternBrush="{ThemeResource SampleAccentPatternBrush}" Spacing="14" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Spotlight + drift" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}" DriftX="40" FadeMask="Edges" Pattern="Waves" PatternBrush="{ThemeResource SampleAccentPatternBrush}" Spacing="16" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Waves + drift" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}" DotRadius="2" FadeMask="Radial" FadeStart="0.1" Pattern="Dots" PatternBrush="{ThemeResource SampleAccentStrongPatternBrush}" PulseAmount="0.5" PulseMode="Both" PulsePeriod="4" Spacing="14" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Breathing" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid Background="Transparent">
+                                    <dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}" DotRadius="3.5" FadeEnd="0.6" FadeMask="Radial" FadeStart="0" FollowPointer="True" Halftone="True" Pattern="Dots" PatternBrush="{ThemeResource SampleAccentStrongPatternBrush}" Spacing="14" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Move the pointer here" />
+                                </Grid>
+                            </Border>
+                        </VariableSizedWrapGrid>
+                    </local:Sample>
+
+                    <local:Sample Title="Color and halftone" Xaml="Win2d/PatternBackground/PatternBackgroundColor_xaml.txt">
+                        <VariableSizedWrapGrid Orientation="Horizontal">
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" DotRadius="2" FadeMask="Radial" FadeStart="0.2" Pattern="Dots" PatternBrush="{ThemeResource SampleGradientStartBrush}" PatternBrushEnd="{ThemeResource SampleGradientEndBrush}" Spacing="14" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Color gradient" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" DotRadius="6" FadeMask="Radial" FadeStart="0" Halftone="True" Pattern="StaggeredDots" PatternBrush="{ThemeResource SampleNeutralStrongPatternBrush}" Spacing="14" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Halftone" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" DotRadius="2" FadeCenterY="1" FadeMask="Radial" FadeStart="0.1" Pattern="Stipple" PatternBrush="{ThemeResource SampleNeutralStrongPatternBrush}" Spacing="12" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Stipple + spotlight" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" DotRadius="4" FadeMask="Radial" FadeStart="0" Halftone="True" Pattern="PlusSigns" PatternBrush="{ThemeResource SampleNeutralStrongPatternBrush}" Seed="3" Spacing="20" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Plus signs (halftone)" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource PresetCardStyle}">
+                                <Grid>
+                                    <dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}" FadeMask="Radial" FadeStart="0" Halftone="True" Pattern="CustomPath" PatternBrush="{ThemeResource SampleGradientEndBrush}" Spacing="26" TileSize="20" />
+                                    <TextBlock Style="{StaticResource PresetLabelStyle}" Text="Custom path tile" />
+                                </Grid>
+                            </Border>
+                        </VariableSizedWrapGrid>
+                    </local:Sample>
+
+                    <local:Sample Title="Behind content" Xaml="Win2d/PatternBackground/PatternBackgroundHero_xaml.txt">
+                        <Grid Height="300" CornerRadius="{StaticResource OverlayCornerRadius}">
+                            <dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}" DotRadius="1.5" FadeMask="Radial" FadeStart="0.15" Pattern="Dots" PatternBrush="{ThemeResource SampleAccentPatternBrush}" PulseMode="Opacity" PulsePeriod="6" Spacing="18" />
+                            <StackPanel MaxWidth="420" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+                                <TextBlock HorizontalAlignment="Center" Foreground="{ThemeResource SampleOnSurfaceBrush}" Style="{StaticResource TitleTextBlockStyle}" Text="Build something great" />
+                                <TextBlock HorizontalAlignment="Center" Foreground="{ThemeResource SampleOnSurfaceBrush}" Opacity="0.8" Text="The pattern stays behind your content and fades toward the edges." TextAlignment="Center" TextWrapping="Wrap" />
+                                <Button HorizontalAlignment="Center" Content="Get started" Style="{StaticResource AccentButtonStyle}" />
+                            </StackPanel>
+                        </Grid>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

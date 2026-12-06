@@ -1,0 +1,26 @@
+var red = new SolidColorBrush(Colors.IndianRed);
+
+DiscMenu.Items.Add(new RadialMenuItem { Label = "Favorites", Glyph = "", GlyphForeground = new SolidColorBrush(Colors.Goldenrod) });
+DiscMenu.Items.Add(new RadialMenuItem
+{
+    Label = "Mail",
+    Glyph = "",
+    GlyphForeground = red,
+    Children =
+    {
+        new RadialMenuItem { Label = "Inbox", Glyph = "", GlyphForeground = red },
+        new RadialMenuItem { Label = "Compose", Glyph = "", GlyphForeground = red }
+    }
+});
+
+// OuterItems build the outer ring. Weight sets the width of each segment,
+// IsSpacer leaves an empty segment.
+var blue = new SolidColorBrush(Colors.RoyalBlue);
+var gray = new SolidColorBrush(Colors.LightGray);
+
+DiscMenu.OuterItems.Add(new RadialMenuItem { Glyph = "", Fill = blue, Weight = 46 });
+DiscMenu.OuterItems.Add(new RadialMenuItem { Glyph = "", Fill = blue, Weight = 40 });
+DiscMenu.OuterItems.Add(new RadialMenuItem { IsSpacer = true, Fill = gray, Weight = 40 });
+DiscMenu.OuterItems.Add(new RadialMenuItem { Glyph = "", Fill = blue, Weight = 47 });
+
+DiscMenu.CenterInvoked += (s, e) => StatusText.Text = "Center button clicked";

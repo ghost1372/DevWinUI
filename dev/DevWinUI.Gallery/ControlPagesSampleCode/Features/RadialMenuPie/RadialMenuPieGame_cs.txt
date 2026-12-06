@@ -1,0 +1,26 @@
+string[] labels = ["Help", "Spawn", "Home", "Set Home", "Say Hello", "Ping Action", "Left Swing", "Ice Staff"];
+
+foreach (var label in labels)
+{
+    GameMenu.Items.Add(new RadialMenuItem { Label = label });
+}
+
+GameMenu.Items[0].Children.Add(new RadialMenuItem { Label = "Commands" });
+GameMenu.Items[0].Children.Add(new RadialMenuItem { Label = "Tutorial" });
+
+// Show the last invoked item in the center.
+GameMenu.ItemInvoked += (s, item) => GameMenu.CenterText = "Current: " + item.Label;
+GameMenu.Opened += (s, e) => GameToggle.Content = "CLOSE";
+GameMenu.Closed += (s, e) => GameToggle.Content = "OPEN";
+
+private void GameToggle_Click(object sender, RoutedEventArgs e)
+{
+    if (GameMenu.IsOpen)
+    {
+        GameMenu.Close();
+    }
+    else
+    {
+        GameMenu.IsOpen = true;
+    }
+}

@@ -1,0 +1,15 @@
+<dev:RadialMenuPie x:Name="Menu"
+                   Padding="16"
+                   CenterText="Actions"
+                   InnerRadius="40"
+                   OuterRadius="130"
+                   SliceSpacing="2"
+                   StartAngle="-90"
+                   SubmenuMode="Replace"
+                   SweepAngle="360">
+    <TextBlock HorizontalAlignment="Center"
+               VerticalAlignment="Top"
+               Text="Right-click or press and hold anywhere."
+               TextAlignment="Center"
+               TextWrapping="Wrap" />
+</dev:RadialMenuPie>

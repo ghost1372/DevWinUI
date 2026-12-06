@@ -1,0 +1,10 @@
+// Description is shown in the center when an item is hovered or selected.
+SystemsMenu.Items.Add(new RadialMenuItem { Label = "NAV", Description = "plotting course" });
+SystemsMenu.Items.Add(new RadialMenuItem { Label = "SHD", Description = "shields at full strength" });
+SystemsMenu.Items.Add(new RadialMenuItem { Label = "WPN", Description = "weapons on standby" });
+
+SystemsMenu.Items[0].Children.Add(new RadialMenuItem { Label = "PLOT", Description = "plot new course" });
+SystemsMenu.Items[0].Children.Add(new RadialMenuItem { Label = "AUTO", Description = "engage autopilot" });
+SystemsMenu.Items[0].Children.Add(new RadialMenuItem { Label = "HOLD", Description = "hold position" });
+
+SystemsMenu.SelectionChanged += (s, item) => StatusText.Text = "Selected: " + item.Label;

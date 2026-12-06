@@ -1,0 +1,14 @@
+string[] labels = ["Home", "Series", "Films", "Live", "Sports", "Kids", "Music", "My list"];
+
+foreach (var label in labels)
+{
+    BrowseMenu.Items.Add(new RadialMenuItem { Label = label });
+}
+
+// ShowCenterNav lets the user move between siblings from the center.
+foreach (var genre in new[] { "Drama", "Comedy", "Crime", "Anime" })
+{
+    BrowseMenu.Items[1].Children.Add(new RadialMenuItem { Label = genre });
+}
+
+BrowseMenu.SelectionChanged += (s, item) => StatusText.Text = "Selected: " + item.Label;

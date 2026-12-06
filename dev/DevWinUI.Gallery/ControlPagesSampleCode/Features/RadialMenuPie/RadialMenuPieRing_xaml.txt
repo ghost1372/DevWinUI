@@ -1,0 +1,16 @@
+<Grid Height="440"
+      Background="#FF111214"
+      RequestedTheme="Dark">
+    <dev:RadialMenuPie x:Name="RingMenu"
+                       CenterBrush="Transparent"
+                       CollapseOnInvoke="True"
+                       Foreground="#FFE8EAED"
+                       HoverBrush="White"
+                       HoverOpacity="0.14"
+                       InnerRadius="96"
+                       IsPersistent="True"
+                       OuterRadius="178"
+                       SelectionBrush="#FF8AB4F8"
+                       SliceBrush="#FF202124"
+                       SliceSpacing="2" />
+</Grid>

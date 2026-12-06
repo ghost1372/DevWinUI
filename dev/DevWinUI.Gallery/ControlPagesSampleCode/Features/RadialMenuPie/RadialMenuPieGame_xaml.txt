@@ -1,0 +1,43 @@
+<Grid Height="520"
+      Background="#FF1D3557"
+      RequestedTheme="Dark"
+      RowDefinitions="Auto,*,Auto">
+    <StackPanel Padding="0,16,0,0"
+                HorizontalAlignment="Center"
+                Spacing="2">
+        <TextBlock HorizontalAlignment="Center"
+                   FontSize="34"
+                   FontWeight="Bold"
+                   Text="Radial Menu" />
+        <TextBlock HorizontalAlignment="Center"
+                   Text="Select an option" />
+    </StackPanel>
+
+    <dev:RadialMenuPie x:Name="GameMenu"
+                       Grid.Row="1"
+                       CenterBrush="#FF14213D"
+                       CenterForeground="White"
+                       CenterStroke="#FFFCA311"
+                       CenterStrokeThickness="8"
+                       CenterText="Current: None"
+                       CollapseOnInvoke="True"
+                       FontSize="15"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HoverBrush="White"
+                       HoverOpacity="0.16"
+                       InnerRadius="90"
+                       IsPersistent="True"
+                       OuterRadius="190"
+                       SliceBrush="#FF2A4A7F"
+                       SliceSpacing="4"
+                       StartAngle="-67.5" />
+
+    <Button x:Name="GameToggle"
+            Grid.Row="2"
+            MinWidth="220"
+            Margin="0,0,0,12"
+            HorizontalAlignment="Center"
+            Click="GameToggle_Click"
+            Content="CLOSE" />
+</Grid>

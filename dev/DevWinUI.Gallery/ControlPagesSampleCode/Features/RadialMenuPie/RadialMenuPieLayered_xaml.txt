@@ -1,0 +1,22 @@
+<Grid Height="440"
+      Background="#FFE9ECF1"
+      RequestedTheme="Light">
+    <dev:RadialMenuPie x:Name="GalleryMenu"
+                       CenterBrush="White"
+                       Foreground="#FF1F2937"
+                       HoverBrush="#FFDCE8FF"
+                       HoverOpacity="1"
+                       InnerRadius="46"
+                       IsPersistent="True"
+                       OuterRadius="108"
+                       RingSpacing="3"
+                       RingThickness="58"
+                       ShowLabels="True"
+                       SliceBrush="White"
+                       SliceSpacing="0"
+                       SliceStroke="#FFD1D5DB"
+                       SliceStrokeThickness="3"
+                       SubmenuBrush="White"
+                       SubmenuMode="Rings"
+                       SubmenuSliceAngle="28" />
+</Grid>

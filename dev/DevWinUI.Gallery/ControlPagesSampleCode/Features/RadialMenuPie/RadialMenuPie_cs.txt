@@ -1,0 +1,28 @@
+Menu.Items.Add(new RadialMenuItem { Label = "Copy", Glyph = "" });
+Menu.Items.Add(new RadialMenuItem { Label = "Paste", Glyph = "" });
+
+// Items with Children open a submenu (nested as deep as you like).
+Menu.Items.Add(new RadialMenuItem
+{
+    Label = "Edit",
+    Glyph = "",
+    Children =
+    {
+        new RadialMenuItem { Label = "Undo", Glyph = "" },
+        new RadialMenuItem { Label = "Redo", Glyph = "" }
+    }
+});
+
+// Checkable, disabled and custom-filled items.
+Menu.Items.Add(new RadialMenuItem { Label = "Favorite", Glyph = "", IsCheckable = true, IsChecked = true });
+Menu.Items.Add(new RadialMenuItem { Label = "Share", Glyph = "", IsEnabled = false });
+Menu.Items.Add(new RadialMenuItem { Label = "Delete", Glyph = "", Fill = new SolidColorBrush(Colors.IndianRed) });
+
+// Events
+Menu.ItemInvoked += (s, item) => StatusText.Text = "Invoked: " + item.Label;
+Menu.Opened += (s, e) => StatusText.Text = "Opened";
+Menu.Closed += (s, e) => StatusText.Text = "Closed";
+
+// Open / close from code.
+Menu.IsOpen = true;
+Menu.Close();

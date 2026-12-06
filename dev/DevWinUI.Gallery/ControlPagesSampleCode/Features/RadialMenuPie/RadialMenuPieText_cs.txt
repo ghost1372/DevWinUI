@@ -1,0 +1,35 @@
+OfficeMenu.Items.Add(new RadialMenuItem
+{
+    Label = "Font",
+    Glyph = "",
+    Children =
+    {
+        new RadialMenuItem { Label = "Bold", Glyph = "" },
+        new RadialMenuItem { Label = "Italic", Glyph = "" },
+        new RadialMenuItem { Label = "Underline", Glyph = "" }
+    }
+});
+
+// Fill, RimFill and Foreground style a single item.
+OfficeMenu.Items.Add(new RadialMenuItem
+{
+    Label = "Undo",
+    Glyph = "",
+    Fill = new SolidColorBrush(Colors.MistyRose),
+    RimFill = new SolidColorBrush(Colors.LightCoral),
+    Foreground = new SolidColorBrush(Colors.Firebrick)
+});
+
+// Items without a glyph can show a color swatch with Fill.
+OfficeMenu.Items.Add(new RadialMenuItem
+{
+    Label = "Color",
+    Glyph = "",
+    IsChecked = true,
+    Children =
+    {
+        new RadialMenuItem { Label = "Red", Fill = new SolidColorBrush(Colors.Red) },
+        new RadialMenuItem { Label = "Blue", Fill = new SolidColorBrush(Colors.Blue) },
+        new RadialMenuItem { Label = "Green", Fill = new SolidColorBrush(Colors.Green) }
+    }
+});

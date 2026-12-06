@@ -1,0 +1,36 @@
+<!-- Drift: the pattern scrolls at DriftX / DriftY pixels per second. -->
+<dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}"
+                       DriftX="30"
+                       DriftY="12"
+                       FadeCenterY="0"
+                       FadeMask="Radial"
+                       FadeStart="0.1"
+                       Pattern="Dots"
+                       PatternBrush="{ThemeResource SampleAccentPatternBrush}"
+                       Spacing="14" />
+
+<!-- Pulse: breathing opacity and fade radius. -->
+<dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}"
+                       DotRadius="2"
+                       FadeMask="Radial"
+                       FadeStart="0.1"
+                       Pattern="Dots"
+                       PatternBrush="{ThemeResource SampleAccentStrongPatternBrush}"
+                       PulseAmount="0.5"
+                       PulseMode="Both"
+                       PulsePeriod="4"
+                       Spacing="14" />
+
+<!-- Follow the pointer: the fade center tracks the mouse over the parent Grid. -->
+<Grid Background="Transparent">
+    <dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}"
+                           DotRadius="3.5"
+                           FadeEnd="0.6"
+                           FadeMask="Radial"
+                           FadeStart="0"
+                           FollowPointer="True"
+                           Halftone="True"
+                           Pattern="Dots"
+                           PatternBrush="{ThemeResource SampleAccentStrongPatternBrush}"
+                           Spacing="14" />
+</Grid>

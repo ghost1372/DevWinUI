@@ -1,0 +1,27 @@
+// Build the same items for every menu, so each one has its own instances.
+private static List<RadialMenuItem> CreateTextItems()
+{
+    return
+    [
+        new RadialMenuItem
+        {
+            Label = "Font",
+            Glyph = "",
+            Children =
+            {
+                new RadialMenuItem { Label = "Bold", Glyph = "" },
+                new RadialMenuItem { Label = "Italic", Glyph = "" }
+            }
+        },
+        new RadialMenuItem { Label = "Undo", Glyph = "" },
+        new RadialMenuItem { Label = "Size", Glyph = "" }
+    ];
+}
+
+foreach (var menu in new[] { ThemeMenuA, ThemeMenuB, ThemeMenuC })
+{
+    foreach (var item in CreateTextItems())
+    {
+        menu.Items.Add(item);
+    }
+}

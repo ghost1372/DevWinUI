@@ -209,6 +209,13 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.RadialMenuPiePage",
+          "Title": "Radial Menu Pie",
+          "Subtitle": "A radial context menu with nested submenus, sub-rings, an outer ring, icons and images, node layouts and keyboard support",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/MenuFlyout.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.HotkeyBoxPage",
           "Title": "Hotkey Box",
           "Subtitle": "Records a keyboard shortcut with keycap or text display, preset values, optional modifiers and validation",
@@ -1283,6 +1290,13 @@
       "Title": "Features (Win2D)",
       "ImagePath": "ms-appx:///Assets/Fluent/Canvas.png",
       "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.PatternBackgroundPage",
+          "Title": "Pattern Background",
+          "Subtitle": "A pattern background with 23 pattern kinds, fade masks, halftone, color gradients, drifting, pulsing and pointer-following effects",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Grid.png"
+        },
         {
           "UniqueId": "DevWinUIGallery.Views.FontPickerPage",
           "Title": "Font Picker",

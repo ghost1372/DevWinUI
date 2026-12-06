@@ -1,0 +1,28 @@
+// Shortcut shows a key badge on the node.
+ToolMenu.Items.Add(new RadialMenuItem { Label = "Move Tool", Glyph = "", Shortcut = "V" });
+ToolMenu.Items.Add(new RadialMenuItem
+{
+    Label = "Pen Tool",
+    Glyph = "",
+    Shortcut = "P",
+    Children =
+    {
+        new RadialMenuItem { Label = "Pen", Glyph = "", Shortcut = "P" },
+        new RadialMenuItem { Label = "Pencil", Glyph = "", Shortcut = "N" }
+    }
+});
+
+// ShowNode = false hides the node and only shows the shortcut text.
+ToolMenu.Items.Add(new RadialMenuItem
+{
+    Label = "More",
+    Shortcut = "•••",
+    ShowNode = false,
+    Children =
+    {
+        new RadialMenuItem { Label = "Hand", Glyph = "", Shortcut = "H" },
+        new RadialMenuItem { Label = "Zoom", Glyph = "", Shortcut = "Z" }
+    }
+});
+
+ToolMenu.SelectionChanged += (s, item) => StatusText.Text = "Selected: " + item.Label;

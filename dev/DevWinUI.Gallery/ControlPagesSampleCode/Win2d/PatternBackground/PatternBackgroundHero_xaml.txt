@@ -1,0 +1,31 @@
+<Grid Height="300"
+      CornerRadius="{StaticResource OverlayCornerRadius}">
+    <dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}"
+                           DotRadius="1.5"
+                           FadeMask="Radial"
+                           FadeStart="0.15"
+                           Pattern="Dots"
+                           PatternBrush="{ThemeResource SampleAccentPatternBrush}"
+                           PulseMode="Opacity"
+                           PulsePeriod="6"
+                           Spacing="18" />
+
+    <StackPanel MaxWidth="420"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="12">
+        <TextBlock HorizontalAlignment="Center"
+                   Foreground="{ThemeResource SampleOnSurfaceBrush}"
+                   Style="{StaticResource TitleTextBlockStyle}"
+                   Text="Build something great" />
+        <TextBlock HorizontalAlignment="Center"
+                   Foreground="{ThemeResource SampleOnSurfaceBrush}"
+                   Opacity="0.8"
+                   Text="The pattern stays behind your content and fades toward the edges."
+                   TextAlignment="Center"
+                   TextWrapping="Wrap" />
+        <Button HorizontalAlignment="Center"
+                Content="Get started"
+                Style="{StaticResource AccentButtonStyle}" />
+    </StackPanel>
+</Grid>

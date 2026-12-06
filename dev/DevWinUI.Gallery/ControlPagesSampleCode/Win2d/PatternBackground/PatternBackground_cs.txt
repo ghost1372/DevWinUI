@@ -1,0 +1,29 @@
+// Change the pattern and the fade at runtime.
+Demo.Pattern = PatternBackgroundKind.Hexagons;
+Demo.FadeMask = PatternBackgroundFadeMask.Edges;
+Demo.FadeCurve = PatternBackgroundFadeCurve.EaseInOut;
+Demo.Spacing = 28;
+
+// Draw the pattern with a two-color gradient.
+Demo.PatternBrush = new SolidColorBrush(Color.FromArgb(0xD0, 0x3B, 0x82, 0xF6));
+Demo.PatternBrushEnd = new SolidColorBrush(Color.FromArgb(0xD0, 0xA8, 0x55, 0xF7));
+
+// Animate it.
+Demo.DriftX = 30;
+Demo.DriftY = 12;
+Demo.PulseMode = PatternBackgroundPulse.Both;
+Demo.PulsePeriod = 4;
+Demo.PulseAmount = 0.5;
+
+// Follow the pointer over another element (defaults to the control itself).
+Demo.FollowPointer = true;
+Demo.PointerSource = DemoHost;
+
+// Custom glyph and custom path tiles.
+Demo.Pattern = PatternBackgroundKind.Glyph;
+Demo.Glyph = "✦";
+Demo.GlyphSize = 14;
+
+Demo.Pattern = PatternBackgroundKind.CustomPath;
+Demo.TilePathData = "M0,-5 L1.5,-1.5 L5,0 L1.5,1.5 L0,5 L-1.5,1.5 L-5,0 L-1.5,-1.5 Z";
+Demo.TileSize = 20;

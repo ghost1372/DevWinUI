@@ -1,0 +1,11 @@
+string[] glyphs = ["", "", "", "", "", "", ""];
+string[] labels = ["Code", "Text", "Draw", "Sound", "Web", "Calendar", "Search"];
+
+for (int i = 0; i < glyphs.Length; i++)
+{
+    // IsChecked marks the first item as the current one.
+    RingMenu.Items.Add(new RadialMenuItem { Label = labels[i], Glyph = glyphs[i], IsChecked = i == 0 });
+}
+
+RingMenu.Items[0].Children.Add(new RadialMenuItem { Label = "Run", Glyph = "" });
+RingMenu.Items[0].Children.Add(new RadialMenuItem { Label = "Stop", Glyph = "" });

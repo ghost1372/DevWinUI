@@ -1,0 +1,29 @@
+// ImageSource accepts any ImageSource (BitmapImage, SvgImageSource ...).
+var menu2 = new RadialMenuItem
+{
+    Label = "Menu 2",
+    Children =
+    {
+        new RadialMenuItem { Label = "Logo", ImageSource = new SvgImageSource(new Uri("ms-appx:///Assets/logo.svg")) },
+        new RadialMenuItem { Label = "Report", ImageSource = new BitmapImage(new Uri("ms-appx:///Assets/report.png")) }
+    }
+};
+
+var menu1 = new RadialMenuItem
+{
+    Label = "Menu 1",
+    Children =
+    {
+        new RadialMenuItem { Label = "Paste Email", Glyph = "" },
+        menu2
+    }
+};
+
+GalleryMenu.Items.Add(new RadialMenuItem { Label = "Desktop", ImageSource = new BitmapImage(new Uri("ms-appx:///Assets/folder.png")) });
+GalleryMenu.Items.Add(menu1);
+
+// Any element can be placed in the middle.
+GalleryMenu.CenterContent = new TextBlock { Text = "Hub", HorizontalAlignment = HorizontalAlignment.Center };
+
+// Expand the rings automatically when the menu opens.
+GalleryMenu.Opened += (s, e) => GalleryMenu.Expand(menu1, menu2);

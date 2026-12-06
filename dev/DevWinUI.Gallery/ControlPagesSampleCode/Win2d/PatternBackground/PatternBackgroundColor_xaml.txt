@@ -1,0 +1,29 @@
+<!-- Gradient: PatternBrush is the start color, PatternBrushEnd the end color. -->
+<dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}"
+                       DotRadius="2"
+                       FadeMask="Radial"
+                       FadeStart="0.2"
+                       Pattern="Dots"
+                       PatternBrush="{ThemeResource SampleGradientStartBrush}"
+                       PatternBrushEnd="{ThemeResource SampleGradientEndBrush}"
+                       Spacing="14" />
+
+<!-- Halftone: shapes grow toward the center of the fade. -->
+<dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}"
+                       DotRadius="6"
+                       FadeMask="Radial"
+                       FadeStart="0"
+                       Halftone="True"
+                       Pattern="StaggeredDots"
+                       PatternBrush="{ThemeResource SampleNeutralStrongPatternBrush}"
+                       Spacing="14" />
+
+<!-- Custom path tile (path data is centered on 0,0). -->
+<dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}"
+                       FadeMask="Radial"
+                       FadeStart="0"
+                       Halftone="True"
+                       Pattern="CustomPath"
+                       PatternBrush="{ThemeResource SampleGradientEndBrush}"
+                       Spacing="26"
+                       TileSize="20" />

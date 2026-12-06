@@ -1,0 +1,36 @@
+<!-- Surface and pattern colors come from theme brushes, so they follow Light / Dark / High contrast. -->
+<dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}"
+                       FadeMask="Radial"
+                       Pattern="Dots"
+                       PatternBrush="{ThemeResource SampleNeutralPatternBrush}"
+                       Spacing="16" />
+
+<dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}"
+                       FadeMask="Edges"
+                       Pattern="Grid"
+                       PatternBrush="{ThemeResource SampleNeutralPatternBrush}"
+                       Spacing="24" />
+
+<dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}"
+                       FadeMask="TopToBottom"
+                       Pattern="DiagonalLines"
+                       PatternBrush="{ThemeResource SampleAccentPatternBrush}"
+                       Spacing="12" />
+
+<dev:PatternBackground Background="{ThemeResource SampleNeutralSurfaceBrush}"
+                       DashLength="10"
+                       FadeMask="TopToBottom"
+                       Pattern="DashedLines"
+                       PatternBrush="{ThemeResource SampleNeutralPatternBrush}"
+                       Spacing="14" />
+
+<dev:PatternBackground Background="{ThemeResource SampleAccentSurfaceBrush}"
+                       FadeMask="Radial"
+                       Glyph="&#x2726;"
+                       GlyphSize="14"
+                       Pattern="Glyph"
+                       PatternBrush="{ThemeResource SampleAccentStrongPatternBrush}"
+                       Spacing="26" />
+
+<!-- Other patterns: Checkerboard, StaggeredDots, Hexagons, Triangles, Bricks, Waves, Rings,
+     Stipple, Zigzag, Chevrons, ConcentricSquares, PlusSigns, CustomPath ... -->

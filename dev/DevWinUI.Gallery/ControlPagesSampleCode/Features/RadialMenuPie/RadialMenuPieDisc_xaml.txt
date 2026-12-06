@@ -1,0 +1,21 @@
+<Grid Height="440"
+      Background="#FFF3F4F6"
+      RequestedTheme="Light">
+    <dev:RadialMenuPie x:Name="DiscMenu"
+                       CenterBrush="#FF2F6BFF"
+                       CenterForeground="White"
+                       CenterGlyph="&#xE713;"
+                       CollapseOnInvoke="True"
+                       Foreground="#FF1F2937"
+                       HoverBrush="#FF2F6BFF"
+                       HoverOpacity="0.18"
+                       InnerRadius="42"
+                       IsPersistent="True"
+                       OuterRadius="132"
+                       OuterSpacing="0"
+                       OuterStartAngle="-114"
+                       OuterThickness="30"
+                       ShowLabels="True"
+                       SliceBrush="#FFE5E7EB"
+                       SliceSpacing="0" />
+</Grid>
