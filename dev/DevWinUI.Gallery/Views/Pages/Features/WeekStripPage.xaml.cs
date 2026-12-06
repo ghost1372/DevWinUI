@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 
 namespace DevWinUIGallery.Views;
 
@@ -17,7 +17,7 @@ public sealed partial class WeekStripPage : Page
         Strip.RegisterPropertyChangedCallback(WeekStrip.NumeralModeProperty, (_, _) => UpdateSelectedText(Strip.SelectedDate));
     }
 
-    private static Visibility GetCustomLanguageVisibility(WeekStripLanguageMode mode)
+    private Visibility GetCustomLanguageVisibility(WeekStripLanguageMode mode)
     {
         return mode == WeekStripLanguageMode.Custom ? Visibility.Visible : Visibility.Collapsed;
     }
