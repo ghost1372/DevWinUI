@@ -1,0 +1,266 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:DevWinUI">
+
+    <ResourceDictionary.ThemeDictionaries>
+
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="SpoilerBlockCoverBackgroundBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
+            <StaticResource x:Key="SpoilerBlockCoverBackgroundBrushPointerOver" ResourceKey="SolidBackgroundFillColorQuarternaryBrush" />
+            <StaticResource x:Key="SpoilerBlockCoverBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SpoilerBlockCoverBorderBrushPointerOver" ResourceKey="AccentFillColorDefaultBrush" />
+
+            <AcrylicBrush x:Key="SpoilerBlockCoverAcrylicBrush" FallbackColor="{ThemeResource SolidBackgroundFillColorTertiary}" TintColor="{ThemeResource SolidBackgroundFillColorBase}" TintLuminosityOpacity="0.85" TintOpacity="0.15" />
+
+            <LinearGradientBrush x:Key="SpoilerBlockTintBrush" Opacity="0.22" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorLight2}" />
+                <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorDark1}" />
+            </LinearGradientBrush>
+
+            <StaticResource x:Key="SpoilerBlockParticleBrush" ResourceKey="TextFillColorTertiaryBrush" />
+            <StaticResource x:Key="SpoilerBlockParticleAccentBrush" ResourceKey="AccentFillColorDefaultBrush" />
+
+            <StaticResource x:Key="SpoilerBlockChipBackgroundBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <StaticResource x:Key="SpoilerBlockChipBackgroundBrushPointerOver" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
+            <StaticResource x:Key="SpoilerBlockChipBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SpoilerBlockChipBorderBrushPointerOver" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="SpoilerBlockChipForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SpoilerBlockChipForegroundBrushPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SpoilerBlockBadgeBackgroundBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="SpoilerBlockBadgeForegroundBrush" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="SpoilerBlockCoverBackgroundBrush" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="SpoilerBlockCoverBackgroundBrushPointerOver" ResourceKey="SolidBackgroundFillColorQuarternaryBrush" />
+            <StaticResource x:Key="SpoilerBlockCoverBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SpoilerBlockCoverBorderBrushPointerOver" ResourceKey="AccentFillColorDefaultBrush" />
+
+            <AcrylicBrush x:Key="SpoilerBlockCoverAcrylicBrush" FallbackColor="{ThemeResource SolidBackgroundFillColorSecondary}" TintColor="{ThemeResource SolidBackgroundFillColorBase}" TintLuminosityOpacity="0.85" TintOpacity="0" />
+
+            <LinearGradientBrush x:Key="SpoilerBlockTintBrush" Opacity="0.4" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="{ThemeResource SystemAccentColorLight3}" />
+                <GradientStop Offset="1" Color="{ThemeResource SystemAccentColorLight1}" />
+            </LinearGradientBrush>
+
+            <StaticResource x:Key="SpoilerBlockParticleBrush" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SpoilerBlockParticleAccentBrush" ResourceKey="AccentFillColorDefaultBrush" />
+
+            <StaticResource x:Key="SpoilerBlockChipBackgroundBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <StaticResource x:Key="SpoilerBlockChipBackgroundBrushPointerOver" ResourceKey="ControlSolidFillColorDefaultBrush" />
+            <StaticResource x:Key="SpoilerBlockChipBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SpoilerBlockChipBorderBrushPointerOver" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="SpoilerBlockChipForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SpoilerBlockChipForegroundBrushPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SpoilerBlockBadgeBackgroundBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="SpoilerBlockBadgeForegroundBrush" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="SpoilerBlockCoverBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="SpoilerBlockCoverBackgroundBrushPointerOver" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="SpoilerBlockCoverBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="SpoilerBlockCoverBorderBrushPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="SpoilerBlockCoverAcrylicBrush" ResourceKey="SystemColorWindowColorBrush" />
+
+            <SolidColorBrush x:Key="SpoilerBlockTintBrush" Opacity="0" Color="{ThemeResource SystemColorWindowColor}" />
+
+            <StaticResource x:Key="SpoilerBlockParticleBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="SpoilerBlockParticleAccentBrush" ResourceKey="SystemColorHighlightColorBrush" />
+
+            <StaticResource x:Key="SpoilerBlockChipBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="SpoilerBlockChipBackgroundBrushPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="SpoilerBlockChipBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="SpoilerBlockChipBorderBrushPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="SpoilerBlockChipForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="SpoilerBlockChipForegroundBrushPointerOver" ResourceKey="SystemColorHighlightTextColorBrush" />
+            <StaticResource x:Key="SpoilerBlockBadgeBackgroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="SpoilerBlockBadgeForegroundBrush" ResourceKey="SystemColorWindowColorBrush" />
+        </ResourceDictionary>
+
+    </ResourceDictionary.ThemeDictionaries>
+
+    <CornerRadius x:Key="SpoilerBlockChipCornerRadius">18</CornerRadius>
+
+    <Style x:Key="DefaultSpoilerBlockStyle" TargetType="local:SpoilerBlock">
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="FocusVisualMargin" Value="-3" />
+        <Setter Property="MinHeight" Value="56" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:SpoilerBlock">
+                    <Grid x:Name="PART_Root" Background="Transparent">
+
+                        <VisualStateManager.VisualStateGroups>
+
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="CoverFill.Background" Value="{ThemeResource SpoilerBlockCoverBackgroundBrushPointerOver}" />
+                                        <Setter Target="CoverStroke.BorderBrush" Value="{ThemeResource SpoilerBlockCoverBorderBrushPointerOver}" />
+                                        <Setter Target="Chip.Background" Value="{ThemeResource SpoilerBlockChipBackgroundBrushPointerOver}" />
+                                        <Setter Target="Chip.BorderBrush" Value="{ThemeResource SpoilerBlockChipBorderBrushPointerOver}" />
+                                        <Setter Target="ChipLabel.Foreground" Value="{ThemeResource SpoilerBlockChipForegroundBrushPointerOver}" />
+                                    </VisualState.Setters>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ChipScale" Storyboard.TargetProperty="ScaleX" To="1.05" Duration="0:0:0.16">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ChipScale" Storyboard.TargetProperty="ScaleY" To="1.05" Duration="0:0:0.16">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="CoverFill.Background" Value="{ThemeResource SpoilerBlockCoverBackgroundBrushPointerOver}" />
+                                        <Setter Target="CoverStroke.BorderBrush" Value="{ThemeResource SpoilerBlockCoverBorderBrushPointerOver}" />
+                                        <Setter Target="Chip.Background" Value="{ThemeResource SpoilerBlockChipBackgroundBrushPointerOver}" />
+                                        <Setter Target="Chip.BorderBrush" Value="{ThemeResource SpoilerBlockChipBorderBrushPointerOver}" />
+                                        <Setter Target="ChipLabel.Foreground" Value="{ThemeResource SpoilerBlockChipForegroundBrushPointerOver}" />
+                                    </VisualState.Setters>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ChipScale" Storyboard.TargetProperty="ScaleX" To="0.96" Duration="0:0:0.08" />
+                                        <DoubleAnimation Storyboard.TargetName="ChipScale" Storyboard.TargetProperty="ScaleY" To="0.96" Duration="0:0:0.08" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="ChipHost.Opacity" Value="0.5" />
+                                        <Setter Target="PART_ParticleHost.Opacity" Value="0.4" />
+                                        <Setter Target="TintLayer.Opacity" Value="0.5" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="RevealStates">
+                                <VisualStateGroup.Transitions>
+                                    <VisualTransition From="Revealed" To="Hidden">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PART_CoverRoot" Storyboard.TargetProperty="Visibility">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <DoubleAnimation Storyboard.TargetName="PART_CoverRoot" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.25">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut" />
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                            <DoubleAnimation Storyboard.TargetName="ChipLift" Storyboard.TargetProperty="Y" From="-14" To="0" Duration="0:0:0.25">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut" />
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </VisualTransition>
+                                </VisualStateGroup.Transitions>
+
+                                <VisualState x:Name="Hidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_ContentHost.IsHitTestVisible" Value="False" />
+                                        <Setter Target="PART_ContentHost.IsEnabled" Value="False" />
+                                        <Setter Target="PART_ContentHost.(AutomationProperties.AccessibilityView)" Value="Raw" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Revealed">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PART_CoverRoot" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.45">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseInOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ChipLift" Storyboard.TargetProperty="Y" To="-14" Duration="0:0:0.45">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PART_CoverRoot" Storyboard.TargetProperty="Visibility">
+                                            <DiscreteObjectKeyFrame KeyTime="0:0:0.45" Value="Collapsed" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="RevealedInstant">
+                                    <VisualState.Setters>
+                                        <Setter Target="PART_CoverRoot.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="HintStates">
+                                <VisualState x:Name="HintVisible" />
+                                <VisualState x:Name="HintHidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="ChipHost.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="CoverStyles">
+                                <VisualState x:Name="ParticleCover" />
+                                <VisualState x:Name="SolidCover" />
+                                <VisualState x:Name="AcrylicCover">
+                                    <VisualState.Setters>
+                                        <Setter Target="CoverFill.Visibility" Value="Collapsed" />
+                                        <Setter Target="TintLayer.Visibility" Value="Collapsed" />
+                                        <Setter Target="AcrylicLayer.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                        </VisualStateManager.VisualStateGroups>
+
+                        <ContentControl x:Name="PART_ContentHost" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}" ContentTransitions="{TemplateBinding ContentTransitions}" IsTabStop="False" />
+
+                        <Grid x:Name="PART_CoverRoot" IsHitTestVisible="False">
+
+                            <Border x:Name="CoverFill" Background="{ThemeResource SpoilerBlockCoverBackgroundBrush}" CornerRadius="{TemplateBinding CornerRadius}" />
+
+                            <Border x:Name="AcrylicLayer" Background="{ThemeResource SpoilerBlockCoverAcrylicBrush}" CornerRadius="{TemplateBinding CornerRadius}" Visibility="Collapsed" />
+
+                            <Border x:Name="TintLayer" Background="{ThemeResource SpoilerBlockTintBrush}" CornerRadius="{TemplateBinding CornerRadius}" />
+
+                            <Grid x:Name="PART_ParticleHost" />
+
+                            <Border x:Name="CoverStroke" BorderBrush="{ThemeResource SpoilerBlockCoverBorderBrush}" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}" />
+
+                            <Grid x:Name="ChipHost" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Grid.RenderTransform>
+                                    <TranslateTransform x:Name="ChipLift" />
+                                </Grid.RenderTransform>
+
+                                <Border x:Name="Chip" Padding="5,5,16,5" Background="{ThemeResource SpoilerBlockChipBackgroundBrush}" BorderBrush="{ThemeResource SpoilerBlockChipBorderBrush}" BorderThickness="1" CornerRadius="{StaticResource SpoilerBlockChipCornerRadius}" RenderTransformOrigin="0.5,0.5">
+                                    <Border.RenderTransform>
+                                        <ScaleTransform x:Name="ChipScale" />
+                                    </Border.RenderTransform>
+
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <Grid Width="28" Height="28">
+                                            <Ellipse Fill="{ThemeResource SpoilerBlockBadgeBackgroundBrush}" />
+                                            <FontIcon HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" Foreground="{ThemeResource SpoilerBlockBadgeForegroundBrush}" Glyph="&#xED1A;" />
+                                        </Grid>
+                                        <TextBlock x:Name="ChipLabel" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Foreground="{ThemeResource SpoilerBlockChipForegroundBrush}" Text="{TemplateBinding HintText}" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                        </Grid>
+
+                        <Rectangle x:Name="PART_ParticleColor" Width="0" Height="0" Fill="{ThemeResource SpoilerBlockParticleBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+                        <Rectangle x:Name="PART_ParticleAccentColor" Width="0" Height="0" Fill="{ThemeResource SpoilerBlockParticleAccentBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DefaultSpoilerBlockStyle}" TargetType="local:SpoilerBlock" />
+
+</ResourceDictionary>
