@@ -1,0 +1,20 @@
+// HotkeyChanging is raised before a new shortcut is applied.
+// Set Cancel to true to reject it.
+private void ValidationBox_HotkeyChanging(HotkeyBox sender, HotkeyBoxChangingEventArgs e)
+{
+    var reserved = e.Modifiers == VirtualKeyModifiers.Control
+        && e.Key is VirtualKey.C or VirtualKey.V or VirtualKey.X;
+
+    if (reserved)
+    {
+        e.Cancel = true;
+        ValidationText.Text = $"{e.Hotkey} is reserved, pick another shortcut.";
+    }
+}
+
+private void ValidationBox_HotkeyChanged(HotkeyBox sender, HotkeyBoxChangedEventArgs e)
+{
+    ValidationText.Text = string.IsNullOrEmpty(e.Hotkey)
+        ? "Ctrl + C, Ctrl + V and Ctrl + X are reserved."
+        : $"Accepted: {e.Hotkey}";
+}

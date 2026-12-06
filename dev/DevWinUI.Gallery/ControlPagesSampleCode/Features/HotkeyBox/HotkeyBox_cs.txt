@@ -1,0 +1,23 @@
+private void DefaultBox_HotkeyChanged(HotkeyBox sender, HotkeyBoxChangedEventArgs e)
+{
+    // e.Hotkey is text like "Ctrl + Alt + P" (empty when cleared)
+    // e.Key and e.Modifiers hold the same shortcut as values
+    var text = string.IsNullOrEmpty(e.Hotkey) ? "none" : e.Hotkey;
+    StatusText.Text = $"Hotkey: {text}";
+}
+
+// Set or clear from code (raises HotkeyChanged, not HotkeyChanging)
+DefaultBox.SetHotkey(VirtualKey.P, VirtualKeyModifiers.Control | VirtualKeyModifiers.Menu);
+DefaultBox.ClearHotkey();
+
+// Read the current value
+VirtualKey key = DefaultBox.Key;
+VirtualKeyModifiers modifiers = DefaultBox.Modifiers;
+string text = DefaultBox.Hotkey;           // "Ctrl + Alt + P"
+
+// Convert to and from text, for example to save a setting
+string saved = HotkeyBox.Format(VirtualKeyModifiers.Control | VirtualKeyModifiers.Shift, VirtualKey.K);
+if (HotkeyBox.TryParse(saved, out var parsedKey, out var parsedModifiers))
+{
+    DefaultBox.SetHotkey(parsedKey, parsedModifiers);
+}

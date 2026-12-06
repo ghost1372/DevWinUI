@@ -1,0 +1,29 @@
+// Ready-made designs are styles: Classic, Dark, Ocean, Gold, Wall,
+// BlueRing, Kids and Calendar.
+MainClock.Style = (Style)Application.Current.Resources["OceanAnalogClockStyle"];
+
+// Show a fixed time instead of the system clock
+MainClock.IsRunning = false;
+MainClock.Time = new TimeSpan(10, 10, 0);
+
+// Show the time for a fixed UTC offset (double.NaN = local time)
+MainClock.UtcOffsetHours = 5.5;
+MainClock.UtcOffsetHours = double.NaN;
+
+// Or for a time zone (daylight saving aware)
+MainClock.TimeZoneId = "Eastern Standard Time";
+
+// Numerals, hands and ticks
+MainClock.NumeralStyle = AnalogClockNumeralStyle.Roman;
+MainClock.NumeralPlacement = AnalogClockNumeralPlacement.Outside;
+MainClock.HandStyle = AnalogClockHandStyle.Tapered;
+MainClock.SmoothSecondHand = true;
+MainClock.ShowMinuteTicks = false;
+MainClock.RotateNumerals = true;
+
+// Label and info boxes use standard date and time format strings
+MainClock.Label = "LONDON";
+MainClock.LabelPlacement = AnalogClockLabelPlacement.Bottom;
+MainClock.LeftInfoFormat = "MMM";
+MainClock.RightInfoFormat = "ddd d";
+MainClock.BottomInfoFormat = "h:mm tt";

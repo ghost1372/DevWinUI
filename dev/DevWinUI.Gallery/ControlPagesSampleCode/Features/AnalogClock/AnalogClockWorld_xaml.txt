@@ -1,0 +1,27 @@
+<StackPanel Orientation="Horizontal"
+            Spacing="16">
+    <dev:AnalogClock Width="150"
+                     Height="150"
+                     Label="SINGAPORE"
+                     NumeralStyle="Quarters"
+                     ShowMinuteTicks="False"
+                     TimeZoneId="Singapore Standard Time" />
+
+    <dev:AnalogClock Width="150"
+                     Height="150"
+                     BezelThickness="10"
+                     HandStyle="Tapered"
+                     Label="LONDON"
+                     NumeralPlacement="Outside"
+                     NumeralStyle="Arabic"
+                     SmoothSecondHand="True"
+                     TimeZoneId="GMT Standard Time" />
+
+    <dev:AnalogClock Width="150"
+                     Height="150"
+                     Label="NEW YORK"
+                     NumeralStyle="None"
+                     RightInfoFormat="ddd d"
+                     ShowSecondHand="False"
+                     TimeZoneId="Eastern Standard Time" />
+</StackPanel>

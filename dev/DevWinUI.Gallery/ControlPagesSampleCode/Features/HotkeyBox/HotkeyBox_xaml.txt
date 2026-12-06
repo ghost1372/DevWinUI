@@ -1,0 +1,7 @@
+<dev:HotkeyBox x:Name="DefaultBox"
+               Width="280"
+               HorizontalAlignment="Left"
+               DisplayMode="Keycaps"
+               HotkeyChanged="DefaultBox_HotkeyChanged"
+               PlaceholderText="Press a shortcut"
+               RequireModifier="True" />

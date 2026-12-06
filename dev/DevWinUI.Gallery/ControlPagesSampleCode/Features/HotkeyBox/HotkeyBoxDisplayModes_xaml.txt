@@ -1,0 +1,9 @@
+<StackPanel Spacing="12">
+    <dev:HotkeyBox Width="280"
+                   HorizontalAlignment="Left"
+                   DisplayMode="Keycaps" />
+
+    <dev:HotkeyBox Width="280"
+                   HorizontalAlignment="Left"
+                   DisplayMode="Text" />
+</StackPanel>

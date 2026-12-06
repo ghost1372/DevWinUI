@@ -1,0 +1,10 @@
+<StackPanel Spacing="12">
+    <dev:HotkeyBox x:Name="PresetBox"
+                   Width="280"
+                   HorizontalAlignment="Left" />
+
+    <dev:HotkeyBox x:Name="DisabledBox"
+                   Width="280"
+                   HorizontalAlignment="Left"
+                   IsEnabled="False" />
+</StackPanel>

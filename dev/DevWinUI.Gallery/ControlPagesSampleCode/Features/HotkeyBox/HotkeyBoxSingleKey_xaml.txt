@@ -1,0 +1,4 @@
+<dev:HotkeyBox Width="280"
+               HorizontalAlignment="Left"
+               PlaceholderText="Press any key"
+               RequireModifier="False" />

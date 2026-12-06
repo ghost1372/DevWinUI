@@ -209,6 +209,20 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.HotkeyBoxPage",
+          "Title": "Hotkey Box",
+          "Subtitle": "Records a keyboard shortcut with keycap or text display, preset values, optional modifiers and validation",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/shortcutGuide.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.AnalogClockPage",
+          "Title": "Analog Clock",
+          "Subtitle": "A customizable analog clock with ready-made designs, numerals, hand styles, info boxes, live or fixed time and time zones",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Clock.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.AlignmentPickerPage",
           "Title": "Alignment Picker",
           "Subtitle": "A grid picker for choosing an anchor or alignment with drag selection, axis locking and configurable rows, columns and indicators",

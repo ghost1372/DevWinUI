@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.AnalogClockPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:views="using:DevWinUIGallery.Views"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="AnalogClock" CSharp="Features/AnalogClock/AnalogClock_cs.txt" Description="A customizable analog clock with ready-made designs, numerals, hand styles, info boxes, a label, live or fixed time and time zones." Doc="controls/analogClock" ResetRequested="ControlExample_ResetRequested" Xaml="Features/AnalogClock/AnalogClock_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Style">
+                        <local:OptionPanel>
+                            <ComboBox x:Name="CmbDesign" Header="Design" SelectedIndex="0" SelectionChanged="Design_SelectionChanged">
+                                <ComboBoxItem Content="Classic" />
+                                <ComboBoxItem Content="Dark" />
+                                <ComboBoxItem Content="Ocean" />
+                                <ComboBoxItem Content="Gold" />
+                                <ComboBoxItem Content="Wall (black bezel)" />
+                                <ComboBoxItem Content="Blue minute ring" />
+                                <ComboBoxItem Content="Kids" />
+                                <ComboBoxItem Content="Calendar" />
+                            </ComboBox>
+                            <Slider Header="Bezel Thickness" Maximum="30" Minimum="2" Value="{x:Bind MainClock.BezelThickness, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Glass Glare" IsOn="{x:Bind MainClock.ShowGlare, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Numerals">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Numerals" Value="{x:Bind MainClock.NumeralStyle, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Numeral Placement" Value="{x:Bind MainClock.NumeralPlacement, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Rotated Numerals" IsOn="{x:Bind MainClock.RotateNumerals, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Minute Ring" IsOn="{x:Bind MainClock.ShowMinuteNumerals, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Hands and Ticks">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Hands" Value="{x:Bind MainClock.HandStyle, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Second Hand" IsOn="{x:Bind MainClock.ShowSecondHand, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Smooth Sweep" IsOn="{x:Bind MainClock.SmoothSecondHand, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Hour Ticks" IsOn="{x:Bind MainClock.ShowHourTicks, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Minute Ticks" IsOn="{x:Bind MainClock.ShowMinuteTicks, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Label and Info Boxes">
+                        <local:OptionPanel>
+                            <TextBox Header="Label" Text="{x:Bind MainClock.Label, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <local:ChoiceOption Header="Label Position" Value="{x:Bind MainClock.LabelPlacement, Mode=TwoWay}" />
+                            <TextBox Header="Left Box Format" PlaceholderText="MMM" Text="{x:Bind MainClock.LeftInfoFormat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Header="Right Box Format" PlaceholderText="ddd d" Text="{x:Bind MainClock.RightInfoFormat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Header="Bottom Box Format" PlaceholderText="h:mm tt" Text="{x:Bind MainClock.BottomInfoFormat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <ToggleSwitch Header="Box Borders" IsOn="{x:Bind MainClock.ShowInfoBorders, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Time">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="TglLive" Header="Live (System Clock)" IsOn="{x:Bind MainClock.IsRunning, Mode=TwoWay}" />
+                            <TimePicker Header="Fixed Time" IsEnabled="{x:Bind views:AnalogClockPage.Invert(TglLive.IsOn), Mode=OneWay}" Time="{x:Bind MainClock.Time, Mode=TwoWay}" />
+                            <ToggleSwitch x:Name="TglLocal" Header="Use Local Time" IsOn="True" Toggled="UseLocalTime_Toggled" />
+                            <NumberBox x:Name="OffsetBox" Header="UTC Offset (hours)" IsEnabled="{x:Bind views:AnalogClockPage.Invert(TglLocal.IsOn), Mode=OneWay}" Maximum="14" Minimum="-12" SmallChange="0.5" SpinButtonPlacementMode="Inline" ValueChanged="OffsetBox_ValueChanged" Value="0" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <dev:AnalogClock x:Name="MainClock" Width="340" Height="340" Time="10:10:00" />
+            </local:ControlExample>
+
+            <local:ControlExample Title="World Clocks" CSharp="Features/AnalogClock/AnalogClockWorld_cs.txt" Description="Show the time in other time zones. Daylight saving time is taken into account." Doc="controls/analogClock" Xaml="Features/AnalogClock/AnalogClockWorld_xaml.txt">
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="16">
+                    <dev:AnalogClock Width="150" Height="150" Label="SINGAPORE" NumeralStyle="Quarters" ShowMinuteTicks="False" TimeZoneId="Singapore Standard Time" />
+                    <dev:AnalogClock Width="150" Height="150" BezelThickness="10" HandStyle="Tapered" Label="LONDON" NumeralPlacement="Outside" NumeralStyle="Arabic" SmoothSecondHand="True" TimeZoneId="GMT Standard Time" />
+                    <dev:AnalogClock Width="150" Height="150" Label="NEW YORK" NumeralStyle="None" RightInfoFormat="ddd d" ShowSecondHand="False" TimeZoneId="Eastern Standard Time" />
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,14 @@
+// TimeZoneId takes a Windows time zone id.
+// List the ids available on the machine:
+foreach (var zone in TimeZoneInfo.GetSystemTimeZones())
+{
+    Debug.WriteLine($"{zone.Id}  ({zone.DisplayName})");
+}
+
+var tokyo = new AnalogClock
+{
+    Width = 150,
+    Height = 150,
+    Label = "TOKYO",
+    TimeZoneId = "Tokyo Standard Time"
+};

@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.HotkeyBoxPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="HotkeyBox" CSharp="Features/HotkeyBox/HotkeyBox_cs.txt" Description="Records a keyboard shortcut. Focus the box and press a combination. Backspace or Delete clears it and Tab moves on." Doc="controls/hotkeyBox" ResetRequested="ControlExample_ResetRequested" Xaml="Features/HotkeyBox/HotkeyBox_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Display Mode" Value="{x:Bind DefaultBox.DisplayMode, Mode=TwoWay}" />
+                            <TextBox Header="Placeholder Text" Text="{x:Bind DefaultBox.PlaceholderText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <ToggleSwitch Header="Enabled" IsOn="{x:Bind DefaultBox.IsEnabled, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Require Modifier" IsOn="{x:Bind DefaultBox.RequireModifier, Mode=TwoWay}" />
+                            <Button HorizontalAlignment="Stretch" Click="SetProgrammatically_Click" Content="Set Ctrl + Alt + P" />
+                            <Button HorizontalAlignment="Stretch" Click="Clear_Click" Content="Clear" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="12">
+                    <dev:HotkeyBox x:Name="DefaultBox" Width="280" HorizontalAlignment="Left" HotkeyChanged="DefaultBox_HotkeyChanged" />
+                    <TextBlock x:Name="StatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="No changes yet" />
+                </StackPanel>
+            </local:ControlExample>
+
+            <local:ControlExample Title="HotkeyBox Variations" Description="Display modes, preset and disabled values, single keys and validation with HotkeyChanging." Doc="controls/hotkeyBox">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Display Modes" Xaml="Features/HotkeyBox/HotkeyBoxDisplayModes_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Keycaps (default) and plain text. Hold modifiers while focused to see the live preview." TextWrapping="Wrap" />
+                            <dev:HotkeyBox Width="280" HorizontalAlignment="Left" DisplayMode="Keycaps" />
+                            <dev:HotkeyBox Width="280" HorizontalAlignment="Left" DisplayMode="Text" />
+                        </StackPanel>
+                    </local:Sample>
+                    <local:Sample Title="Preset and Disabled" CSharp="Features/HotkeyBox/HotkeyBoxPreset_cs.txt" Xaml="Features/HotkeyBox/HotkeyBoxPreset_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <dev:HotkeyBox x:Name="PresetBox" Width="280" HorizontalAlignment="Left" />
+                            <dev:HotkeyBox x:Name="DisabledBox" Width="280" HorizontalAlignment="Left" IsEnabled="False" />
+                        </StackPanel>
+                    </local:Sample>
+                    <local:Sample Title="Modifier Not Required" Xaml="Features/HotkeyBox/HotkeyBoxSingleKey_xaml.txt">
+                        <dev:HotkeyBox Width="280" HorizontalAlignment="Left" PlaceholderText="Press any key" RequireModifier="False" />
+                    </local:Sample>
+                    <local:Sample Title="Validation" CSharp="Features/HotkeyBox/HotkeyBoxValidation_cs.txt" Xaml="Features/HotkeyBox/HotkeyBoxValidation_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <dev:HotkeyBox x:Name="ValidationBox" Width="280" HorizontalAlignment="Left" HotkeyChanged="ValidationBox_HotkeyChanged" HotkeyChanging="ValidationBox_HotkeyChanging" PlaceholderText="Try Ctrl + C" />
+                            <TextBlock x:Name="ValidationText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Ctrl + C, Ctrl + V and Ctrl + X are reserved." />
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

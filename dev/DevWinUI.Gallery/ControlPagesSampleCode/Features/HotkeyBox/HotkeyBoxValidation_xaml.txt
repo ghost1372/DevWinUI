@@ -1,0 +1,11 @@
+<StackPanel Spacing="12">
+    <dev:HotkeyBox x:Name="ValidationBox"
+                   Width="280"
+                   HorizontalAlignment="Left"
+                   HotkeyChanged="ValidationBox_HotkeyChanged"
+                   HotkeyChanging="ValidationBox_HotkeyChanging"
+                   PlaceholderText="Try Ctrl + C" />
+
+    <TextBlock x:Name="ValidationText"
+               Text="Ctrl + C, Ctrl + V and Ctrl + X are reserved." />
+</StackPanel>

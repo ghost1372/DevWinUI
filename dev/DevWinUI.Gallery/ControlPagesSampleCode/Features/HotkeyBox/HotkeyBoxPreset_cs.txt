@@ -1,0 +1,7 @@
+using Windows.System;
+
+PresetBox.Key = VirtualKey.K;
+PresetBox.Modifiers = VirtualKeyModifiers.Control | VirtualKeyModifiers.Shift;
+
+DisabledBox.Key = VirtualKey.S;
+DisabledBox.Modifiers = VirtualKeyModifiers.Control;
