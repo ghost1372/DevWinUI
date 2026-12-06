@@ -7,10 +7,49 @@ public sealed partial class ChipPanel
     private bool _hasArranged;
     private int _appearingCount;
 
+    public ChipPanel()
+    {
+        Loaded += OnPanelLoaded;
+    }
+
     // The overflow flyout's panel is not an items host, so it borrows its group's settings.
     internal ChipGroup? AnimationSource { get; set; }
 
     private ChipGroup? AnimationGroup => Group ?? AnimationSource;
+
+    private void OnPanelLoaded(object sender, RoutedEventArgs e)
+    {
+        // Leaving the tree (a tab or page switch) plays the implicit hide animation and leaves every chip
+        // at opacity 0 and scale 0.85. Chips still in _positions count as already shown, so nothing would
+        // undo that when the panel comes back, and the group looks empty. Start over as a first layout.
+        _positions = [];
+        _nextPositions = [];
+        _hasArranged = false;
+
+        foreach (var child in Children)
+        {
+            ChipAnimator.Reset(child);
+        }
+
+        InvalidateArrange();
+    }
+
+    // Chips that left the panel must be forgotten right away. A chip can be removed and added back while the
+    // group is collapsed, so no arrange pass runs in between. It would still count as shown, keep the opacity
+    // its exit animation left behind, and never be reset.
+    internal void ForgetRemovedChildren()
+    {
+        if (_positions.Count == 0)
+        {
+            return;
+        }
+
+        var present = new HashSet<UIElement>(Children);
+        foreach (var child in _positions.Keys.Where(child => !present.Contains(child)).ToList())
+        {
+            _positions.Remove(child);
+        }
+    }
 
     private void BeginArrange()
     {

@@ -89,6 +89,7 @@ public partial class ChipGroup : ItemsControl
     protected override void OnItemsChanged(object e)
     {
         base.OnItemsChanged(e);
+        Panel?.ForgetRemovedChildren();
         _haveItemsChanged = true;
         InvalidateChipLayout();
         QueueRefresh();
@@ -202,6 +203,8 @@ public partial class ChipGroup : ItemsControl
         {
             return;
         }
+
+        Panel?.ForgetRemovedChildren();
 
         if (_haveItemsChanged)
         {
