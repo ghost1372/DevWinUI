@@ -1,3 +1,5 @@
+﻿using Microsoft.UI.Xaml.Controls.Primitives;
+
 namespace DevWinUIGallery.Views;
 
 public sealed partial class SpeedDialPage : Page
