@@ -1,0 +1,56 @@
+private void Chart_ItemClick(object? sender, TreemapChartItemClickEventArgs e)
+{
+    // With drill-down on, clicking a group opens it.
+    if (e.Item is TreemapChartItem clicked && Chart.IsDrillDownEnabled && clicked.HasChildren)
+    {
+        SelectionText.Text = $"Opened: {clicked.Label} ({clicked.TotalValue:N0})";
+    }
+}
+
+private void Chart_ItemDoubleTapped(object? sender, TreemapChartItemClickEventArgs e)
+{
+    SelectionText.Text = $"Double-tapped: {e.Item?.Label}";
+}
+
+private void Chart_SelectionChanged(object? sender, TreemapChartSelectionChangedEventArgs e)
+{
+    SelectionText.Text = Chart.SelectedItems.Count switch
+    {
+        0 => "Nothing selected",
+        1 => $"Selected: {Chart.SelectedItems[0].Label} ({Chart.SelectedItems[0].TotalValue:N0})",
+        _ => $"Selected {Chart.SelectedItems.Count} items"
+    };
+}
+
+// Tiles that do not match the predicate are dimmed. Set it to null to clear.
+private void Highlight_TextChanged(object sender, TextChangedEventArgs e)
+{
+    var text = ((TextBox)sender).Text;
+
+    Chart.HighlightPredicate = string.IsNullOrWhiteSpace(text)
+        ? null
+        : item => item.Label?.Contains(text, StringComparison.CurrentCultureIgnoreCase) == true;
+}
+
+private void OpenMenuItem_Click(object sender, RoutedEventArgs e)
+{
+    if (Chart.SelectedItem is TreemapChartItem item)
+    {
+        Chart.DrillInto(item);
+    }
+}
+
+private void HighlightMenuItem_Click(object sender, RoutedEventArgs e)
+{
+    Chart.HighlightedGroup = Chart.SelectedItem;
+}
+
+private void ClearHighlightMenuItem_Click(object sender, RoutedEventArgs e)
+{
+    Chart.HighlightedGroup = null;
+}
+
+private void ShowAllGroups_Click(object sender, RoutedEventArgs e)
+{
+    Chart.ShowAllGroups();
+}

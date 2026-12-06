@@ -1,0 +1,17 @@
+<Grid ColumnSpacing="16">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="200" />
+    </Grid.ColumnDefinitions>
+
+    <!-- Tiles are shaded from the system accent color. -->
+    <dev:TreemapChart x:Name="AccentChart"
+                      Height="360"
+                      ItemsSource="{x:Bind Items}"
+                      PaletteMode="Accent" />
+
+    <dev:TreemapChartLegend Grid.Column="1"
+                            VerticalAlignment="Top"
+                            Chart="{x:Bind AccentChart}"
+                            Header="Sectors" />
+</Grid>

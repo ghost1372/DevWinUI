@@ -1,0 +1,6 @@
+<!-- Up to two chips are shown, the rest fold into a summary chip. -->
+<dev:MultiSelectComboBox x:Name="ChipLimitBox"
+                         MaxWidth="520"
+                         Header="Countries (chips up to 2, then summary chip)"
+                         MaxVisibleChips="2"
+                         PlaceholderText="Pick countries…" />

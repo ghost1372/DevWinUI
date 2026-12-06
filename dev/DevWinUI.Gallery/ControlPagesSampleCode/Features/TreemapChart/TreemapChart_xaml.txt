@@ -1,0 +1,33 @@
+<Grid ColumnSpacing="16">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="200" />
+    </Grid.ColumnDefinitions>
+
+    <dev:TreemapChart x:Name="Chart"
+                      Height="420"
+                      ItemsSource="{x:Bind Items}"
+                      LayoutMode="Squarified"
+                      SortMode="ByValue"
+                      MaxVisibleDepth="2"
+                      ShowValues="True"
+                      ShowPercent="False"
+                      ShowGroupHeaders="True"
+                      TileSpacing="2"
+                      ItemCornerRadius="8"
+                      ColorMode="Palette"
+                      PaletteMode="Default"
+                      IsDrillDownEnabled="True"
+                      IsEntranceAnimationEnabled="True" />
+
+    <StackPanel Grid.Column="1" Spacing="16">
+        <!-- Group colors -->
+        <dev:TreemapChartLegend Chart="{x:Bind Chart}"
+                                Header="Sectors"
+                                ShowValues="True" />
+
+        <!-- Metric scale, visible when ColorMode is Metric -->
+        <dev:TreemapChartColorLegend Chart="{x:Bind Chart}"
+                                     Header="Change %" />
+    </StackPanel>
+</Grid>

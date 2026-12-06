@@ -209,6 +209,20 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.TreemapChartPage",
+          "Title": "Treemap Chart",
+          "Subtitle": "A hierarchical treemap with layouts, drill-down, color by metric, palettes, icon tiles, selection and legends",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.MultiSelectComboBoxPage",
+          "Title": "MultiSelect ComboBox",
+          "Subtitle": "A combo box that selects many items with chips, overflow styles, search, hierarchy, counts and localization",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/ListBox.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.PointerOverlayPage",
           "Title": "Pointer Overlay",
           "Subtitle": "Dim everything except a shaped spotlight that follows the mouse pointer",

@@ -1,0 +1,18 @@
+<Grid ColumnSpacing="16">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="200" />
+    </Grid.ColumnDefinitions>
+
+    <!-- Each item sets its ColorValue. The scale is centered on zero. -->
+    <dev:TreemapChart x:Name="DivergingChart"
+                      Height="360"
+                      ColorMode="Metric"
+                      ColorScale="Diverging"
+                      ItemsSource="{x:Bind Items}" />
+
+    <dev:TreemapChartColorLegend Grid.Column="1"
+                                 VerticalAlignment="Top"
+                                 Chart="{x:Bind DivergingChart}"
+                                 Header="Change %" />
+</Grid>

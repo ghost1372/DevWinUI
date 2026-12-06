@@ -1,0 +1,18 @@
+<Grid ColumnSpacing="16">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="200" />
+    </Grid.ColumnDefinitions>
+
+    <!-- The scale runs from the lowest to the highest ColorValue. -->
+    <dev:TreemapChart x:Name="SequentialChart"
+                      Height="360"
+                      ColorMode="Metric"
+                      ColorScale="Sequential"
+                      ItemsSource="{x:Bind Items}" />
+
+    <dev:TreemapChartColorLegend Grid.Column="1"
+                                 VerticalAlignment="Top"
+                                 Chart="{x:Bind SequentialChart}"
+                                 Header="Change %" />
+</Grid>

@@ -1,0 +1,22 @@
+public record Topic(string Name, int Count);
+
+TopicBox.DisplayMemberSelector = o => ((Topic)o).Name;
+
+// The number is shown beside each item, such as "logistics (109)".
+TopicBox.CountSelector = o => ((Topic)o).Count;
+
+TopicBox.ItemsSource = new List<Topic>
+{
+    new("green building", 70),
+    new("industry 4.0", 15),
+    new("logistics", 109),
+    new("nutrition", 4),
+};
+
+// Applied is raised when the user presses the apply button.
+private void TopicBox_Applied(object? sender, EventArgs e)
+{
+    ApplyResult.Text = TopicBox.SelectedItems.Count == 0
+        ? "Applied: all topics"
+        : $"Applied: {TopicBox.GetSelectedText(", ")}";
+}

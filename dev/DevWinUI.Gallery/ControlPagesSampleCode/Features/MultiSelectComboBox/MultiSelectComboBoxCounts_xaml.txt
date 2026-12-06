@@ -1,0 +1,17 @@
+<StackPanel MaxWidth="520" Spacing="6">
+    <!-- IsCompact shows a single line of text. The selection is only
+         committed when the user presses the apply button. -->
+    <dev:MultiSelectComboBox x:Name="TopicBox"
+                             ApplyButtonText="Show results"
+                             Applied="TopicBox_Applied"
+                             IsCompact="True"
+                             PlaceholderText="All topics"
+                             SearchPlaceholderText="Filter tags"
+                             ShowApplyButton="True"
+                             ShowSelectAll="False" />
+
+    <TextBlock x:Name="ApplyResult"
+               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+               Text="Nothing applied yet"
+               TextWrapping="Wrap" />
+</StackPanel>

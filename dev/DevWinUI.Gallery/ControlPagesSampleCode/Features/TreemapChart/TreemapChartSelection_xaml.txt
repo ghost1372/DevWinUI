@@ -1,0 +1,34 @@
+<StackPanel Spacing="12">
+    <Grid ColumnSpacing="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="200" />
+        </Grid.ColumnDefinitions>
+
+        <dev:TreemapChart x:Name="Chart"
+                          Height="380"
+                          IsDrillDownEnabled="True"
+                          ItemClick="Chart_ItemClick"
+                          ItemDoubleTapped="Chart_ItemDoubleTapped"
+                          ItemsSource="{x:Bind Items}"
+                          SelectionChanged="Chart_SelectionChanged"
+                          SelectionMode="Single"
+                          ShowBreadcrumb="True">
+            <dev:TreemapChart.ItemContextFlyout>
+                <MenuFlyout>
+                    <MenuFlyoutItem Click="OpenMenuItem_Click" Text="Open" />
+                    <MenuFlyoutItem Click="HighlightMenuItem_Click" Text="Highlight this group" />
+                    <MenuFlyoutItem Click="ClearHighlightMenuItem_Click" Text="Clear highlight" />
+                </MenuFlyout>
+            </dev:TreemapChart.ItemContextFlyout>
+        </dev:TreemapChart>
+
+        <dev:TreemapChartLegend Grid.Column="1"
+                                VerticalAlignment="Top"
+                                Chart="{x:Bind Chart}"
+                                Header="Sectors"
+                                ShowValues="True" />
+    </Grid>
+
+    <TextBlock x:Name="SelectionText" Text="Nothing selected" />
+</StackPanel>

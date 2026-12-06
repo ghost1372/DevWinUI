@@ -1,0 +1,24 @@
+<Page.Resources>
+    <DataTemplate x:Key="IconTileTemplate" x:DataType="dev:TreemapChartItem">
+        <Grid RowSpacing="6">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <IconSourceElement Width="20"
+                               Height="20"
+                               HorizontalAlignment="Left"
+                               IconSource="{x:Bind Icon, Mode=OneWay}" />
+            <TextBlock Grid.Row="1"
+                       FontWeight="SemiBold"
+                       MaxLines="2"
+                       Text="{x:Bind Label, Mode=OneWay}"
+                       TextTrimming="CharacterEllipsis"
+                       TextWrapping="Wrap" />
+        </Grid>
+    </DataTemplate>
+</Page.Resources>
+
+<dev:TreemapChart Height="360"
+                  ItemTemplate="{StaticResource IconTileTemplate}"
+                  ItemsSource="{x:Bind Items}" />

@@ -1,0 +1,19 @@
+<StackPanel MaxWidth="520" Spacing="16">
+    <!-- OverflowStyle decides how the chip for the hidden items looks. -->
+    <dev:MultiSelectComboBox x:Name="StackedBox"
+                             Header="Overflow: Stacked"
+                             MaxVisibleChips="1"
+                             OverflowStyle="Stacked" />
+    <dev:MultiSelectComboBox x:Name="SolidBox"
+                             Header="Overflow: Solid"
+                             MaxVisibleChips="1"
+                             OverflowStyle="Solid" />
+    <dev:MultiSelectComboBox x:Name="LightBox"
+                             Header="Overflow: Light"
+                             MaxVisibleChips="1"
+                             OverflowStyle="Light" />
+    <dev:MultiSelectComboBox x:Name="FadeBox"
+                             Header="Overflow: Fade"
+                             MaxVisibleChips="1"
+                             OverflowStyle="Fade" />
+</StackPanel>

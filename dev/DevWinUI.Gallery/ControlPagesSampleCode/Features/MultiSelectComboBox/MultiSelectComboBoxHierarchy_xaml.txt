@@ -1,0 +1,8 @@
+<!-- Selecting a parent selects all of its leaves. -->
+<dev:MultiSelectComboBox x:Name="ProductBox"
+                         MaxWidth="520"
+                         Description="You can choose as many as you want"
+                         Header="Choose a product"
+                         MaxVisibleChips="3"
+                         PlaceholderText="Pick products…"
+                         ShowSearchBox="False" />

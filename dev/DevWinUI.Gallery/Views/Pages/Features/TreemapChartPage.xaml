@@ -1,0 +1,226 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.TreemapChartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <dev:TreemapChartPalette x:Key="SamplePalette">
+                        <SolidColorBrush Color="#3E6A97" />
+                        <SolidColorBrush Color="#C46A1A" />
+                        <SolidColorBrush Color="#B9474A" />
+                        <SolidColorBrush Color="#3F8782" />
+                        <SolidColorBrush Color="#4A8A41" />
+                        <SolidColorBrush Color="#9C821A" />
+                        <SolidColorBrush Color="#8A5A80" />
+                        <SolidColorBrush Color="#C25E6B" />
+                        <SolidColorBrush Color="#7A5A46" />
+                        <SolidColorBrush Color="#6E6864" />
+                    </dev:TreemapChartPalette>
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="Light">
+                    <dev:TreemapChartPalette x:Key="SamplePalette">
+                        <SolidColorBrush Color="#4E79A7" />
+                        <SolidColorBrush Color="#D9771A" />
+                        <SolidColorBrush Color="#C9474A" />
+                        <SolidColorBrush Color="#4F9893" />
+                        <SolidColorBrush Color="#59A14F" />
+                        <SolidColorBrush Color="#B0951F" />
+                        <SolidColorBrush Color="#9C6A92" />
+                        <SolidColorBrush Color="#D9707D" />
+                        <SolidColorBrush Color="#8A6A55" />
+                        <SolidColorBrush Color="#7D7672" />
+                    </dev:TreemapChartPalette>
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="HighContrast">
+                    <dev:TreemapChartPalette x:Key="SamplePalette">
+                        <SolidColorBrush Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    </dev:TreemapChartPalette>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <DataTemplate x:Key="IconTileTemplate" x:DataType="dev:TreemapChartItem">
+                <Grid RowSpacing="6">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <IconSourceElement Width="20" Height="20" HorizontalAlignment="Left" IconSource="{x:Bind Icon, Mode=OneWay}" />
+                    <TextBlock Grid.Row="1" FontWeight="SemiBold" MaxLines="2" Text="{x:Bind Label, Mode=OneWay}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+
+            <!--  Main chart  -->
+            <local:ControlExample Title="TreemapChart" CSharp="Features/TreemapChart/TreemapChart_cs.txt" Description="A hierarchical treemap that sizes every tile by value. Pick a layout algorithm and sort order, color tiles by group or by a metric, drill into groups, and pair the chart with legends." Doc="controls/treemapChart" ResetRequested="Chart_ResetRequested" Xaml="Features/TreemapChart/TreemapChart_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Display">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Show values" IsOn="{x:Bind Chart.ShowValues, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show percent" IsOn="{x:Bind Chart.ShowPercent, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Group headers" IsOn="{x:Bind Chart.ShowGroupHeaders, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Entrance animation" IsOn="{x:Bind Chart.IsEntranceAnimationEnabled, Mode=TwoWay}" />
+                            <Slider Header="Tile spacing" Maximum="12" Minimum="0" Value="{x:Bind Chart.TileSpacing, Mode=TwoWay}" />
+                            <Slider x:Name="CornerRadiusSlider" Header="Corner radius" Maximum="24" Minimum="0" ValueChanged="CornerRadiusSlider_ValueChanged" Value="8" />
+                            <NumberBox x:Name="DepthBox" Header="Max visible depth" Maximum="4" Minimum="1" SpinButtonPlacementMode="Inline" Value="2" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Layout">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Layout" Value="{x:Bind Chart.LayoutMode, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Sort" Value="{x:Bind Chart.SortMode, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Color">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Color mode" Value="{x:Bind Chart.ColorMode, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Color scale" Value="{x:Bind Chart.ColorScale, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Palette" Value="{x:Bind Chart.PaletteMode, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Data">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="ShowDataSwitch" Header="Show data" IsOn="True" Toggled="ShowData_Toggled" />
+                            <ToggleSwitch Header="Loading" IsOn="{x:Bind Chart.IsLoading, Mode=TwoWay}" />
+                            <Button HorizontalAlignment="Stretch" Click="Randomize_Click" Content="Randomize values" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="200" />
+                    </Grid.ColumnDefinitions>
+
+                    <dev:TreemapChart x:Name="Chart" Height="420" ItemsSource="{x:Bind Items}" MaxVisibleDepth="{x:Bind ToDepth(DepthBox.Value), Mode=OneWay}" Palette="{ThemeResource SamplePalette}" />
+
+                    <StackPanel Grid.Column="1" Spacing="16">
+                        <dev:TreemapChartLegend Chart="{x:Bind Chart}" Header="Sectors" ShowValues="True" />
+                        <dev:TreemapChartColorLegend Chart="{x:Bind Chart}" Header="Change %" />
+                    </StackPanel>
+                </Grid>
+            </local:ControlExample>
+
+            <!--  Color by metric  -->
+            <local:ControlExample Title="Color by metric" Description="Set ColorMode to Metric to tint each tile from its ColorValue. A diverging scale centers on a midpoint such as zero, a sequential scale runs from the lowest to the highest value. TreemapChartColorLegend shows the scale." Doc="controls/treemapChart">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Diverging" Xaml="Features/TreemapChart/TreemapChartDiverging_xaml.txt">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="200" />
+                            </Grid.ColumnDefinitions>
+
+                            <dev:TreemapChart x:Name="DivergingChart" Height="360" ColorMode="Metric" ColorScale="Diverging" ItemsSource="{x:Bind DivergingItems}" />
+
+                            <dev:TreemapChartColorLegend Grid.Column="1" VerticalAlignment="Top" Chart="{x:Bind DivergingChart}" Header="Change %" />
+                        </Grid>
+                    </local:Sample>
+                    <local:Sample Title="Sequential" Xaml="Features/TreemapChart/TreemapChartSequential_xaml.txt">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="200" />
+                            </Grid.ColumnDefinitions>
+
+                            <dev:TreemapChart x:Name="SequentialChart" Height="360" ColorMode="Metric" ColorScale="Sequential" ItemsSource="{x:Bind SequentialItems}" />
+
+                            <dev:TreemapChartColorLegend Grid.Column="1" VerticalAlignment="Top" Chart="{x:Bind SequentialChart}" Header="Change %" />
+                        </Grid>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <!--  Palettes  -->
+            <local:ControlExample Title="Palettes" Description="Tiles take their color from the group they belong to. Use the accent palette to follow the system accent color, or set PaletteMode to Custom and supply your own TreemapChartPalette, ideally one per theme." Doc="controls/treemapChart">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Accent" Xaml="Features/TreemapChart/TreemapChartAccent_xaml.txt">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="200" />
+                            </Grid.ColumnDefinitions>
+
+                            <dev:TreemapChart x:Name="AccentChart" Height="360" ItemsSource="{x:Bind AccentItems}" PaletteMode="Accent" />
+
+                            <dev:TreemapChartLegend Grid.Column="1" VerticalAlignment="Top" Chart="{x:Bind AccentChart}" Header="Sectors" />
+                        </Grid>
+                    </local:Sample>
+                    <local:Sample Title="Custom" Xaml="Features/TreemapChart/TreemapChartCustomPalette_xaml.txt">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="200" />
+                            </Grid.ColumnDefinitions>
+
+                            <dev:TreemapChart x:Name="CustomChart" Height="360" ItemsSource="{x:Bind CustomItems}" Palette="{ThemeResource SamplePalette}" PaletteMode="Custom" />
+
+                            <dev:TreemapChartLegend Grid.Column="1" VerticalAlignment="Top" Chart="{x:Bind CustomChart}" Header="Sectors" />
+                        </Grid>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <!--  Icon tiles  -->
+            <local:ControlExample Title="Icon tiles" CSharp="Features/TreemapChart/TreemapChartIcons_cs.txt" Description="Give every item an Icon and an ItemTemplate to replace the default tile content with your own layout." Doc="controls/treemapChart" Xaml="Features/TreemapChart/TreemapChartIcons_xaml.txt">
+                <dev:TreemapChart Height="360" ItemTemplate="{StaticResource IconTileTemplate}" ItemsSource="{x:Bind IconItems}" />
+            </local:ControlExample>
+
+            <!--  Selection, highlight and context menu  -->
+            <local:ControlExample Title="Selection, highlight and context menu" CSharp="Features/TreemapChart/TreemapChartSelection_cs.txt" Description="Choose how tiles are selected, drill into a group by clicking it, filter tiles with a highlight predicate and add a context menu with ItemContextFlyout." Doc="controls/treemapChart" ResetRequested="Interactive_ResetRequested" Xaml="Features/TreemapChart/TreemapChartSelection_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Selection" Value="{x:Bind InteractiveChart.SelectionMode, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Drill-down" IsOn="{x:Bind InteractiveChart.IsDrillDownEnabled, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Breadcrumb" IsOn="{x:Bind InteractiveChart.ShowBreadcrumb, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Highlight">
+                        <local:OptionPanel>
+                            <TextBox x:Name="HighlightBox" Header="Highlight" PlaceholderText="Filter by label" TextChanged="Highlight_TextChanged" />
+                            <Button HorizontalAlignment="Stretch" Click="ShowAllGroups_Click" Content="Show all groups" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="200" />
+                        </Grid.ColumnDefinitions>
+
+                        <dev:TreemapChart x:Name="InteractiveChart" Height="380" ItemClick="Interactive_ItemClick" ItemDoubleTapped="Interactive_ItemDoubleTapped" ItemsSource="{x:Bind InteractiveItems}" SelectionChanged="Interactive_SelectionChanged">
+                            <dev:TreemapChart.ItemContextFlyout>
+                                <MenuFlyout>
+                                    <MenuFlyoutItem Click="OpenMenuItem_Click" Text="Open" />
+                                    <MenuFlyoutItem Click="HighlightMenuItem_Click" Text="Highlight this group" />
+                                    <MenuFlyoutItem Click="ClearHighlightMenuItem_Click" Text="Clear highlight" />
+                                </MenuFlyout>
+                            </dev:TreemapChart.ItemContextFlyout>
+                        </dev:TreemapChart>
+
+                        <dev:TreemapChartLegend Grid.Column="1" VerticalAlignment="Top" Chart="{x:Bind InteractiveChart}" Header="Sectors" ShowValues="True" />
+                    </Grid>
+
+                    <TextBlock x:Name="SelectionText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Nothing selected" />
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

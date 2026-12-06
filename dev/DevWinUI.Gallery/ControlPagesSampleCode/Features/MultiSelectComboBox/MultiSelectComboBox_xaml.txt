@@ -1,0 +1,16 @@
+<StackPanel MaxWidth="520" Spacing="6">
+    <dev:MultiSelectComboBox x:Name="CountryBox"
+                             Header="Countries"
+                             MaxVisibleChips="2"
+                             OverflowStyle="Summary"
+                             PlaceholderText="Pick countries…"
+                             SelectionChanged="CountryBox_SelectionChanged"
+                             SelectionVisual="CheckBox"
+                             ShowSearchBox="True"
+                             ShowSelectAll="True" />
+
+    <TextBlock x:Name="CountryResult"
+               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+               Text="Nothing selected"
+               TextWrapping="Wrap" />
+</StackPanel>

@@ -1,0 +1,9 @@
+<!-- WrapChips shows every chip, using extra rows when needed. -->
+<dev:MultiSelectComboBox x:Name="CityBox"
+                         MaxWidth="520"
+                         Header="Cities"
+                         MaxVisibleChips="100"
+                         PlaceholderText="Pick cities…"
+                         SelectionVisual="Highlight"
+                         ShowSelectAll="False"
+                         WrapChips="True" />

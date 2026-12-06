@@ -1,0 +1,37 @@
+public record Country(string Name, string Code);
+
+private readonly List<Country> _countries =
+[
+    new("Germany", "DE"),
+    new("Japan", "JP"),
+    new("Brazil", "BR"),
+    new("Canada", "CA"),
+];
+
+public MainPage()
+{
+    InitializeComponent();
+
+    // The box shows plain text for strings. For your own types,
+    // tell it which text to display.
+    CountryBox.DisplayMemberSelector = o => ((Country)o).Name;
+    CountryBox.ItemsSource = _countries;
+
+    // Pre-select items by passing the objects themselves.
+    CountryBox.SelectItems(_countries.Take(2));
+}
+
+private void CountryBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+{
+    // SelectedItems holds the selected objects.
+    var names = CountryBox.SelectedItems.Cast<Country>().Select(c => c.Name).ToList();
+    CountryResult.Text = names.Count == 0
+        ? "Nothing selected"
+        : $"Selected: {string.Join(", ", names)}";
+}
+
+// Other ways to change the selection from code.
+// CountryBox.SelectAll();
+// CountryBox.ClearSelection();
+// CountryBox.InvertSelection();
+// CountryBox.ToggleItem(_countries[0]);

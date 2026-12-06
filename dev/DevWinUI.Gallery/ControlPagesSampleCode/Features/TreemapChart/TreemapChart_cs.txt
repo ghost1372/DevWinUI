@@ -1,0 +1,47 @@
+// A group is an item with children. A leaf has a Value and, optionally,
+// a Group key and a ColorValue used when ColorMode is Metric.
+public ObservableCollection<TreemapChartItem> Items { get; } =
+[
+    new TreemapChartItem("Technology",
+    [
+        new TreemapChartItem("Software",
+        [
+            new TreemapChartItem("Cloud", 210, colorValue: 3.1),
+            new TreemapChartItem("Enterprise", 140, colorValue: 1.2),
+            new TreemapChartItem("Gaming", 70, colorValue: -0.8),
+        ]),
+        new TreemapChartItem("Hardware", 260, colorValue: 0.9),
+        new TreemapChartItem("Semiconductors", 180, colorValue: 4.2),
+    ]),
+    new TreemapChartItem("Energy",
+    [
+        new TreemapChartItem("Oil & Gas", 200, colorValue: -3.4),
+        new TreemapChartItem("Renewables", 120, colorValue: 2.7),
+    ]),
+
+    // Leaves without children can share a group key.
+    new TreemapChartItem("Airlines", 40, "Transport", -1.8),
+    new TreemapChartItem("Shipping", 55, "Transport", 0.6),
+];
+
+// Items raise PropertyChanged, so the chart updates when a value changes.
+private void Randomize(TreemapChartItem item)
+{
+    if (item.HasChildren)
+    {
+        foreach (var child in item.Children)
+        {
+            Randomize(child);
+        }
+
+        return;
+    }
+
+    item.Value = Math.Max(10, item.Value * (0.7 + Random.Shared.NextDouble() * 0.6));
+    item.ColorValue = Math.Round((Random.Shared.NextDouble() - 0.5) * 8, 1);
+}
+
+private void CornerRadius_ValueChanged(object sender, RangeBaseValueChangedEventArgs e)
+{
+    Chart.ItemCornerRadius = new CornerRadius(e.NewValue);
+}

@@ -1,0 +1,7 @@
+<!-- MaxVisibleChips="0" always shows one summary chip, such as "3 selected". -->
+<dev:MultiSelectComboBox x:Name="FruitBox"
+                         MaxWidth="520"
+                         Header="Plain strings (always summary chip, no search)"
+                         MaxVisibleChips="0"
+                         PlaceholderText="Pick fruit…"
+                         ShowSearchBox="False" />

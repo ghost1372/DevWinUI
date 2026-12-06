@@ -1,0 +1,51 @@
+<Page.Resources>
+    <ResourceDictionary>
+        <ResourceDictionary.ThemeDictionaries>
+            <ResourceDictionary x:Key="Default">
+                <dev:TreemapChartPalette x:Key="SamplePalette">
+                    <SolidColorBrush Color="#3E6A97" />
+                    <SolidColorBrush Color="#C46A1A" />
+                    <SolidColorBrush Color="#B9474A" />
+                    <SolidColorBrush Color="#3F8782" />
+                    <SolidColorBrush Color="#4A8A41" />
+                </dev:TreemapChartPalette>
+            </ResourceDictionary>
+
+            <ResourceDictionary x:Key="Light">
+                <dev:TreemapChartPalette x:Key="SamplePalette">
+                    <SolidColorBrush Color="#4E79A7" />
+                    <SolidColorBrush Color="#D9771A" />
+                    <SolidColorBrush Color="#C9474A" />
+                    <SolidColorBrush Color="#4F9893" />
+                    <SolidColorBrush Color="#59A14F" />
+                </dev:TreemapChartPalette>
+            </ResourceDictionary>
+
+            <!-- High contrast needs a single system color. -->
+            <ResourceDictionary x:Key="HighContrast">
+                <dev:TreemapChartPalette x:Key="SamplePalette">
+                    <SolidColorBrush Color="{ThemeResource SystemColorButtonFaceColor}" />
+                </dev:TreemapChartPalette>
+            </ResourceDictionary>
+        </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+</Page.Resources>
+
+<Grid ColumnSpacing="16">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="200" />
+    </Grid.ColumnDefinitions>
+
+    <!-- Palette is only used when PaletteMode is Custom. -->
+    <dev:TreemapChart x:Name="CustomChart"
+                      Height="360"
+                      ItemsSource="{x:Bind Items}"
+                      Palette="{ThemeResource SamplePalette}"
+                      PaletteMode="Custom" />
+
+    <dev:TreemapChartLegend Grid.Column="1"
+                            VerticalAlignment="Top"
+                            Chart="{x:Bind CustomChart}"
+                            Header="Sectors" />
+</Grid>

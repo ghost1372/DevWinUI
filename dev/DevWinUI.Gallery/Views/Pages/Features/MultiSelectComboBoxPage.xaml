@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.MultiSelectComboBoxPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+
+            <!--  Main sample  -->
+            <local:ControlExample Title="MultiSelectComboBox" CSharp="Features/MultiSelectComboBox/MultiSelectComboBox_cs.txt" Description="A combo box that selects many items. Selected items show as removable chips, with a summary chip when there are too many, and the drop-down offers search, select all and clear." Doc="controls/multiSelectComboBox" ResetRequested="MultiSelect_ResetRequested" Xaml="Features/MultiSelectComboBox/MultiSelectComboBox_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Text">
+                        <local:OptionPanel>
+                            <TextBox Header="Header" Text="{x:Bind CountryBox.Header, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Header="Description" Text="{x:Bind CountryBox.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Header="Placeholder" Text="{x:Bind CountryBox.PlaceholderText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Chips">
+                        <local:OptionPanel>
+                            <NumberBox x:Name="MaxChipsBox" Header="Max visible chips" Maximum="100" Minimum="0" SpinButtonPlacementMode="Inline" Value="2" />
+                            <local:ChoiceOption Header="Overflow style" Value="{x:Bind CountryBox.OverflowStyle, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Wrap chips" IsOn="{x:Bind CountryBox.WrapChips, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Remove buttons on chips" IsOn="{x:Bind CountryBox.ShowChipRemoveButtons, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Drop-down">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Selection visual" Value="{x:Bind CountryBox.SelectionVisual, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Search box" IsOn="{x:Bind CountryBox.ShowSearchBox, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Select all" IsOn="{x:Bind CountryBox.ShowSelectAll, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Clear button" IsOn="{x:Bind CountryBox.ShowClearButton, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Apply button" IsOn="{x:Bind CountryBox.ShowApplyButton, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="State">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Compact" IsOn="{x:Bind CountryBox.IsCompact, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Enabled" IsOn="{x:Bind CountryBox.IsEnabled, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel MaxWidth="520" HorizontalAlignment="Left" Spacing="6">
+                    <dev:MultiSelectComboBox x:Name="CountryBox" Header="Countries" MaxVisibleChips="{x:Bind ToInt(MaxChipsBox.Value), Mode=OneWay}" PlaceholderText="Pick countries…" SelectionChanged="CountryBox_SelectionChanged" />
+                    <TextBlock x:Name="CountryResult" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Selected: Germany, Japan" TextWrapping="Wrap" />
+                </StackPanel>
+            </local:ControlExample>
+
+            <!--  Chips and overflow  -->
+            <local:ControlExample Title="Chips and overflow" Description="MaxVisibleChips decides how many chips are shown before the rest are folded into one overflow chip. Use WrapChips to show every chip on extra rows, or pick a style for the overflow chip." Doc="controls/multiSelectComboBox">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Chip limit" Xaml="Features/MultiSelectComboBox/MultiSelectComboBoxChips_xaml.txt">
+                        <dev:MultiSelectComboBox x:Name="ChipLimitBox" MaxWidth="520" HorizontalAlignment="Left" Header="Countries (chips up to 2, then summary chip)" MaxVisibleChips="2" PlaceholderText="Pick countries…" />
+                    </local:Sample>
+                    <local:Sample Title="Wrap chips" Xaml="Features/MultiSelectComboBox/MultiSelectComboBoxWrap_xaml.txt">
+                        <dev:MultiSelectComboBox x:Name="CityBox" MaxWidth="520" HorizontalAlignment="Left" Header="Cities" MaxVisibleChips="100" PlaceholderText="Pick cities…" SelectionVisual="Highlight" ShowSelectAll="False" WrapChips="True" />
+                    </local:Sample>
+                    <local:Sample Title="Summary only" Xaml="Features/MultiSelectComboBox/MultiSelectComboBoxSummary_xaml.txt">
+                        <dev:MultiSelectComboBox x:Name="FruitBox" MaxWidth="520" HorizontalAlignment="Left" Header="Plain strings (always summary chip, no search)" MaxVisibleChips="0" PlaceholderText="Pick fruit…" ShowSearchBox="False" />
+                    </local:Sample>
+                    <local:Sample Title="Overflow styles" CSharp="Features/MultiSelectComboBox/MultiSelectComboBoxOverflow_cs.txt" Xaml="Features/MultiSelectComboBox/MultiSelectComboBoxOverflow_xaml.txt">
+                        <StackPanel MaxWidth="520" HorizontalAlignment="Left" Spacing="16">
+                            <dev:MultiSelectComboBox x:Name="StackedBox" Header="Overflow: Stacked" MaxVisibleChips="1" OverflowStyle="Stacked" />
+                            <dev:MultiSelectComboBox x:Name="SolidBox" Header="Overflow: Solid" MaxVisibleChips="1" OverflowStyle="Solid" />
+                            <dev:MultiSelectComboBox x:Name="LightBox" Header="Overflow: Light" MaxVisibleChips="1" OverflowStyle="Light" />
+                            <dev:MultiSelectComboBox x:Name="FadeBox" Header="Overflow: Fade" MaxVisibleChips="1" OverflowStyle="Fade" />
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <!--  Hierarchy and counts  -->
+            <local:ControlExample Title="Hierarchy and counts" Description="Return children from ChildrenSelector to build a tree where a parent selects all of its leaves. Return a number from CountSelector to show a count beside each item, and use the apply button to commit the selection in one step." Doc="controls/multiSelectComboBox">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Hierarchy" CSharp="Features/MultiSelectComboBox/MultiSelectComboBoxHierarchy_cs.txt" Xaml="Features/MultiSelectComboBox/MultiSelectComboBoxHierarchy_xaml.txt">
+                        <dev:MultiSelectComboBox x:Name="ProductBox" MaxWidth="520" HorizontalAlignment="Left" Description="You can choose as many as you want" Header="Choose a product" MaxVisibleChips="3" PlaceholderText="Pick products…" ShowSearchBox="False" />
+                    </local:Sample>
+                    <local:Sample Title="Counts, compact and apply" CSharp="Features/MultiSelectComboBox/MultiSelectComboBoxCounts_cs.txt" Xaml="Features/MultiSelectComboBox/MultiSelectComboBoxCounts_xaml.txt">
+                        <StackPanel MaxWidth="520" HorizontalAlignment="Left" Spacing="6">
+                            <dev:MultiSelectComboBox x:Name="TopicBox" Applied="TopicBox_Applied" ApplyButtonText="Show results" IsCompact="True" PlaceholderText="All topics" SearchPlaceholderText="Filter tags" ShowApplyButton="True" ShowSelectAll="False" />
+                            <TextBlock x:Name="ApplyResult" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Nothing applied yet" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <!--  Localization  -->
+            <local:ControlExample Title="Localization" CSharp="Features/MultiSelectComboBox/MultiSelectComboBoxLocalization_cs.txt" Description="Every string the control shows, including the format strings used for chips and screen reader announcements, can be replaced." Doc="controls/multiSelectComboBox" Xaml="Features/MultiSelectComboBox/MultiSelectComboBoxLocalization_xaml.txt">
+                <dev:MultiSelectComboBox x:Name="GermanBox" MaxWidth="520" HorizontalAlignment="Left" ApplyButtonText="Übernehmen" ClearAllText="Alle löschen" ClearButtonAutomationName="Auswahl löschen" CollapseItemFormat="{}{0} einklappen" CountFormat="{}{0} von {1} ausgewählt" ExpandItemFormat="{}{0} ausklappen" Header="Custom strings (German)" MaxVisibleChips="2" NoItemsText="Keine Einträge" NoMatchesText="Keine Treffer" PartlySelectedItemFormat="{}{0}, teilweise ausgewählt" PlaceholderText="Länder wählen…" RemoveChipFormat="{}{0} entfernen" SearchBoxAutomationName="Einträge durchsuchen" SearchPlaceholderText="Suchen…" SelectAllResultsText="Alle Treffer auswählen" SelectAllText="Alle auswählen" SelectedItemFormat="{}{0}, ausgewählt" ShowApplyButton="True" SummaryChipFormat="{}{0} ausgewählt" UnselectedItemFormat="{}{0}, nicht ausgewählt" />
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

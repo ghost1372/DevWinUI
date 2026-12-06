@@ -1,0 +1,7 @@
+var options = new List<string> { "Option A", "Option B", "Option C", "Option D", "Option E", "Option F" };
+
+foreach (var box in new[] { StackedBox, SolidBox, LightBox, FadeBox })
+{
+    box.ItemsSource = options;
+    box.SelectItems(options.Take(4));
+}

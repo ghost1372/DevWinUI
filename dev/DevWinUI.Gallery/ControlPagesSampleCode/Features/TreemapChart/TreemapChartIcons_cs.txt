@@ -1,0 +1,31 @@
+// Icon is an IconSource, so any glyph, symbol or image source works.
+private static readonly Dictionary<string, string> SectorGlyphs = new()
+{
+    ["Technology"] = "",
+    ["Finance"] = "",
+    ["Energy"] = "",
+};
+
+public MainPage()
+{
+    InitializeComponent();
+
+    foreach (var item in Items)
+    {
+        if (item.Label is string label && SectorGlyphs.TryGetValue(label, out var glyph))
+        {
+            ApplyIcon(item, glyph);
+        }
+    }
+}
+
+// Give the group and every child the same icon.
+private static void ApplyIcon(TreemapChartItem item, string glyph)
+{
+    item.Icon = new FontIconSource { Glyph = glyph };
+
+    foreach (var child in item.Children)
+    {
+        ApplyIcon(child, glyph);
+    }
+}
