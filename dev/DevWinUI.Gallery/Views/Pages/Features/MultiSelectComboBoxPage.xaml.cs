@@ -1,4 +1,4 @@
-namespace DevWinUIGallery.Views;
+﻿namespace DevWinUIGallery.Views;
 
 public sealed partial class MultiSelectComboBoxPage : Page
 {
@@ -78,7 +78,7 @@ public sealed partial class MultiSelectComboBoxPage : Page
         GermanBox.ItemsSource = _countries;
     }
 
-    private static int ToInt(double value)
+    private int ToInt(double value)
     {
         return double.IsNaN(value) ? 0 : (int)value;
     }
