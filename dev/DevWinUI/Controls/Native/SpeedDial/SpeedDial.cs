@@ -167,7 +167,7 @@ public sealed partial class SpeedDial : Control
     }
 
     public static readonly DependencyProperty GlyphProperty =
-        DependencyProperty.Register(nameof(Glyph), typeof(string), typeof(SpeedDial), new PropertyMetadata("", OnIconPropertyChanged));
+        DependencyProperty.Register(nameof(Glyph), typeof(string), typeof(SpeedDial), new PropertyMetadata("\uE710", OnIconPropertyChanged));
 
     public string? OpenGlyph
     {
@@ -185,7 +185,7 @@ public sealed partial class SpeedDial : Control
     }
 
     public static readonly DependencyProperty BackGlyphProperty =
-        DependencyProperty.Register(nameof(BackGlyph), typeof(string), typeof(SpeedDial), new PropertyMetadata("", OnIconPropertyChanged));
+        DependencyProperty.Register(nameof(BackGlyph), typeof(string), typeof(SpeedDial), new PropertyMetadata("\uE72B", OnIconPropertyChanged));
 
     public double OpenIconRotation
     {
