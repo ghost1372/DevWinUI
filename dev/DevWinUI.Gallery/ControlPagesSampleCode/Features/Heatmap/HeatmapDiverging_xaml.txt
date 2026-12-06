@@ -1,0 +1,9 @@
+<dev:Heatmap x:Name="CorrelationMap"
+             AutoRange="False"
+             CellHeight="48"
+             CellWidth="48"
+             ColorScale="{ThemeResource HeatmapBlueWhiteRedScaleBrush}"
+             Maximum="1"
+             Midpoint="0"
+             Minimum="-0.5"
+             ValueFormat="0.00" />

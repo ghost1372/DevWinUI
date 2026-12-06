@@ -1,0 +1,35 @@
+List<WordCloudItem> items =
+[
+    new("WinUI", 100),
+    new("XAML", 85),
+    new("C#", 80),
+    new("Controls", 70),
+    new("Fluent", 65),
+    new("Windows", 60)
+];
+
+Cloud.Items = items;
+Cloud.ItemInvoked += Cloud_ItemInvoked;
+Cloud.SelectionChanged += Cloud_SelectionChanged;
+
+private void Cloud_ItemInvoked(object? sender, WordCloudItem item)
+{
+    ResultText.Text = $"{item.Text} ({item.Weight})";
+}
+
+private void Cloud_SelectionChanged(object? sender, EventArgs e)
+{
+    SelectionText.Text = Cloud.SelectedItems.Count == 0
+        ? string.Empty
+        : $"Selected: {string.Join(", ", Cloud.SelectedItems.Select(i => i.Text))}";
+}
+
+// Re-run the layout with a different random seed
+Cloud.Seed = Random.Shared.Next();
+
+// Generate the words (and their weights) from plain text
+Cloud.Items = WordCloudItem.FromText(SourceText.Text, 80);
+
+// Selection helpers
+Cloud.SelectAll();
+Cloud.ClearSelection();

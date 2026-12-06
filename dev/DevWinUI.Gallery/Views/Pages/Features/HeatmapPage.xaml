@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.HeatmapPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:views="using:DevWinUIGallery.Views"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="Heatmap" CSharp="Features/Heatmap/Heatmap_cs.txt" Description="A color-coded grid for values with named color scales, steps and thresholds, outlier clipping, legend, keyboard navigation and CSV export." Doc="controls/heatmap" ResetRequested="ControlExample_ResetRequested" Xaml="Features/Heatmap/Heatmap_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Colors">
+                        <local:OptionPanel>
+                            <ComboBox x:Name="CmbScale" Header="Color Scale" SelectedIndex="0">
+                                <ComboBoxItem Content="Viridis" Tag="{ThemeResource HeatmapViridisScaleBrush}" />
+                                <ComboBoxItem Content="Heat" Tag="{ThemeResource HeatmapHeatScaleBrush}" />
+                                <ComboBoxItem Content="Magma" Tag="{ThemeResource HeatmapMagmaScaleBrush}" />
+                                <ComboBoxItem Content="Plasma" Tag="{ThemeResource HeatmapPlasmaScaleBrush}" />
+                                <ComboBoxItem Content="Inferno" Tag="{ThemeResource HeatmapInfernoScaleBrush}" />
+                                <ComboBoxItem Content="Turbo" Tag="{ThemeResource HeatmapTurboScaleBrush}" />
+                                <ComboBoxItem Content="Blues" Tag="{ThemeResource HeatmapBluesScaleBrush}" />
+                                <ComboBoxItem Content="Grays" Tag="{ThemeResource HeatmapGraysScaleBrush}" />
+                                <ComboBoxItem Content="BlueWhiteRed" Tag="{ThemeResource HeatmapBlueWhiteRedScaleBrush}" />
+                                <ComboBoxItem Content="RedYellowGreen" Tag="{ThemeResource HeatmapRedYellowGreenScaleBrush}" />
+                            </ComboBox>
+                            <Slider x:Name="SldSteps" Header="Steps (0 = continuous)" Maximum="8" Minimum="0" StepFrequency="1" />
+                            <ToggleSwitch x:Name="TglThresholds" Header="Thresholds (20/40/60/80)" />
+                            <ToggleSwitch x:Name="TglReverse" Header="Reverse" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Values">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="TglValues" Header="Show Values" IsOn="True" />
+                            <ToggleSwitch x:Name="TglClip" Header="Clip Outliers (2-98%)" />
+                            <ToggleSwitch x:Name="TglHatch" Header="Hatched No-Data" />
+                            <Slider x:Name="SldTicks" Header="Legend Ticks" Maximum="8" Minimum="2" StepFrequency="1" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Display">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="TglAnimate" Header="Animate Color Changes" />
+                            <Slider x:Name="SldRotation" Header="Column Header Rotation" Maximum="90" Minimum="-90" StepFrequency="15" />
+                            <Button HorizontalAlignment="Stretch" Click="CopyCsv_Click" Content="Copy CSV" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="12">
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+                        <dev:Heatmap x:Name="ActivityMap" CellInvoked="ActivityMap_CellInvoked" ColorScale="{x:Bind views:HeatmapPage.ResolveScale(CmbScale.SelectedItem), Mode=OneWay}" ColorTransitionDuration="{x:Bind views:HeatmapPage.ToDuration(TglAnimate.IsOn), Mode=OneWay}" ColumnAxisTitle="Hour" ColumnHeaderRotation="{x:Bind SldRotation.Value, Mode=OneWay}" IsReversed="{x:Bind TglReverse.IsOn, Mode=OneWay}" LegendTickCount="{x:Bind views:HeatmapPage.ToInt(SldTicks.Value), Mode=OneWay}" LowerPercentile="{x:Bind views:HeatmapPage.ToLowerPercentile(TglClip.IsOn), Mode=OneWay}" NoDataStyle="{x:Bind views:HeatmapPage.ToNoDataStyle(TglHatch.IsOn), Mode=OneWay}" NoDataText="-" RowAxisTitle="Day" ShowValues="{x:Bind TglValues.IsOn, Mode=OneWay}" StepCount="{x:Bind views:HeatmapPage.ToInt(SldSteps.Value), Mode=OneWay}" Thresholds="{x:Bind views:HeatmapPage.ToThresholds(TglThresholds.IsOn), Mode=OneWay}" UpperPercentile="{x:Bind views:HeatmapPage.ToUpperPercentile(TglClip.IsOn), Mode=OneWay}" ValueFormat="0" />
+                    </ScrollViewer>
+                    <TextBlock x:Name="SelectionText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Click a cell or use the arrow keys" />
+                </StackPanel>
+            </local:ControlExample>
+
+            <local:ControlExample Title="Heatmap Variations" Description="Calendar mode, a diverging scale with a midpoint, a custom cell template and a virtualized large grid." Doc="controls/heatmap">
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Calendar" CSharp="Features/Heatmap/HeatmapCalendar_cs.txt" Xaml="Features/Heatmap/HeatmapCalendar_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Auto" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+                                <dev:Heatmap x:Name="CalendarMap" CellCornerRadius="2" CellHeight="13" CellInvoked="CalendarMap_CellInvoked" CellSpacing="3" CellWidth="13" ColorScale="{ThemeResource HeatmapContributionScaleBrush}" DisplayMode="Calendar" LegendWidth="140" ShowValues="False" ValueFormat="0" />
+                            </ScrollViewer>
+                            <TextBlock x:Name="CalendarText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Click a day" />
+                        </StackPanel>
+                    </local:Sample>
+                    <local:Sample Title="Diverging" CSharp="Features/Heatmap/HeatmapDiverging_cs.txt" Xaml="Features/Heatmap/HeatmapDiverging_xaml.txt">
+                        <dev:Heatmap x:Name="CorrelationMap" HorizontalAlignment="Center" AutoRange="False" CellHeight="48" CellWidth="48" ColorScale="{ThemeResource HeatmapBlueWhiteRedScaleBrush}" Maximum="1" Midpoint="0" Minimum="-0.5" ValueFormat="0.00" />
+                    </local:Sample>
+                    <local:Sample Title="Custom Cell Template" CSharp="Features/Heatmap/HeatmapTemplate_cs.txt" Xaml="Features/Heatmap/HeatmapTemplate_xaml.txt">
+                        <dev:Heatmap x:Name="TemplateMap" HorizontalAlignment="Center" CellHeight="56" CellWidth="72" ColorScale="{ThemeResource HeatmapPlasmaScaleBrush}" ShowLegend="False" ValueFormat="0">
+                            <dev:Heatmap.CellTemplate>
+                                <DataTemplate x:DataType="dev:HeatmapCellInfo">
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock HorizontalAlignment="Center" FontSize="10" Opacity="0.7" Text="{x:Bind ColumnHeader}" />
+                                        <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Text="{x:Bind Text}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </dev:Heatmap.CellTemplate>
+                        </dev:Heatmap>
+                    </local:Sample>
+                    <local:Sample Title="Large Grid (2000 x 120)" CSharp="Features/Heatmap/HeatmapLarge_cs.txt" Xaml="Features/Heatmap/HeatmapLarge_xaml.txt">
+                        <dev:Heatmap x:Name="LargeMap" MaxWidth="720" MaxHeight="320" HorizontalAlignment="Left" CellCornerRadius="1" CellHeight="14" CellSpacing="1" CellWidth="14" ColorScale="{ThemeResource HeatmapTurboScaleBrush}" ColumnHeaderRotation="-60" ShowLegend="False" ShowValues="False" />
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

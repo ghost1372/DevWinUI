@@ -1,0 +1,19 @@
+TemplateMap.RowHeaders = new[] { "North", "South", "East", "West" };
+TemplateMap.ColumnHeaders = new[] { "Q1", "Q2", "Q3", "Q4" };
+TemplateMap.ItemsSource = BuildSales();
+
+private static double[,] BuildSales()
+{
+    var random = new Random(5);
+    var data = new double[4, 4];
+
+    for (var r = 0; r < 4; r++)
+    {
+        for (var c = 0; c < 4; c++)
+        {
+            data[r, c] = Math.Round(40 + random.NextDouble() * 160);
+        }
+    }
+
+    return data;
+}

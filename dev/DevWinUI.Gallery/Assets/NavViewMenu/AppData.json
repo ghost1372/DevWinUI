@@ -209,6 +209,27 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.StoriesViewerPage",
+          "Title": "Stories Viewer",
+          "Subtitle": "A full-screen stories viewer with segmented progress, tap and hold gestures, swipe to close and keyboard support",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.WordCloudPage",
+          "Title": "Word Cloud",
+          "Subtitle": "A word cloud with weighted words, shapes, orientation, gradient fill, selection and generation from text",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.HeatmapPage",
+          "Title": "Heatmap",
+          "Subtitle": "A color-coded grid and calendar with named color scales, thresholds, outlier clipping, legend and CSV export",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Grid.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.GradientEditorPage",
           "Title": "Gradient Editor",
           "Subtitle": "An interactive linear gradient editor with draggable color stops, angle, smooth interpolation and a built-in color picker",

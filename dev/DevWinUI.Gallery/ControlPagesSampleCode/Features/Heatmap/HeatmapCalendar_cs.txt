@@ -1,0 +1,34 @@
+// Calendar mode takes a dictionary of date -> value.
+CalendarMap.Thresholds = [1, 4, 7, 10];
+CalendarMap.ItemsSource = BuildContributions();
+
+private static Dictionary<DateTime, double> BuildContributions()
+{
+    var random = new Random(3);
+    var data = new Dictionary<DateTime, double>();
+    var end = DateTime.Today;
+
+    for (var day = end.AddYears(-1).AddDays(1); day <= end; day = day.AddDays(1))
+    {
+        if (random.NextDouble() < 0.35)
+        {
+            continue;
+        }
+
+        var weight = day.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday ? 0.3 : 1d;
+        data[day] = Math.Round(random.NextDouble() * random.NextDouble() * 14 * weight);
+    }
+
+    return data;
+}
+
+private void CalendarMap_CellInvoked(Heatmap sender, HeatmapCellEventArgs e)
+{
+    var value = double.IsFinite(e.Value) ? e.Value.ToString("0") : "no contributions";
+    CalendarText.Text = $"{e.Date:D} - {value}";
+}
+
+// Optional range and first day of week
+CalendarMap.CalendarStart = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
+CalendarMap.CalendarEnd = new DateTimeOffset(2026, 12, 31, 0, 0, 0, TimeSpan.Zero);
+CalendarMap.FirstDayOfWeek = DayOfWeek.Monday;

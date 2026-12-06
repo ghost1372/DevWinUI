@@ -1,0 +1,23 @@
+var names = "ABCDEFGH".Select(c => c.ToString()).ToArray();
+CorrelationMap.RowHeaders = names;
+CorrelationMap.ColumnHeaders = names;
+CorrelationMap.ItemsSource = BuildCorrelation(names.Length);
+
+private static double[,] BuildCorrelation(int size)
+{
+    var random = new Random(11);
+    var data = new double[size, size];
+
+    for (var i = 0; i < size; i++)
+    {
+        data[i, i] = 1;
+        for (var j = i + 1; j < size; j++)
+        {
+            var value = Math.Round(-0.5 + random.NextDouble() * 1.4, 2);
+            data[i, j] = value;
+            data[j, i] = value;
+        }
+    }
+
+    return data;
+}

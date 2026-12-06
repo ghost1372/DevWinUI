@@ -1,0 +1,72 @@
+<Page.Resources>
+    <LinearGradientBrush x:Key="SunriseBrush"
+                         StartPoint="0,0"
+                         EndPoint="1,1">
+        <GradientStop Offset="0"
+                      Color="#FFFF7E5F" />
+        <GradientStop Offset="1"
+                      Color="#FFFEB47B" />
+    </LinearGradientBrush>
+
+    <DataTemplate x:Key="StoryTemplate"
+                  x:DataType="views:SampleStory">
+        <Grid Background="{x:Bind Background}">
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="12">
+                <TextBlock HorizontalAlignment="Center"
+                           FontSize="96"
+                           Text="{x:Bind Emoji}" />
+                <TextBlock FontSize="32"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           Text="{x:Bind Title}"
+                           TextAlignment="Center" />
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+</Page.Resources>
+
+<dev:StoriesViewer x:Name="Viewer"
+                   Width="360"
+                   Height="640"
+                   BackTapFraction="0.3"
+                   CloseOnSwipeDown="True"
+                   Closed="Viewer_Closed"
+                   Completed="Viewer_Completed"
+                   DefaultDuration="0:0:5"
+                   HoldThreshold="0:0:0.25"
+                   ItemTemplate="{StaticResource StoryTemplate}"
+                   PauseOnFocusLost="True"
+                   PreloadCount="2"
+                   SelectionChanged="Viewer_SelectionChanged"
+                   SkipFailedStories="True"
+                   StoryChanging="Viewer_StoryChanging">
+    <dev:StoriesViewer.HeaderContent>
+        <Grid ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <PersonPicture Width="34"
+                           Height="34"
+                           DisplayName="Jane Doe" />
+
+            <StackPanel Grid.Column="1"
+                        VerticalAlignment="Center">
+                <TextBlock FontWeight="SemiBold"
+                           Foreground="White"
+                           Text="jane.doe" />
+                <TextBlock FontSize="12"
+                           Foreground="White"
+                           Opacity="0.75"
+                           Text="2h ago" />
+            </StackPanel>
+        </Grid>
+    </dev:StoriesViewer.HeaderContent>
+
+    <dev:StoriesViewer.FooterContent>
+        <TextBox PlaceholderText="Send message" />
+    </dev:StoriesViewer.FooterContent>
+</dev:StoriesViewer>

@@ -1,0 +1,48 @@
+private static readonly string[] Days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+ActivityMap.RowHeaders = Days;
+ActivityMap.ColumnHeaders = Enumerable.Range(0, 24).Select(h => h.ToString("00")).ToArray();
+ActivityMap.ItemsSource = BuildActivity();
+
+// Rows x columns of doubles. Use double.NaN for "no data".
+private static double[,] BuildActivity()
+{
+    var random = new Random(7);
+    var data = new double[7, 24];
+
+    for (var r = 0; r < 7; r++)
+    {
+        for (var c = 0; c < 24; c++)
+        {
+            var peak = Math.Exp(-Math.Pow((c - 14) / 5.0, 2)) * 70;
+            data[r, c] = Math.Round(peak + random.NextDouble() * 30);
+        }
+    }
+
+    data[2, 10] = 260;
+    data[3, 5] = double.NaN;
+    return data;
+}
+
+private void ActivityMap_CellInvoked(Heatmap sender, HeatmapCellEventArgs e)
+{
+    var value = double.IsFinite(e.Value) ? e.Value.ToString("0.##") : "no data";
+    SelectionText.Text = $"{Days[e.Row]} {e.Column:00}:00 - {value}";
+}
+
+// Scale, steps and thresholds
+ActivityMap.StepCount = 5;                         // 0 = continuous
+ActivityMap.Thresholds = [20, 40, 60, 80];
+ActivityMap.IsReversed = true;
+
+// Clip outliers to the 2nd-98th percentile
+ActivityMap.LowerPercentile = 2;
+ActivityMap.UpperPercentile = 98;
+
+// Animate color changes
+ActivityMap.ColorTransitionDuration = TimeSpan.FromMilliseconds(250);
+
+// Export
+var package = new DataPackage();
+package.SetText(ActivityMap.ExportCsv());
+Clipboard.SetContent(package);

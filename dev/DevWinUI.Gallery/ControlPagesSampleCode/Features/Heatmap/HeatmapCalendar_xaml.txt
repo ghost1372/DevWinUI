@@ -1,0 +1,11 @@
+<dev:Heatmap x:Name="CalendarMap"
+             CellCornerRadius="2"
+             CellHeight="13"
+             CellInvoked="CalendarMap_CellInvoked"
+             CellSpacing="3"
+             CellWidth="13"
+             ColorScale="{ThemeResource HeatmapContributionScaleBrush}"
+             DisplayMode="Calendar"
+             LegendWidth="140"
+             ShowValues="False"
+             ValueFormat="0" />

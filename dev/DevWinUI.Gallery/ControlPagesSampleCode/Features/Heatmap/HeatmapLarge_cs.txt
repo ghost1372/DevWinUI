@@ -1,0 +1,20 @@
+// The grid is virtualized, so 2000 x 120 cells stay fast.
+LargeMap.RowHeaders = Enumerable.Range(1, 2000).Select(i => $"Row {i}").ToArray();
+LargeMap.ColumnHeaders = Enumerable.Range(1, 120).Select(i => $"C{i}").ToArray();
+LargeMap.ItemsSource = BuildLarge(2000, 120);
+
+private static double[,] BuildLarge(int rows, int columns)
+{
+    var random = new Random(21);
+    var data = new double[rows, columns];
+
+    for (var r = 0; r < rows; r++)
+    {
+        for (var c = 0; c < columns; c++)
+        {
+            data[r, c] = Math.Sin(r / 40.0) * Math.Cos(c / 12.0) + random.NextDouble() * 0.3;
+        }
+    }
+
+    return data;
+}

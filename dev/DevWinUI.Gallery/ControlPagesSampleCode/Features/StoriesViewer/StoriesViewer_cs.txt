@@ -1,0 +1,68 @@
+public sealed partial class SampleStory
+{
+    public string Emoji { get; init; } = string.Empty;
+
+    public string Title { get; init; } = string.Empty;
+
+    public Brush? Background { get; init; }
+}
+
+Viewer.Items = new ObservableCollection<StoryItem>
+{
+    Make("🌅", "Good morning", "SunriseBrush", "First light over the bay.", 4),
+    Make("☕", "Coffee break", "CoffeeBrush", "Flat white, no sugar.", 5),
+    Make("🌙", "Good night", "NightBrush", "See you tomorrow.", 5)
+};
+
+private StoryItem Make(string emoji, string title, string brushKey, string caption, double seconds)
+{
+    return new StoryItem
+    {
+        Id = title,
+        Title = title,
+        Content = new SampleStory
+        {
+            Emoji = emoji,
+            Title = title,
+            Background = (Brush)Resources[brushKey]
+        },
+        Caption = caption,
+        Duration = TimeSpan.FromSeconds(seconds)
+    };
+}
+
+private void Viewer_SelectionChanged(object? sender, StoriesSelectionChangedEventArgs e)
+{
+    Status.Text = e.NewIndex < 0
+        ? "No stories"
+        : $"Story {e.NewIndex + 1} of {Viewer.ItemCount}  ({e.NewItem?.Title})";
+}
+
+// Set Cancel to true to block a manual or timer-driven change.
+private void Viewer_StoryChanging(object? sender, StoryChangingEventArgs e)
+{
+    if (TglBlock.IsOn)
+    {
+        e.Cancel = true;
+    }
+}
+
+private void Viewer_Completed(object? sender, EventArgs e)
+{
+    Status.Text = "Finished";
+}
+
+private void Viewer_Closed(object? sender, EventArgs e)
+{
+    Status.Text = "Closed";
+}
+
+// Playback helpers
+Viewer.Pause();
+Viewer.Resume();
+Viewer.Next();
+Viewer.Previous();
+Viewer.GoTo(2);
+Viewer.Restart();
+Viewer.RestartCurrent();
+Viewer.GoToFirstUnseen();

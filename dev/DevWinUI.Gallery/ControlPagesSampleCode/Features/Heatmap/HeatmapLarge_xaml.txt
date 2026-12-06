@@ -1,0 +1,12 @@
+<dev:Heatmap x:Name="LargeMap"
+             MaxWidth="720"
+             MaxHeight="320"
+             HorizontalAlignment="Left"
+             CellCornerRadius="1"
+             CellHeight="14"
+             CellSpacing="1"
+             CellWidth="14"
+             ColorScale="{ThemeResource HeatmapTurboScaleBrush}"
+             ColumnHeaderRotation="-60"
+             ShowLegend="False"
+             ShowValues="False" />

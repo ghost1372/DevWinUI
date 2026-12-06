@@ -1,0 +1,21 @@
+<dev:Heatmap x:Name="TemplateMap"
+             CellHeight="56"
+             CellWidth="72"
+             ColorScale="{ThemeResource HeatmapPlasmaScaleBrush}"
+             ShowLegend="False"
+             ValueFormat="0">
+    <dev:Heatmap.CellTemplate>
+        <DataTemplate x:DataType="dev:HeatmapCellInfo">
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                <TextBlock HorizontalAlignment="Center"
+                           FontSize="10"
+                           Opacity="0.7"
+                           Text="{x:Bind ColumnHeader}" />
+                <TextBlock HorizontalAlignment="Center"
+                           FontWeight="SemiBold"
+                           Text="{x:Bind Text}" />
+            </StackPanel>
+        </DataTemplate>
+    </dev:Heatmap.CellTemplate>
+</dev:Heatmap>

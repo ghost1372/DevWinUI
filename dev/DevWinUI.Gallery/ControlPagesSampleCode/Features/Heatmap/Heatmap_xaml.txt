@@ -1,0 +1,10 @@
+<dev:Heatmap x:Name="ActivityMap"
+             CellInvoked="ActivityMap_CellInvoked"
+             ColorScale="{ThemeResource HeatmapViridisScaleBrush}"
+             ColumnAxisTitle="Hour"
+             NoDataStyle="Hatched"
+             NoDataText="-"
+             RowAxisTitle="Day"
+             ShowValues="True"
+             StepCount="0"
+             ValueFormat="0" />

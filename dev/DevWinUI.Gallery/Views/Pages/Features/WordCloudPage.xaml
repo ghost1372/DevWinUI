@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.WordCloudPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="WordCloud" CSharp="Features/WordCloud/WordCloud_cs.txt" Description="A word cloud with weighted words, rectangle or ellipse shapes, orientation, color fill, selection and generation from plain text." Doc="controls/wordCloud" ResetRequested="ControlExample_ResetRequested" Xaml="Features/WordCloud/WordCloud_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Layout">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Shape" Value="{x:Bind Cloud.Shape, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Orientation" Value="{x:Bind Cloud.Orientation, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Weight Scale" Value="{x:Bind Cloud.WeightScale, Mode=TwoWay}" />
+                            <Button HorizontalAlignment="Stretch" Click="Shuffle_Click" Content="Shuffle" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Fill">
+                        <local:OptionPanel>
+                            <local:ChoiceOption Header="Fill Mode" Value="{x:Bind Cloud.FillMode, Mode=TwoWay}" />
+                            <Slider Header="Fill Opacity" Maximum="1" Minimum="0.2" StepFrequency="0.05" Value="{x:Bind Cloud.FillOpacity, Mode=TwoWay}" />
+                            <Slider Header="Gradient Hue Shift" Maximum="180" Minimum="0" StepFrequency="5" Value="{x:Bind Cloud.GradientHueShift, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Interaction">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Animate On Build" IsOn="{x:Bind Cloud.AnimateOnBuild, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Dim On Hover" IsOn="{x:Bind Cloud.DimOnHover, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Selection Mode" Value="{x:Bind Cloud.SelectionMode, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Selection Visual" Value="{x:Bind Cloud.SelectionVisual, Mode=TwoWay}" />
+                            <Button HorizontalAlignment="Stretch" Click="ClearSelection_Click" Content="Clear selection" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Text">
+                        <local:OptionPanel>
+                            <TextBox x:Name="SourceText" MinHeight="96" MaxHeight="200" AcceptsReturn="True" Header="Generate From Text" TextWrapping="Wrap" />
+                            <Button HorizontalAlignment="Stretch" Click="Generate_Click" Content="Generate" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="8">
+                    <dev:WordCloud x:Name="Cloud" Height="480" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" />
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="12">
+                        <TextBlock x:Name="ResultText" />
+                        <TextBlock x:Name="SelectionText" Opacity="0.7" />
+                    </StackPanel>
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

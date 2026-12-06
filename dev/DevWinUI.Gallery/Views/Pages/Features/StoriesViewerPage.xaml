@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.StoriesViewerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:views="using:DevWinUIGallery.Views"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="StoriesSampleForegroundBrush" Color="#FFFFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="StoriesSampleForegroundBrush" Color="#FFFFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="StoriesSampleForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <LinearGradientBrush x:Key="SunriseBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#FFFF7E5F" />
+                <GradientStop Offset="1" Color="#FFFEB47B" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="CoffeeBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#FF4B2E1E" />
+                <GradientStop Offset="1" Color="#FFB07B52" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HikeBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#FF1D976C" />
+                <GradientStop Offset="1" Color="#FF93F9B9" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="MusicBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#FF41295A" />
+                <GradientStop Offset="1" Color="#FF2F0743" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="NightBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#FF0F2027" />
+                <GradientStop Offset="1" Color="#FF2C5364" />
+            </LinearGradientBrush>
+
+            <DataTemplate x:Key="StoryTemplate" x:DataType="views:SampleStory">
+                <Grid Background="{x:Bind Background}">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+                        <TextBlock HorizontalAlignment="Center" FontSize="96" Text="{x:Bind Emoji}" />
+                        <TextBlock FontSize="32" FontWeight="Bold" Foreground="{ThemeResource StoriesSampleForegroundBrush}" Text="{x:Bind Title}" TextAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="StoriesViewer" CSharp="Features/StoriesViewer/StoriesViewer_cs.txt" Description="A full-screen stories viewer with segmented progress, tap and hold gestures, swipe to close, header and footer content and keyboard support." Doc="controls/storiesViewer" ResetRequested="ControlExample_ResetRequested" Xaml="Features/StoriesViewer/StoriesViewer_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Playback">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Paused" IsOn="{x:Bind Viewer.IsPaused, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Loop" IsOn="{x:Bind Viewer.Loop, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Muted" IsOn="{x:Bind Viewer.IsMuted, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Close Button" IsOn="{x:Bind Viewer.IsCloseButtonVisible, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Navigation">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="TglBlock" Header="Block Navigation (StoryChanging)" />
+                            <Button HorizontalAlignment="Stretch" Click="RestartCurrent_Click" Content="Restart story" />
+                            <Button HorizontalAlignment="Stretch" Click="FirstUnseen_Click" Content="Go to first unseen" />
+                            <Button x:Name="ReplayButton" HorizontalAlignment="Stretch" Click="Replay_Click" Content="Replay all" Visibility="Collapsed" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <Grid HorizontalAlignment="Center" ColumnSpacing="32">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <dev:StoriesViewer x:Name="Viewer" Width="360" Height="640" BackTapFraction="0.3" CloseOnSwipeDown="True" Closed="Viewer_Closed" Completed="Viewer_Completed" DefaultDuration="0:0:5" HoldEnded="Viewer_HoldEnded" HoldStarted="Viewer_HoldStarted" HoldThreshold="0:0:0.25" ItemTemplate="{StaticResource StoryTemplate}" PauseOnFocusLost="True" PreloadCount="2" ReachedStart="Viewer_ReachedStart" SelectionChanged="Viewer_SelectionChanged" SkipFailedStories="True" StoryChanged="Viewer_StoryChanged" StoryChanging="Viewer_StoryChanging" StoryFailed="Viewer_StoryFailed" SwipedUp="Viewer_SwipedUp">
+                        <dev:StoriesViewer.HeaderContent>
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <PersonPicture Width="34" Height="34" DisplayName="Jane Doe" />
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock FontWeight="SemiBold" Foreground="{ThemeResource StoriesSampleForegroundBrush}" Text="jane.doe" />
+                                    <TextBlock FontSize="12" Foreground="{ThemeResource StoriesSampleForegroundBrush}" Opacity="0.75" Text="2h ago" />
+                                </StackPanel>
+                            </Grid>
+                        </dev:StoriesViewer.HeaderContent>
+
+                        <dev:StoriesViewer.FooterContent>
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox PlaceholderText="Send message" />
+                                <Button Grid.Column="1" Background="Transparent" BorderThickness="0" Click="Like_Click" Foreground="{ThemeResource StoriesSampleForegroundBrush}">
+                                    <FontIcon Glyph="&#xEB51;" />
+                                </Button>
+                            </Grid>
+                        </dev:StoriesViewer.FooterContent>
+                    </dev:StoriesViewer>
+
+                    <StackPanel Grid.Column="1" Width="240" VerticalAlignment="Center" Spacing="10">
+                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Stories viewer" />
+                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Tap the left edge to go back and the rest to go forward. Hold to pause. Swipe down closes. Arrows, Space and Esc work too." TextWrapping="Wrap" />
+                        <ProgressBar Maximum="1" Value="{x:Bind Viewer.Progress, Mode=OneWay}" />
+                        <TextBlock x:Name="Status" />
+                        <TextBlock x:Name="LogText" FontFamily="Consolas" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

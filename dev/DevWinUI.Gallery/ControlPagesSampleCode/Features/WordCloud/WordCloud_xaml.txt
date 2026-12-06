@@ -1,0 +1,13 @@
+<dev:WordCloud x:Name="Cloud"
+               Height="480"
+               BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+               BorderThickness="1"
+               CornerRadius="8"
+               FillMode="Gradient"
+               FillOpacity="0.85"
+               GradientHueShift="45"
+               Orientation="Mixed"
+               SelectionMode="Single"
+               SelectionVisual="Underline"
+               Shape="Rectangle"
+               WeightScale="Sqrt" />
