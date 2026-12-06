@@ -1,4 +1,4 @@
-﻿using Microsoft.UI.Dispatching;
+using Microsoft.UI.Dispatching;
 
 namespace DevWinUIGallery.Views;
 
@@ -21,7 +21,7 @@ public sealed partial class BackToTopPage : Page
         // Jump to the newest message every time it becomes visible.
         ChatList.Loaded += (_, _) => DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, ScrollChatToEnd);
 
-        for (int i = 0; i < 30; i++)
+        for (var i = 0; i < 30; i++)
         {
             ChatMessages.Add(CreateMessage());
         }
@@ -29,9 +29,9 @@ public sealed partial class BackToTopPage : Page
 
     public ObservableCollection<string> ChatMessages { get; } = [];
 
-    public IReadOnlyList<string> ChapterItems { get; } = Enumerable.Range(1, 8).Select(i => $"Item {i}").ToList();
+    public string[] ChapterItems { get; } = [.. Enumerable.Range(1, 8).Select(i => $"Item {i}")];
 
-    public IReadOnlyList<string> GalleryItems { get; } = Enumerable.Range(1, 40).Select(i => $"Card {i}").ToList();
+    public string[] GalleryItems { get; } = [.. Enumerable.Range(1, 40).Select(i => $"Card {i}")];
 
     private string FormatProgress(double progress)
     {
@@ -78,7 +78,7 @@ public sealed partial class BackToTopPage : Page
         // Returns true when the reader is away from the bottom. The badge then counts the new messages.
         bool isAway = ChatBackToTop.NotifyNewContent(count);
 
-        for (int i = 0; i < count; i++)
+        for (var i = 0; i < count; i++)
         {
             ChatMessages.Add(CreateMessage());
         }

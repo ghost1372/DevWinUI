@@ -19,7 +19,7 @@ public sealed partial class SignalStrengthPage : Page
             return "Offline";
         }
 
-        int bars = Math.Max(1, barCount);
+        var bars = Math.Max(1, barCount);
         return $"{Math.Clamp(level, 0, bars)} / {bars} bars, {quality}";
     }
 

@@ -13,64 +13,64 @@ public sealed partial class SparklinePage : Page
     private int _nextSample;
     private double _goldPrice = 2351.40;
 
-    public ObservableCollection<double> LiveValues { get; } = new(new double[]
-    {
+    public ObservableCollection<double> LiveValues { get; } =
+    [
         42, 48, 45, 58, 63, 55, 60, 72, 68, 75, 70, 82, 78, 64, 59, 66, 74, 81, 77, 85
-    });
+    ];
 
-    public ObservableCollection<double> LivePrevious { get; } = new(new double[]
-    {
+    public ObservableCollection<double> LivePrevious { get; } =
+    [
         38, 44, 47, 52, 58, 60, 57, 62, 66, 64, 69, 72, 70, 66, 61, 63, 68, 73, 75, 78
-    });
+    ];
 
-    public ObservableCollection<string> LiveLabels { get; } = new();
+    public ObservableCollection<string> LiveLabels { get; } = [];
 
-    public ObservableCollection<double> GoldPrices { get; } = new();
+    public ObservableCollection<double> GoldPrices { get; } = [];
 
     public double GoldPreviousClose { get; } = 2345.10;
 
-    public string[] Months { get; } = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
+    public string[] Months { get; } = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-    public string[] Days { get; } = Enumerable.Range(1, 14).Select(day => $"Nov {day}").ToArray();
+    public string[] Days { get; } = [.. Enumerable.Range(1, 14).Select(day => $"Nov {day}")];
 
-    public string[] Games { get; } = Enumerable.Range(1, 12).Select(game => $"Game {game}").ToArray();
+    public string[] Games { get; } = [.. Enumerable.Range(1, 12).Select(game => $"Game {game}")];
 
-    public string[] Hours { get; } = Enumerable.Range(0, 12).Select(hour => $"{hour * 2:00}:00").ToArray();
+    public string[] Hours { get; } = [.. Enumerable.Range(0, 12).Select(hour => $"{hour * 2:00}:00")];
 
-    public double[] Revenue { get; } = { 12, 15, 14, 18, 22, 20, 26, 29, 27, 33, 38, 41 };
+    public double[] Revenue { get; } = [12, 15, 14, 18, 22, 20, 26, 29, 27, 33, 38, 41];
 
-    public double[] RevenueLastYear { get; } = { 10, 13, 14, 15, 17, 19, 21, 24, 25, 27, 30, 33 };
+    public double[] RevenueLastYear { get; } = [10, 13, 14, 15, 17, 19, 21, 24, 25, 27, 30, 33];
 
-    public double[] Temperature { get; } = { 16, 15, 15, 17, 20, 23, 26, 27, 25, 22, 19, 17 };
+    public double[] Temperature { get; } = [16, 15, 15, 17, 20, 23, 26, 27, 25, 22, 19, 17];
 
     public double[] LargeSeries { get; } = CreateLargeSeries(LargePointCount);
 
     public int LargeSeriesCount { get; } = LargePointCount;
 
-    public double[] Churn { get; } = { 5.2, 5.0, 5.4, 4.9, 4.8, 4.6, 4.7, 4.3, 4.1, 4.0, 3.9, 3.8 };
+    public double[] Churn { get; } = [5.2, 5.0, 5.4, 4.9, 4.8, 4.6, 4.7, 4.3, 4.1, 4.0, 3.9, 3.8];
 
-    public double[] Traffic { get; } = { 320, 410, 380, 520, 610, 480, 540, 720, 690, 810, 760, 880, 640, 720 };
+    public double[] Traffic { get; } = [320, 410, 380, 520, 610, 480, 540, 720, 690, 810, 760, 880, 640, 720];
 
-    public double[] Profit { get; } = { 120, -40, 80, 160, -90, -30, 140, 210, 60, -70, 180, 220, 90, -20 };
+    public double[] Profit { get; } = [120, -40, 80, 160, -90, -30, 140, 210, 60, -70, 180, 220, 90, -20];
 
-    public double[] Matches { get; } = { 1, 1, -1, 1, 0, -1, 1, 1, 1, -1, 1, 1 };
+    public double[] Matches { get; } = [1, 1, -1, 1, 0, -1, 1, 1, 1, -1, 1, 1];
 
-    public double[] Servers { get; } = { 4, 4, 6, 6, 6, 8, 8, 5, 5, 5, 7, 7 };
+    public double[] Servers { get; } = [4, 4, 6, 6, 6, 8, 8, 5, 5, 5, 7, 7];
 
-    public double[] Cpu { get; } = { 22, 30, 28, 45, 38, 52, 41, 35, 48, 39, 33, 38 };
+    public double[] Cpu { get; } = [22, 30, 28, 45, 38, 52, 41, 35, 48, 39, 33, 38];
 
-    public double[] Memory { get; } = { 4.1, 4.3, 4.8, 5.2, 5.0, 5.6, 5.9, 6.1, 5.8, 6.0, 6.3, 6.2 };
+    public double[] Memory { get; } = [4.1, 4.3, 4.8, 5.2, 5.0, 5.6, 5.9, 6.1, 5.8, 6.0, 6.3, 6.2];
 
-    public double[] Latency { get; } = { 32, 41, 38, 55, 47, 39, 61, 44, 36, 50, 42, 38 };
+    public double[] Latency { get; } = [32, 41, 38, 55, 47, 39, 61, 44, 36, 50, 42, 38];
 
     public SparklinePage()
     {
-        for (int i = 0; i < LiveValues.Count; i++)
+        for (var i = 0; i < LiveValues.Count; i++)
         {
             LiveLabels.Add(NextSampleLabel());
         }
 
-        for (int i = 0; i < GoldWindow; i++)
+        for (var i = 0; i < GoldWindow; i++)
         {
             GoldPrices.Add(NextGoldPrice());
         }
@@ -126,7 +126,7 @@ public sealed partial class SparklinePage : Page
         var values = new double[count];
         double value = 100;
 
-        for (int i = 0; i < count; i++)
+        for (var i = 0; i < count; i++)
         {
             value += (random.NextDouble() - 0.5) * 4 + Math.Sin(i / 900d) * 0.8;
             values[i] = value;
@@ -143,7 +143,7 @@ public sealed partial class SparklinePage : Page
 
     private void UpdateGoldText()
     {
-        double change = _goldPrice - GoldPreviousClose;
+        var change = _goldPrice - GoldPreviousClose;
 
         GoldPriceText.Text = $"{_goldPrice:#,##0.00}";
         GoldChangeText.Text = $"{change:+0.00;-0.00;0.00} ({change / GoldPreviousClose:+0.00%;-0.00%;0.00%})";
@@ -199,8 +199,8 @@ public sealed partial class SparklinePage : Page
 
     private void AddPoint_Click(object sender, RoutedEventArgs e)
     {
-        double last = LiveValues.Count > 0 ? LiveValues[^1] : 50;
-        double lastPrevious = LivePrevious.Count > 0 ? LivePrevious[^1] : 50;
+        var last = LiveValues.Count > 0 ? LiveValues[^1] : 50;
+        var lastPrevious = LivePrevious.Count > 0 ? LivePrevious[^1] : 50;
         LiveLabels.Add(NextSampleLabel());
         LivePrevious.Add(Math.Clamp(lastPrevious + (_random.NextDouble() - 0.5) * 24, 0, 100));
         LiveValues.Add(Math.Clamp(last + (_random.NextDouble() - 0.5) * 30, 0, 100));
@@ -223,7 +223,7 @@ public sealed partial class SparklinePage : Page
         double value = 50;
         double previous = 50;
 
-        for (int i = 0; i < 24; i++)
+        for (var i = 0; i < 24; i++)
         {
             value = Math.Clamp(value + (_random.NextDouble() - 0.5) * 30, 0, 100);
             previous = Math.Clamp(previous + (_random.NextDouble() - 0.5) * 24, 0, 100);

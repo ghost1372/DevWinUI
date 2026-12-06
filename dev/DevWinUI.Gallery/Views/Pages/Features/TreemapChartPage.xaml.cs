@@ -50,9 +50,9 @@ public sealed partial class TreemapChartPage : Page
         return
         [
             new TreemapChartItem("Technology",
-            [
+            (TreemapChartItem[])[
                 new TreemapChartItem("Software",
-                [
+                (TreemapChartItem[])[
                     new TreemapChartItem("Cloud", 210, colorValue: 3.1),
                     new TreemapChartItem("Enterprise", 140, colorValue: 1.2),
                     new TreemapChartItem("Gaming", 70, colorValue: -0.8),
@@ -61,9 +61,9 @@ public sealed partial class TreemapChartPage : Page
                 new TreemapChartItem("Semiconductors", 180, colorValue: 4.2),
             ]),
             new TreemapChartItem("Finance",
-            [
+            (TreemapChartItem[])[
                 new TreemapChartItem("Banking",
-                [
+                (TreemapChartItem[])[
                     new TreemapChartItem("Retail Banking", 180, colorValue: -1.4),
                     new TreemapChartItem("Investment Banking", 130, colorValue: -2.2),
                 ]),
@@ -71,17 +71,17 @@ public sealed partial class TreemapChartPage : Page
                 new TreemapChartItem("Asset Management", 90, colorValue: 1.1),
             ]),
             new TreemapChartItem("Health",
-            [
+            (TreemapChartItem[])[
                 new TreemapChartItem("Pharma", 240, colorValue: 1.8),
                 new TreemapChartItem("Devices", 110, colorValue: -0.3),
             ]),
             new TreemapChartItem("Energy",
-            [
+            (TreemapChartItem[])[
                 new TreemapChartItem("Oil & Gas", 200, colorValue: -3.4),
                 new TreemapChartItem("Renewables", 120, colorValue: 2.7),
             ]),
             new TreemapChartItem("Consumer",
-            [
+            (TreemapChartItem[])[
                 new TreemapChartItem("Retail", 170, colorValue: 0.4),
                 new TreemapChartItem("Food & Beverage", 95, colorValue: -1.1),
             ]),

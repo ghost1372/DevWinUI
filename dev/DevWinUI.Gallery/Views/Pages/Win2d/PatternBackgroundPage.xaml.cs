@@ -26,10 +26,7 @@ public sealed partial class PatternBackgroundPage : Page
 
     private void SeedSlider_ValueChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
     {
-        if (Demo is not null)
-        {
-            Demo.Seed = (int)e.NewValue;
-        }
+        Demo?.Seed = (int)e.NewValue;
     }
 
     private void ControlExample_ResetRequested(object? sender, EventArgs e)

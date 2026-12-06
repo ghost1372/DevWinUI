@@ -42,7 +42,7 @@ public sealed partial class RadialMenuPiePage : Page
         Menu.Closed += (s, e) => StatusText.Text = "Closed";
     }
 
-    private static Brush B(uint argb)
+    private static SolidColorBrush B(uint argb)
     {
         return new SolidColorBrush(Microsoft.UI.ColorHelper.FromArgb((byte)(argb >> 24), (byte)(argb >> 16), (byte)(argb >> 8), (byte)argb));
     }
@@ -252,7 +252,7 @@ public sealed partial class RadialMenuPiePage : Page
         GalleryMenu.Opened += (s, e) => GalleryMenu.Expand(menu1, menu2);
     }
 
-    private UIElement CreateCenterTools()
+    private Canvas CreateCenterTools()
     {
         var foreground = B(0xFFFFFFFF);
         var canvas = new Canvas { Width = 60, Height = 60 };
@@ -395,7 +395,7 @@ public sealed partial class RadialMenuPiePage : Page
             "Camera", "Files", "Mail", "People", "Favorites", "Settings", "List"
         ];
 
-        for (int i = 0; i < glyphs.Length; i++)
+        for (var i = 0; i < glyphs.Length; i++)
         {
             RingMenu.Items.Add(new RadialMenuItem { Label = labels[i], Glyph = glyphs[i], IsChecked = i == 0 });
         }
@@ -497,7 +497,7 @@ public sealed partial class RadialMenuPiePage : Page
             "channel open", "engine output nominal", "scanning sector"
         ];
 
-        for (int i = 0; i < codes.Length; i++)
+        for (var i = 0; i < codes.Length; i++)
         {
             SystemsMenu.Items.Add(new RadialMenuItem { Label = codes[i], Description = info[i] });
         }

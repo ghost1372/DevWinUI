@@ -180,11 +180,8 @@ public sealed partial class KeyframeTimelinePage : Page
             track.PropertyChanged -= OnTrackPropertyChanged;
         }
 
-        if (_watched is not null)
-        {
-            _watched.PropertyChanged -= OnWatchedKeyframeChanged;
-            _watched = null;
-        }
+        _watched?.PropertyChanged -= OnWatchedKeyframeChanged;
+        _watched = null;
     }
 
     private void PlayButton_Click(object sender, RoutedEventArgs e)
@@ -233,10 +230,7 @@ public sealed partial class KeyframeTimelinePage : Page
 
     private void Timeline_SelectedKeyframeChanged(KeyframeTimeline sender, KeyframeTimelineKeyframe? keyframe)
     {
-        if (_watched is not null)
-        {
-            _watched.PropertyChanged -= OnWatchedKeyframeChanged;
-        }
+        _watched?.PropertyChanged -= OnWatchedKeyframeChanged;
 
         _watched = keyframe;
 

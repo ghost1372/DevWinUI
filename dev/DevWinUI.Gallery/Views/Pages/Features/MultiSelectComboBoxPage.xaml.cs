@@ -51,7 +51,7 @@ public sealed partial class MultiSelectComboBoxPage : Page
         var products = new List<Product>
         {
             new("Compass"),
-            new("Atlas", [new("Vector Search"), new("Atlas CLI")]),
+            new("Atlas", (Product[])[new("Vector Search"), new("Atlas CLI")]),
             new("Relational Migrator"),
         };
         ProductBox.DisplayMemberSelector = o => ((Product)o).Name;

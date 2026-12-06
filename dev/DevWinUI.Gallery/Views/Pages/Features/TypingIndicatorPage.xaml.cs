@@ -1,4 +1,4 @@
-namespace DevWinUIGallery.Views;
+﻿namespace DevWinUIGallery.Views;
 
 public sealed partial class TypingIndicatorPage : Page
 {
@@ -23,10 +23,7 @@ public sealed partial class TypingIndicatorPage : Page
 
     private void Indicator_IsActiveChanged(TypingIndicator sender, bool isActive)
     {
-        if (StatusText is not null)
-        {
-            StatusText.Text = isActive ? "Typing…" : "Stopped";
-        }
+        StatusText?.Text = isActive ? "Typing…" : "Stopped";
     }
 
     private void Indicator_Completed(TypingIndicator sender, object? args)

@@ -1,4 +1,4 @@
-﻿namespace DevWinUIGallery.Views;
+namespace DevWinUIGallery.Views;
 
 public sealed partial class ChordDiagramGroupPage : Page
 {

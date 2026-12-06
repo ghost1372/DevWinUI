@@ -1,4 +1,4 @@
-namespace DevWinUIGallery.Views;
+﻿namespace DevWinUIGallery.Views;
 
 public sealed partial class ThermometerGaugeLiquidPage : Page
 {
@@ -102,9 +102,6 @@ public sealed partial class ThermometerGaugeLiquidPage : Page
 
     private void ShowStatus(string label, double value)
     {
-        if (StatusText is not null)
-        {
-            StatusText.Text = $"{label}: {value:0.#}{Gauge?.Unit}";
-        }
+        StatusText?.Text = $"{label}: {value:0.#}{Gauge?.Unit}";
     }
 }

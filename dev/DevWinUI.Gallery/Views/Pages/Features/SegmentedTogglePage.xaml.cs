@@ -14,10 +14,10 @@ public sealed partial class SegmentedTogglePage : Page
         UpdateModeStatus();
     }
 
-    public IReadOnlyList<string> Sizes { get; } = ["Small", "Medium", "Large"];
+    public IReadOnlyList<string> Sizes { get; } = (string[])["Small", "Medium", "Large"];
 
     public IReadOnlyList<SegmentedToggleViewOption> Views { get; } =
-    [
+        (SegmentedToggleViewOption[])[
         new SegmentedToggleViewOption("List", "list"),
         new SegmentedToggleViewOption("Grid", "grid"),
         new SegmentedToggleViewOption("Details", "details")

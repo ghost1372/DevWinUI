@@ -1,4 +1,4 @@
-﻿using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
 
 namespace DevWinUIGallery.Views;
@@ -160,10 +160,7 @@ public sealed partial class StreamGraphPage : Page
 
     private void AnimateSwitch_Toggled(object sender, RoutedEventArgs e)
     {
-        if (Graph != null)
-        {
-            Graph.AnimationDuration = ((ToggleSwitch)sender).IsOn ? MorphDuration : TimeSpan.Zero;
-        }
+        Graph?.AnimationDuration = ((ToggleSwitch)sender).IsOn ? MorphDuration : TimeSpan.Zero;
     }
 
     private void Randomize_Click(object sender, RoutedEventArgs e)

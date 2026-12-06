@@ -9,7 +9,7 @@ public sealed partial class MinimapScrollViewerPage : Page
 
     private static readonly int[] DefaultMarkerLines = [40, 180, 330, 520];
 
-    private readonly List<int> _markerLines = new(DefaultMarkerLines);
+    private readonly List<int> _markerLines = [.. DefaultMarkerLines];
 
     public string Code { get; } = BuildCode();
 

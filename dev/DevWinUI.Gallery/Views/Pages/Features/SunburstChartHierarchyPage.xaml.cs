@@ -4,7 +4,7 @@ public sealed partial class SunburstChartHierarchyPage : Page
 {
     private const string NothingSelectedText = "Nothing selected";
 
-    public ObservableCollection<SunburstNode> Data { get; } = new(CreateData());
+    public ObservableCollection<SunburstNode> Data { get; } = [.. CreateData()];
 
     public SunburstChartHierarchyPage()
     {

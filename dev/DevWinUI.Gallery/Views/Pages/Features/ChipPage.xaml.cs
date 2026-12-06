@@ -15,7 +15,7 @@ public sealed partial class ChipPage : Page
         InitializeComponent();
     }
 
-    public ObservableCollection<string> Tags { get; } = new(DefaultTags);
+    public ObservableCollection<string> Tags { get; } = [.. DefaultTags];
 
     public ObservableCollection<string> Topics { get; } = ["Design", "Code", "Docs", "Testing"];
 
@@ -50,7 +50,7 @@ public sealed partial class ChipPage : Page
     private void RestoreRemoved(ChipGroup? group = null)
     {
         // Undo in reverse order so every chip returns to its original index.
-        for (int i = _removed.Count - 1; i >= 0; i--)
+        for (var i = _removed.Count - 1; i >= 0; i--)
         {
             var (owner, item, index) = _removed[i];
             if (group is not null && owner != group)

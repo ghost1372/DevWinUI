@@ -1,4 +1,4 @@
-﻿namespace DevWinUIGallery.Views;
+namespace DevWinUIGallery.Views;
 
 public sealed partial class DotMatrixDisplayPage : Page
 {
@@ -34,7 +34,7 @@ public sealed partial class DotMatrixDisplayPage : Page
     private void SpriteBoard_Loaded(object sender, RoutedEventArgs e)
     {
         string[] invader =
-        {
+        [
             "..#.....#..",
             "...#...#...",
             "..#######..",
@@ -43,13 +43,13 @@ public sealed partial class DotMatrixDisplayPage : Page
             "#.#######.#",
             "#.#.....#.#",
             "...##.##...",
-        };
+        ];
 
         // One byte per column, bit 0 is the top row. Three empty columns trail the sprite.
         var columns = new byte[invader[0].Length + 3];
-        for (int x = 0; x < invader[0].Length; x++)
+        for (var x = 0; x < invader[0].Length; x++)
         {
-            for (int y = 0; y < invader.Length; y++)
+            for (var y = 0; y < invader.Length; y++)
             {
                 if (invader[y][x] == '#')
                 {

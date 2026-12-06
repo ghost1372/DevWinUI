@@ -1,4 +1,4 @@
-﻿using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Windows.Foundation;
 
 namespace DevWinUIGallery.Views;
@@ -24,7 +24,7 @@ public sealed partial class SankeyDiagramPage : Page
             return;
         }
 
-        int index = Array.IndexOf(SankeySamples.Names, value as string);
+        var index = Array.IndexOf(SankeySamples.Names, value as string);
         if (index < 0 || index == _preset)
         {
             return;
@@ -96,13 +96,13 @@ public sealed partial class SankeyDiagramPage : Page
 
     private void OnNodeRightTapped(object? sender, SankeyNodeRightTappedEventArgs e)
     {
-        bool selected = Diagram.SelectedNodes.Contains(e.Node);
+        var selected = Diagram.SelectedNodes.Contains(e.Node);
         ShowMenu(e.Position, selected, () => Diagram.Select(e.Node), () => Diagram.Deselect(e.Node));
     }
 
     private void OnLinkRightTapped(object? sender, SankeyLinkRightTappedEventArgs e)
     {
-        bool selected = Diagram.SelectedLinks.Contains(e.Link);
+        var selected = Diagram.SelectedLinks.Contains(e.Link);
         ShowMenu(e.Position, selected, () => Diagram.Select(e.Link), () => Diagram.Deselect(e.Link));
     }
 

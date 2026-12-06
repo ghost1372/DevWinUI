@@ -1,4 +1,4 @@
-﻿using Microsoft.UI.Composition.SystemBackdrops;
+using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Xaml.Media;
 using WinRT.Interop;
 

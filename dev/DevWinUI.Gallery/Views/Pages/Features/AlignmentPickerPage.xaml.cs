@@ -1,4 +1,4 @@
-using Microsoft.UI.Xaml.Controls.Primitives;
+﻿using Microsoft.UI.Xaml.Controls.Primitives;
 
 namespace DevWinUIGallery.Views;
 
@@ -46,18 +46,12 @@ public sealed partial class AlignmentPickerPage : Page
 
     private void Radius_ValueChanged(object sender, RangeBaseValueChangedEventArgs e)
     {
-        if (Picker is not null)
-        {
-            Picker.CellCornerRadius = new CornerRadius(e.NewValue);
-        }
+        Picker?.CellCornerRadius = new CornerRadius(e.NewValue);
     }
 
     private void ShowPreview_Toggled(object sender, RoutedEventArgs e)
     {
-        if (PreviewPanel is not null)
-        {
-            PreviewPanel.Visibility = TglPreview.IsOn ? Visibility.Visible : Visibility.Collapsed;
-        }
+        PreviewPanel?.Visibility = TglPreview.IsOn ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void UpdateResult()

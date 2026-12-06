@@ -1,4 +1,4 @@
-﻿using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Controls.Primitives;
 
 namespace DevWinUIGallery.Views;
 
@@ -37,10 +37,7 @@ public sealed partial class SpeedDialPage : Page
 
     private void OpenGlyph_Toggled(object sender, RoutedEventArgs e)
     {
-        if (Dial is not null)
-        {
-            Dial.OpenGlyph = ((ToggleSwitch)sender).IsOn ? "\uE711" : null;
-        }
+        Dial?.OpenGlyph = ((ToggleSwitch)sender).IsOn ? "\uE711" : null;
     }
 
     private void BlockOpening_Toggled(object sender, RoutedEventArgs e)
