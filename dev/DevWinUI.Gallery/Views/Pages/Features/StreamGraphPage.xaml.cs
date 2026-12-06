@@ -57,8 +57,8 @@ public sealed partial class StreamGraphPage : Page
         Unloaded += (_, _) => _timer.Stop();
     }
 
-    public IReadOnlyList<StreamGraphPalette> Palettes { get; } =
-        [.. PaletteKeys.Select(key => (StreamGraphPalette)Application.Current.Resources[key])];
+    public List<StreamGraphPalette> Palettes { get; } =
+        PaletteKeys.Select(key => (StreamGraphPalette)Application.Current.Resources[key]).ToList();
 
     private void SyncLayerCount()
     {
