@@ -1,0 +1,37 @@
+<!-- IsInteractive="False" turns off hover and selection, handy for tiny inline charts -->
+<Grid ColumnSpacing="16">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="80" />
+        <ColumnDefinition Width="120" />
+        <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+    <TextBlock VerticalAlignment="Center"
+               Text="CPU" />
+    <dev:Sparkline Grid.Column="1"
+                   Height="28"
+                   IsInteractive="False"
+                   IsSmooth="True"
+                   Values="{x:Bind Cpu}" />
+    <TextBlock Grid.Column="2"
+               VerticalAlignment="Center"
+               Text="38%" />
+</Grid>
+
+<dev:Sparkline Height="28"
+               ChartType="Column"
+               ColumnCornerRadius="1"
+               ColumnSpacing="1"
+               IsInteractive="False"
+               Values="{x:Bind Memory}" />
+
+<dev:Sparkline Height="28"
+               ChartType="Dots"
+               IsInteractive="False"
+               StrokeThickness="1.5"
+               TrendColoring="Inverted"
+               Values="{x:Bind Latency}" />
+
+<dev:Sparkline Height="28"
+               ChartType="Area"
+               IsEnabled="False"
+               Values="{x:Bind Cpu}" />

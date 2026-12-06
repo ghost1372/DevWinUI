@@ -1,0 +1,21 @@
+<dev:TimeSpanPicker x:Name="DurationPicker"
+                    Header="Duration"
+                    Maximum="30.00:00:00"
+                    ValueChanged="DurationPicker_ValueChanged" />
+<StackPanel Orientation="Horizontal"
+            Spacing="8">
+    <TextBlock x:Name="DurationText"
+               VerticalAlignment="Center"
+               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+               Text="No value" />
+    <Button Click="ClearButton_Click"
+            Content="Clear" />
+</StackPanel>
+
+<!-- Choose which segments are shown -->
+<dev:TimeSpanPicker Header="Duration"
+                    IsDaysVisible="True"
+                    IsHoursVisible="True"
+                    IsMillisecondsVisible="True"
+                    IsMinutesVisible="True"
+                    IsSecondsVisible="True" />

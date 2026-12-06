@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.TimeSpanPickerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:ui="using:Microsoft.UI.Xaml"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="TimeSpanPicker" Description="A picker for durations with optional days, hours, minutes, seconds and milliseconds segments, a minimum and maximum, custom increments, a placeholder and a configurable icon." Doc="controls/timeSpanPicker">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Segments">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="TglDays" Header="Days" />
+                            <ToggleSwitch x:Name="TglHours" Header="Hours" IsOn="True" />
+                            <ToggleSwitch x:Name="TglMinutes" Header="Minutes" IsOn="True" />
+                            <ToggleSwitch x:Name="TglSeconds" Header="Seconds" IsOn="True" />
+                            <ToggleSwitch x:Name="TglMilliseconds" Header="Milliseconds" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <TextBox x:Name="TxtPlaceholder" Header="Placeholder Text" Text="Select a duration" />
+                            <ToggleSwitch x:Name="TglIcon" Header="Show Icon" IsOn="True" />
+                            <local:ChoiceOption x:Name="CmbIconPlacement" Header="Icon Placement" Value="{x:Bind dev:TimeSpanPickerIconPlacement.Right}" />
+                            <local:ChoiceOption x:Name="CmbTextAlignment" Header="Text Alignment" Value="{x:Bind ui:TextAlignment.Left}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="TglEnabled" Header="Enabled" IsOn="True" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Basic" CSharp="Features/TimeSpanPicker/TimeSpanPicker_cs.txt" Xaml="Features/TimeSpanPicker/TimeSpanPicker_xaml.txt">
+                        <StackPanel Margin="10" HorizontalAlignment="Left" Spacing="8">
+                            <dev:TimeSpanPicker x:Name="DurationPicker" Header="Duration" IconPlacement="{x:Bind ((dev:TimeSpanPickerIconPlacement)CmbIconPlacement.Value), Mode=OneWay}" IsDaysVisible="{x:Bind TglDays.IsOn, Mode=OneWay}" IsEnabled="{x:Bind TglEnabled.IsOn, Mode=OneWay}" IsHoursVisible="{x:Bind TglHours.IsOn, Mode=OneWay}" IsIconVisible="{x:Bind TglIcon.IsOn, Mode=OneWay}" IsMillisecondsVisible="{x:Bind TglMilliseconds.IsOn, Mode=OneWay}" IsMinutesVisible="{x:Bind TglMinutes.IsOn, Mode=OneWay}" IsSecondsVisible="{x:Bind TglSeconds.IsOn, Mode=OneWay}" Maximum="30.00:00:00" PlaceholderText="{x:Bind TxtPlaceholder.Text, Mode=OneWay}" TextAlignment="{x:Bind ((ui:TextAlignment)CmbTextAlignment.Value), Mode=OneWay}" ValueChanged="DurationPicker_ValueChanged" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock x:Name="DurationText" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="No value" />
+                                <Button Click="ClearButton_Click" Content="Clear" />
+                            </StackPanel>
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Timer" Xaml="Features/TimeSpanPicker/TimeSpanPickerTimer_xaml.txt">
+                        <dev:TimeSpanPicker Margin="10" HorizontalAlignment="Left" Header="Timer (minutes and seconds)" IsHoursVisible="False" Maximum="00:59:59" SecondIncrement="5" Value="00:05:00" />
+                    </local:Sample>
+
+                    <local:Sample Title="Range and increments" Xaml="Features/TimeSpanPicker/TimeSpanPickerRange_xaml.txt">
+                        <dev:TimeSpanPicker Margin="10" HorizontalAlignment="Left" Header="Meeting length" IsSecondsVisible="False" Maximum="08:00:00" Minimum="00:15:00" MinuteIncrement="15" PlaceholderText="Pick a length" />
+                    </local:Sample>
+
+                    <local:Sample Title="Days and milliseconds" CSharp="Features/TimeSpanPicker/TimeSpanPickerPrecise_cs.txt" Xaml="Features/TimeSpanPicker/TimeSpanPickerPrecise_xaml.txt">
+                        <dev:TimeSpanPicker x:Name="PrecisePicker" Margin="10" HorizontalAlignment="Left" Header="Retention with days and milliseconds" IsDaysVisible="True" IsMillisecondsVisible="True" Maximum="30.00:00:00" />
+                    </local:Sample>
+
+                    <local:Sample Title="Icon and alignment" Xaml="Features/TimeSpanPicker/TimeSpanPickerIcon_xaml.txt">
+                        <StackPanel Margin="10" HorizontalAlignment="Left" Spacing="16">
+                            <dev:TimeSpanPicker Width="220" Header="Custom icon on the left, centered text" IconPlacement="Left" TextAlignment="Center" Value="00:45:00">
+                                <dev:TimeSpanPicker.Icon>
+                                    <FontIconSource FontSize="14" Glyph="&#xE823;" />
+                                </dev:TimeSpanPicker.Icon>
+                            </dev:TimeSpanPicker>
+                            <dev:TimeSpanPicker Width="220" Header="No icon, right-aligned text" IsIconVisible="False" TextAlignment="Right" Value="01:30:00" />
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Disabled" Xaml="Features/TimeSpanPicker/TimeSpanPickerDisabled_xaml.txt">
+                        <dev:TimeSpanPicker Margin="10" HorizontalAlignment="Left" Header="Disabled" IsEnabled="False" Value="01:30:00" />
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

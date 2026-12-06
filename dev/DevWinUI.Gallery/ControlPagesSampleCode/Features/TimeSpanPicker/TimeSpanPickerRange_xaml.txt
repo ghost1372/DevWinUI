@@ -1,0 +1,6 @@
+<dev:TimeSpanPicker Header="Meeting length"
+                    IsSecondsVisible="False"
+                    Maximum="08:00:00"
+                    Minimum="00:15:00"
+                    MinuteIncrement="15"
+                    PlaceholderText="Pick a length" />

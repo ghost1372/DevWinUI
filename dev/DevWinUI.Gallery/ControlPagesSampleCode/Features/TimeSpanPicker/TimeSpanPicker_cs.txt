@@ -1,0 +1,18 @@
+private void DurationPicker_ValueChanged(TimeSpanPicker sender, TimeSpanPickerValueChangedEventArgs args)
+{
+    // args.OldValue / args.NewValue are nullable TimeSpan values
+    DurationText.Text = args.NewValue is TimeSpan value ? $"Selected: {value}" : "No value";
+}
+
+private void ClearButton_Click(object sender, RoutedEventArgs e)
+{
+    // Value is a TimeSpan?, null shows the placeholder text
+    DurationPicker.Value = null;
+}
+
+// Set the value from code
+DurationPicker.Value = TimeSpan.FromMinutes(5);
+
+// Limit the range
+DurationPicker.Minimum = TimeSpan.FromMinutes(15);
+DurationPicker.Maximum = TimeSpan.FromHours(8);

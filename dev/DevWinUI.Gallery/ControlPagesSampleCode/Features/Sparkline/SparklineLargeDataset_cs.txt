@@ -1,0 +1,22 @@
+public double[] LargeSeries { get; } = CreateLargeSeries(50_000);
+
+private static double[] CreateLargeSeries(int count)
+{
+    var random = new Random(7);
+    var values = new double[count];
+    double value = 100;
+
+    for (int i = 0; i < count; i++)
+    {
+        value += (random.NextDouble() - 0.5) * 4 + Math.Sin(i / 900d) * 0.8;
+        values[i] = value;
+    }
+
+    return values;
+}
+
+// How many points were actually drawn (0 when downsampling is off)
+int drawn = LargeSparkline.RenderedPointCount;
+
+// Draw every point instead of downsampling
+LargeSparkline.IsDownsamplingEnabled = false;

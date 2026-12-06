@@ -1,0 +1,29 @@
+private const int GoldWindow = 300;
+
+private readonly Random _random = new();
+private readonly DispatcherQueueTimer _goldTimer;
+private double _goldPrice = 2351.40;
+
+public ObservableCollection<double> GoldPrices { get; } = new();
+public double GoldPreviousClose { get; } = 2345.10;
+
+// Create the timer, 20 updates per second
+_goldTimer = DispatcherQueue.GetForCurrentThread().CreateTimer();
+_goldTimer.Interval = TimeSpan.FromMilliseconds(50);
+_goldTimer.Tick += GoldTimer_Tick;
+_goldTimer.Start();
+
+private void GoldTimer_Tick(DispatcherQueueTimer sender, object args)
+{
+    _goldPrice += (_random.NextDouble() - 0.5) * 0.8;
+    GoldPrices.Add(Math.Round(_goldPrice, 2));
+
+    // Keep a sliding window
+    if (GoldPrices.Count > GoldWindow)
+    {
+        GoldPrices.RemoveAt(0);
+    }
+}
+
+// Stop the timer when the page is unloaded
+_goldTimer.Stop();

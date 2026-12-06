@@ -1,0 +1,42 @@
+<!-- Target line with inverted trend coloring, lower is better -->
+<dev:Sparkline Height="64"
+               ChartType="Line"
+               IsSmooth="True"
+               ShowMaxMarker="True"
+               TargetValue="45"
+               TrendColoring="Inverted"
+               ValueFormat="0' ms'"
+               Values="{x:Bind Latency}" />
+
+<!-- Shaded range band -->
+<dev:Sparkline Height="64"
+               ChartType="Area"
+               IsSmooth="True"
+               RangeMaximum="24"
+               RangeMinimum="18"
+               TrendColoring="None"
+               ValueFormat="0' °C'"
+               Values="{x:Bind Temperature}" />
+
+<!-- Dashed previous period, hover shows both values -->
+<dev:Sparkline Height="64"
+               ChartType="Line"
+               IsSmooth="True"
+               PreviousValues="{x:Bind RevenueLastYear}"
+               ShowLastMarker="True"
+               ValueFormat="$0.0'k'"
+               Values="{x:Bind Revenue}" />
+
+<!-- Reference lines also work on column charts -->
+<dev:Sparkline Height="64"
+               ChartType="Column"
+               ColumnCornerRadius="3"
+               TargetValue="600"
+               ValueFormat="#,0' visits'"
+               Values="{x:Bind Traffic}" />
+
+<!-- Dash patterns -->
+<dev:Sparkline BaselineDashArray="2 2"
+               PreviousDashArray="4 3"
+               TargetDashArray="4 3"
+               Values="{x:Bind Revenue}" />

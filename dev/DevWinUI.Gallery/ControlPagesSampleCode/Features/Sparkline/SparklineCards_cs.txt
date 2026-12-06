@@ -1,0 +1,8 @@
+public string[] Months { get; } = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+public double[] Revenue { get; } = [12, 15, 14, 18, 22, 20, 26, 29, 27, 33, 38, 41];
+
+private void RevenueSparkline_PointInvoked(Sparkline sender, SparklinePointInvokedEventArgs args)
+{
+    // args.Index, args.Value and args.Label (from Labels)
+    RevenueStatus.Text = $"{args.Label}: ${args.Value:0.0}k";
+}

@@ -1,0 +1,13 @@
+<dev:Sparkline x:Name="LargeSparkline"
+               Height="96"
+               ChartType="Line"
+               IsDownsamplingEnabled="True"
+               ShowMaxMarker="True"
+               ShowMinMarker="True"
+               TrendColoring="None"
+               ValueFormat="0.0"
+               Values="{x:Bind LargeSeries}" />
+
+<!-- Limit how many points are drawn, 0 means automatic -->
+<dev:Sparkline MaxPoints="500"
+               Values="{x:Bind LargeSeries}" />

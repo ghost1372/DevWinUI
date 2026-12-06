@@ -1,0 +1,34 @@
+// Values, Labels and PreviousValues accept any IEnumerable, use an ObservableCollection to update the chart live
+public ObservableCollection<double> LiveValues { get; } = [42, 48, 45, 58, 63, 55, 60, 72, 68, 75];
+public ObservableCollection<double> LivePrevious { get; } = [38, 44, 47, 52, 58, 60, 57, 62, 66, 64];
+public ObservableCollection<string> LiveLabels { get; } = ["#1", "#2", "#3", "#4", "#5", "#6", "#7", "#8", "#9", "#10"];
+
+private void AddPoint_Click(object sender, RoutedEventArgs e)
+{
+    LiveLabels.Add("#11");
+    LivePrevious.Add(66);
+    LiveValues.Add(80);
+}
+
+// Hover, selection and trend
+double? hover = LiveSparkline.HoverValue;
+int selectedIndex = LiveSparkline.SelectedIndex;
+double? selectedValue = LiveSparkline.SelectedValue;
+SparklineTrend trend = LiveSparkline.Trend; // None, Up, Down or Flat
+
+// Select a point from code, -1 clears the selection
+LiveSparkline.SelectedIndex = 3;
+LiveSparkline.SelectedIndex = -1;
+
+// Replay the entrance animation
+LiveSparkline.PlayEntranceAnimation();
+
+// Compare with a previous period, null removes it
+LiveSparkline.PreviousValues = LivePrevious;
+LiveSparkline.PreviousValues = null;
+
+// Reference line and band, double.NaN hides them
+LiveSparkline.TargetValue = 75;
+LiveSparkline.RangeMinimum = 40;
+LiveSparkline.RangeMaximum = 60;
+LiveSparkline.TargetValue = double.NaN;

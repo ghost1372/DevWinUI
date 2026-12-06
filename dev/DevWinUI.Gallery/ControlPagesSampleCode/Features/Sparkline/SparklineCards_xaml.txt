@@ -1,0 +1,54 @@
+<StackPanel Spacing="8">
+    <TextBlock Text="Revenue" />
+    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}"
+               Text="$48.2k" />
+    <dev:Sparkline Height="64"
+                   ChartType="Line"
+                   IsSmooth="True"
+                   Labels="{x:Bind Months}"
+                   PointInvoked="RevenueSparkline_PointInvoked"
+                   ShowLastMarker="True"
+                   ValueFormat="$0.0'k'"
+                   Values="{x:Bind Revenue}" />
+    <TextBlock x:Name="RevenueStatus"
+               Text="Click a point to inspect it." />
+</StackPanel>
+
+<!-- Falling churn is good, so invert the trend coloring -->
+<dev:Sparkline Height="64"
+               IsSmooth="True"
+               ShowLastMarker="True"
+               TrendColoring="Inverted"
+               ValueFormat="0.0'%'"
+               Values="{x:Bind Churn}" />
+
+<!-- Area chart with min and max markers -->
+<dev:Sparkline Height="64"
+               ChartType="Area"
+               IsSmooth="True"
+               ShowMaxMarker="True"
+               ShowMinMarker="True"
+               ValueFormat="#,0' visits'"
+               Values="{x:Bind Traffic}" />
+
+<!-- Column chart, negative values use NegativeBrush -->
+<dev:Sparkline Height="64"
+               ChartType="Column"
+               ColumnCornerRadius="3"
+               Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+               ShowBaseline="True"
+               ValueFormat="+$#,0;-$#,0;$0"
+               Values="{x:Bind Profit}" />
+
+<!-- Win / Loss / Draw, values are 1, -1 and 0 -->
+<dev:Sparkline Height="48"
+               ChartType="WinLoss"
+               ValueFormat="'Win';'Loss';'Draw'"
+               Values="{x:Bind Matches}" />
+
+<!-- Step chart -->
+<dev:Sparkline Height="64"
+               ChartType="Step"
+               ShowLastMarker="True"
+               ValueFormat="0' servers'"
+               Values="{x:Bind Servers}" />

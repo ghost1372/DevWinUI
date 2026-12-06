@@ -1,0 +1,5 @@
+<dev:TimeSpanPicker x:Name="PrecisePicker"
+                    Header="Retention with days and milliseconds"
+                    IsDaysVisible="True"
+                    IsMillisecondsVisible="True"
+                    Maximum="30.00:00:00" />

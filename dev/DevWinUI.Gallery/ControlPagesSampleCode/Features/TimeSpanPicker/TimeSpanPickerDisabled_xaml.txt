@@ -1,0 +1,3 @@
+<dev:TimeSpanPicker Header="Disabled"
+                    IsEnabled="False"
+                    Value="01:30:00" />

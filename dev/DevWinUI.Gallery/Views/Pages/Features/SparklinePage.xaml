@@ -1,0 +1,269 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.SparklinePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:views="using:DevWinUIGallery.Views"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <Style x:Key="SampleCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+            <Setter Property="Padding" Value="20" />
+        </Style>
+
+        <Style x:Key="SampleCaptionStyle" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="Sparkline" Description="A compact chart that shows the shape of a series in a small space. It supports line, area, column, step, win/loss and dot charts, trend coloring, markers, target lines, range bands, a previous period, hover and selection, live data and large datasets." Doc="controls/sparkline">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Chart">
+                        <local:OptionPanel>
+                            <local:ChoiceOption x:Name="CmbChartType" Header="Chart Type" Value="{x:Bind dev:SparklineChartType.Area}" />
+                            <local:ChoiceOption x:Name="CmbTrendColoring" Header="Trend Coloring" Value="{x:Bind dev:SparklineTrendColoring.Normal}" />
+                            <Slider x:Name="SldColumnRadius" Header="Column Corner Radius" Maximum="8" Minimum="0" StepFrequency="1" Value="2" />
+                            <ToggleSwitch x:Name="TglSmooth" Header="Smooth" IsOn="True" />
+                            <ToggleSwitch x:Name="TglAnimation" Header="Entrance Animation" IsOn="True" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Markers and Lines">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="TglMarkers" Header="Min, Max and Last Markers" IsOn="True" />
+                            <ToggleSwitch x:Name="TglBaseline" Header="Baseline" />
+                            <ToggleSwitch x:Name="TglTarget" Header="Target Line" />
+                            <ToggleSwitch x:Name="TglRange" Header="Range Band" />
+                            <ToggleSwitch x:Name="TglPrevious" Header="Previous Period" Toggled="TglPrevious_Toggled" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Interaction">
+                        <local:OptionPanel>
+                            <ToggleSwitch x:Name="TglCursorLine" Header="Vertical Line" IsOn="True" />
+                            <ToggleSwitch x:Name="TglHoverMarker" Header="Hover Indicator" IsOn="True" />
+                            <ToggleSwitch x:Name="TglPointerOver" Header="Hover Background" IsOn="True" />
+                            <ToggleSwitch x:Name="TglValueLabel" Header="Value Label" IsOn="True" />
+                            <ToggleSwitch x:Name="TglSelection" Header="Selection" IsOn="True" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <local:ControlExample.Samples>
+                    <local:Sample Title="Interactive" CSharp="Features/Sparkline/Sparkline_cs.txt" Xaml="Features/Sparkline/Sparkline_xaml.txt">
+                        <StackPanel Margin="10" Spacing="16">
+                            <StackPanel Spacing="4">
+                                <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="{x:Bind views:SparklinePage.FormatHover(LiveSparkline.HoverValue), Mode=OneWay}" />
+                                <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="{x:Bind views:SparklinePage.FormatSelection(LiveSparkline.SelectedIndex, LiveSparkline.SelectedValue), Mode=OneWay}" />
+                                <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="{x:Bind views:SparklinePage.FormatTrend(LiveSparkline.Trend), Mode=OneWay}" />
+                            </StackPanel>
+
+                            <dev:Sparkline x:Name="LiveSparkline" Height="140" BaselineValue="50" ChartType="{x:Bind ((dev:SparklineChartType)CmbChartType.Value), Mode=OneWay}" ColumnCornerRadius="{x:Bind SldColumnRadius.Value, Mode=OneWay}" IsEntranceAnimationEnabled="{x:Bind TglAnimation.IsOn, Mode=OneWay}" IsSelectionEnabled="{x:Bind TglSelection.IsOn, Mode=OneWay}" IsSmooth="{x:Bind TglSmooth.IsOn, Mode=OneWay}" Labels="{x:Bind LiveLabels}" Maximum="100" Minimum="0" RangeMaximum="{x:Bind views:SparklinePage.ToRangeMaximum(TglRange.IsOn), Mode=OneWay}" RangeMinimum="{x:Bind views:SparklinePage.ToRangeMinimum(TglRange.IsOn), Mode=OneWay}" ShowBaseline="{x:Bind TglBaseline.IsOn, Mode=OneWay}" ShowCursorLine="{x:Bind TglCursorLine.IsOn, Mode=OneWay}" ShowHoverMarker="{x:Bind TglHoverMarker.IsOn, Mode=OneWay}" ShowLastMarker="{x:Bind TglMarkers.IsOn, Mode=OneWay}" ShowMaxMarker="{x:Bind TglMarkers.IsOn, Mode=OneWay}" ShowMinMarker="{x:Bind TglMarkers.IsOn, Mode=OneWay}" ShowPointerOverBackground="{x:Bind TglPointerOver.IsOn, Mode=OneWay}" ShowValueLabel="{x:Bind TglValueLabel.IsOn, Mode=OneWay}" TargetValue="{x:Bind views:SparklinePage.ToTarget(TglTarget.IsOn), Mode=OneWay}" TrendColoring="{x:Bind ((dev:SparklineTrendColoring)CmbTrendColoring.Value), Mode=OneWay}" ValueFormat="0.0" Values="{x:Bind LiveValues}" />
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Click="AddPoint_Click" Content="Add point" />
+                                <Button Click="Randomize_Click" Content="Randomize" />
+                                <Button Click="ClearSelection_Click" Content="Clear selection" />
+                                <Button Click="Replay_Click" Content="Replay animation" />
+                            </StackPanel>
+
+                            <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Keyboard: Left/Right move, Home/End jump, Enter or Space select, Esc clears." TextWrapping="Wrap" />
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="KPI cards" CSharp="Features/Sparkline/SparklineCards_cs.txt" Xaml="Features/Sparkline/SparklineCards_xaml.txt">
+                        <Grid Margin="10" ColumnSpacing="16" RowSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Border Style="{StaticResource SampleCardStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Revenue" />
+                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="$48.2k" />
+                                    <dev:Sparkline Height="64" ChartType="Line" IsSmooth="True" Labels="{x:Bind Months}" PointInvoked="RevenueSparkline_PointInvoked" ShowLastMarker="True" ValueFormat="$0.0'k'" Values="{x:Bind Revenue}" />
+                                    <TextBlock x:Name="RevenueStatus" Style="{StaticResource SampleCaptionStyle}" Text="Rising, so the trend turns it green. Click a point to inspect it." TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1" Style="{StaticResource SampleCardStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Churn" />
+                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="3.8%" />
+                                    <dev:Sparkline Height="64" ChartType="Line" IsSmooth="True" Labels="{x:Bind Months}" ShowLastMarker="True" TrendColoring="Inverted" ValueFormat="0.0'%'" Values="{x:Bind Churn}" />
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Falling churn is good, so the colouring is inverted." TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="1" Style="{StaticResource SampleCardStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Traffic" />
+                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="12.4k visits" />
+                                    <dev:Sparkline Height="64" ChartType="Area" IsSmooth="True" Labels="{x:Bind Days}" ShowMaxMarker="True" ShowMinMarker="True" ValueFormat="#,0' visits'" Values="{x:Bind Traffic}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource SampleCardStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Daily profit" />
+                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="+$1.2k" />
+                                    <dev:Sparkline Height="64" ChartType="Column" ColumnCornerRadius="3" Foreground="{ThemeResource SystemFillColorSuccessBrush}" Labels="{x:Bind Days}" PointInvoked="ProfitSparkline_PointInvoked" ShowBaseline="True" ValueFormat="+$#,0;-$#,0;$0" Values="{x:Bind Profit}" />
+                                    <TextBlock x:Name="ProfitStatus" Style="{StaticResource SampleCaptionStyle}" Text="Click a column to inspect it" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="2" Style="{StaticResource SampleCardStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Last 12 games" />
+                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="8W 3L 1D" />
+                                    <dev:Sparkline Height="48" ChartType="WinLoss" Labels="{x:Bind Games}" ValueFormat="'Win';'Loss';'Draw'" Values="{x:Bind Matches}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource SampleCardStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Active servers" />
+                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="7 running" />
+                                    <dev:Sparkline Height="64" ChartType="Step" Labels="{x:Bind Hours}" ShowLastMarker="True" ValueFormat="0' servers'" Values="{x:Bind Servers}" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </local:Sample>
+
+                    <local:Sample Title="Targets, ranges and previous period" Xaml="Features/Sparkline/SparklineReference_xaml.txt">
+                        <Grid Margin="10" ColumnSpacing="16" RowSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Border Style="{StaticResource SampleCardStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Response time" />
+                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="38 ms" />
+                                    <dev:Sparkline Height="64" ChartType="Line" IsSmooth="True" Labels="{x:Bind Hours}" ShowMaxMarker="True" TargetValue="45" TrendColoring="Inverted" ValueFormat="0' ms'" Values="{x:Bind Latency}" />
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="The target line marks the 45 ms threshold." TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1" Style="{StaticResource SampleCardStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Temperature" />
+                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="17 °C" />
+                                    <dev:Sparkline Height="64" ChartType="Area" IsSmooth="True" Labels="{x:Bind Hours}" RangeMaximum="24" RangeMinimum="18" TrendColoring="None" ValueFormat="0' °C'" Values="{x:Bind Temperature}" />
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="The shaded band is the 18 to 24 °C comfort range." TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="1" Style="{StaticResource SampleCardStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Revenue vs last year" />
+                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="$41.0k" />
+                                    <dev:Sparkline Height="64" ChartType="Line" IsSmooth="True" Labels="{x:Bind Months}" PreviousValues="{x:Bind RevenueLastYear}" ShowLastMarker="True" ValueFormat="$0.0'k'" Values="{x:Bind Revenue}" />
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="The dashed line is the previous period. Hover to compare both values." TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource SampleCardStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Traffic vs goal" />
+                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="880 visits" />
+                                    <dev:Sparkline Height="64" ChartType="Column" ColumnCornerRadius="3" Labels="{x:Bind Days}" TargetValue="600" ValueFormat="#,0' visits'" Values="{x:Bind Traffic}" />
+                                    <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Reference lines also work on column charts." TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </local:Sample>
+
+                    <local:Sample Title="Large dataset" CSharp="Features/Sparkline/SparklineLargeDataset_cs.txt" Xaml="Features/Sparkline/SparklineLargeDataset_xaml.txt">
+                        <StackPanel Margin="10" Spacing="12">
+                            <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="{x:Bind views:SparklinePage.FormatRendered(LargeSparkline.RenderedPointCount, LargeSeriesCount), Mode=OneWay}" />
+                            <dev:Sparkline x:Name="LargeSparkline" Height="96" ChartType="Line" IsDownsamplingEnabled="{x:Bind TglDownsample.IsOn, Mode=OneWay}" ShowMaxMarker="True" ShowMinMarker="True" TrendColoring="None" ValueFormat="0.0" Values="{x:Bind LargeSeries}" />
+                            <ToggleSwitch x:Name="TglDownsample" Header="Downsampling" IsOn="True" />
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Live feed" CSharp="Features/Sparkline/SparklineLiveFeed_cs.txt" Xaml="Features/Sparkline/SparklineLiveFeed_xaml.txt">
+                        <StackPanel Margin="10" Spacing="12">
+                            <TextBlock Style="{StaticResource SampleCaptionStyle}" Text="Simulated gold price, 20 updates per second. The dashed line is the previous close." />
+
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <TextBlock x:Name="GoldPriceText" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                <TextBlock x:Name="GoldChangeText" VerticalAlignment="Bottom" Style="{StaticResource SampleCaptionStyle}" />
+                            </StackPanel>
+
+                            <dev:Sparkline Height="96" ChartType="Line" IsEntranceAnimationEnabled="False" Loaded="GoldSparkline_Loaded" ShowLastMarker="True" TargetDashArray="4 3" TargetValue="{x:Bind GoldPreviousClose}" TrendColoring="Normal" Unloaded="GoldSparkline_Unloaded" ValueFormat="#,##0.00" Values="{x:Bind GoldPrices}" />
+
+                            <ToggleSwitch x:Name="GoldLiveSwitch" Header="Live" IsOn="True" Toggled="GoldLive_Toggled" />
+                        </StackPanel>
+                    </local:Sample>
+
+                    <local:Sample Title="Inline" Xaml="Features/Sparkline/SparklineInline_xaml.txt">
+                        <StackPanel Margin="10" Spacing="12">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" Text="CPU" />
+                                <dev:Sparkline Grid.Column="1" Height="28" IsInteractive="False" IsSmooth="True" Values="{x:Bind Cpu}" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="38%" />
+                            </Grid>
+
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" Text="Memory" />
+                                <dev:Sparkline Grid.Column="1" Height="28" ChartType="Column" ColumnCornerRadius="1" ColumnSpacing="1" IsInteractive="False" Values="{x:Bind Memory}" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="6.2 GB" />
+                            </Grid>
+
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" Text="Latency" />
+                                <dev:Sparkline Grid.Column="1" Height="28" ChartType="Dots" IsInteractive="False" StrokeThickness="1.5" TrendColoring="Inverted" Values="{x:Bind Latency}" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="38 ms" />
+                            </Grid>
+
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" Text="Disabled" />
+                                <dev:Sparkline Grid.Column="1" Height="28" ChartType="Area" IsEnabled="False" Values="{x:Bind Cpu}" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="n/a" />
+                            </Grid>
+                        </StackPanel>
+                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

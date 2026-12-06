@@ -1,0 +1,5 @@
+<dev:TimeSpanPicker Header="Timer (minutes and seconds)"
+                    IsHoursVisible="False"
+                    Maximum="00:59:59"
+                    SecondIncrement="5"
+                    Value="00:05:00" />

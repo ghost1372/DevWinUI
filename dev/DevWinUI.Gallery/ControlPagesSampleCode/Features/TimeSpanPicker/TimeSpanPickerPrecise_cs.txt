@@ -1,0 +1,2 @@
+// 2 days, 6 hours, 30 minutes, 0 seconds and 250 milliseconds
+PrecisePicker.Value = new TimeSpan(2, 6, 30, 0, 250);

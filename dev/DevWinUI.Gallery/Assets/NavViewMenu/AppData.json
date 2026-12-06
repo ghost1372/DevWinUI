@@ -209,6 +209,20 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.TimeSpanPickerPage",
+          "Title": "Time Span Picker",
+          "Subtitle": "Pick a duration with days, hours, minutes, seconds and milliseconds",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/TimePicker.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SparklinePage",
+          "Title": "Sparkline",
+          "Subtitle": "Compact interactive charts with trend coloring, markers, targets and live data",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.ScreenRulerPage",
           "Title": "Screen Ruler",
           "Subtitle": "Measure anything on screen, including other apps, with bounds and spacing modes",

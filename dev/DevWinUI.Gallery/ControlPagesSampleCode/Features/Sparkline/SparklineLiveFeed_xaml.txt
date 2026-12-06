@@ -1,0 +1,9 @@
+<dev:Sparkline Height="96"
+               ChartType="Line"
+               IsEntranceAnimationEnabled="False"
+               ShowLastMarker="True"
+               TargetDashArray="4 3"
+               TargetValue="{x:Bind GoldPreviousClose}"
+               TrendColoring="Normal"
+               ValueFormat="#,##0.00"
+               Values="{x:Bind GoldPrices}" />

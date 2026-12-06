@@ -1,0 +1,34 @@
+<dev:Sparkline x:Name="LiveSparkline"
+               Height="140"
+               BaselineValue="50"
+               ChartType="Area"
+               IsSmooth="True"
+               Labels="{x:Bind LiveLabels}"
+               Maximum="100"
+               Minimum="0"
+               ShowLastMarker="True"
+               ShowMaxMarker="True"
+               ShowMinMarker="True"
+               ValueFormat="0.0"
+               Values="{x:Bind LiveValues}" />
+
+<!-- Hover and selection state can be read from the control -->
+<TextBlock Text="{x:Bind LiveSparkline.HoverValue, Mode=OneWay}" />
+<TextBlock Text="{x:Bind LiveSparkline.SelectedValue, Mode=OneWay}" />
+<TextBlock Text="{x:Bind LiveSparkline.Trend, Mode=OneWay}" />
+
+<!-- Chart types: Line, Area, Column, Step, WinLoss, Dots -->
+<dev:Sparkline ChartType="Column"
+               ColumnCornerRadius="3"
+               Values="{x:Bind LiveValues}" />
+
+<!-- Trend coloring: None, Normal, Inverted -->
+<dev:Sparkline TrendColoring="Inverted"
+               Values="{x:Bind LiveValues}" />
+
+<!-- Reference line, range band and previous period -->
+<dev:Sparkline PreviousValues="{x:Bind LivePrevious}"
+               RangeMaximum="60"
+               RangeMinimum="40"
+               TargetValue="75"
+               Values="{x:Bind LiveValues}" />
