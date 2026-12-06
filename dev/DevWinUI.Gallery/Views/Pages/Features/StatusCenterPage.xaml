@@ -11,7 +11,7 @@
 
     <ScrollViewer>
         <StackPanel Margin="10" dev:PanelAttach.ChildrenTransitions="Default" Spacing="10">
-            <local:ControlExample Title="Status center" CSharp="Features/StatusCenterPage_cs.txt" Doc="controls/statusCenter">
+            <local:ControlExample Title="Status center" CSharp="Features/Others/StatusCenterPage_cs.txt" Doc="controls/statusCenter">
                 <local:ControlExample.XamlCode>
                     <x:String>&lt;dev:StatusCenterButton x:Name="StatusCenterButtonSample" /&gt;</x:String>
                 </local:ControlExample.XamlCode>
@@ -42,7 +42,7 @@
                         </local:OptionPanel>
                     </local:OptionGroup>
                 </local:ControlExample.OptionGroups>
-                <dev:StatusCenterButton x:Name="StatusCenterButtonSample" VerticalAlignment="Top" FlyoutPlacement="{x:Bind ((primitives:FlyoutPlacementMode)CmbFlyoutPlacement.Value), Mode=OneWay}" SizeUnitFormat="{x:Bind ((dev:SizeUnitTypes)CmbSizeUnit.Value), Mode=OneWay}" NoItemsText="{x:Bind TxtNoItemsText.Text, Mode=TwoWay}" />
+                <dev:StatusCenterButton x:Name="StatusCenterButtonSample" VerticalAlignment="Top" FlyoutPlacement="{x:Bind ((primitives:FlyoutPlacementMode)CmbFlyoutPlacement.Value), Mode=OneWay}" NoItemsText="{x:Bind TxtNoItemsText.Text, Mode=TwoWay}" SizeUnitFormat="{x:Bind ((dev:SizeUnitTypes)CmbSizeUnit.Value), Mode=OneWay}" />
             </local:ControlExample>
         </StackPanel>
     </ScrollViewer>
