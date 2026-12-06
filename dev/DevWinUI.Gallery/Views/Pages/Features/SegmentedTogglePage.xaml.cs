@@ -1,4 +1,4 @@
-namespace DevWinUIGallery.Views;
+﻿namespace DevWinUIGallery.Views;
 
 public sealed partial class SegmentedTogglePage : Page
 {
@@ -94,6 +94,7 @@ public sealed partial class SegmentedTogglePage : Page
     }
 }
 
+[WinRT.GeneratedBindableCustomProperty]
 public sealed partial class SegmentedToggleViewOption
 {
     public SegmentedToggleViewOption(string name, string key)
