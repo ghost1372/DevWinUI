@@ -13,12 +13,14 @@
         <StackPanel Padding="24" Spacing="16">
             <local:ControlExample Title="PointerOverlay" Description="Dims the area around the mouse pointer and leaves a shaped spotlight cutout. App scope dims the control's area of the window only, Screen scope dims the whole desktop and is click-through." Doc="controls/pointerOverlay">
                 <local:ControlExample.Options>
-                    <ToggleSwitch x:Name="TglFollow" Header="Follow Pointer" />
-                    <local:ChoiceOption x:Name="CmbScope" Header="Tracking Scope" Value="{x:Bind dev:PointerOverlayTrackingScope.App}" />
-                    <local:ChoiceOption x:Name="CmbShape" Header="Shape" Value="{x:Bind dev:PointerOverlayShape.Circle}" />
-                    <Slider x:Name="SldSize" Header="Size" Maximum="400" Minimum="80" Value="200" />
-                    <Slider x:Name="SldCornerRadius" Header="Corner Radius (Rounded Rectangle)" Maximum="48" Minimum="0" Value="8" />
-                    <Slider x:Name="SldOutline" Header="Outline Thickness" Maximum="8" Minimum="0" StepFrequency="1" Value="2" />
+                    <local:OptionGroup>
+                        <ToggleSwitch x:Name="TglFollow" Header="Follow Pointer" />
+                        <local:ChoiceOption x:Name="CmbScope" Header="Tracking Scope" Value="{x:Bind dev:PointerOverlayTrackingScope.App}" />
+                        <local:ChoiceOption x:Name="CmbShape" Header="Shape" Value="{x:Bind dev:PointerOverlayShape.Circle}" />
+                        <Slider x:Name="SldSize" Header="Size" Maximum="400" Minimum="80" Value="200" />
+                        <Slider x:Name="SldCornerRadius" Header="Corner Radius (Rounded Rectangle)" Maximum="48" Minimum="0" Value="8" />
+                        <Slider x:Name="SldOutline" Header="Outline Thickness" Maximum="8" Minimum="0" StepFrequency="1" Value="2" />
+                    </local:OptionGroup>
                 </local:ControlExample.Options>
 
                 <local:ControlExample.Samples>
