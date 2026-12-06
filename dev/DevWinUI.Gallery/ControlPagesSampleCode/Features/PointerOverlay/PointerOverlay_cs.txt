@@ -1,0 +1,20 @@
+// Start and stop following the pointer
+Pointer.IsOpen = true;
+Pointer.IsOpen = false;
+
+// Shape and size of the cutout
+Pointer.CutoutShape = PointerOverlayShape.Star;
+Pointer.CutoutSize = new Size(240, 240);   // Windows.Foundation.Size
+Pointer.CutoutCornerRadius = 12;           // used by RoundedRectangle
+
+// App dims this control's area only, Screen dims the whole desktop and is click-through
+Pointer.TrackingScope = PointerOverlayTrackingScope.Screen;
+
+// Colors, leave null to use the theme defaults
+Pointer.OverlayBrush = new SolidColorBrush(Microsoft.UI.Colors.Black) { Opacity = 0.6 };
+Pointer.OutlineBrush = new SolidColorBrush(Microsoft.UI.Colors.Orange);
+Pointer.OutlineThickness = 3;
+
+// Fill the combo boxes from the enums
+ShapeComboBox.ItemsSource = Enum.GetValues<PointerOverlayShape>();
+ScopeComboBox.ItemsSource = Enum.GetValues<PointerOverlayTrackingScope>();

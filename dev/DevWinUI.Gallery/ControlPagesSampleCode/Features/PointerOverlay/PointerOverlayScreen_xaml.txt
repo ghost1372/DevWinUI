@@ -1,0 +1,8 @@
+<!-- Screen scope dims the whole desktop and is click-through -->
+<ToggleSwitch x:Name="ScreenSwitch"
+              Header="Follow pointer on the whole screen" />
+
+<dev:PointerOverlay CutoutShape="Rectangle"
+                    CutoutSize="320,200"
+                    IsOpen="{x:Bind ScreenSwitch.IsOn, Mode=OneWay}"
+                    TrackingScope="Screen" />

@@ -1,0 +1,6 @@
+<dev:PointerOverlay CutoutShape="Star"
+                    CutoutSize="160,160"
+                    IsOpen="True"
+                    OutlineBrush="Orange"
+                    OutlineThickness="3"
+                    OverlayBrush="#CC0B1E3F" />

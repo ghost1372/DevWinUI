@@ -1,0 +1,20 @@
+<!-- Place the overlay on top of the content it should dim.
+     App scope dims only the area covered by the PointerOverlay control. -->
+<Grid>
+    <StackPanel Spacing="12">
+        <TextBlock Text="Spotlight demo" />
+        <Button Content="Standard" />
+    </StackPanel>
+
+    <dev:PointerOverlay CutoutCornerRadius="8"
+                        CutoutShape="Circle"
+                        CutoutSize="200,200"
+                        IsOpen="True"
+                        OutlineThickness="2"
+                        TrackingScope="App" />
+</Grid>
+
+<!-- Shapes: RoundedRectangle, Rectangle, Circle, Ellipse, Diamond, Hexagon, Star -->
+<dev:PointerOverlay CutoutShape="Hexagon"
+                    CutoutSize="240,240"
+                    IsOpen="True" />
