@@ -1,3 +1,4 @@
+﻿using Microsoft.UI.Xaml.Controls.Primitives;
 using Windows.Foundation;
 
 namespace DevWinUIGallery.Views;
