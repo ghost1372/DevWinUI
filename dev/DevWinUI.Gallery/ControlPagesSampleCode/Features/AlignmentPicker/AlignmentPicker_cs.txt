@@ -1,0 +1,28 @@
+private void Picker_AnchorChanged(AlignmentPicker sender, AlignmentPickerAnchorPositionChangedEventArgs args)
+{
+    // args.OldAnchor / args.NewAnchor
+    ResultText.Text = $"{Picker.SelectedAnchor} (Horizontal: {Picker.HorizontalAnchor}, Vertical: {Picker.VerticalAnchor})";
+}
+
+private void Picker_SelectionChanged(AlignmentPicker sender, AlignmentPickerAnchorCellChangedEventArgs args)
+{
+    // args.OldCell / args.NewCell are (Row, Column) pairs
+    ResultText.Text = $"Row {args.NewCell.Row + 1}, column {args.NewCell.Column + 1} of {Picker.Rows}×{Picker.Columns}";
+}
+
+// Choose an anchor from code
+Picker.SelectAnchor(AlignmentPickerAnchorPosition.BottomRight);
+Picker.SetAnchor(HorizontalAlignment.Left, VerticalAlignment.Top);
+Picker.SelectCell(row: 0, column: 2);
+
+// Convert between alignments and anchors
+AlignmentPickerAnchorPosition anchor = AlignmentPicker.FromAlignment(HorizontalAlignment.Center, VerticalAlignment.Bottom);
+
+// Grid size and look
+Picker.Rows = 4;
+Picker.Columns = 4;
+Picker.AllowedAxes = AlignmentPickerAnchorAxes.Horizontal;   // lock to one axis
+Picker.IndicatorStyle = AlignmentPickerAnchorIndicatorStyle.Positioned;
+Picker.Shape = AlignmentPickerAnchorShape.Cross;
+Picker.Glyph = "●";
+Picker.CellCornerRadius = new CornerRadius(8);

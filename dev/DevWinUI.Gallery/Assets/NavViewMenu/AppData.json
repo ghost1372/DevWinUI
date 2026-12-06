@@ -209,6 +209,20 @@
       "IsSpecialSection": false,
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.AlignmentPickerPage",
+          "Title": "Alignment Picker",
+          "Subtitle": "A grid picker for choosing an anchor or alignment with drag selection, axis locking and configurable rows, columns and indicators",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/LayoutTransformControl.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.EasingPickerPage",
+          "Title": "Easing Picker",
+          "Subtitle": "Browse, search and preview easing functions on an animated graph, then copy the XAML or run it on a real element",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/EasingFunction.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.StoriesViewerPage",
           "Title": "Stories Viewer",
           "Subtitle": "A full-screen stories viewer with segmented progress, tap and hold gestures, swipe to close and keyboard support",

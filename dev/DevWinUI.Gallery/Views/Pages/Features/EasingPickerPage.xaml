@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.EasingPickerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="EasingPicker" CSharp="Features/EasingPicker/EasingPicker_cs.txt" Description="Browse, search and preview easing functions on an animated graph, then copy the XAML or run the selected easing on a real element." Doc="controls/easingPicker" ResetRequested="ControlExample_ResetRequested" Xaml="Features/EasingPicker/EasingPicker_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Display">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Preset List" IsOn="{x:Bind Picker.IsPresetListVisible, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Search Box" IsOn="{x:Bind Picker.IsSearchBoxVisible, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Value Markers" IsOn="{x:Bind Picker.ShowTicks, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Value Text" IsOn="{x:Bind Picker.IsValueTextVisible, Mode=TwoWay}" />
+                            <ToggleSwitch Header="XAML Snippet" IsOn="{x:Bind Picker.IsXamlSnippetVisible, Mode=TwoWay}" />
+                            <NumberBox Header="Graph Width" Minimum="100" PlaceholderText="Auto" Value="{x:Bind Picker.GraphWidth, Mode=TwoWay}" />
+                            <NumberBox Header="Graph Height" Minimum="100" PlaceholderText="Auto" Value="{x:Bind Picker.GraphHeight, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Text">
+                        <local:OptionPanel>
+                            <TextBox Header="Search Placeholder" Text="{x:Bind Picker.SearchPlaceholderText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Header="No Results Text" Text="{x:Bind Picker.NoResultsText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Presets">
+                        <local:OptionPanel>
+                            <RadioButtons x:Name="PresetSourceSelector" Header="Preset Source" SelectedIndex="0" SelectionChanged="PresetSourceSelector_SelectionChanged">
+                                <x:String>Built-in</x:String>
+                                <x:String>Custom</x:String>
+                                <x:String>Both</x:String>
+                            </RadioButtons>
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Animation">
+                        <local:OptionPanel>
+                            <Slider Header="{x:Bind FormatDuration(Picker.DurationSeconds), Mode=OneWay}" Maximum="3" Minimum="0.3" SmallChange="0.1" StepFrequency="0.1" Value="{x:Bind Picker.DurationSeconds, Mode=TwoWay}" />
+                            <Button HorizontalAlignment="Stretch" Click="Pause_Click" Content="Pause" />
+                            <Button HorizontalAlignment="Stretch" Click="Play_Click" Content="Play" />
+                            <Button HorizontalAlignment="Stretch" Click="CopyXaml_Click" Content="Copy XAML" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="16">
+                    <dev:EasingPicker x:Name="Picker" VerticalAlignment="Top" DurationSeconds="1.2" SelectionChanged="Picker_SelectionChanged" />
+
+                    <TextBlock x:Name="ResultText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                    <StackPanel Spacing="8">
+                        <Button Click="Run_Click" Content="Run on a real element" />
+                        <Border x:Name="RunTrack" Width="320" Height="56" HorizontalAlignment="Left" Background="{ThemeResource LayerFillColorDefaultBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="{ThemeResource OverlayCornerRadius}" SizeChanged="RunTrack_SizeChanged">
+                            <Rectangle x:Name="Box" Width="40" Height="40" Margin="8,0" HorizontalAlignment="Left" Fill="{ThemeResource AccentFillColorDefaultBrush}" RadiusX="6" RadiusY="6">
+                                <Rectangle.RenderTransform>
+                                    <TranslateTransform x:Name="BoxMove" />
+                                </Rectangle.RenderTransform>
+                            </Rectangle>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

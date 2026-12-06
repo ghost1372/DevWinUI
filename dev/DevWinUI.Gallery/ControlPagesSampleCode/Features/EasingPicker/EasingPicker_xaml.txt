@@ -1,0 +1,38 @@
+<StackPanel Spacing="16">
+    <dev:EasingPicker x:Name="Picker"
+                      VerticalAlignment="Top"
+                      DurationSeconds="1.2"
+                      IsPresetListVisible="True"
+                      IsSearchBoxVisible="True"
+                      IsValueTextVisible="True"
+                      IsXamlSnippetVisible="False"
+                      SelectionChanged="Picker_SelectionChanged"
+                      ShowTicks="False" />
+
+    <TextBlock x:Name="ResultText" />
+
+    <Button Click="Run_Click"
+            Content="Run on a real element" />
+
+    <Border x:Name="RunTrack"
+            Width="320"
+            Height="56"
+            HorizontalAlignment="Left"
+            BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="{ThemeResource OverlayCornerRadius}"
+            SizeChanged="RunTrack_SizeChanged">
+        <Rectangle x:Name="Box"
+                   Width="40"
+                   Height="40"
+                   Margin="8,0"
+                   HorizontalAlignment="Left"
+                   Fill="{ThemeResource AccentFillColorDefaultBrush}"
+                   RadiusX="6"
+                   RadiusY="6">
+            <Rectangle.RenderTransform>
+                <TranslateTransform x:Name="BoxMove" />
+            </Rectangle.RenderTransform>
+        </Rectangle>
+    </Border>
+</StackPanel>

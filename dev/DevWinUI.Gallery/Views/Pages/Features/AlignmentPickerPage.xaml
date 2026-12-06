@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page x:Class="DevWinUIGallery.Views.AlignmentPickerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:dev="using:DevWinUI"
+      xmlns:local="using:DevWinUIGallery"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <local:ControlExample Title="AlignmentPicker" CSharp="Features/AlignmentPicker/AlignmentPicker_cs.txt" Description="A grid picker for choosing an anchor or alignment, with configurable rows and columns, drag selection, axis locking and indicator styles." Doc="controls/alignmentPicker" ResetRequested="ControlExample_ResetRequested" Xaml="Features/AlignmentPicker/AlignmentPicker_xaml.txt">
+                <local:ControlExample.OptionGroups>
+                    <local:OptionGroup Title="Grid">
+                        <local:OptionPanel>
+                            <NumberBox x:Name="RowsBox" Header="Rows" Maximum="10" Minimum="1" SmallChange="1" SpinButtonPlacementMode="Inline" ValueChanged="RowsBox_ValueChanged" Value="3" />
+                            <NumberBox x:Name="ColumnsBox" Header="Columns" Maximum="10" Minimum="1" SmallChange="1" SpinButtonPlacementMode="Inline" ValueChanged="ColumnsBox_ValueChanged" Value="3" />
+                            <local:ChoiceOption Header="Allowed Axes" Value="{x:Bind Picker.AllowedAxes, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Indicator" Value="{x:Bind Picker.IndicatorStyle, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Shape" Value="{x:Bind Picker.Shape, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Appearance">
+                        <local:OptionPanel>
+                            <TextBox Header="Glyph" MaxLength="2" Text="{x:Bind Picker.Glyph, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <Slider Header="Cell Size" Maximum="64" Minimum="20" Value="{x:Bind Picker.CellSize, Mode=TwoWay}" />
+                            <Slider Header="Cell Spacing" Maximum="16" Minimum="0" Value="{x:Bind Picker.CellSpacing, Mode=TwoWay}" />
+                            <Slider x:Name="SldRadius" Header="Corner Radius" Maximum="20" Minimum="0" ValueChanged="Radius_ValueChanged" Value="6" />
+                            <ToggleSwitch Header="Show Center (Cross)" IsOn="{x:Bind Picker.ShowCenter, Mode=TwoWay}" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                    <local:OptionGroup Title="Behavior">
+                        <local:OptionPanel>
+                            <ToggleSwitch Header="Drag To Select" IsOn="{x:Bind Picker.AllowDragSelection, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Enabled" IsOn="{x:Bind Picker.IsEnabled, Mode=TwoWay}" />
+                            <ToggleSwitch x:Name="TglPreview" Header="Show Preview" IsOn="True" Toggled="ShowPreview_Toggled" />
+                        </local:OptionPanel>
+                    </local:OptionGroup>
+                </local:ControlExample.OptionGroups>
+
+                <StackPanel Spacing="16">
+                    <StackPanel Orientation="Horizontal" Spacing="32">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Anchor" />
+                            <dev:AlignmentPicker x:Name="Picker" AnchorChanged="Picker_AnchorChanged" AutomationProperties.Name="Anchor" CellSize="36" SelectionChanged="Picker_SelectionChanged" SizeChanged="Picker_SizeChanged" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="PreviewPanel" Spacing="8">
+                            <TextBlock Text="Preview" />
+                            <Border x:Name="PreviewFrame" MinWidth="96" MinHeight="64" Background="{ThemeResource LayerFillColorDefaultBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                                <Border Width="48" Height="32" Margin="8" HorizontalAlignment="{x:Bind Picker.HorizontalAnchor, Mode=OneWay}" VerticalAlignment="{x:Bind Picker.VerticalAnchor, Mode=OneWay}" Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="4" />
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock x:Name="ResultText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                </StackPanel>
+            </local:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

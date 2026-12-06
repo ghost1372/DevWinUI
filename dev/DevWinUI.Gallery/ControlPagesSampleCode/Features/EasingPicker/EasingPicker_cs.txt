@@ -1,0 +1,42 @@
+private Storyboard? _storyboard;
+
+private void Picker_SelectionChanged(object? sender, EasingPickerPreset e)
+{
+    ResultText.Text = $"Selected: {e.Name}";
+}
+
+// Run the selected easing on a real element.
+// CreateAnimation uses the picker's duration and selected easing function.
+private void Run_Click(object sender, RoutedEventArgs e)
+{
+    var animation = Picker.CreateAnimation(0, 240);
+
+    Storyboard.SetTarget(animation, BoxMove);
+    Storyboard.SetTargetProperty(animation, "X");
+
+    _storyboard = new Storyboard();
+    _storyboard.Children.Add(animation);
+    _storyboard.Begin();
+}
+
+// Your own presets
+List<EasingPickerPreset> customPresets =
+[
+    new("Soft Spring", () => new ElasticEase { EasingMode = EasingMode.EaseOut, Oscillations = 2, Springiness = 6 }),
+    new("Big Overshoot", () => new BackEase { EasingMode = EasingMode.EaseOut, Amplitude = 0.8 }),
+    new("Power 6 · EaseInOut", () => new PowerEase { EasingMode = EasingMode.EaseInOut, Power = 6 })
+];
+
+Picker.Presets = customPresets;                                   // custom only
+Picker.Presets = [.. EasingPickerPreset.All, .. customPresets];   // built-in + custom
+Picker.Presets = null!;                                           // back to built-in
+
+// Select, play, pause and copy
+Picker.SelectByName("Linear");
+Picker.Pause();
+Picker.Play();
+Picker.Restart();
+Picker.CopyXamlToClipboard();
+
+// Get the selected easing
+EasingFunctionBase? easing = Picker.CreateSelectedEasing();

@@ -1,0 +1,38 @@
+<StackPanel Orientation="Horizontal"
+            Spacing="32">
+    <StackPanel Spacing="8">
+        <TextBlock Text="Anchor" />
+        <dev:AlignmentPicker x:Name="Picker"
+                             AllowDragSelection="True"
+                             AllowedAxes="Both"
+                             AnchorChanged="Picker_AnchorChanged"
+                             AutomationProperties.Name="Anchor"
+                             CellCornerRadius="6"
+                             CellSize="36"
+                             CellSpacing="4"
+                             Columns="3"
+                             Glyph="●"
+                             IndicatorStyle="Centered"
+                             Rows="3"
+                             SelectionChanged="Picker_SelectionChanged"
+                             Shape="Full"
+                             ShowCenter="True" />
+    </StackPanel>
+
+    <StackPanel Spacing="8">
+        <TextBlock Text="Preview" />
+        <Border MinWidth="96"
+                MinHeight="64"
+                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+            <Border Width="48"
+                    Height="32"
+                    Margin="8"
+                    HorizontalAlignment="{x:Bind Picker.HorizontalAnchor, Mode=OneWay}"
+                    VerticalAlignment="{x:Bind Picker.VerticalAnchor, Mode=OneWay}"
+                    Background="{ThemeResource AccentFillColorDefaultBrush}"
+                    CornerRadius="4" />
+        </Border>
+    </StackPanel>
+</StackPanel>
