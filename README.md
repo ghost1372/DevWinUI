@@ -159,6 +159,9 @@ dotnet add package DevWinUI.Shader
 ![RadialMenu](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/RadialMenu.gif)
 ![RadialMenu](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/RadialMenu2.gif)
 
+### ScreenRuler
+![ScreenRuler](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/ScreenRuler.gif)
+
 ### SpeedDial
 ![SpeedDial](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SpeedDial.gif)
 
