@@ -1,6 +1,6 @@
 ﻿namespace DevWinUI;
 
-public sealed partial class RadialMenuPie
+public sealed partial class RadialMenu
 {
     public ObservableCollection<RadialMenuItem> Items
     {
@@ -9,7 +9,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty ItemsProperty =
-        DependencyProperty.Register(nameof(Items), typeof(ObservableCollection<RadialMenuItem>), typeof(RadialMenuPie), new PropertyMetadata(null, OnItemsChanged));
+        DependencyProperty.Register(nameof(Items), typeof(ObservableCollection<RadialMenuItem>), typeof(RadialMenu), new PropertyMetadata(null, OnItemsChanged));
 
     public ObservableCollection<RadialMenuItem> OuterItems
     {
@@ -18,7 +18,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty OuterItemsProperty =
-        DependencyProperty.Register(nameof(OuterItems), typeof(ObservableCollection<RadialMenuItem>), typeof(RadialMenuPie), new PropertyMetadata(null, OnOuterItemsChanged));
+        DependencyProperty.Register(nameof(OuterItems), typeof(ObservableCollection<RadialMenuItem>), typeof(RadialMenu), new PropertyMetadata(null, OnOuterItemsChanged));
 
     public double InnerRadius
     {
@@ -27,7 +27,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty InnerRadiusProperty =
-        DependencyProperty.Register(nameof(InnerRadius), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(36.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(InnerRadius), typeof(double), typeof(RadialMenu), new PropertyMetadata(36.0, OnLayoutPropertyChanged));
 
     public double OuterRadius
     {
@@ -36,7 +36,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty OuterRadiusProperty =
-        DependencyProperty.Register(nameof(OuterRadius), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(120.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(OuterRadius), typeof(double), typeof(RadialMenu), new PropertyMetadata(120.0, OnLayoutPropertyChanged));
 
     public double SliceSpacing
     {
@@ -45,7 +45,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty SliceSpacingProperty =
-        DependencyProperty.Register(nameof(SliceSpacing), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(2.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(SliceSpacing), typeof(double), typeof(RadialMenu), new PropertyMetadata(2.0, OnLayoutPropertyChanged));
 
     public double StartAngle
     {
@@ -54,7 +54,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty StartAngleProperty =
-        DependencyProperty.Register(nameof(StartAngle), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(-90.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(StartAngle), typeof(double), typeof(RadialMenu), new PropertyMetadata(-90.0, OnLayoutPropertyChanged));
 
     public double SweepAngle
     {
@@ -63,7 +63,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty SweepAngleProperty =
-        DependencyProperty.Register(nameof(SweepAngle), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(360.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(SweepAngle), typeof(double), typeof(RadialMenu), new PropertyMetadata(360.0, OnLayoutPropertyChanged));
 
     public RadialMenuSubmenuMode SubmenuMode
     {
@@ -72,7 +72,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty SubmenuModeProperty =
-        DependencyProperty.Register(nameof(SubmenuMode), typeof(RadialMenuSubmenuMode), typeof(RadialMenuPie), new PropertyMetadata(RadialMenuSubmenuMode.Replace, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(SubmenuMode), typeof(RadialMenuSubmenuMode), typeof(RadialMenu), new PropertyMetadata(RadialMenuSubmenuMode.Replace, OnLayoutPropertyChanged));
 
     public double SubmenuSliceAngle
     {
@@ -81,7 +81,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty SubmenuSliceAngleProperty =
-        DependencyProperty.Register(nameof(SubmenuSliceAngle), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(40.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(SubmenuSliceAngle), typeof(double), typeof(RadialMenu), new PropertyMetadata(40.0, OnLayoutPropertyChanged));
 
     public double RingThickness
     {
@@ -90,7 +90,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty RingThicknessProperty =
-        DependencyProperty.Register(nameof(RingThickness), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(72.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(RingThickness), typeof(double), typeof(RadialMenu), new PropertyMetadata(72.0, OnLayoutPropertyChanged));
 
     public double RingSpacing
     {
@@ -99,7 +99,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty RingSpacingProperty =
-        DependencyProperty.Register(nameof(RingSpacing), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(4.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(RingSpacing), typeof(double), typeof(RadialMenu), new PropertyMetadata(4.0, OnLayoutPropertyChanged));
 
     public double OuterThickness
     {
@@ -108,7 +108,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty OuterThicknessProperty =
-        DependencyProperty.Register(nameof(OuterThickness), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(28.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(OuterThickness), typeof(double), typeof(RadialMenu), new PropertyMetadata(28.0, OnLayoutPropertyChanged));
 
     public double OuterSpacing
     {
@@ -117,7 +117,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty OuterSpacingProperty =
-        DependencyProperty.Register(nameof(OuterSpacing), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(2.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(OuterSpacing), typeof(double), typeof(RadialMenu), new PropertyMetadata(2.0, OnLayoutPropertyChanged));
 
     public double OuterStartAngle
     {
@@ -126,7 +126,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty OuterStartAngleProperty =
-        DependencyProperty.Register(nameof(OuterStartAngle), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(-90.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(OuterStartAngle), typeof(double), typeof(RadialMenu), new PropertyMetadata(-90.0, OnLayoutPropertyChanged));
 
     public double RimThickness
     {
@@ -135,7 +135,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty RimThicknessProperty =
-        DependencyProperty.Register(nameof(RimThickness), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(0.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(RimThickness), typeof(double), typeof(RadialMenu), new PropertyMetadata(0.0, OnLayoutPropertyChanged));
 
     public bool ShowRimArrows
     {
@@ -144,7 +144,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty ShowRimArrowsProperty =
-        DependencyProperty.Register(nameof(ShowRimArrows), typeof(bool), typeof(RadialMenuPie), new PropertyMetadata(false, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(ShowRimArrows), typeof(bool), typeof(RadialMenu), new PropertyMetadata(false, OnLayoutPropertyChanged));
 
     public bool ShowLabels
     {
@@ -153,7 +153,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty ShowLabelsProperty =
-        DependencyProperty.Register(nameof(ShowLabels), typeof(bool), typeof(RadialMenuPie), new PropertyMetadata(false, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(ShowLabels), typeof(bool), typeof(RadialMenu), new PropertyMetadata(false, OnLayoutPropertyChanged));
 
     public bool LabelAboveIcon
     {
@@ -162,7 +162,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty LabelAboveIconProperty =
-        DependencyProperty.Register(nameof(LabelAboveIcon), typeof(bool), typeof(RadialMenuPie), new PropertyMetadata(false, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(LabelAboveIcon), typeof(bool), typeof(RadialMenu), new PropertyMetadata(false, OnLayoutPropertyChanged));
 
     public string CenterText
     {
@@ -171,7 +171,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty CenterTextProperty =
-        DependencyProperty.Register(nameof(CenterText), typeof(string), typeof(RadialMenuPie), new PropertyMetadata(string.Empty, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(CenterText), typeof(string), typeof(RadialMenu), new PropertyMetadata(string.Empty, OnLayoutPropertyChanged));
 
     public string CenterGlyph
     {
@@ -180,7 +180,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty CenterGlyphProperty =
-        DependencyProperty.Register(nameof(CenterGlyph), typeof(string), typeof(RadialMenuPie), new PropertyMetadata(string.Empty, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(CenterGlyph), typeof(string), typeof(RadialMenu), new PropertyMetadata(string.Empty, OnLayoutPropertyChanged));
 
     public UIElement? CenterContent
     {
@@ -189,7 +189,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty CenterContentProperty =
-        DependencyProperty.Register(nameof(CenterContent), typeof(UIElement), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(CenterContent), typeof(UIElement), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public double CenterStrokeThickness
     {
@@ -198,7 +198,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty CenterStrokeThicknessProperty =
-        DependencyProperty.Register(nameof(CenterStrokeThickness), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(2.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(CenterStrokeThickness), typeof(double), typeof(RadialMenu), new PropertyMetadata(2.0, OnLayoutPropertyChanged));
 
     public double HoverOpacity
     {
@@ -207,7 +207,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty HoverOpacityProperty =
-        DependencyProperty.Register(nameof(HoverOpacity), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(0.45, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(HoverOpacity), typeof(double), typeof(RadialMenu), new PropertyMetadata(0.45, OnLayoutPropertyChanged));
 
     public bool IsOpen
     {
@@ -216,7 +216,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty IsOpenProperty =
-        DependencyProperty.Register(nameof(IsOpen), typeof(bool), typeof(RadialMenuPie), new PropertyMetadata(false, OnIsOpenChanged));
+        DependencyProperty.Register(nameof(IsOpen), typeof(bool), typeof(RadialMenu), new PropertyMetadata(false, OnIsOpenChanged));
 
     public bool IsPersistent
     {
@@ -225,7 +225,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty IsPersistentProperty =
-        DependencyProperty.Register(nameof(IsPersistent), typeof(bool), typeof(RadialMenuPie), new PropertyMetadata(false, OnIsPersistentChanged));
+        DependencyProperty.Register(nameof(IsPersistent), typeof(bool), typeof(RadialMenu), new PropertyMetadata(false, OnIsPersistentChanged));
 
     public bool CollapseOnInvoke
     {
@@ -234,7 +234,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty CollapseOnInvokeProperty =
-        DependencyProperty.Register(nameof(CollapseOnInvoke), typeof(bool), typeof(RadialMenuPie), new PropertyMetadata(false));
+        DependencyProperty.Register(nameof(CollapseOnInvoke), typeof(bool), typeof(RadialMenu), new PropertyMetadata(false));
 
     public bool IsAnimationEnabled
     {
@@ -243,7 +243,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty IsAnimationEnabledProperty =
-        DependencyProperty.Register(nameof(IsAnimationEnabled), typeof(bool), typeof(RadialMenuPie), new PropertyMetadata(true));
+        DependencyProperty.Register(nameof(IsAnimationEnabled), typeof(bool), typeof(RadialMenu), new PropertyMetadata(true));
 
     public Brush? SliceBrush
     {
@@ -252,7 +252,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty SliceBrushProperty =
-        DependencyProperty.Register(nameof(SliceBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(SliceBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? SubmenuBrush
     {
@@ -261,7 +261,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty SubmenuBrushProperty =
-        DependencyProperty.Register(nameof(SubmenuBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(SubmenuBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? RimBrush
     {
@@ -270,7 +270,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty RimBrushProperty =
-        DependencyProperty.Register(nameof(RimBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(RimBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? HoverBrush
     {
@@ -279,7 +279,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty HoverBrushProperty =
-        DependencyProperty.Register(nameof(HoverBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(HoverBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? SelectionBrush
     {
@@ -288,7 +288,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty SelectionBrushProperty =
-        DependencyProperty.Register(nameof(SelectionBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(SelectionBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? SliceStroke
     {
@@ -297,7 +297,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty SliceStrokeProperty =
-        DependencyProperty.Register(nameof(SliceStroke), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(SliceStroke), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public double SliceStrokeThickness
     {
@@ -306,7 +306,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty SliceStrokeThicknessProperty =
-        DependencyProperty.Register(nameof(SliceStrokeThickness), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(1.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(SliceStrokeThickness), typeof(double), typeof(RadialMenu), new PropertyMetadata(1.0, OnLayoutPropertyChanged));
 
     public Brush? CenterBrush
     {
@@ -315,7 +315,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty CenterBrushProperty =
-        DependencyProperty.Register(nameof(CenterBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(CenterBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? CenterStroke
     {
@@ -324,7 +324,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty CenterStrokeProperty =
-        DependencyProperty.Register(nameof(CenterStroke), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(CenterStroke), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? CenterForeground
     {
@@ -333,7 +333,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty CenterForegroundProperty =
-        DependencyProperty.Register(nameof(CenterForeground), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(CenterForeground), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? BackdropBrush
     {
@@ -342,7 +342,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty BackdropBrushProperty =
-        DependencyProperty.Register(nameof(BackdropBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(BackdropBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public RadialMenuLayout Layout
     {
@@ -351,7 +351,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty LayoutProperty =
-        DependencyProperty.Register(nameof(Layout), typeof(RadialMenuLayout), typeof(RadialMenuPie), new PropertyMetadata(RadialMenuLayout.Pie, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(Layout), typeof(RadialMenuLayout), typeof(RadialMenu), new PropertyMetadata(RadialMenuLayout.Pie, OnLayoutPropertyChanged));
 
     public RadialMenuNodeShape NodeShape
     {
@@ -360,7 +360,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty NodeShapeProperty =
-        DependencyProperty.Register(nameof(NodeShape), typeof(RadialMenuNodeShape), typeof(RadialMenuPie), new PropertyMetadata(RadialMenuNodeShape.Circle, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(NodeShape), typeof(RadialMenuNodeShape), typeof(RadialMenu), new PropertyMetadata(RadialMenuNodeShape.Circle, OnLayoutPropertyChanged));
 
     public double NodeSize
     {
@@ -369,7 +369,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty NodeSizeProperty =
-        DependencyProperty.Register(nameof(NodeSize), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(44.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(NodeSize), typeof(double), typeof(RadialMenu), new PropertyMetadata(44.0, OnLayoutPropertyChanged));
 
     public double NodeCornerRadius
     {
@@ -378,7 +378,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty NodeCornerRadiusProperty =
-        DependencyProperty.Register(nameof(NodeCornerRadius), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(12.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(NodeCornerRadius), typeof(double), typeof(RadialMenu), new PropertyMetadata(12.0, OnLayoutPropertyChanged));
 
     public Brush? NodeBrush
     {
@@ -387,7 +387,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty NodeBrushProperty =
-        DependencyProperty.Register(nameof(NodeBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(NodeBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? NodeSelectedBrush
     {
@@ -396,7 +396,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty NodeSelectedBrushProperty =
-        DependencyProperty.Register(nameof(NodeSelectedBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(NodeSelectedBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? NodeSelectedForeground
     {
@@ -405,7 +405,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty NodeSelectedForegroundProperty =
-        DependencyProperty.Register(nameof(NodeSelectedForeground), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(NodeSelectedForeground), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? NodeStroke
     {
@@ -414,7 +414,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty NodeStrokeProperty =
-        DependencyProperty.Register(nameof(NodeStroke), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(NodeStroke), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public double NodeStrokeThickness
     {
@@ -423,7 +423,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty NodeStrokeThicknessProperty =
-        DependencyProperty.Register(nameof(NodeStrokeThickness), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(1.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(NodeStrokeThickness), typeof(double), typeof(RadialMenu), new PropertyMetadata(1.0, OnLayoutPropertyChanged));
 
     public bool ShowNodeNotch
     {
@@ -432,7 +432,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty ShowNodeNotchProperty =
-        DependencyProperty.Register(nameof(ShowNodeNotch), typeof(bool), typeof(RadialMenuPie), new PropertyMetadata(false, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(ShowNodeNotch), typeof(bool), typeof(RadialMenu), new PropertyMetadata(false, OnLayoutPropertyChanged));
 
     public Brush? GlowBrush
     {
@@ -441,7 +441,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty GlowBrushProperty =
-        DependencyProperty.Register(nameof(GlowBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(GlowBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public double GlowRadius
     {
@@ -450,7 +450,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty GlowRadiusProperty =
-        DependencyProperty.Register(nameof(GlowRadius), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(14.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(GlowRadius), typeof(double), typeof(RadialMenu), new PropertyMetadata(14.0, OnLayoutPropertyChanged));
 
     public Brush? TrackBrush
     {
@@ -459,7 +459,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty TrackBrushProperty =
-        DependencyProperty.Register(nameof(TrackBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(TrackBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public double TrackThickness
     {
@@ -468,7 +468,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty TrackThicknessProperty =
-        DependencyProperty.Register(nameof(TrackThickness), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(1.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(TrackThickness), typeof(double), typeof(RadialMenu), new PropertyMetadata(1.0, OnLayoutPropertyChanged));
 
     public DoubleCollection? TrackDashArray
     {
@@ -477,7 +477,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty TrackDashArrayProperty =
-        DependencyProperty.Register(nameof(TrackDashArray), typeof(DoubleCollection), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(TrackDashArray), typeof(DoubleCollection), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public double SecondaryTrackRadius
     {
@@ -486,7 +486,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty SecondaryTrackRadiusProperty =
-        DependencyProperty.Register(nameof(SecondaryTrackRadius), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(0.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(SecondaryTrackRadius), typeof(double), typeof(RadialMenu), new PropertyMetadata(0.0, OnLayoutPropertyChanged));
 
     public RadialMenuLabelPlacement LabelPlacement
     {
@@ -495,7 +495,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty LabelPlacementProperty =
-        DependencyProperty.Register(nameof(LabelPlacement), typeof(RadialMenuLabelPlacement), typeof(RadialMenuPie), new PropertyMetadata(RadialMenuLabelPlacement.Inside, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(LabelPlacement), typeof(RadialMenuLabelPlacement), typeof(RadialMenu), new PropertyMetadata(RadialMenuLabelPlacement.Inside, OnLayoutPropertyChanged));
 
     public Brush? LabelPillBrush
     {
@@ -504,7 +504,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty LabelPillBrushProperty =
-        DependencyProperty.Register(nameof(LabelPillBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(LabelPillBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? LabelPillForeground
     {
@@ -513,7 +513,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty LabelPillForegroundProperty =
-        DependencyProperty.Register(nameof(LabelPillForeground), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(LabelPillForeground), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? BadgeBrush
     {
@@ -522,7 +522,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty BadgeBrushProperty =
-        DependencyProperty.Register(nameof(BadgeBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(BadgeBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? ContrastLightBrush
     {
@@ -531,7 +531,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty ContrastLightBrushProperty =
-        DependencyProperty.Register(nameof(ContrastLightBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(ContrastLightBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public Brush? ContrastDarkBrush
     {
@@ -540,7 +540,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty ContrastDarkBrushProperty =
-        DependencyProperty.Register(nameof(ContrastDarkBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(ContrastDarkBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public RadialMenuIndicator IndicatorStyle
     {
@@ -549,7 +549,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty IndicatorStyleProperty =
-        DependencyProperty.Register(nameof(IndicatorStyle), typeof(RadialMenuIndicator), typeof(RadialMenuPie), new PropertyMetadata(RadialMenuIndicator.None, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(IndicatorStyle), typeof(RadialMenuIndicator), typeof(RadialMenu), new PropertyMetadata(RadialMenuIndicator.None, OnLayoutPropertyChanged));
 
     public Brush? IndicatorBrush
     {
@@ -558,7 +558,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty IndicatorBrushProperty =
-        DependencyProperty.Register(nameof(IndicatorBrush), typeof(Brush), typeof(RadialMenuPie), new PropertyMetadata(null, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(IndicatorBrush), typeof(Brush), typeof(RadialMenu), new PropertyMetadata(null, OnLayoutPropertyChanged));
 
     public double IndicatorAngle
     {
@@ -567,7 +567,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty IndicatorAngleProperty =
-        DependencyProperty.Register(nameof(IndicatorAngle), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(36.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(IndicatorAngle), typeof(double), typeof(RadialMenu), new PropertyMetadata(36.0, OnLayoutPropertyChanged));
 
     public double IndicatorThickness
     {
@@ -576,7 +576,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty IndicatorThicknessProperty =
-        DependencyProperty.Register(nameof(IndicatorThickness), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(28.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(IndicatorThickness), typeof(double), typeof(RadialMenu), new PropertyMetadata(28.0, OnLayoutPropertyChanged));
 
     public string CenterCaption
     {
@@ -585,7 +585,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty CenterCaptionProperty =
-        DependencyProperty.Register(nameof(CenterCaption), typeof(string), typeof(RadialMenuPie), new PropertyMetadata(string.Empty, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(CenterCaption), typeof(string), typeof(RadialMenu), new PropertyMetadata(string.Empty, OnLayoutPropertyChanged));
 
     public double CenterTitleSize
     {
@@ -594,7 +594,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty CenterTitleSizeProperty =
-        DependencyProperty.Register(nameof(CenterTitleSize), typeof(double), typeof(RadialMenuPie), new PropertyMetadata(0.0, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(CenterTitleSize), typeof(double), typeof(RadialMenu), new PropertyMetadata(0.0, OnLayoutPropertyChanged));
 
     public bool CenterShowsLabels
     {
@@ -603,7 +603,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty CenterShowsLabelsProperty =
-        DependencyProperty.Register(nameof(CenterShowsLabels), typeof(bool), typeof(RadialMenuPie), new PropertyMetadata(true, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(CenterShowsLabels), typeof(bool), typeof(RadialMenu), new PropertyMetadata(true, OnLayoutPropertyChanged));
 
     public bool ShowCenterNav
     {
@@ -612,7 +612,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty ShowCenterNavProperty =
-        DependencyProperty.Register(nameof(ShowCenterNav), typeof(bool), typeof(RadialMenuPie), new PropertyMetadata(false, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(ShowCenterNav), typeof(bool), typeof(RadialMenu), new PropertyMetadata(false, OnLayoutPropertyChanged));
 
     public int SelectedIndex
     {
@@ -621,7 +621,7 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty SelectedIndexProperty =
-        DependencyProperty.Register(nameof(SelectedIndex), typeof(int), typeof(RadialMenuPie), new PropertyMetadata(-1, OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(SelectedIndex), typeof(int), typeof(RadialMenu), new PropertyMetadata(-1, OnLayoutPropertyChanged));
 
     public bool SelectOnInvoke
     {
@@ -630,11 +630,11 @@ public sealed partial class RadialMenuPie
     }
 
     public static readonly DependencyProperty SelectOnInvokeProperty =
-        DependencyProperty.Register(nameof(SelectOnInvoke), typeof(bool), typeof(RadialMenuPie), new PropertyMetadata(false));
+        DependencyProperty.Register(nameof(SelectOnInvoke), typeof(bool), typeof(RadialMenu), new PropertyMetadata(false));
 
     private static void OnItemsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        var control = (RadialMenuPie)d;
+        var control = (RadialMenu)d;
 
         if (e.OldValue is ObservableCollection<RadialMenuItem> oldItems)
         {
@@ -658,7 +658,7 @@ public sealed partial class RadialMenuPie
 
     private static void OnOuterItemsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        var control = (RadialMenuPie)d;
+        var control = (RadialMenu)d;
 
         if (e.OldValue is ObservableCollection<RadialMenuItem> oldItems)
         {
@@ -681,7 +681,7 @@ public sealed partial class RadialMenuPie
 
     private static void OnIsOpenChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        var control = (RadialMenuPie)d;
+        var control = (RadialMenu)d;
         if (control._silent)
         {
             return;
@@ -699,11 +699,11 @@ public sealed partial class RadialMenuPie
 
     private static void OnIsPersistentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((RadialMenuPie)d).RestorePersistent();
+        ((RadialMenu)d).RestorePersistent();
     }
 
     private static void OnLayoutPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((RadialMenuPie)d).RefreshLayout();
+        ((RadialMenu)d).RefreshLayout();
     }
 }

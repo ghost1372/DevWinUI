@@ -1,7 +1,7 @@
-<Grid Height="440"
+﻿<Grid Height="440"
       Background="#FF111214"
       RequestedTheme="Dark">
-    <dev:RadialMenuPie x:Name="RingMenu"
+    <dev:RadialMenu x:Name="RingMenu"
                        CenterBrush="Transparent"
                        CollapseOnInvoke="True"
                        Foreground="#FFE8EAED"

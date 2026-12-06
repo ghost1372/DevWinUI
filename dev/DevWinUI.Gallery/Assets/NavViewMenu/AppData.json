@@ -349,8 +349,8 @@
           "ImagePath": "ms-appx:///Assets/Fluent/InkToolbar.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.RadialMenuPiePage",
-          "Title": "Radial Menu Pie",
+          "UniqueId": "DevWinUIGallery.Views.RadialMenuPage",
+          "Title": "Radial Menu",
           "Subtitle": "A radial context menu with nested submenus, sub-rings, an outer ring, icons and images, node layouts and keyboard support",
           "IsNew": true,
           "ImagePath": "ms-appx:///Assets/Fluent/MenuFlyout.png"

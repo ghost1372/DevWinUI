@@ -1,4 +1,4 @@
-<Grid Height="520"
+﻿<Grid Height="520"
       Background="#FF1D3557"
       RequestedTheme="Dark"
       RowDefinitions="Auto,*,Auto">
@@ -13,7 +13,7 @@
                    Text="Select an option" />
     </StackPanel>
 
-    <dev:RadialMenuPie x:Name="GameMenu"
+    <dev:RadialMenu x:Name="GameMenu"
                        Grid.Row="1"
                        CenterBrush="#FF14213D"
                        CenterForeground="White"

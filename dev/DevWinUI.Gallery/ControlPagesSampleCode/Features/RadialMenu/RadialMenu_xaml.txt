@@ -1,4 +1,4 @@
-<dev:RadialMenuPie x:Name="Menu"
+﻿<dev:RadialMenu x:Name="Menu"
                    Padding="16"
                    CenterText="Actions"
                    InnerRadius="40"
@@ -12,4 +12,4 @@
                Text="Right-click or press and hold anywhere."
                TextAlignment="Center"
                TextWrapping="Wrap" />
-</dev:RadialMenuPie>
+</dev:RadialMenu>

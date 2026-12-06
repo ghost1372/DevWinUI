@@ -1,9 +1,9 @@
-<!-- The same items, three color themes. Only brushes change. -->
+﻿<!-- The same items, three color themes. Only brushes change. -->
 <Grid Height="320"
       Background="#FFF5F6F8"
       ColumnDefinitions="*,*,*"
       RequestedTheme="Light">
-    <dev:RadialMenuPie x:Name="ThemeMenuA"
+    <dev:RadialMenu x:Name="ThemeMenuA"
                        CenterBrush="#FF2F6F5E"
                        CenterForeground="White"
                        CenterGlyph="&#xE72B;"
@@ -27,7 +27,7 @@
                        SliceSpacing="1.5"
                        StartAngle="-60" />
 
-    <dev:RadialMenuPie x:Name="ThemeMenuB"
+    <dev:RadialMenu x:Name="ThemeMenuB"
                        Grid.Column="1"
                        CenterBrush="White"
                        CenterForeground="#FF3B3B98"

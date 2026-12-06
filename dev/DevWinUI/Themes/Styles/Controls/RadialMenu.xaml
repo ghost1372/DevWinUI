@@ -4,21 +4,21 @@
 
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Default">
-            <StaticResource x:Key="RadialMenuPieForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
-            <StaticResource x:Key="RadialMenuPieSliceBrush" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
-            <StaticResource x:Key="RadialMenuPieSubmenuBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
-            <StaticResource x:Key="RadialMenuPieHoverBrush" ResourceKey="AccentFillColorDefaultBrush" />
-            <StaticResource x:Key="RadialMenuPieSelectionBrush" ResourceKey="AccentFillColorDefaultBrush" />
-            <StaticResource x:Key="RadialMenuPieCenterBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
-            <SolidColorBrush x:Key="RadialMenuPieSliceStrokeBrush" Color="Transparent" />
-            <SolidColorBrush x:Key="RadialMenuPieCenterStrokeBrush" Color="Transparent" />
-            <StaticResource x:Key="RadialMenuPieNodeStrokeBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
-            <StaticResource x:Key="RadialMenuPieLabelPillBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
-            <StaticResource x:Key="RadialMenuPieLabelPillForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
-            <StaticResource x:Key="RadialMenuPieBadgeBrush" ResourceKey="ControlAltFillColorQuarternaryBrush" />
-            <SolidColorBrush x:Key="RadialMenuPieContrastLightBrush" Color="White" />
-            <SolidColorBrush x:Key="RadialMenuPieContrastDarkBrush" Color="Black" />
-            <StaticResource x:Key="RadialMenuPieFocusBrush" ResourceKey="FocusStrokeColorOuterBrush" />
+            <StaticResource x:Key="RadialMenuForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="RadialMenuSliceBrush" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="RadialMenuSubmenuBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
+            <StaticResource x:Key="RadialMenuHoverBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="RadialMenuSelectionBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="RadialMenuCenterBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <SolidColorBrush x:Key="RadialMenuSliceStrokeBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="RadialMenuCenterStrokeBrush" Color="Transparent" />
+            <StaticResource x:Key="RadialMenuNodeStrokeBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="RadialMenuLabelPillBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
+            <StaticResource x:Key="RadialMenuLabelPillForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="RadialMenuBadgeBrush" ResourceKey="ControlAltFillColorQuarternaryBrush" />
+            <SolidColorBrush x:Key="RadialMenuContrastLightBrush" Color="White" />
+            <SolidColorBrush x:Key="RadialMenuContrastDarkBrush" Color="Black" />
+            <StaticResource x:Key="RadialMenuFocusBrush" ResourceKey="FocusStrokeColorOuterBrush" />
 
             <SolidColorBrush x:Key="DemoWhiteBrush" Color="#FFFFFFFF" />
             <SolidColorBrush x:Key="DiscBackgroundBrush" Color="#FFF7F7F7" />
@@ -112,21 +112,21 @@
         </ResourceDictionary>
 
         <ResourceDictionary x:Key="Light">
-            <StaticResource x:Key="RadialMenuPieForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
-            <StaticResource x:Key="RadialMenuPieSliceBrush" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
-            <StaticResource x:Key="RadialMenuPieSubmenuBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
-            <StaticResource x:Key="RadialMenuPieHoverBrush" ResourceKey="AccentFillColorDefaultBrush" />
-            <StaticResource x:Key="RadialMenuPieSelectionBrush" ResourceKey="AccentFillColorDefaultBrush" />
-            <StaticResource x:Key="RadialMenuPieCenterBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
-            <SolidColorBrush x:Key="RadialMenuPieSliceStrokeBrush" Color="Transparent" />
-            <SolidColorBrush x:Key="RadialMenuPieCenterStrokeBrush" Color="Transparent" />
-            <StaticResource x:Key="RadialMenuPieNodeStrokeBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
-            <StaticResource x:Key="RadialMenuPieLabelPillBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
-            <StaticResource x:Key="RadialMenuPieLabelPillForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
-            <StaticResource x:Key="RadialMenuPieBadgeBrush" ResourceKey="ControlAltFillColorQuarternaryBrush" />
-            <SolidColorBrush x:Key="RadialMenuPieContrastLightBrush" Color="White" />
-            <SolidColorBrush x:Key="RadialMenuPieContrastDarkBrush" Color="Black" />
-            <StaticResource x:Key="RadialMenuPieFocusBrush" ResourceKey="FocusStrokeColorOuterBrush" />
+            <StaticResource x:Key="RadialMenuForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="RadialMenuSliceBrush" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+            <StaticResource x:Key="RadialMenuSubmenuBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
+            <StaticResource x:Key="RadialMenuHoverBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="RadialMenuSelectionBrush" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="RadialMenuCenterBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <SolidColorBrush x:Key="RadialMenuSliceStrokeBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="RadialMenuCenterStrokeBrush" Color="Transparent" />
+            <StaticResource x:Key="RadialMenuNodeStrokeBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="RadialMenuLabelPillBrush" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
+            <StaticResource x:Key="RadialMenuLabelPillForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="RadialMenuBadgeBrush" ResourceKey="ControlAltFillColorQuarternaryBrush" />
+            <SolidColorBrush x:Key="RadialMenuContrastLightBrush" Color="White" />
+            <SolidColorBrush x:Key="RadialMenuContrastDarkBrush" Color="Black" />
+            <StaticResource x:Key="RadialMenuFocusBrush" ResourceKey="FocusStrokeColorOuterBrush" />
             <SolidColorBrush x:Key="DemoWhiteBrush" Color="#FFFFFFFF" />
             <SolidColorBrush x:Key="DiscBackgroundBrush" Color="#FFF7F7F7" />
             <SolidColorBrush x:Key="DiscAccentBrush" Color="#FF0A9BC4" />
@@ -219,21 +219,21 @@
         </ResourceDictionary>
 
         <ResourceDictionary x:Key="HighContrast">
-            <StaticResource x:Key="RadialMenuPieForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
-            <StaticResource x:Key="RadialMenuPieSliceBrush" ResourceKey="SystemColorWindowColorBrush" />
-            <StaticResource x:Key="RadialMenuPieSubmenuBrush" ResourceKey="SystemColorWindowColorBrush" />
-            <StaticResource x:Key="RadialMenuPieHoverBrush" ResourceKey="SystemColorHighlightColorBrush" />
-            <StaticResource x:Key="RadialMenuPieSelectionBrush" ResourceKey="SystemColorHighlightColorBrush" />
-            <StaticResource x:Key="RadialMenuPieCenterBrush" ResourceKey="SystemColorWindowColorBrush" />
-            <StaticResource x:Key="RadialMenuPieSliceStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
-            <StaticResource x:Key="RadialMenuPieCenterStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
-            <StaticResource x:Key="RadialMenuPieNodeStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
-            <StaticResource x:Key="RadialMenuPieLabelPillBrush" ResourceKey="SystemColorWindowColorBrush" />
-            <StaticResource x:Key="RadialMenuPieLabelPillForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
-            <StaticResource x:Key="RadialMenuPieBadgeBrush" ResourceKey="SystemColorButtonFaceColorBrush" />
-            <StaticResource x:Key="RadialMenuPieContrastLightBrush" ResourceKey="SystemColorWindowTextColorBrush" />
-            <StaticResource x:Key="RadialMenuPieContrastDarkBrush" ResourceKey="SystemColorWindowTextColorBrush" />
-            <StaticResource x:Key="RadialMenuPieFocusBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="RadialMenuForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuSliceBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="RadialMenuSubmenuBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="RadialMenuHoverBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="RadialMenuSelectionBrush" ResourceKey="SystemColorHighlightColorBrush" />
+            <StaticResource x:Key="RadialMenuCenterBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="RadialMenuSliceStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuCenterStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuNodeStrokeBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuLabelPillBrush" ResourceKey="SystemColorWindowColorBrush" />
+            <StaticResource x:Key="RadialMenuLabelPillForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuBadgeBrush" ResourceKey="SystemColorButtonFaceColorBrush" />
+            <StaticResource x:Key="RadialMenuContrastLightBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuContrastDarkBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+            <StaticResource x:Key="RadialMenuFocusBrush" ResourceKey="SystemColorHighlightColorBrush" />
             <StaticResource x:Key="DemoWhiteBrush" ResourceKey="SystemColorWindowColorBrush" />
             <StaticResource x:Key="DiscBackgroundBrush" ResourceKey="SystemColorWindowColorBrush" />
             <StaticResource x:Key="DiscAccentBrush" ResourceKey="SystemColorHighlightColorBrush" />
@@ -317,29 +317,29 @@
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
-    <Style x:Key="DefaultRadialMenuPieStyle" TargetType="local:RadialMenuPie">
+    <Style x:Key="DefaultRadialMenuStyle" TargetType="local:RadialMenu">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="IsTabStop" Value="True" />
         <Setter Property="UseSystemFocusVisuals" Value="False" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Stretch" />
-        <Setter Property="Foreground" Value="{ThemeResource RadialMenuPieForegroundBrush}" />
-        <Setter Property="SliceBrush" Value="{ThemeResource RadialMenuPieSliceBrush}" />
-        <Setter Property="SubmenuBrush" Value="{ThemeResource RadialMenuPieSubmenuBrush}" />
-        <Setter Property="HoverBrush" Value="{ThemeResource RadialMenuPieHoverBrush}" />
-        <Setter Property="SelectionBrush" Value="{ThemeResource RadialMenuPieSelectionBrush}" />
-        <Setter Property="CenterBrush" Value="{ThemeResource RadialMenuPieCenterBrush}" />
-        <Setter Property="SliceStroke" Value="{ThemeResource RadialMenuPieSliceStrokeBrush}" />
-        <Setter Property="CenterStroke" Value="{ThemeResource RadialMenuPieCenterStrokeBrush}" />
-        <Setter Property="NodeStroke" Value="{ThemeResource RadialMenuPieNodeStrokeBrush}" />
-        <Setter Property="LabelPillBrush" Value="{ThemeResource RadialMenuPieLabelPillBrush}" />
-        <Setter Property="LabelPillForeground" Value="{ThemeResource RadialMenuPieLabelPillForegroundBrush}" />
-        <Setter Property="BadgeBrush" Value="{ThemeResource RadialMenuPieBadgeBrush}" />
-        <Setter Property="ContrastLightBrush" Value="{ThemeResource RadialMenuPieContrastLightBrush}" />
-        <Setter Property="ContrastDarkBrush" Value="{ThemeResource RadialMenuPieContrastDarkBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource RadialMenuForegroundBrush}" />
+        <Setter Property="SliceBrush" Value="{ThemeResource RadialMenuSliceBrush}" />
+        <Setter Property="SubmenuBrush" Value="{ThemeResource RadialMenuSubmenuBrush}" />
+        <Setter Property="HoverBrush" Value="{ThemeResource RadialMenuHoverBrush}" />
+        <Setter Property="SelectionBrush" Value="{ThemeResource RadialMenuSelectionBrush}" />
+        <Setter Property="CenterBrush" Value="{ThemeResource RadialMenuCenterBrush}" />
+        <Setter Property="SliceStroke" Value="{ThemeResource RadialMenuSliceStrokeBrush}" />
+        <Setter Property="CenterStroke" Value="{ThemeResource RadialMenuCenterStrokeBrush}" />
+        <Setter Property="NodeStroke" Value="{ThemeResource RadialMenuNodeStrokeBrush}" />
+        <Setter Property="LabelPillBrush" Value="{ThemeResource RadialMenuLabelPillBrush}" />
+        <Setter Property="LabelPillForeground" Value="{ThemeResource RadialMenuLabelPillForegroundBrush}" />
+        <Setter Property="BadgeBrush" Value="{ThemeResource RadialMenuBadgeBrush}" />
+        <Setter Property="ContrastLightBrush" Value="{ThemeResource RadialMenuContrastLightBrush}" />
+        <Setter Property="ContrastDarkBrush" Value="{ThemeResource RadialMenuContrastDarkBrush}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="local:RadialMenuPie">
+                <ControlTemplate TargetType="local:RadialMenu">
                     <Grid x:Name="RootGrid" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroup x:Name="CommonStates">
@@ -371,13 +371,13 @@
 
                         <ContentPresenter x:Name="ContentPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
                         <Canvas x:Name="PART_Canvas" Background="Transparent" IsHitTestVisible="False" />
-                        <Border x:Name="FocusVisual" BorderBrush="{ThemeResource RadialMenuPieFocusBrush}" BorderThickness="2" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Opacity="0" />
+                        <Border x:Name="FocusVisual" BorderBrush="{ThemeResource RadialMenuFocusBrush}" BorderThickness="2" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" Opacity="0" />
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <Style BasedOn="{StaticResource DefaultRadialMenuPieStyle}" TargetType="local:RadialMenuPie" />
+    <Style BasedOn="{StaticResource DefaultRadialMenuStyle}" TargetType="local:RadialMenu" />
 
 </ResourceDictionary>

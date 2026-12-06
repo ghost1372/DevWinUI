@@ -1,13 +1,13 @@
-using Microsoft.UI.Xaml.Media;
+﻿using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
 
 namespace DevWinUIGallery.Views;
 
-public sealed partial class RadialMenuPiePage : Page
+public sealed partial class RadialMenuPage : Page
 {
     private const string IconFont = "Segoe Fluent Icons, Segoe MDL2 Assets";
 
-    public RadialMenuPiePage()
+    public RadialMenuPage()
     {
         InitializeComponent();
 

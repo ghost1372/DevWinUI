@@ -11,7 +11,7 @@ using Path = Microsoft.UI.Xaml.Shapes.Path;
 namespace DevWinUI;
 
 [TemplatePart(Name = PartCanvas, Type = typeof(Canvas))]
-public sealed partial class RadialMenuPie : ContentControl
+public sealed partial class RadialMenu : ContentControl
 {
     private const string PartCanvas = "PART_Canvas";
     private const string IconFont = "Segoe Fluent Icons, Segoe MDL2 Assets";
@@ -107,9 +107,9 @@ public sealed partial class RadialMenuPie : ContentControl
     private int _hoverNav = -1;
     private bool _navVisible;
 
-    public RadialMenuPie()
+    public RadialMenu()
     {
-        DefaultStyleKey = typeof(RadialMenuPie);
+        DefaultStyleKey = typeof(RadialMenu);
 
         AddHandler(PointerPressedEvent, new PointerEventHandler(OnRootPointerPressed), true);
         AddHandler(RightTappedEvent, new RightTappedEventHandler(OnRootRightTapped), true);

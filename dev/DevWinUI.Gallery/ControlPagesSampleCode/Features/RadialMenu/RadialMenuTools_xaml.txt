@@ -1,8 +1,8 @@
-<!-- Layout="Nodes" places every item on a ring of nodes. -->
+﻿<!-- Layout="Nodes" places every item on a ring of nodes. -->
 <Grid Height="440"
       Background="#FFEDEEF1"
       RequestedTheme="Light">
-    <dev:RadialMenuPie x:Name="ToolMenu"
+    <dev:RadialMenu x:Name="ToolMenu"
                        BadgeBrush="White"
                        CenterBrush="White"
                        CenterShowsLabels="False"

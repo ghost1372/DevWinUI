@@ -1,7 +1,7 @@
-<Grid Height="440"
+﻿<Grid Height="440"
       Background="#FFE9ECF1"
       RequestedTheme="Light">
-    <dev:RadialMenuPie x:Name="GalleryMenu"
+    <dev:RadialMenu x:Name="GalleryMenu"
                        CenterBrush="White"
                        Foreground="#FF1F2937"
                        HoverBrush="#FFDCE8FF"

@@ -1,7 +1,7 @@
-<Grid Height="440"
+﻿<Grid Height="440"
       Background="#FF0E0E10"
       RequestedTheme="Dark">
-    <dev:RadialMenuPie x:Name="BrowseMenu"
+    <dev:RadialMenu x:Name="BrowseMenu"
                        CenterBrush="#FF1A1A1E"
                        CenterCaption="NOW BROWSING"
                        CenterForeground="White"
