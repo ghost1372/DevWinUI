@@ -49,12 +49,12 @@
                                     <Grid x:Name="PART_DropDown" MinWidth="260" RowSpacing="4">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="320" />
+                                            <RowDefinition Height="Auto" />
                                         </Grid.RowDefinitions>
 
                                         <TextBox x:Name="PART_Search" AutomationProperties.Name="Search fonts" IsSpellCheckEnabled="False" PlaceholderText="Search fonts" />
 
-                                        <ListView x:Name="PART_List" Grid.Row="1" AutomationProperties.Name="Fonts" IsItemClickEnabled="True" ItemContainerStyle="{StaticResource DefaultFontPickerItemStyle}" ItemTemplate="{TemplateBinding FontItemTemplate}" SelectionMode="Single" />
+                                        <ListView x:Name="PART_List" Grid.Row="1" MaxHeight="320" AutomationProperties.Name="Fonts" IsItemClickEnabled="True" ItemContainerStyle="{StaticResource DefaultFontPickerItemStyle}" ItemTemplate="{TemplateBinding FontItemTemplate}" SelectionMode="Single" />
 
                                         <TextBlock x:Name="PART_EmptyText" Grid.Row="1" Margin="12" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="{ThemeResource FontPickerSecondaryForeground}" Text="No fonts found" Visibility="Collapsed" />
                                     </Grid>
