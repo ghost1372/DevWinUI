@@ -149,6 +149,10 @@ dotnet add package DevWinUI.Shader
 
 ## 🕰️ History
 
+### AnalogClock
+![AnalogClock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/AnalogClock.gif)
+![AnalogClock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/AnalogClock2.gif)
+
 ### StreamGraph
 ![StreamGraph](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/StreamGraph.gif)
 
@@ -256,6 +260,9 @@ dotnet add package DevWinUI.Shader
 
 ### DropCapTextLarge
 ![DropCapTextLarge](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/DropCapTextLarge.gif)
+
+### WordCloud
+![WordCloud](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/WordCloud.gif)
 
 ### Drawer
 ![Drawer](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Drawer.gif)

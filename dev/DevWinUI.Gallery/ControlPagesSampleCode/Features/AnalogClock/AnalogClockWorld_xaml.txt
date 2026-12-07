@@ -1,4 +1,4 @@
-<StackPanel Orientation="Horizontal"
+﻿<StackPanel Orientation="Horizontal"
             Spacing="16">
     <dev:AnalogClock Width="150"
                      Height="150"
@@ -13,7 +13,7 @@
                      HandStyle="Tapered"
                      Label="LONDON"
                      NumeralPlacement="Outside"
-                     NumeralStyle="Arabic"
+                     NumeralStyle="Persian"
                      SmoothSecondHand="True"
                      TimeZoneId="GMT Standard Time" />
 
