@@ -163,8 +163,8 @@ dotnet add package DevWinUI.Shader
 ![RadialMenu](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/RadialMenu.gif)
 ![RadialMenu](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/RadialMenu2.gif)
 
-### ScreenRuler
-![ScreenRuler](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/ScreenRuler.gif)
+### SankeyDiagram
+![SankeyDiagram](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SankeyDiagram.gif)
 
 ### SpeedDial
 ![SpeedDial](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SpeedDial.gif)
@@ -172,8 +172,17 @@ dotnet add package DevWinUI.Shader
 ### FontPicker
 ![FontPicker](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/FontPicker.gif)
 
+### SpoilerBlock
+![SpoilerBlock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/SpoilerBlock.gif)
+
+### SpoilerTextBlock
+![SpoilerTextBlock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/SpoilerTextBlock.gif)
+
 ### PatternBackground
 ![PatternBackground](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/PatternBackground.gif)
+
+### ScreenRuler
+![ScreenRuler](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/ScreenRuler.gif)
 
 ### WeekStrip
 ![WeekStrip](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/WeekStrip.gif)
@@ -214,9 +223,6 @@ dotnet add package DevWinUI.Shader
 
 ### ScratchCard
 ![ScratchCard](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/ScratchCard.gif)
-
-### SankeyDiagram
-![SankeyDiagram](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SankeyDiagram.gif)
 
 ### SpotlightOverlay
 ![SpotlightOverlay](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SpotlightOverlay.gif)
