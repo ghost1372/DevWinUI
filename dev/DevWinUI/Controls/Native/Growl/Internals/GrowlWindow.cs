@@ -178,7 +178,7 @@ internal sealed partial class GrowlWindow : Window
         _width = width;
         _height = height;
 
-        AppWindow.MoveAndResize(new RectInt32(x, y, width, height));
+        WindowHelper.MoveAndResizeWithoutActivating(this, new RectInt32(x, y, width, height));
     }
 
     private void OnHandleClosed(GrowlHandle handle, object? args)

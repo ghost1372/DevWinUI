@@ -343,7 +343,7 @@ public partial class WindowHelper
 
         return IntPtr.Zero;
     }
-    
+
     /// <summary>
     /// Retrieves the current screen size.
     /// </summary>
@@ -371,7 +371,20 @@ public partial class WindowHelper
         PInvoke.SetWindowLong(new HWND(hwnd), Windows.Win32.UI.WindowsAndMessaging.WINDOW_LONG_PTR_INDEX.GWL_STYLE, style);
 
         // Update the window's appearance
-        PInvoke.SetWindowPos(new HWND(hwnd), new HWND(IntPtr.Zero), 0, 0, 0, 0, Windows.Win32.UI.WindowsAndMessaging.SET_WINDOW_POS_FLAGS.SWP_NOMOVE | Windows.Win32.UI.WindowsAndMessaging.SET_WINDOW_POS_FLAGS.SWP_FRAMECHANGED | Windows.Win32.UI.WindowsAndMessaging.SET_WINDOW_POS_FLAGS.SWP_NOSIZE);
+        PInvoke.SetWindowPos(new HWND(hwnd), new HWND(IntPtr.Zero), 0, 0, 0, 0, Windows.Win32.UI.WindowsAndMessaging.SET_WINDOW_POS_FLAGS.SWP_NOMOVE | Windows.Win32.UI.WindowsAndMessaging.SET_WINDOW_POS_FLAGS.SWP_FRAMECHANGED | Windows.Win32.UI.WindowsAndMessaging.SET_WINDOW_POS_FLAGS.SWP_NOSIZE | Windows.Win32.UI.WindowsAndMessaging.SET_WINDOW_POS_FLAGS.SWP_NOZORDER | Windows.Win32.UI.WindowsAndMessaging.SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE);
+    }
+
+    /// <summary>
+    /// Moves and resizes a window without activating it or changing its Z order.
+    /// </summary>
+    /// <param name="window">The window to move and resize.</param>
+    /// <param name="rect">The new bounds in physical screen pixels.</param>
+    /// <returns>Returns true if the operation was successful, otherwise false.</returns>
+    public static bool MoveAndResizeWithoutActivating(Microsoft.UI.Xaml.Window window, Windows.Graphics.RectInt32 rect)
+    {
+        return PInvoke.SetWindowPos(new HWND((nint)window.AppWindow.Id.Value), new HWND(), rect.X, rect.Y, rect.Width, rect.Height,
+            Windows.Win32.UI.WindowsAndMessaging.SET_WINDOW_POS_FLAGS.SWP_NOZORDER |
+            Windows.Win32.UI.WindowsAndMessaging.SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE);
     }
 
     /// <summary>
