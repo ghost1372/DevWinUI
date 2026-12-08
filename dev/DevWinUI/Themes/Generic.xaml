@@ -13529,7 +13529,7 @@ Themes\Styles\Controls\WorldMap.xaml
                 <StackPanel x:Name="ContentRow" HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
                   <Grid x:Name="ContentHost" VerticalAlignment="Center">
                     <TextBlock x:Name="PART_WidthReserve" HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" FontWeight="SemiBold" IsHitTestVisible="False" Opacity="0" />
-                    <ContentPresenter x:Name="ContentPresenter" MinWidth="{ThemeResource SegmentedToggleItemContentMinWidth}" HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTransitions="{TemplateBinding ContentTransitions}" />
+                    <ContentPresenter x:Name="ContentPresenter" MinWidth="{ThemeResource SegmentedToggleItemContentMinWidth}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" AutomationProperties.AccessibilityView="Raw" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTransitions="{TemplateBinding ContentTransitions}" />
                   </Grid>
                   <InfoBadge x:Name="PART_Badge" Margin="{ThemeResource SegmentedToggleItemBadgeMargin}" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Visibility="Collapsed" />
                 </StackPanel>

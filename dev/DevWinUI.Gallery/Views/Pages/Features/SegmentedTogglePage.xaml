@@ -77,7 +77,7 @@
                     </local:Sample>
 
                     <!--  Kinds and background styles  -->
-                    <local:Sample Title="Kinds and background styles" Xaml="Features/SegmentedToggle/SegmentedToggleKinds_xaml.txt">
+                    <local:Sample Title="Styles" Xaml="Features/SegmentedToggle/SegmentedToggleKinds_xaml.txt">
                         <StackPanel Spacing="12">
                             <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Fill Soft" />
                             <dev:SegmentedToggle AutomationProperties.Name="Fill Soft" Kind="Fill" SelectedIndex="0">
@@ -113,7 +113,7 @@
                     </local:Sample>
 
                     <!--  Indicator size, placement and visibility  -->
-                    <local:Sample Title="Indicator size, placement and visibility" Xaml="Features/SegmentedToggle/SegmentedToggleIndicator_xaml.txt">
+                    <local:Sample Title="Indicator" Xaml="Features/SegmentedToggle/SegmentedToggleIndicator_xaml.txt">
                         <StackPanel Spacing="12">
                             <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Small underline" />
                             <dev:SegmentedToggle AutomationProperties.Name="Small underline" Kind="Underline" SelectedIndex="0">
@@ -149,7 +149,7 @@
                     </local:Sample>
 
                     <!--  Animation kinds  -->
-                    <local:Sample Title="Animation kinds" Xaml="Features/SegmentedToggle/SegmentedToggleAnimations_xaml.txt">
+                    <local:Sample Title="Animation" Xaml="Features/SegmentedToggle/SegmentedToggleAnimations_xaml.txt">
                         <StackPanel Spacing="12">
                             <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="None animation" />
                             <dev:SegmentedToggle AnimationKind="None" AutomationProperties.Name="None animation" SelectedIndex="0">
@@ -202,50 +202,11 @@
                         </StackPanel>
                     </local:Sample>
 
-                    <!--  Selection  -->
-                    <local:Sample Title="Selection" CSharp="Features/SegmentedToggle/SegmentedToggleSelection_cs.txt" Xaml="Features/SegmentedToggle/SegmentedToggleSelection_xaml.txt">
-                        <StackPanel Spacing="8">
-                            <dev:SegmentedToggle x:Name="ModeToggle" AutomationProperties.Name="Mode" SelectedIndex="2" SelectionChanged="ModeToggle_SelectionChanged">
-                                <dev:SegmentedToggleItem Content="Off" />
-                                <dev:SegmentedToggleItem Content="Auto" />
-                                <dev:SegmentedToggleItem Content="On" />
-                            </dev:SegmentedToggle>
-                            <TextBlock x:Name="ModeStatus" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" />
-                        </StackPanel>
-                    </local:Sample>
+                </local:ControlExample.Samples>
+            </local:ControlExample>
 
-                    <!--  Badges  -->
-                    <local:Sample Title="Badges" CSharp="Features/SegmentedToggle/SegmentedToggleBadges_cs.txt" Xaml="Features/SegmentedToggle/SegmentedToggleBadges_xaml.txt">
-                        <StackPanel Spacing="12">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Button Click="AddMessage_Click" Content="New message" />
-                                <Button Click="ClearMessages_Click" Content="Clear inbox" />
-                            </StackPanel>
-                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox" SelectedIndex="0">
-                                <dev:SegmentedToggleItem x:Name="InboxItem" Badge="3" Content="Inbox" />
-                                <dev:SegmentedToggleItem Content="Sent" />
-                                <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
-                                <dev:SegmentedToggleItem Badge="128" Content="Spam" />
-                            </dev:SegmentedToggle>
-                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (underline)" Kind="Underline" SelectedIndex="0">
-                                <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
-                                <dev:SegmentedToggleItem Content="Sent" />
-                                <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
-                                <dev:SegmentedToggleItem Badge="128" Content="Spam" />
-                            </dev:SegmentedToggle>
-                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (standard)" Kind="Standard" SelectedIndex="0">
-                                <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
-                                <dev:SegmentedToggleItem Content="Sent" />
-                                <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
-                                <dev:SegmentedToggleItem Badge="128" Content="Spam" />
-                            </dev:SegmentedToggle>
-                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (compact)" IsCompact="True" SelectedIndex="0">
-                                <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
-                                <dev:SegmentedToggleItem Content="Sent" />
-                                <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
-                            </dev:SegmentedToggle>
-                        </StackPanel>
-                    </local:Sample>
+            <local:ControlExample Title="SegmentedToggle content and layout" Description="Icons with selected variants, icon-only compact toggles, stacked icons, badges and vertical rails." Doc="controls/segmentedToggle">
+                <local:ControlExample.Samples>
 
                     <!--  Icons  -->
                     <local:Sample Title="Icons" Xaml="Features/SegmentedToggle/SegmentedToggleIcons_xaml.txt">
@@ -351,6 +312,39 @@
                         </StackPanel>
                     </local:Sample>
 
+                    <!--  Badges  -->
+                    <local:Sample Title="Badges" CSharp="Features/SegmentedToggle/SegmentedToggleBadges_cs.txt" Xaml="Features/SegmentedToggle/SegmentedToggleBadges_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Click="AddMessage_Click" Content="New message" />
+                                <Button Click="ClearMessages_Click" Content="Clear inbox" />
+                            </StackPanel>
+                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox" SelectedIndex="0">
+                                <dev:SegmentedToggleItem x:Name="InboxItem" Badge="3" Content="Inbox" />
+                                <dev:SegmentedToggleItem Content="Sent" />
+                                <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
+                                <dev:SegmentedToggleItem Badge="128" Content="Spam" />
+                            </dev:SegmentedToggle>
+                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (underline)" Kind="Underline" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
+                                <dev:SegmentedToggleItem Content="Sent" />
+                                <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
+                                <dev:SegmentedToggleItem Badge="128" Content="Spam" />
+                            </dev:SegmentedToggle>
+                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (standard)" Kind="Standard" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
+                                <dev:SegmentedToggleItem Content="Sent" />
+                                <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
+                                <dev:SegmentedToggleItem Badge="128" Content="Spam" />
+                            </dev:SegmentedToggle>
+                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (compact)" IsCompact="True" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
+                                <dev:SegmentedToggleItem Content="Sent" />
+                                <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
+                            </dev:SegmentedToggle>
+                        </StackPanel>
+                    </local:Sample>
+
                     <!--  Vertical rail  -->
                     <local:Sample Title="Vertical rail" Xaml="Features/SegmentedToggle/SegmentedToggleRail_xaml.txt">
                         <StackPanel Orientation="Horizontal" Spacing="32">
@@ -393,6 +387,24 @@
                                 <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
                                 <dev:SegmentedToggleItem Content="Settings" />
                             </dev:SegmentedToggle>
+                        </StackPanel>
+                    </local:Sample>
+
+                </local:ControlExample.Samples>
+            </local:ControlExample>
+
+            <local:ControlExample Title="SegmentedToggle selection and states" Description="Reading the selection, binding by value, commands, a custom indicator brush and disabled states." Doc="controls/segmentedToggle">
+                <local:ControlExample.Samples>
+
+                    <!--  Selection  -->
+                    <local:Sample Title="Selection" CSharp="Features/SegmentedToggle/SegmentedToggleSelection_cs.txt" Xaml="Features/SegmentedToggle/SegmentedToggleSelection_xaml.txt">
+                        <StackPanel Spacing="8">
+                            <dev:SegmentedToggle x:Name="ModeToggle" AutomationProperties.Name="Mode" SelectedIndex="2" SelectionChanged="ModeToggle_SelectionChanged">
+                                <dev:SegmentedToggleItem Content="Off" />
+                                <dev:SegmentedToggleItem Content="Auto" />
+                                <dev:SegmentedToggleItem Content="On" />
+                            </dev:SegmentedToggle>
+                            <TextBlock x:Name="ModeStatus" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" />
                         </StackPanel>
                     </local:Sample>
 
