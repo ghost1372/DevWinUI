@@ -9,9 +9,9 @@
         <dev:SegmentedToggleItem Content="Stopped" />
     </dev:SegmentedToggle>
 
-    <!--  Selection animation off and a disabled item  -->
+    <!--  No animation and a disabled item  -->
     <dev:SegmentedToggle AutomationProperties.Name="Quality"
-                         IsSelectionAnimationEnabled="False"
+                         AnimationKind="None"
                          SelectedIndex="0">
         <dev:SegmentedToggleItem Content="Low" />
         <dev:SegmentedToggleItem Content="High" />
@@ -29,7 +29,7 @@
     </dev:SegmentedToggle>
 
     <dev:SegmentedToggle AutomationProperties.Name="Mode (disabled, underline)"
-                         IndicatorStyle="Underline"
+                         Kind="Underline"
                          IsEnabled="False"
                          SelectedIndex="1">
         <dev:SegmentedToggleItem Content="Off" />

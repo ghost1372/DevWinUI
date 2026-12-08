@@ -25,7 +25,7 @@
 
     <!--  Two controls stay in sync through a TwoWay SelectedValue binding  -->
     <dev:SegmentedToggle AutomationProperties.Name="View mode (linked)"
-                         IndicatorStyle="Underline"
+                         Kind="Underline"
                          IsCompact="True"
                          ItemsSource="{x:Bind Views}"
                          SelectedValue="{x:Bind ViewToggle.SelectedValue, Mode=TwoWay}"

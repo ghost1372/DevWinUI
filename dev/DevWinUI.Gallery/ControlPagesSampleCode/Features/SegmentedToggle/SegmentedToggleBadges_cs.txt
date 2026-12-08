@@ -9,7 +9,7 @@ private void AddMessage_Click(object sender, RoutedEventArgs e)
 
 private void ClearMessages_Click(object sender, RoutedEventArgs e)
 {
-    // null removes the badge
+    // null (or 0) removes the badge
     _inboxCount = 0;
     InboxItem.Badge = null;
 }

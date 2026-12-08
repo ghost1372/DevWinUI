@@ -1,0 +1,50 @@
+<StackPanel Spacing="12">
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="None animation" />
+    <dev:SegmentedToggle AutomationProperties.Name="None animation" AnimationKind="None" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="One" />
+        <dev:SegmentedToggleItem Content="Two" />
+        <dev:SegmentedToggleItem Content="Three" />
+        <dev:SegmentedToggleItem Content="Four" />
+        <dev:SegmentedToggleItem Content="Five" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Slide animation" />
+    <dev:SegmentedToggle AutomationProperties.Name="Slide animation" AnimationKind="Slide" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="One" />
+        <dev:SegmentedToggleItem Content="Two" />
+        <dev:SegmentedToggleItem Content="Three" />
+        <dev:SegmentedToggleItem Content="Four" />
+        <dev:SegmentedToggleItem Content="Five" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Elastic animation" />
+    <dev:SegmentedToggle AutomationProperties.Name="Elastic animation" AnimationKind="Elastic" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="One" />
+        <dev:SegmentedToggleItem Content="Two" />
+        <dev:SegmentedToggleItem Content="Three" />
+        <dev:SegmentedToggleItem Content="Four" />
+        <dev:SegmentedToggleItem Content="Five" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Bounce animation" />
+    <dev:SegmentedToggle AutomationProperties.Name="Bounce animation" AnimationKind="Bounce" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="One" />
+        <dev:SegmentedToggleItem Content="Two" />
+        <dev:SegmentedToggleItem Content="Three" />
+        <dev:SegmentedToggleItem Content="Four" />
+        <dev:SegmentedToggleItem Content="Five" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Pulse animation" />
+    <dev:SegmentedToggle AutomationProperties.Name="Pulse animation" AnimationKind="Pulse" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="One" />
+        <dev:SegmentedToggleItem Content="Two" />
+        <dev:SegmentedToggleItem Content="Three" />
+        <dev:SegmentedToggleItem Content="Four" />
+        <dev:SegmentedToggleItem Content="Five" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Fade animation" />
+    <dev:SegmentedToggle AutomationProperties.Name="Fade animation" AnimationKind="Fade" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="One" />
+        <dev:SegmentedToggleItem Content="Two" />
+        <dev:SegmentedToggleItem Content="Three" />
+        <dev:SegmentedToggleItem Content="Four" />
+        <dev:SegmentedToggleItem Content="Five" />
+    </dev:SegmentedToggle>
+</StackPanel>

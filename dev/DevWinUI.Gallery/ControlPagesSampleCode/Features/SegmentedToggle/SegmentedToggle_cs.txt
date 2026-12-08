@@ -1,13 +1,25 @@
-// Indicator style: Fill (default), Underline or Raised
-MainToggle.IndicatorStyle = SegmentedToggleIndicatorStyle.Underline;
+// Kind: Fill (default), Standard or Underline
+MainToggle.Kind = SegmentedToggleKind.Underline;
 
-// Where the underline sits: Bottom or Top (horizontal), Left or Right (vertical rail)
-MainToggle.UnderlinePlacement = SegmentedToggleUnderlinePlacement.Top;
+// Background of the Fill and Standard kinds: Soft (default) or Outlined
+MainToggle.BackgroundStyle = SegmentedToggleBackgroundStyle.Outlined;
 
-// Put the icon above the label (bottom bar style)
+// Edge of the underline or accent bar: Bottom or Top (horizontal), Left or Right (vertical)
+MainToggle.IndicatorPlacement = SegmentedToggleIndicatorPlacement.Top;
+
+// Length of the underline or accent bar: Small (default) or Large
+MainToggle.IndicatorSize = SegmentedToggleIndicatorSize.Large;
+
+// Hide the fill, underline or accent bar
+MainToggle.ShowSelectionIndicator = false;
+
+// Hide the track line of the Underline kind
+MainToggle.ShowUnderlineTrack = false;
+
+// Put the icon above the label
 MainToggle.IconPlacement = SegmentedToggleIconPlacement.Top;
 
-// Lay the items out as a vertical rail
+// Lay the items out vertically
 MainToggle.Orientation = Orientation.Vertical;
 
 // Smaller items and tighter spacing
@@ -16,18 +28,11 @@ MainToggle.IsCompact = true;
 // Change the indicator color
 MainToggle.SelectionIndicatorBrush = new SolidColorBrush(Colors.SeaGreen);
 
-// The indicator stretches like rubber while it moves
-MainToggle.IsElasticIndicatorEnabled = true;
+// None, Slide, Elastic (default), Bounce, Pulse or Fade
+MainToggle.AnimationKind = SegmentedToggleAnimationKind.Bounce;
 
-// A soft highlight follows the pointer
+// A soft highlight follows the pointer (off by default)
 MainToggle.IsSpotlightEnabled = true;
 
-// Press and drag across the items to change the selection
+// Press and drag across the items to change the selection (off by default)
 MainToggle.IsDragSelectionEnabled = true;
-
-// Turn the sliding animation off
-MainToggle.IsSelectionAnimationEnabled = false;
-
-// Show or hide the track behind the underline or the rail
-MainToggle.IsUnderlineTrackVisible = false;
-MainToggle.IsRailTrackVisible = false;

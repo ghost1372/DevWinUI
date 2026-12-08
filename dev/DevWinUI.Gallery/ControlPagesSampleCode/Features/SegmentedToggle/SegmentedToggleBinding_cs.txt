@@ -32,8 +32,11 @@ private void ClearView_Click(object sender, RoutedEventArgs e)
 {
     // null clears the selection
     ViewToggle.SelectedValue = null;
+    CommandStatus.Text = "Selection cleared";
 }
 
+// Needed so SelectedValuePath also works with trimming / Native AOT
+[WinRT.GeneratedBindableCustomProperty]
 public sealed partial class ViewOption
 {
     public ViewOption(string name, string key)

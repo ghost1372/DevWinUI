@@ -1,0 +1,32 @@
+<StackPanel Spacing="12">
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Fill Soft" />
+    <dev:SegmentedToggle AutomationProperties.Name="Fill Soft" Kind="Fill" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Day" />
+        <dev:SegmentedToggleItem Content="Week" />
+        <dev:SegmentedToggleItem Content="Month" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Fill Outlined" />
+    <dev:SegmentedToggle AutomationProperties.Name="Fill Outlined" Kind="Fill" BackgroundStyle="Outlined" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Day" />
+        <dev:SegmentedToggleItem Content="Week" />
+        <dev:SegmentedToggleItem Content="Month" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Standard Soft" />
+    <dev:SegmentedToggle AutomationProperties.Name="Standard Soft" Kind="Standard" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Day" />
+        <dev:SegmentedToggleItem Content="Week" />
+        <dev:SegmentedToggleItem Content="Month" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Standard Outlined" />
+    <dev:SegmentedToggle AutomationProperties.Name="Standard Outlined" Kind="Standard" BackgroundStyle="Outlined" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Day" />
+        <dev:SegmentedToggleItem Content="Week" />
+        <dev:SegmentedToggleItem Content="Month" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Underline Soft" />
+    <dev:SegmentedToggle AutomationProperties.Name="Underline Soft" Kind="Underline" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Day" />
+        <dev:SegmentedToggleItem Content="Week" />
+        <dev:SegmentedToggleItem Content="Month" />
+    </dev:SegmentedToggle>
+</StackPanel>

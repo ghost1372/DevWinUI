@@ -10,14 +10,14 @@
 
     <ScrollViewer>
         <StackPanel Padding="24" Spacing="16">
-            <local:ControlExample Title="SegmentedToggle" Description="A segmented switch with a sliding indicator in three styles (fill, underline and raised). It supports icons, badges, a vertical rail, drag to select, binding by value and commands. The options apply to the Playground sample." Doc="controls/segmentedToggle" PaneMaxHeight="560" ResetRequested="ControlExample_ResetRequested">
+            <local:ControlExample Title="SegmentedToggle" Description="A segmented switch with a sliding indicator in three kinds (Standard, Fill and Underline). It supports animation kinds, icons, badges, a vertical rail, drag to select, binding by value and commands. The options apply to the Playground sample." Doc="controls/segmentedToggle" PaneMaxHeight="560" ResetRequested="ControlExample_ResetRequested">
                 <local:ControlExample.OptionGroups>
                     <local:OptionGroup Title="Appearance">
                         <local:OptionPanel>
-                            <local:ChoiceOption Header="Indicator style" Value="{x:Bind MainToggle.IndicatorStyle, Mode=TwoWay}" />
-                            <local:ChoiceOption Header="Icon placement" Value="{x:Bind MainToggle.IconPlacement, Mode=TwoWay}" />
-                            <local:ChoiceOption Header="Underline / rail placement" Value="{x:Bind MainToggle.UnderlinePlacement, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Kind" Value="{x:Bind MainToggle.Kind, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Background style" Value="{x:Bind MainToggle.BackgroundStyle, Mode=TwoWay}" />
                             <local:ChoiceOption Header="Orientation" Value="{x:Bind MainToggle.Orientation, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Icon placement" Value="{x:Bind MainToggle.IconPlacement, Mode=TwoWay}" />
                             <ToggleSwitch Header="Compact" IsOn="{x:Bind MainToggle.IsCompact, Mode=TwoWay}" />
                             <local:BrushOption x:Name="IndicatorBrushOption" Header="Indicator color" Value="{x:Bind MainToggle.SelectionIndicatorBrush, Mode=TwoWay}">
                                 <local:BrushOption.Items>
@@ -29,18 +29,19 @@
                             </local:BrushOption>
                         </local:OptionPanel>
                     </local:OptionGroup>
-                    <local:OptionGroup Title="Behavior">
+                    <local:OptionGroup Title="Indicator">
                         <local:OptionPanel>
-                            <ToggleSwitch Header="Selection animation" IsOn="{x:Bind MainToggle.IsSelectionAnimationEnabled, Mode=TwoWay}" />
-                            <ToggleSwitch Header="Elastic indicator" IsOn="{x:Bind MainToggle.IsElasticIndicatorEnabled, Mode=TwoWay}" />
-                            <ToggleSwitch Header="Pointer spotlight" IsOn="{x:Bind MainToggle.IsSpotlightEnabled, Mode=TwoWay}" />
-                            <ToggleSwitch Header="Drag to select" IsOn="{x:Bind MainToggle.IsDragSelectionEnabled, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Placement" Value="{x:Bind MainToggle.IndicatorPlacement, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Size" Value="{x:Bind MainToggle.IndicatorSize, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Selection indicator" IsOn="{x:Bind MainToggle.ShowSelectionIndicator, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Underline track" IsOn="{x:Bind MainToggle.ShowUnderlineTrack, Mode=TwoWay}" />
                         </local:OptionPanel>
                     </local:OptionGroup>
-                    <local:OptionGroup Title="Tracks">
+                    <local:OptionGroup Title="Behavior">
                         <local:OptionPanel>
-                            <ToggleSwitch Header="Underline track" IsOn="{x:Bind MainToggle.IsUnderlineTrackVisible, Mode=TwoWay}" />
-                            <ToggleSwitch Header="Rail track (vertical)" IsOn="{x:Bind MainToggle.IsRailTrackVisible, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Animation" Value="{x:Bind MainToggle.AnimationKind, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Pointer spotlight" IsOn="{x:Bind MainToggle.IsSpotlightEnabled, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Drag to select" IsOn="{x:Bind MainToggle.IsDragSelectionEnabled, Mode=TwoWay}" />
                         </local:OptionPanel>
                     </local:OptionGroup>
                 </local:ControlExample.OptionGroups>
@@ -75,6 +76,132 @@
                         </Grid>
                     </local:Sample>
 
+                    <!--  Kinds and background styles  -->
+                    <local:Sample Title="Kinds and background styles" Xaml="Features/SegmentedToggle/SegmentedToggleKinds_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Fill Soft" />
+                            <dev:SegmentedToggle AutomationProperties.Name="Fill Soft" Kind="Fill" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="Day" />
+                                <dev:SegmentedToggleItem Content="Week" />
+                                <dev:SegmentedToggleItem Content="Month" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Fill Outlined" />
+                            <dev:SegmentedToggle AutomationProperties.Name="Fill Outlined" BackgroundStyle="Outlined" Kind="Fill" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="Day" />
+                                <dev:SegmentedToggleItem Content="Week" />
+                                <dev:SegmentedToggleItem Content="Month" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Standard Soft" />
+                            <dev:SegmentedToggle AutomationProperties.Name="Standard Soft" Kind="Standard" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="Day" />
+                                <dev:SegmentedToggleItem Content="Week" />
+                                <dev:SegmentedToggleItem Content="Month" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Standard Outlined" />
+                            <dev:SegmentedToggle AutomationProperties.Name="Standard Outlined" BackgroundStyle="Outlined" Kind="Standard" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="Day" />
+                                <dev:SegmentedToggleItem Content="Week" />
+                                <dev:SegmentedToggleItem Content="Month" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Underline Soft" />
+                            <dev:SegmentedToggle AutomationProperties.Name="Underline Soft" Kind="Underline" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="Day" />
+                                <dev:SegmentedToggleItem Content="Week" />
+                                <dev:SegmentedToggleItem Content="Month" />
+                            </dev:SegmentedToggle>
+                        </StackPanel>
+                    </local:Sample>
+
+                    <!--  Indicator size, placement and visibility  -->
+                    <local:Sample Title="Indicator size, placement and visibility" Xaml="Features/SegmentedToggle/SegmentedToggleIndicator_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Small underline" />
+                            <dev:SegmentedToggle AutomationProperties.Name="Small underline" Kind="Underline" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="Day" />
+                                <dev:SegmentedToggleItem Content="Week" />
+                                <dev:SegmentedToggleItem Content="Month" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Large underline" />
+                            <dev:SegmentedToggle AutomationProperties.Name="Large underline" IndicatorSize="Large" Kind="Underline" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="Day" />
+                                <dev:SegmentedToggleItem Content="Week" />
+                                <dev:SegmentedToggleItem Content="Month" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Large accent bar on top" />
+                            <dev:SegmentedToggle AutomationProperties.Name="Large accent bar on top" IndicatorPlacement="Top" IndicatorSize="Large" Kind="Standard" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="Day" />
+                                <dev:SegmentedToggleItem Content="Week" />
+                                <dev:SegmentedToggleItem Content="Month" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Standard without accent bar" />
+                            <dev:SegmentedToggle AutomationProperties.Name="Standard without accent bar" Kind="Standard" SelectedIndex="0" ShowSelectionIndicator="False">
+                                <dev:SegmentedToggleItem Content="Day" />
+                                <dev:SegmentedToggleItem Content="Week" />
+                                <dev:SegmentedToggleItem Content="Month" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Underline without track" />
+                            <dev:SegmentedToggle AutomationProperties.Name="Underline without track" Kind="Underline" SelectedIndex="0" ShowUnderlineTrack="False">
+                                <dev:SegmentedToggleItem Content="Day" />
+                                <dev:SegmentedToggleItem Content="Week" />
+                                <dev:SegmentedToggleItem Content="Month" />
+                            </dev:SegmentedToggle>
+                        </StackPanel>
+                    </local:Sample>
+
+                    <!--  Animation kinds  -->
+                    <local:Sample Title="Animation kinds" Xaml="Features/SegmentedToggle/SegmentedToggleAnimations_xaml.txt">
+                        <StackPanel Spacing="12">
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="None animation" />
+                            <dev:SegmentedToggle AnimationKind="None" AutomationProperties.Name="None animation" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="One" />
+                                <dev:SegmentedToggleItem Content="Two" />
+                                <dev:SegmentedToggleItem Content="Three" />
+                                <dev:SegmentedToggleItem Content="Four" />
+                                <dev:SegmentedToggleItem Content="Five" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Slide animation" />
+                            <dev:SegmentedToggle AnimationKind="Slide" AutomationProperties.Name="Slide animation" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="One" />
+                                <dev:SegmentedToggleItem Content="Two" />
+                                <dev:SegmentedToggleItem Content="Three" />
+                                <dev:SegmentedToggleItem Content="Four" />
+                                <dev:SegmentedToggleItem Content="Five" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Elastic animation" />
+                            <dev:SegmentedToggle AnimationKind="Elastic" AutomationProperties.Name="Elastic animation" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="One" />
+                                <dev:SegmentedToggleItem Content="Two" />
+                                <dev:SegmentedToggleItem Content="Three" />
+                                <dev:SegmentedToggleItem Content="Four" />
+                                <dev:SegmentedToggleItem Content="Five" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Bounce animation" />
+                            <dev:SegmentedToggle AnimationKind="Bounce" AutomationProperties.Name="Bounce animation" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="One" />
+                                <dev:SegmentedToggleItem Content="Two" />
+                                <dev:SegmentedToggleItem Content="Three" />
+                                <dev:SegmentedToggleItem Content="Four" />
+                                <dev:SegmentedToggleItem Content="Five" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Pulse animation" />
+                            <dev:SegmentedToggle AnimationKind="Pulse" AutomationProperties.Name="Pulse animation" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="One" />
+                                <dev:SegmentedToggleItem Content="Two" />
+                                <dev:SegmentedToggleItem Content="Three" />
+                                <dev:SegmentedToggleItem Content="Four" />
+                                <dev:SegmentedToggleItem Content="Five" />
+                            </dev:SegmentedToggle>
+                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Fade animation" />
+                            <dev:SegmentedToggle AnimationKind="Fade" AutomationProperties.Name="Fade animation" SelectedIndex="0">
+                                <dev:SegmentedToggleItem Content="One" />
+                                <dev:SegmentedToggleItem Content="Two" />
+                                <dev:SegmentedToggleItem Content="Three" />
+                                <dev:SegmentedToggleItem Content="Four" />
+                                <dev:SegmentedToggleItem Content="Five" />
+                            </dev:SegmentedToggle>
+                        </StackPanel>
+                    </local:Sample>
+
                     <!--  Selection  -->
                     <local:Sample Title="Selection" CSharp="Features/SegmentedToggle/SegmentedToggleSelection_cs.txt" Xaml="Features/SegmentedToggle/SegmentedToggleSelection_xaml.txt">
                         <StackPanel Spacing="8">
@@ -100,13 +227,13 @@
                                 <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
                                 <dev:SegmentedToggleItem Badge="128" Content="Spam" />
                             </dev:SegmentedToggle>
-                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (underline)" IndicatorStyle="Underline" SelectedIndex="0">
+                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (underline)" Kind="Underline" SelectedIndex="0">
                                 <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
                                 <dev:SegmentedToggleItem Content="Sent" />
                                 <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
                                 <dev:SegmentedToggleItem Badge="128" Content="Spam" />
                             </dev:SegmentedToggle>
-                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (raised)" IndicatorStyle="Raised" SelectedIndex="0">
+                            <dev:SegmentedToggle AutomationProperties.Name="Mailbox (standard)" Kind="Standard" SelectedIndex="0">
                                 <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
                                 <dev:SegmentedToggleItem Content="Sent" />
                                 <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
@@ -176,7 +303,7 @@
 
                             <StackPanel Spacing="8">
                                 <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Stacked icons (bottom bar)" />
-                                <dev:SegmentedToggle MaxWidth="480" HorizontalAlignment="Stretch" AutomationProperties.Name="Navigation (underline)" IconPlacement="Top" IndicatorStyle="Underline" SelectedIndex="0" UnderlinePlacement="Top">
+                                <dev:SegmentedToggle MaxWidth="480" HorizontalAlignment="Stretch" AutomationProperties.Name="Navigation (underline)" IconPlacement="Top" IndicatorPlacement="Top" Kind="Underline" SelectedIndex="0">
                                     <dev:SegmentedToggleItem Content="Home">
                                         <dev:SegmentedToggleItem.Icon>
                                             <FontIconSource FontSize="20" Glyph="&#xE80F;" />
@@ -198,7 +325,7 @@
                                         </dev:SegmentedToggleItem.Icon>
                                     </dev:SegmentedToggleItem>
                                 </dev:SegmentedToggle>
-                                <dev:SegmentedToggle MaxWidth="480" HorizontalAlignment="Stretch" AutomationProperties.Name="Navigation (raised)" IconPlacement="Top" IndicatorStyle="Raised" SelectedIndex="2">
+                                <dev:SegmentedToggle MaxWidth="480" HorizontalAlignment="Stretch" AutomationProperties.Name="Navigation (standard)" IconPlacement="Top" Kind="Standard" SelectedIndex="2">
                                     <dev:SegmentedToggleItem Content="Home">
                                         <dev:SegmentedToggleItem.Icon>
                                             <FontIconSource FontSize="20" Glyph="&#xE80F;" />
@@ -227,7 +354,7 @@
                     <!--  Vertical rail  -->
                     <local:Sample Title="Vertical rail" Xaml="Features/SegmentedToggle/SegmentedToggleRail_xaml.txt">
                         <StackPanel Orientation="Horizontal" Spacing="32">
-                            <dev:SegmentedToggle AutomationProperties.Name="Rail (underline)" IndicatorStyle="Underline" Orientation="Vertical" SelectedIndex="0">
+                            <dev:SegmentedToggle AutomationProperties.Name="Rail (underline)" Kind="Underline" Orientation="Vertical" SelectedIndex="0">
                                 <dev:SegmentedToggleItem Content="Home">
                                     <dev:SegmentedToggleItem.Icon>
                                         <FontIconSource FontSize="16" Glyph="&#xE80F;" />
@@ -249,7 +376,7 @@
                                     </dev:SegmentedToggleItem.Icon>
                                 </dev:SegmentedToggleItem>
                             </dev:SegmentedToggle>
-                            <dev:SegmentedToggle AutomationProperties.Name="Rail (right, no track)" IndicatorStyle="Underline" IsRailTrackVisible="False" Orientation="Vertical" SelectedIndex="0" UnderlinePlacement="Right">
+                            <dev:SegmentedToggle AutomationProperties.Name="Rail (right, no track)" IndicatorPlacement="Right" Kind="Underline" Orientation="Vertical" SelectedIndex="0" ShowUnderlineTrack="False">
                                 <dev:SegmentedToggleItem Content="Overview" />
                                 <dev:SegmentedToggleItem Content="Activity" />
                                 <dev:SegmentedToggleItem Content="Settings" />
@@ -260,7 +387,7 @@
                                 <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
                                 <dev:SegmentedToggleItem Content="Settings" />
                             </dev:SegmentedToggle>
-                            <dev:SegmentedToggle AutomationProperties.Name="Rail (raised)" IndicatorStyle="Raised" Orientation="Vertical" SelectedIndex="2">
+                            <dev:SegmentedToggle AutomationProperties.Name="Rail (standard)" Kind="Standard" Orientation="Vertical" SelectedIndex="2">
                                 <dev:SegmentedToggleItem Content="Home" />
                                 <dev:SegmentedToggleItem Content="Search" />
                                 <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
@@ -281,7 +408,7 @@
                                 <Button Click="ClearView_Click" Content="Clear selection" />
                             </StackPanel>
                             <dev:SegmentedToggle x:Name="ViewToggle" AutomationProperties.Name="View mode" Command="{x:Bind ViewChangedCommand}" ItemsSource="{x:Bind Views}" SelectedValue="list" SelectedValuePath="Key" />
-                            <dev:SegmentedToggle AutomationProperties.Name="View mode (linked)" IndicatorStyle="Underline" IsCompact="True" ItemsSource="{x:Bind Views}" SelectedValue="{x:Bind ViewToggle.SelectedValue, Mode=TwoWay}" SelectedValuePath="Key" />
+                            <dev:SegmentedToggle AutomationProperties.Name="View mode (linked)" IsCompact="True" ItemsSource="{x:Bind Views}" Kind="Underline" SelectedValue="{x:Bind ViewToggle.SelectedValue, Mode=TwoWay}" SelectedValuePath="Key" />
                             <TextBlock x:Name="CommandStatus" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" />
                         </StackPanel>
                     </local:Sample>
@@ -299,8 +426,8 @@
                             </StackPanel>
 
                             <StackPanel Spacing="8">
-                                <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Selection animation off and a disabled item" />
-                                <dev:SegmentedToggle AutomationProperties.Name="Quality" IsSelectionAnimationEnabled="False" SelectedIndex="0">
+                                <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="No animation and a disabled item" />
+                                <dev:SegmentedToggle AnimationKind="None" AutomationProperties.Name="Quality" SelectedIndex="0">
                                     <dev:SegmentedToggleItem Content="Low" />
                                     <dev:SegmentedToggleItem Content="High" />
                                     <dev:SegmentedToggleItem Content="Ultra" IsEnabled="False" />
@@ -314,7 +441,7 @@
                                     <dev:SegmentedToggleItem Content="Auto" />
                                     <dev:SegmentedToggleItem Content="On" />
                                 </dev:SegmentedToggle>
-                                <dev:SegmentedToggle AutomationProperties.Name="Mode (disabled, underline)" IndicatorStyle="Underline" IsEnabled="False" SelectedIndex="1">
+                                <dev:SegmentedToggle AutomationProperties.Name="Mode (disabled, underline)" IsEnabled="False" Kind="Underline" SelectedIndex="1">
                                     <dev:SegmentedToggleItem Content="Off" />
                                     <dev:SegmentedToggleItem Content="Auto" />
                                     <dev:SegmentedToggleItem Content="On" />

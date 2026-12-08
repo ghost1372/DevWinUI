@@ -1,0 +1,32 @@
+<StackPanel Spacing="12">
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Small underline" />
+    <dev:SegmentedToggle AutomationProperties.Name="Small underline" Kind="Underline" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Day" />
+        <dev:SegmentedToggleItem Content="Week" />
+        <dev:SegmentedToggleItem Content="Month" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Large underline" />
+    <dev:SegmentedToggle AutomationProperties.Name="Large underline" Kind="Underline" IndicatorSize="Large" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Day" />
+        <dev:SegmentedToggleItem Content="Week" />
+        <dev:SegmentedToggleItem Content="Month" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Large accent bar on top" />
+    <dev:SegmentedToggle AutomationProperties.Name="Large accent bar on top" Kind="Standard" IndicatorPlacement="Top" IndicatorSize="Large" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Day" />
+        <dev:SegmentedToggleItem Content="Week" />
+        <dev:SegmentedToggleItem Content="Month" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Standard without accent bar" />
+    <dev:SegmentedToggle AutomationProperties.Name="Standard without accent bar" Kind="Standard" ShowSelectionIndicator="False" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Day" />
+        <dev:SegmentedToggleItem Content="Week" />
+        <dev:SegmentedToggleItem Content="Month" />
+    </dev:SegmentedToggle>
+    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="Underline without track" />
+    <dev:SegmentedToggle AutomationProperties.Name="Underline without track" Kind="Underline" ShowUnderlineTrack="False" SelectedIndex="0">
+        <dev:SegmentedToggleItem Content="Day" />
+        <dev:SegmentedToggleItem Content="Week" />
+        <dev:SegmentedToggleItem Content="Month" />
+    </dev:SegmentedToggle>
+</StackPanel>

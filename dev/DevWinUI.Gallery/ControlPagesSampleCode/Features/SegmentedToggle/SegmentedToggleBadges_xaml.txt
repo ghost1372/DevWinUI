@@ -21,7 +21,7 @@
     </dev:SegmentedToggle>
 
     <dev:SegmentedToggle AutomationProperties.Name="Mailbox (underline)"
-                         IndicatorStyle="Underline"
+                         Kind="Underline"
                          SelectedIndex="0">
         <dev:SegmentedToggleItem Badge="3"
                                  Content="Inbox" />
@@ -32,8 +32,8 @@
                                  Content="Spam" />
     </dev:SegmentedToggle>
 
-    <dev:SegmentedToggle AutomationProperties.Name="Mailbox (raised)"
-                         IndicatorStyle="Raised"
+    <dev:SegmentedToggle AutomationProperties.Name="Mailbox (standard)"
+                         Kind="Standard"
                          SelectedIndex="0">
         <dev:SegmentedToggleItem Badge="3"
                                  Content="Inbox" />

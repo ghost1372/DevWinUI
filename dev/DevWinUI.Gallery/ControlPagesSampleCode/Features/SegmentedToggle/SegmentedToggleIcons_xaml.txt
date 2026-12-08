@@ -64,9 +64,9 @@
                          HorizontalAlignment="Stretch"
                          AutomationProperties.Name="Navigation (underline)"
                          IconPlacement="Top"
-                         IndicatorStyle="Underline"
+                         Kind="Underline"
                          SelectedIndex="0"
-                         UnderlinePlacement="Top">
+                         IndicatorPlacement="Top">
         <dev:SegmentedToggleItem Content="Home">
             <dev:SegmentedToggleItem.Icon>
                 <FontIconSource FontSize="20"
@@ -96,9 +96,9 @@
 
     <dev:SegmentedToggle MaxWidth="480"
                          HorizontalAlignment="Stretch"
-                         AutomationProperties.Name="Navigation (raised)"
+                         AutomationProperties.Name="Navigation (standard)"
                          IconPlacement="Top"
-                         IndicatorStyle="Raised"
+                         Kind="Standard"
                          SelectedIndex="2">
         <dev:SegmentedToggleItem Content="Home">
             <dev:SegmentedToggleItem.Icon>

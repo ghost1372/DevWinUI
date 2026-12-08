@@ -3,7 +3,7 @@
 
     <!--  Orientation="Vertical" turns the control into a side rail  -->
     <dev:SegmentedToggle AutomationProperties.Name="Rail (underline)"
-                         IndicatorStyle="Underline"
+                         Kind="Underline"
                          Orientation="Vertical"
                          SelectedIndex="0">
         <dev:SegmentedToggleItem Content="Home">
@@ -35,11 +35,11 @@
 
     <!--  Indicator on the right side, without the rail track  -->
     <dev:SegmentedToggle AutomationProperties.Name="Rail (right, no track)"
-                         IndicatorStyle="Underline"
-                         IsRailTrackVisible="False"
+                         Kind="Underline"
+                         ShowUnderlineTrack="False"
                          Orientation="Vertical"
                          SelectedIndex="0"
-                         UnderlinePlacement="Right">
+                         IndicatorPlacement="Right">
         <dev:SegmentedToggleItem Content="Overview" />
         <dev:SegmentedToggleItem Content="Activity" />
         <dev:SegmentedToggleItem Content="Settings" />
@@ -55,8 +55,8 @@
         <dev:SegmentedToggleItem Content="Settings" />
     </dev:SegmentedToggle>
 
-    <dev:SegmentedToggle AutomationProperties.Name="Rail (raised)"
-                         IndicatorStyle="Raised"
+    <dev:SegmentedToggle AutomationProperties.Name="Rail (standard)"
+                         Kind="Standard"
                          Orientation="Vertical"
                          SelectedIndex="2">
         <dev:SegmentedToggleItem Content="Home" />

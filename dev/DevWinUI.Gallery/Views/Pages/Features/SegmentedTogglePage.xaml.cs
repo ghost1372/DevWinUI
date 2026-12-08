@@ -72,23 +72,24 @@ public sealed partial class SegmentedTogglePage : Page
     private void ControlExample_ResetRequested(object? sender, EventArgs e)
     {
         // Appearance
-        MainToggle.IndicatorStyle = SegmentedToggleIndicatorStyle.Fill;
-        MainToggle.IconPlacement = SegmentedToggleIconPlacement.Left;
-        MainToggle.UnderlinePlacement = SegmentedToggleUnderlinePlacement.Bottom;
+        MainToggle.Kind = SegmentedToggleKind.Fill;
+        MainToggle.BackgroundStyle = SegmentedToggleBackgroundStyle.Soft;
         MainToggle.Orientation = Orientation.Horizontal;
+        MainToggle.IconPlacement = SegmentedToggleIconPlacement.Left;
         MainToggle.IsCompact = false;
         MainToggle.ClearValue(SegmentedToggle.SelectionIndicatorBrushProperty);
         IndicatorBrushOption.Reset();
 
-        // Behavior
-        MainToggle.IsSelectionAnimationEnabled = true;
-        MainToggle.IsElasticIndicatorEnabled = true;
-        MainToggle.IsSpotlightEnabled = true;
-        MainToggle.IsDragSelectionEnabled = true;
+        // Indicator
+        MainToggle.IndicatorPlacement = SegmentedToggleIndicatorPlacement.Bottom;
+        MainToggle.IndicatorSize = SegmentedToggleIndicatorSize.Small;
+        MainToggle.ShowSelectionIndicator = true;
+        MainToggle.ShowUnderlineTrack = true;
 
-        // Tracks
-        MainToggle.IsUnderlineTrackVisible = true;
-        MainToggle.IsRailTrackVisible = true;
+        // Behavior
+        MainToggle.AnimationKind = SegmentedToggleAnimationKind.Elastic;
+        MainToggle.IsSpotlightEnabled = false;
+        MainToggle.IsDragSelectionEnabled = false;
 
         MainToggle.SelectedIndex = 0;
     }

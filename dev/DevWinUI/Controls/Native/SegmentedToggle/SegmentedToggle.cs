@@ -28,17 +28,30 @@ namespace DevWinUI;
 [TemplateVisualState(GroupName = "UnderlineEdgeStates", Name = "UnderlineTop")]
 [TemplateVisualState(GroupName = "UnderlineEdgeStates", Name = "UnderlineLeft")]
 [TemplateVisualState(GroupName = "UnderlineEdgeStates", Name = "UnderlineRight")]
+[TemplateVisualState(GroupName = "IndicatorVisibilityStates", Name = "IndicatorShown")]
+[TemplateVisualState(GroupName = "IndicatorVisibilityStates", Name = "IndicatorHidden")]
+[TemplateVisualState(GroupName = "AccentBarStates", Name = "AccentBarBottom")]
+[TemplateVisualState(GroupName = "AccentBarStates", Name = "AccentBarTop")]
+[TemplateVisualState(GroupName = "AccentBarStates", Name = "AccentBarLeft")]
+[TemplateVisualState(GroupName = "AccentBarStates", Name = "AccentBarRight")]
 [TemplatePart(Name = RaisedIndicatorPartName, Type = typeof(UIElement))]
 [TemplateVisualState(GroupName = "CommonStates", Name = "Normal")]
 [TemplateVisualState(GroupName = "CommonStates", Name = "Disabled")]
 [TemplateVisualState(GroupName = "SelectionStates", Name = "NoSelection")]
 [TemplateVisualState(GroupName = "SelectionStates", Name = "HasSelection")]
 [TemplateVisualState(GroupName = "IndicatorStates", Name = "FillIndicator")]
+[TemplateVisualState(GroupName = "IndicatorStates", Name = "FillOutlinedIndicator")]
+[TemplateVisualState(GroupName = "IndicatorStates", Name = "RaisedOutlinedIndicator")]
 [TemplateVisualState(GroupName = "IndicatorStates", Name = "UnderlineIndicator")]
 [TemplateVisualState(GroupName = "IndicatorStates", Name = "RaisedIndicator")]
 [TemplateVisualState(GroupName = "IndicatorStates", Name = "RailIndicator")]
 [TemplateVisualState(GroupName = "DensityStates", Name = "Standard")]
 [TemplateVisualState(GroupName = "DensityStates", Name = "Compact")]
+[TemplateVisualState(GroupName = "IndicatorSizeStates", Name = "IndicatorLarge")]
+[TemplateVisualState(GroupName = "IndicatorSizeStates", Name = "IndicatorSmall")]
+[TemplateVisualState(GroupName = "AccentBarSizeStates", Name = "AccentBarSmall")]
+[TemplateVisualState(GroupName = "AccentBarSizeStates", Name = "AccentBarLargeHorizontal")]
+[TemplateVisualState(GroupName = "AccentBarSizeStates", Name = "AccentBarLargeVertical")]
 public partial class SegmentedToggle : ItemsControl
 {
     private const string ShadowReceiverPartName = "ShadowReceiver";
@@ -50,7 +63,14 @@ public partial class SegmentedToggle : ItemsControl
     private const int ElasticMinimumDistance = 2;
     private const float ElasticPeakProgress = 0.45f;
 
+    private const float BounceDampingRatio = 0.6f;
+    private const float PulsePeakScale = 1.08f;
+    private const float PulsePeakProgress = 0.65f;
+
     private static readonly TimeSpan ElasticDuration = TimeSpan.FromMilliseconds(380);
+    private static readonly TimeSpan BouncePeriod = TimeSpan.FromMilliseconds(50);
+    private static readonly TimeSpan PulseDuration = TimeSpan.FromMilliseconds(380);
+    private static readonly TimeSpan FadeDuration = TimeSpan.FromMilliseconds(250);
 
     private bool _isSynchronizing;
     private FrameworkElement? _selectionIndicator;
@@ -61,11 +81,10 @@ public partial class SegmentedToggle : ItemsControl
     private int _positionedIndex = -1;
     private double _positionedOffset;
     private double _positionedSize;
-    private bool _isElasticRunning;
-    private bool _isElasticVertical;
+    private bool _isIndicatorAnimationRunning;
     private bool _isSyncingValue;
     private bool _isResolvingValue;
-    private float _elasticBaseOffset;
+    private Vector3 _indicatorBaseOffset;
     private Border? _spotlightHost;
     private RadialGradientBrush? _spotlightBrush;
     private bool _isSpotlightVisible;
@@ -90,168 +109,6 @@ public partial class SegmentedToggle : ItemsControl
 
     public event SelectionChangedEventHandler? SelectionChanged;
 
-    public int SelectedIndex
-    {
-        get { return (int)GetValue(SelectedIndexProperty); }
-        set { SetValue(SelectedIndexProperty, value); }
-    }
-
-    public static readonly DependencyProperty SelectedIndexProperty =
-        DependencyProperty.Register(nameof(SelectedIndex), typeof(int), typeof(SegmentedToggle), new PropertyMetadata(-1, OnSelectedIndexChanged));
-
-    public object? SelectedItem
-    {
-        get { return (object?)GetValue(SelectedItemProperty); }
-        set { SetValue(SelectedItemProperty, value); }
-    }
-
-    public static readonly DependencyProperty SelectedItemProperty =
-        DependencyProperty.Register(nameof(SelectedItem), typeof(object), typeof(SegmentedToggle), new PropertyMetadata(null, OnSelectedItemChanged));
-
-    public Brush? SelectionIndicatorBrush
-    {
-        get { return (Brush?)GetValue(SelectionIndicatorBrushProperty); }
-        set { SetValue(SelectionIndicatorBrushProperty, value); }
-    }
-
-    public static readonly DependencyProperty SelectionIndicatorBrushProperty =
-        DependencyProperty.Register(nameof(SelectionIndicatorBrush), typeof(Brush), typeof(SegmentedToggle), new PropertyMetadata(null));
-
-    public bool IsSelectionAnimationEnabled
-    {
-        get { return (bool)GetValue(IsSelectionAnimationEnabledProperty); }
-        set { SetValue(IsSelectionAnimationEnabledProperty, value); }
-    }
-
-    public static readonly DependencyProperty IsSelectionAnimationEnabledProperty =
-        DependencyProperty.Register(nameof(IsSelectionAnimationEnabled), typeof(bool), typeof(SegmentedToggle), new PropertyMetadata(true));
-
-    public bool IsElasticIndicatorEnabled
-    {
-        get { return (bool)GetValue(IsElasticIndicatorEnabledProperty); }
-        set { SetValue(IsElasticIndicatorEnabledProperty, value); }
-    }
-
-    public static readonly DependencyProperty IsElasticIndicatorEnabledProperty =
-        DependencyProperty.Register(nameof(IsElasticIndicatorEnabled), typeof(bool), typeof(SegmentedToggle), new PropertyMetadata(true));
-
-    public bool IsSpotlightEnabled
-    {
-        get { return (bool)GetValue(IsSpotlightEnabledProperty); }
-        set { SetValue(IsSpotlightEnabledProperty, value); }
-    }
-
-    public static readonly DependencyProperty IsSpotlightEnabledProperty =
-        DependencyProperty.Register(nameof(IsSpotlightEnabled), typeof(bool), typeof(SegmentedToggle), new PropertyMetadata(true, OnIsSpotlightEnabledChanged));
-
-    public bool IsDragSelectionEnabled
-    {
-        get { return (bool)GetValue(IsDragSelectionEnabledProperty); }
-        set { SetValue(IsDragSelectionEnabledProperty, value); }
-    }
-
-    public static readonly DependencyProperty IsDragSelectionEnabledProperty =
-        DependencyProperty.Register(nameof(IsDragSelectionEnabled), typeof(bool), typeof(SegmentedToggle), new PropertyMetadata(true));
-
-    public bool IsCompact
-    {
-        get { return (bool)GetValue(IsCompactProperty); }
-        set { SetValue(IsCompactProperty, value); }
-    }
-
-    public static readonly DependencyProperty IsCompactProperty =
-        DependencyProperty.Register(nameof(IsCompact), typeof(bool), typeof(SegmentedToggle), new PropertyMetadata(false, OnDisplayOptionChanged));
-
-    public SegmentedToggleIndicatorStyle IndicatorStyle
-    {
-        get { return (SegmentedToggleIndicatorStyle)GetValue(IndicatorStyleProperty); }
-        set { SetValue(IndicatorStyleProperty, value); }
-    }
-
-    public static readonly DependencyProperty IndicatorStyleProperty =
-        DependencyProperty.Register(nameof(IndicatorStyle), typeof(SegmentedToggleIndicatorStyle), typeof(SegmentedToggle), new PropertyMetadata(SegmentedToggleIndicatorStyle.Fill, OnDisplayOptionChanged));
-
-    public SegmentedToggleIconPlacement IconPlacement
-    {
-        get { return (SegmentedToggleIconPlacement)GetValue(IconPlacementProperty); }
-        set { SetValue(IconPlacementProperty, value); }
-    }
-
-    public static readonly DependencyProperty IconPlacementProperty =
-        DependencyProperty.Register(nameof(IconPlacement), typeof(SegmentedToggleIconPlacement), typeof(SegmentedToggle), new PropertyMetadata(SegmentedToggleIconPlacement.Left, OnDisplayOptionChanged));
-
-    public SegmentedToggleUnderlinePlacement UnderlinePlacement
-    {
-        get { return (SegmentedToggleUnderlinePlacement)GetValue(UnderlinePlacementProperty); }
-        set { SetValue(UnderlinePlacementProperty, value); }
-    }
-
-    public static readonly DependencyProperty UnderlinePlacementProperty =
-        DependencyProperty.Register(nameof(UnderlinePlacement), typeof(SegmentedToggleUnderlinePlacement), typeof(SegmentedToggle), new PropertyMetadata(SegmentedToggleUnderlinePlacement.Bottom, OnDisplayOptionChanged));
-
-    public bool IsUnderlineTrackVisible
-    {
-        get { return (bool)GetValue(IsUnderlineTrackVisibleProperty); }
-        set { SetValue(IsUnderlineTrackVisibleProperty, value); }
-    }
-
-    public static readonly DependencyProperty IsUnderlineTrackVisibleProperty =
-        DependencyProperty.Register(nameof(IsUnderlineTrackVisible), typeof(bool), typeof(SegmentedToggle), new PropertyMetadata(true, OnDisplayOptionChanged));
-
-    public bool IsRailTrackVisible
-    {
-        get { return (bool)GetValue(IsRailTrackVisibleProperty); }
-        set { SetValue(IsRailTrackVisibleProperty, value); }
-    }
-
-    public static readonly DependencyProperty IsRailTrackVisibleProperty =
-        DependencyProperty.Register(nameof(IsRailTrackVisible), typeof(bool), typeof(SegmentedToggle), new PropertyMetadata(true, OnDisplayOptionChanged));
-
-    public Orientation Orientation
-    {
-        get { return (Orientation)GetValue(OrientationProperty); }
-        set { SetValue(OrientationProperty, value); }
-    }
-
-    public static readonly DependencyProperty OrientationProperty =
-        DependencyProperty.Register(nameof(Orientation), typeof(Orientation), typeof(SegmentedToggle), new PropertyMetadata(Orientation.Horizontal, OnOrientationChanged));
-
-    public object? SelectedValue
-    {
-        get { return (object?)GetValue(SelectedValueProperty); }
-        set { SetValue(SelectedValueProperty, value); }
-    }
-
-    public static readonly DependencyProperty SelectedValueProperty =
-        DependencyProperty.Register(nameof(SelectedValue), typeof(object), typeof(SegmentedToggle), new PropertyMetadata(null, OnSelectedValueChanged));
-
-    public string SelectedValuePath
-    {
-        get { return (string)GetValue(SelectedValuePathProperty); }
-        set { SetValue(SelectedValuePathProperty, value); }
-    }
-
-    public static readonly DependencyProperty SelectedValuePathProperty =
-        DependencyProperty.Register(nameof(SelectedValuePath), typeof(string), typeof(SegmentedToggle), new PropertyMetadata(string.Empty, OnSelectedValuePathChanged));
-
-    public ICommand? Command
-    {
-        get { return (ICommand?)GetValue(CommandProperty); }
-        set { SetValue(CommandProperty, value); }
-    }
-
-    public static readonly DependencyProperty CommandProperty =
-        DependencyProperty.Register(nameof(Command), typeof(ICommand), typeof(SegmentedToggle), new PropertyMetadata(null));
-
-    public object? CommandParameter
-    {
-        get { return (object?)GetValue(CommandParameterProperty); }
-        set { SetValue(CommandParameterProperty, value); }
-    }
-
-    public static readonly DependencyProperty CommandParameterProperty =
-        DependencyProperty.Register(nameof(CommandParameter), typeof(object), typeof(SegmentedToggle), new PropertyMetadata(null));
-
     private bool IsVertical
     {
         get { return Orientation == Orientation.Vertical; }
@@ -268,7 +125,7 @@ public partial class SegmentedToggle : ItemsControl
         _spotlightBrush = _spotlightHost?.Background as RadialGradientBrush;
         _isSpotlightVisible = false;
         _isSelectionIndicatorPositioned = false;
-        _isElasticRunning = false;
+        _isIndicatorAnimationRunning = false;
 
         DetachShadowReceiver();
 
@@ -466,7 +323,7 @@ public partial class SegmentedToggle : ItemsControl
         _dragTargetIndex = SelectedIndex;
 
         Focus(FocusState.Pointer);
-        ResetElasticIndicator();
+        ResetIndicatorAnimation();
 
         for (var i = 0; i < Items.Count; i++)
         {
@@ -653,7 +510,7 @@ public partial class SegmentedToggle : ItemsControl
 
     private void OnOrientationChanged()
     {
-        ResetElasticIndicator();
+        ResetIndicatorAnimation();
         _isSelectionIndicatorPositioned = false;
         ItemsPanelRoot?.InvalidateMeasure();
         OnDisplayOptionChanged();
@@ -837,7 +694,7 @@ public partial class SegmentedToggle : ItemsControl
             return;
         }
 
-        container.SetOwnerState(IsCompact, IndicatorStyle, IconPlacement);
+        container.SetOwnerState(IsCompact, Kind, IconPlacement, ShowSelectionIndicator);
 
         var index = IndexFromContainer(container);
         if (index < 0)
@@ -938,31 +795,36 @@ public partial class SegmentedToggle : ItemsControl
 
     private void UpdateVisualStates(bool useTransitions)
     {
-        var indicatorState = IndicatorStyle switch
+        var isOutlined = BackgroundStyle == SegmentedToggleBackgroundStyle.Outlined;
+        var indicatorState = Kind switch
         {
-            SegmentedToggleIndicatorStyle.Underline => IsVertical ? "RailIndicator" : "UnderlineIndicator",
-            SegmentedToggleIndicatorStyle.Raised => "RaisedIndicator",
-            _ => "FillIndicator"
+            SegmentedToggleKind.Underline => IsVertical ? "RailIndicator" : "UnderlineIndicator",
+            SegmentedToggleKind.Standard => isOutlined ? "RaisedOutlinedIndicator" : "RaisedIndicator",
+            _ => isOutlined ? "FillOutlinedIndicator" : "FillIndicator"
         };
 
         VisualStateManager.GoToState(this, IsEnabled ? "Normal" : "Disabled", useTransitions);
         VisualStateManager.GoToState(this, IsCompact ? "Compact" : "Standard", useTransitions);
         VisualStateManager.GoToState(this, indicatorState, useTransitions);
+        VisualStateManager.GoToState(this, IndicatorSize == SegmentedToggleIndicatorSize.Small ? "IndicatorSmall" : "IndicatorLarge", useTransitions);
+        VisualStateManager.GoToState(this, ShowSelectionIndicator ? "IndicatorShown" : "IndicatorHidden", useTransitions);
+        VisualStateManager.GoToState(this, GetUnderlineEdgeState().Replace("Underline", "AccentBar"), useTransitions);
+        VisualStateManager.GoToState(this, IndicatorSize == SegmentedToggleIndicatorSize.Small ? "AccentBarSmall" : (IsVertical ? "AccentBarLargeVertical" : "AccentBarLargeHorizontal"), useTransitions);
         VisualStateManager.GoToState(this, GetUnderlineEdgeState(), useTransitions);
 
-        var isUnderline = IndicatorStyle == SegmentedToggleIndicatorStyle.Underline;
-        VisualStateManager.GoToState(this, isUnderline && !IsVertical && IsUnderlineTrackVisible ? "TrackVisible" : "TrackHidden", useTransitions);
-        VisualStateManager.GoToState(this, isUnderline && IsVertical && IsRailTrackVisible ? "RailTrackVisible" : "RailTrackHidden", useTransitions);
+        var isUnderline = Kind == SegmentedToggleKind.Underline;
+        VisualStateManager.GoToState(this, isUnderline && !IsVertical && ShowUnderlineTrack ? "TrackVisible" : "TrackHidden", useTransitions);
+        VisualStateManager.GoToState(this, isUnderline && IsVertical && ShowUnderlineTrack ? "RailTrackVisible" : "RailTrackHidden", useTransitions);
     }
 
     private string GetUnderlineEdgeState()
     {
         if (IsVertical)
         {
-            return UnderlinePlacement == SegmentedToggleUnderlinePlacement.Right ? "UnderlineRight" : "UnderlineLeft";
+            return IndicatorPlacement == SegmentedToggleIndicatorPlacement.Right ? "UnderlineRight" : "UnderlineLeft";
         }
 
-        return UnderlinePlacement == SegmentedToggleUnderlinePlacement.Top ? "UnderlineTop" : "UnderlineBottom";
+        return IndicatorPlacement == SegmentedToggleIndicatorPlacement.Top ? "UnderlineTop" : "UnderlineBottom";
     }
 
     private void UpdateContainerStates()
@@ -971,7 +833,7 @@ public partial class SegmentedToggle : ItemsControl
         {
             if (ContainerFromIndex(i) is SegmentedToggleItem container)
             {
-                container.SetOwnerState(IsCompact, IndicatorStyle, IconPlacement);
+                container.SetOwnerState(IsCompact, Kind, IconPlacement, ShowSelectionIndicator);
             }
         }
     }
@@ -989,7 +851,7 @@ public partial class SegmentedToggle : ItemsControl
             container.ActualWidth <= 0 ||
             container.ActualHeight <= 0)
         {
-            ResetElasticIndicator();
+            ResetIndicatorAnimation();
             _isSelectionIndicatorPositioned = false;
             VisualStateManager.GoToState(this, "NoSelection", animate);
 
@@ -1002,27 +864,49 @@ public partial class SegmentedToggle : ItemsControl
         }
 
         var origin = container.TransformToVisual(host).TransformPoint(new Point(0, 0));
-        var useTransition = animate && IsSelectionAnimationEnabled && _isSelectionIndicatorPositioned;
-        var useElastic = useTransition &&
-            IsElasticIndicatorEnabled &&
-            _elasticHost is not null &&
-            Math.Abs(SelectedIndex - _positionedIndex) >= ElasticMinimumDistance;
+        var kind = AnimationKind;
+        var useTransition = animate && _isSelectionIndicatorPositioned && kind != SegmentedToggleAnimationKind.None;
+
+        // Effects only play when moving to another item. Snapping back after a drag is a plain slide.
+        var distance = Math.Abs(SelectedIndex - _positionedIndex);
+        var effect = SegmentedToggleAnimationKind.None;
+        if (useTransition && distance > 0 && _elasticHost is not null &&
+            (kind != SegmentedToggleAnimationKind.Elastic || distance >= ElasticMinimumDistance))
+        {
+            effect = kind;
+        }
+
+        // Elastic and Bounce move the indicator themselves, and Fade never slides.
+        var useSlide = useTransition &&
+            kind != SegmentedToggleAnimationKind.Fade &&
+            effect is not (SegmentedToggleAnimationKind.Elastic or SegmentedToggleAnimationKind.Bounce);
 
         var position = GetAxisPosition(origin);
         var size = GetAxisExtent(container);
         var previousPosition = _positionedOffset;
         var previousSize = _positionedSize;
 
-        ResetElasticIndicator();
+        ResetIndicatorAnimation();
 
-        _selectionIndicator.TranslationTransition = useTransition && !useElastic ? _selectionIndicatorTransition : null;
+        _selectionIndicator.TranslationTransition = useSlide ? _selectionIndicatorTransition : null;
         _selectionIndicator.Width = container.ActualWidth;
         _selectionIndicator.Height = container.ActualHeight;
         _selectionIndicator.Translation = new Vector3((float)origin.X, (float)origin.Y, 0f);
 
-        if (useElastic)
+        switch (effect)
         {
-            StartElasticAnimation(previousPosition, previousSize, position, size);
+            case SegmentedToggleAnimationKind.Elastic:
+                StartElasticAnimation(previousPosition, previousSize, position, size);
+                break;
+            case SegmentedToggleAnimationKind.Bounce:
+                StartBounceAnimation(previousPosition, previousSize, position, size);
+                break;
+            case SegmentedToggleAnimationKind.Pulse:
+                StartPulseAnimation(container.ActualWidth, container.ActualHeight);
+                break;
+            case SegmentedToggleAnimationKind.Fade:
+                StartFadeAnimation();
+                break;
         }
 
         _positionedIndex = SelectedIndex;
@@ -1040,7 +924,7 @@ public partial class SegmentedToggle : ItemsControl
             return;
         }
 
-        var visual = ElementCompositionPreview.GetElementVisual(_elasticHost);
+        var visual = BeginIndicatorAnimation(_elasticHost);
         var compositor = visual.Compositor;
 
         var isVertical = IsVertical;
@@ -1067,10 +951,6 @@ public partial class SegmentedToggle : ItemsControl
         scaleAnimation.InsertKeyFrame(ElasticPeakProgress, peakScale, easing);
         scaleAnimation.InsertKeyFrame(1f, 1f, easing);
 
-        _elasticBaseOffset = baseOffset;
-        _isElasticVertical = isVertical;
-        _isElasticRunning = true;
-
         var startOffset = baseOffset + delta;
         visual.Offset = isVertical
             ? new Vector3(visual.Offset.X, startOffset, visual.Offset.Z)
@@ -1083,22 +963,112 @@ public partial class SegmentedToggle : ItemsControl
         visual.StartAnimation(isVertical ? "Scale.Y" : "Scale.X", scaleAnimation);
     }
 
-    private void ResetElasticIndicator()
+    private void StartBounceAnimation(double fromPosition, double fromSize, double toPosition, double toSize)
     {
-        if (!_isElasticRunning || _elasticHost is null)
+        if (_elasticHost is null || toSize <= 0 || fromSize <= 0)
         {
             return;
         }
 
-        _isElasticRunning = false;
+        var visual = BeginIndicatorAnimation(_elasticHost);
+        var compositor = visual.Compositor;
+
+        var isVertical = IsVertical;
+        var baseOffset = isVertical ? visual.Offset.Y : visual.Offset.X;
+        var startOffset = baseOffset + (float)(fromPosition - toPosition);
+        var startScale = (float)(fromSize / toSize);
+
+        var offsetAnimation = compositor.CreateSpringScalarAnimation();
+        offsetAnimation.DampingRatio = BounceDampingRatio;
+        offsetAnimation.Period = BouncePeriod;
+        offsetAnimation.InitialValue = startOffset;
+        offsetAnimation.FinalValue = baseOffset;
+
+        var scaleAnimation = compositor.CreateSpringScalarAnimation();
+        scaleAnimation.DampingRatio = BounceDampingRatio;
+        scaleAnimation.Period = BouncePeriod;
+        scaleAnimation.InitialValue = startScale;
+        scaleAnimation.FinalValue = 1f;
+
+        visual.Offset = isVertical
+            ? new Vector3(visual.Offset.X, startOffset, visual.Offset.Z)
+            : new Vector3(startOffset, visual.Offset.Y, visual.Offset.Z);
+        visual.Scale = isVertical
+            ? new Vector3(1f, startScale, 1f)
+            : new Vector3(startScale, 1f, 1f);
+
+        visual.StartAnimation(isVertical ? "Offset.Y" : "Offset.X", offsetAnimation);
+        visual.StartAnimation(isVertical ? "Scale.Y" : "Scale.X", scaleAnimation);
+    }
+
+    private void StartPulseAnimation(double width, double height)
+    {
+        if (_elasticHost is null)
+        {
+            return;
+        }
+
+        var visual = BeginIndicatorAnimation(_elasticHost);
+        var compositor = visual.Compositor;
+
+        // Scale around the middle of the indicator.
+        visual.CenterPoint = new Vector3((float)width / 2f, (float)height / 2f, 0f);
+
+        var scaleAnimation = compositor.CreateVector3KeyFrameAnimation();
+        scaleAnimation.Duration = PulseDuration;
+        scaleAnimation.InsertKeyFrame(0f, Vector3.One);
+        scaleAnimation.InsertKeyFrame(PulsePeakProgress, new Vector3(PulsePeakScale, PulsePeakScale, 1f));
+        scaleAnimation.InsertKeyFrame(1f, Vector3.One);
+
+        visual.StartAnimation("Scale", scaleAnimation);
+    }
+
+    private void StartFadeAnimation()
+    {
+        if (_elasticHost is null)
+        {
+            return;
+        }
+
+        var visual = BeginIndicatorAnimation(_elasticHost);
+
+        var opacityAnimation = visual.Compositor.CreateScalarKeyFrameAnimation();
+        opacityAnimation.Duration = FadeDuration;
+        opacityAnimation.InsertKeyFrame(0f, 0f);
+        opacityAnimation.InsertKeyFrame(1f, 1f);
+
+        visual.Opacity = 0f;
+        visual.StartAnimation("Opacity", opacityAnimation);
+    }
+
+    private Visual BeginIndicatorAnimation(UIElement element)
+    {
+        var visual = ElementCompositionPreview.GetElementVisual(element);
+        _indicatorBaseOffset = visual.Offset;
+        _isIndicatorAnimationRunning = true;
+        return visual;
+    }
+
+    private void ResetIndicatorAnimation()
+    {
+        if (!_isIndicatorAnimationRunning || _elasticHost is null)
+        {
+            return;
+        }
+
+        _isIndicatorAnimationRunning = false;
 
         var visual = ElementCompositionPreview.GetElementVisual(_elasticHost);
-        visual.StopAnimation(_isElasticVertical ? "Offset.Y" : "Offset.X");
-        visual.StopAnimation(_isElasticVertical ? "Scale.Y" : "Scale.X");
-        visual.Offset = _isElasticVertical
-            ? new Vector3(visual.Offset.X, _elasticBaseOffset, visual.Offset.Z)
-            : new Vector3(_elasticBaseOffset, visual.Offset.Y, visual.Offset.Z);
+        visual.StopAnimation("Offset.X");
+        visual.StopAnimation("Offset.Y");
+        visual.StopAnimation("Scale.X");
+        visual.StopAnimation("Scale.Y");
+        visual.StopAnimation("Scale");
+        visual.StopAnimation("Opacity");
+        visual.Offset = _indicatorBaseOffset;
         visual.Scale = Vector3.One;
+        visual.CenterPoint = Vector3.Zero;
+        visual.Opacity = 1f;
     }
 
     private void RequestSelectionIndicatorUpdate()
@@ -1143,7 +1113,7 @@ public partial class SegmentedToggle : ItemsControl
             _isSelectionIndicatorUpdatePending = false;
         }
 
-        ResetElasticIndicator();
+        ResetIndicatorAnimation();
         _isSelectionIndicatorPositioned = false;
     }
 

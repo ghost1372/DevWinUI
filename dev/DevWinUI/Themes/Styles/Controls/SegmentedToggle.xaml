@@ -8,10 +8,12 @@
             <Color x:Key="SegmentedToggleSpotlightEdgeColor">Transparent</Color>
             <StaticResource x:Key="SegmentedToggleBackground" ResourceKey="ControlFillColorDefaultBrush" />
             <StaticResource x:Key="SegmentedToggleBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SegmentedToggleStandardBackground" ResourceKey="ControlAltFillColorSecondaryBrush" />
+            <StaticResource x:Key="SegmentedToggleStandardBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
 
             <StaticResource x:Key="SegmentedToggleUnderlineBackground" ResourceKey="SubtleFillColorTransparentBrush" />
             <StaticResource x:Key="SegmentedToggleUnderlineBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
-            <StaticResource x:Key="SegmentedToggleUnderlineTrackBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SegmentedToggleUnderlineTrackBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
 
             <StaticResource x:Key="SegmentedToggleSelectionIndicatorBrush" ResourceKey="AccentFillColorDefaultBrush" />
             <StaticResource x:Key="SegmentedToggleSelectionIndicatorBrushDisabled" ResourceKey="AccentFillColorDisabledBrush" />
@@ -64,10 +66,12 @@
             <Color x:Key="SegmentedToggleSpotlightEdgeColor">Transparent</Color>
             <StaticResource x:Key="SegmentedToggleBackground" ResourceKey="ControlAltFillColorSecondaryBrush" />
             <StaticResource x:Key="SegmentedToggleBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SegmentedToggleStandardBackground" ResourceKey="ControlAltFillColorSecondaryBrush" />
+            <StaticResource x:Key="SegmentedToggleStandardBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
 
             <StaticResource x:Key="SegmentedToggleUnderlineBackground" ResourceKey="SubtleFillColorTransparentBrush" />
             <StaticResource x:Key="SegmentedToggleUnderlineBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
-            <StaticResource x:Key="SegmentedToggleUnderlineTrackBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SegmentedToggleUnderlineTrackBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
 
             <StaticResource x:Key="SegmentedToggleSelectionIndicatorBrush" ResourceKey="AccentFillColorDefaultBrush" />
             <StaticResource x:Key="SegmentedToggleSelectionIndicatorBrushDisabled" ResourceKey="AccentFillColorDisabledBrush" />
@@ -120,6 +124,8 @@
             <Color x:Key="SegmentedToggleSpotlightEdgeColor">Transparent</Color>
             <SolidColorBrush x:Key="SegmentedToggleBackground" Color="{ThemeResource SystemColorWindowColor}" />
             <SolidColorBrush x:Key="SegmentedToggleBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SegmentedToggleStandardBackground" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SegmentedToggleStandardBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
 
             <SolidColorBrush x:Key="SegmentedToggleUnderlineBackground" Color="Transparent" />
             <SolidColorBrush x:Key="SegmentedToggleUnderlineBorderBrush" Color="Transparent" />
@@ -205,7 +211,11 @@
     <x:Double x:Key="SegmentedToggleCompactUnderlineThickness">2</x:Double>
     <x:Double x:Key="SegmentedToggleRailThickness">3</x:Double>
     <x:Double x:Key="SegmentedToggleCompactRailThickness">2</x:Double>
+    <x:Double x:Key="SegmentedToggleIndicatorSmallLength">16</x:Double>
     <x:Double x:Key="SegmentedToggleUnderlineTrackThickness">1</x:Double>
+    <x:Double x:Key="SegmentedToggleAccentBarLength">16</x:Double>
+    <x:Double x:Key="SegmentedToggleAccentBarThickness">3</x:Double>
+    <x:Double x:Key="SegmentedToggleAccentBarLargeLength">32</x:Double>
 
     <Style x:Key="DefaultSegmentedToggleStyle" TargetType="local:SegmentedToggle">
         <Setter Property="Background" Value="{ThemeResource SegmentedToggleBackground}" />
@@ -242,6 +252,7 @@
                                         <Setter Target="RailVisual.Background" Value="{ThemeResource SegmentedToggleSelectionIndicatorBrushDisabled}" />
                                         <Setter Target="RaisedVisual.Background" Value="{ThemeResource SegmentedToggleRaisedIndicatorBrushDisabled}" />
                                         <Setter Target="RaisedVisual.BorderBrush" Value="{ThemeResource SegmentedToggleRaisedIndicatorBorderBrushDisabled}" />
+                                        <Setter Target="AccentBar.Background" Value="{ThemeResource SegmentedToggleSelectionIndicatorBrushDisabled}" />
                                     </VisualState.Setters>
                                 </VisualState>
                             </VisualStateGroup>
@@ -255,6 +266,12 @@
                             </VisualStateGroup>
                             <VisualStateGroup x:Name="IndicatorStates">
                                 <VisualState x:Name="FillIndicator" />
+                                <VisualState x:Name="FillOutlinedIndicator">
+                                    <VisualState.Setters>
+                                        <Setter Target="RootBorder.Background" Value="{ThemeResource SegmentedToggleStandardBackground}" />
+                                        <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource SegmentedToggleStandardBorderBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
                                 <VisualState x:Name="UnderlineIndicator">
                                     <VisualState.Setters>
                                         <Setter Target="RootBorder.Padding" Value="{ThemeResource SegmentedToggleUnderlinePadding}" />
@@ -277,6 +294,54 @@
                                     <VisualState.Setters>
                                         <Setter Target="FillVisual.Visibility" Value="Collapsed" />
                                         <Setter Target="RaisedVisual.Visibility" Value="Visible" />
+                                        <Setter Target="AccentBar.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="RaisedOutlinedIndicator">
+                                    <VisualState.Setters>
+                                        <Setter Target="RootBorder.Background" Value="{ThemeResource SegmentedToggleStandardBackground}" />
+                                        <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource SegmentedToggleStandardBorderBrush}" />
+                                        <Setter Target="FillVisual.Visibility" Value="Collapsed" />
+                                        <Setter Target="RaisedVisual.Visibility" Value="Visible" />
+                                        <Setter Target="AccentBar.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="IndicatorVisibilityStates">
+                                <VisualState x:Name="IndicatorShown" />
+                                <VisualState x:Name="IndicatorHidden">
+                                    <VisualState.Setters>
+                                        <Setter Target="FillVisual.Opacity" Value="0" />
+                                        <Setter Target="UnderlineVisual.Opacity" Value="0" />
+                                        <Setter Target="RailVisual.Opacity" Value="0" />
+                                        <Setter Target="AccentBar.Opacity" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AccentBarStates">
+                                <VisualState x:Name="AccentBarBottom" />
+                                <VisualState x:Name="AccentBarTop">
+                                    <VisualState.Setters>
+                                        <Setter Target="AccentBar.VerticalAlignment" Value="Top" />
+                                        <Setter Target="AccentBar.Margin" Value="0,2,0,0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="AccentBarLeft">
+                                    <VisualState.Setters>
+                                        <Setter Target="AccentBar.Width" Value="{ThemeResource SegmentedToggleAccentBarThickness}" />
+                                        <Setter Target="AccentBar.Height" Value="{ThemeResource SegmentedToggleAccentBarLength}" />
+                                        <Setter Target="AccentBar.HorizontalAlignment" Value="Left" />
+                                        <Setter Target="AccentBar.VerticalAlignment" Value="Center" />
+                                        <Setter Target="AccentBar.Margin" Value="2,0,0,0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="AccentBarRight">
+                                    <VisualState.Setters>
+                                        <Setter Target="AccentBar.Width" Value="{ThemeResource SegmentedToggleAccentBarThickness}" />
+                                        <Setter Target="AccentBar.Height" Value="{ThemeResource SegmentedToggleAccentBarLength}" />
+                                        <Setter Target="AccentBar.HorizontalAlignment" Value="Right" />
+                                        <Setter Target="AccentBar.VerticalAlignment" Value="Center" />
+                                        <Setter Target="AccentBar.Margin" Value="0,0,2,0" />
                                     </VisualState.Setters>
                                 </VisualState>
                             </VisualStateGroup>
@@ -294,6 +359,30 @@
                                         <Setter Target="RailVisual.Width" Value="{ThemeResource SegmentedToggleCompactRailThickness}" />
                                         <Setter Target="RailVisual.Margin" Value="{ThemeResource SegmentedToggleCompactRailMargin}" />
                                         <Setter Target="RailVisual.CornerRadius" Value="{ThemeResource SegmentedToggleCompactUnderlineCornerRadius}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="IndicatorSizeStates">
+                                <VisualState x:Name="IndicatorLarge" />
+                                <VisualState x:Name="IndicatorSmall">
+                                    <VisualState.Setters>
+                                        <Setter Target="UnderlineVisual.HorizontalAlignment" Value="Center" />
+                                        <Setter Target="UnderlineVisual.Width" Value="{ThemeResource SegmentedToggleIndicatorSmallLength}" />
+                                        <Setter Target="RailVisual.VerticalAlignment" Value="Center" />
+                                        <Setter Target="RailVisual.Height" Value="{ThemeResource SegmentedToggleIndicatorSmallLength}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AccentBarSizeStates">
+                                <VisualState x:Name="AccentBarSmall" />
+                                <VisualState x:Name="AccentBarLargeHorizontal">
+                                    <VisualState.Setters>
+                                        <Setter Target="AccentBar.Width" Value="{ThemeResource SegmentedToggleAccentBarLargeLength}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="AccentBarLargeVertical">
+                                    <VisualState.Setters>
+                                        <Setter Target="AccentBar.Height" Value="{ThemeResource SegmentedToggleAccentBarLargeLength}" />
                                     </VisualState.Setters>
                                 </VisualState>
                             </VisualStateGroup>
@@ -358,6 +447,7 @@
                                             <ThemeShadow />
                                         </Border.Shadow>
                                     </Border>
+                                    <Border x:Name="AccentBar" Width="{ThemeResource SegmentedToggleAccentBarLength}" Height="{ThemeResource SegmentedToggleAccentBarThickness}" Margin="0,0,0,2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Background="{TemplateBinding SelectionIndicatorBrush}" CornerRadius="1.5" Translation="0,0,8" Visibility="Collapsed" />
                                     <Border x:Name="UnderlineVisual" Height="{ThemeResource SegmentedToggleUnderlineThickness}" Margin="{ThemeResource SegmentedToggleUnderlineMargin}" VerticalAlignment="Bottom" Background="{TemplateBinding SelectionIndicatorBrush}" CornerRadius="{ThemeResource SegmentedToggleUnderlineCornerRadius}" Visibility="Collapsed" />
                                     <Border x:Name="RailVisual" Width="{ThemeResource SegmentedToggleRailThickness}" Margin="{ThemeResource SegmentedToggleRailMargin}" HorizontalAlignment="Left" VerticalAlignment="Stretch" Background="{TemplateBinding SelectionIndicatorBrush}" CornerRadius="{ThemeResource SegmentedToggleUnderlineCornerRadius}" Visibility="Collapsed" />
                                 </Grid>

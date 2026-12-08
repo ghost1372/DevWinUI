@@ -50,7 +50,8 @@ public partial class SegmentedToggleItem : ContentControl
     private bool _isPointerOver;
     private bool _isPressed;
     private bool _isCompact;
-    private SegmentedToggleIndicatorStyle _indicatorStyle;
+    private SegmentedToggleKind _kind = SegmentedToggleKind.Fill;
+    private bool _showSelectionIndicator = true;
     private SegmentedToggleIconPlacement _iconPlacement;
     private InfoBadge? _badge;
     private TextBlock? _widthReserve;
@@ -168,16 +169,17 @@ public partial class SegmentedToggleItem : ContentControl
         return true;
     }
 
-    internal void SetOwnerState(bool isCompact, SegmentedToggleIndicatorStyle indicatorStyle, SegmentedToggleIconPlacement iconPlacement)
+    internal void SetOwnerState(bool isCompact, SegmentedToggleKind kind, SegmentedToggleIconPlacement iconPlacement, bool showSelectionIndicator)
     {
-        if (_isCompact == isCompact && _indicatorStyle == indicatorStyle && _iconPlacement == iconPlacement)
+        if (_isCompact == isCompact && _kind == kind && _iconPlacement == iconPlacement && _showSelectionIndicator == showSelectionIndicator)
         {
             return;
         }
 
         _isCompact = isCompact;
-        _indicatorStyle = indicatorStyle;
+        _kind = kind;
         _iconPlacement = iconPlacement;
+        _showSelectionIndicator = showSelectionIndicator;
         UpdateVisualState(false);
     }
 
@@ -312,31 +314,34 @@ public partial class SegmentedToggleItem : ContentControl
 
     private void UpdateVisualState(bool useTransitions)
     {
+        // Without the pill, on-accent text would be unreadable, so use the unselected visuals.
+        var useSelectedColors = IsSelected && (_kind != SegmentedToggleKind.Fill || _showSelectionIndicator);
+
         string commonState;
 
         if (!IsEnabled)
         {
-            commonState = IsSelected ? "SelectedDisabled" : "Disabled";
+            commonState = useSelectedColors ? "SelectedDisabled" : "Disabled";
         }
         else if (_isPressed)
         {
-            commonState = IsSelected ? "SelectedPressed" : "Pressed";
+            commonState = useSelectedColors ? "SelectedPressed" : "Pressed";
         }
         else if (_isPointerOver)
         {
-            commonState = IsSelected ? "SelectedPointerOver" : "PointerOver";
+            commonState = useSelectedColors ? "SelectedPointerOver" : "PointerOver";
         }
         else
         {
-            commonState = IsSelected ? "Selected" : "Normal";
+            commonState = useSelectedColors ? "Selected" : "Normal";
         }
 
-        if (IsSelected)
+        if (useSelectedColors)
         {
-            commonState += _indicatorStyle switch
+            commonState += _kind switch
             {
-                SegmentedToggleIndicatorStyle.Underline => "Underline",
-                SegmentedToggleIndicatorStyle.Raised => "Raised",
+                SegmentedToggleKind.Underline => "Underline",
+                SegmentedToggleKind.Standard => "Raised",
                 _ => string.Empty
             };
         }
@@ -362,7 +367,7 @@ public partial class SegmentedToggleItem : ContentControl
         {
             badgeState = "NoBadge";
         }
-        else if (IsSelected && _indicatorStyle == SegmentedToggleIndicatorStyle.Fill)
+        else if (useSelectedColors && _kind == SegmentedToggleKind.Fill)
         {
             badgeState = "HasBadgeSelected";
         }
