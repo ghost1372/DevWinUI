@@ -41,6 +41,7 @@ public sealed partial class StatusCenter : Control
     }
 
     private Button? _closeAllItemsButton;
+    private ListView? _itemsListView;
     private bool _isViewModelSubscribed;
 
     public static readonly DependencyProperty StatusCenterItemsProperty =
@@ -78,6 +79,26 @@ public sealed partial class StatusCenter : Control
         get => (string)GetValue(NoItemsTextProperty);
         set => SetValue(NoItemsTextProperty, value);
     }
+
+    public static readonly DependencyProperty ItemTemplateProperty =
+        DependencyProperty.Register(nameof(ItemTemplate), typeof(DataTemplate), typeof(StatusCenter), new PropertyMetadata(StatusCenterItemDataTemplate, OnItemTemplateChanged));
+
+    public DataTemplate? ItemTemplate
+    {
+        get => (DataTemplate?)GetValue(ItemTemplateProperty);
+        set => SetValue(ItemTemplateProperty, value);
+    }
+
+    public static readonly DependencyProperty ItemTemplateSelectorProperty =
+        DependencyProperty.Register(nameof(ItemTemplateSelector), typeof(DataTemplateSelector), typeof(StatusCenter), new PropertyMetadata(null, OnItemTemplateSelectorChanged));
+
+    public DataTemplateSelector? ItemTemplateSelector
+    {
+        get => (DataTemplateSelector?)GetValue(ItemTemplateSelectorProperty);
+        set => SetValue(ItemTemplateSelectorProperty, value);
+    }
+
+    public static DataTemplate DefaultItemTemplate => StatusCenterItemDataTemplate;
 
     public StatusCenter()
     {
@@ -127,8 +148,24 @@ public sealed partial class StatusCenter : Control
         _closeAllItemsButton = GetTemplateChild("CloseAllItemsButton") as Button;
         _closeAllItemsButton?.Click += CloseAllItemsButton_Click;
 
-        if (GetTemplateChild("StatusCenterItemsListView") is ListView itemsListView)
-            itemsListView.ItemTemplate = StatusCenterItemDataTemplate;
+        _itemsListView = GetTemplateChild("StatusCenterItemsListView") as ListView;
+        if (_itemsListView is not null)
+        {
+            _itemsListView.ItemTemplate = ItemTemplate ?? StatusCenterItemDataTemplate;
+            _itemsListView.ItemTemplateSelector = ItemTemplateSelector;
+        }
+    }
+
+    private static void OnItemTemplateChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is StatusCenter statusCenter && statusCenter._itemsListView is not null)
+            statusCenter._itemsListView.ItemTemplate = (DataTemplate?)e.NewValue ?? StatusCenterItemDataTemplate;
+    }
+
+    private static void OnItemTemplateSelectorChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is StatusCenter statusCenter && statusCenter._itemsListView is not null)
+            statusCenter._itemsListView.ItemTemplateSelector = (DataTemplateSelector?)e.NewValue;
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
