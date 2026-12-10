@@ -32,6 +32,12 @@ public sealed partial class StatusCenterButton : Control
 	public static readonly DependencyProperty IconProperty =
 		DependencyProperty.Register(nameof(Icon), typeof(UIElement), typeof(StatusCenterButton), new PropertyMetadata(null));
 
+	public static readonly DependencyProperty ItemTemplateProperty =
+		DependencyProperty.Register(nameof(ItemTemplate), typeof(DataTemplate), typeof(StatusCenterButton), new PropertyMetadata(null, OnItemTemplateChanged));
+
+	public static readonly DependencyProperty ItemTemplateSelectorProperty =
+		DependencyProperty.Register(nameof(ItemTemplateSelector), typeof(DataTemplateSelector), typeof(StatusCenterButton), new PropertyMetadata(null, OnItemTemplateSelectorChanged));
+
 	private bool _isOpen;
 
 	private Button? _showStatusCenterButton;
@@ -86,6 +92,18 @@ public sealed partial class StatusCenterButton : Control
 	{
 		get => (UIElement?)GetValue(IconProperty);
 		set => SetValue(IconProperty, value);
+	}
+
+	public DataTemplate? ItemTemplate
+	{
+		get => (DataTemplate?)GetValue(ItemTemplateProperty);
+		set => SetValue(ItemTemplateProperty, value);
+	}
+
+	public DataTemplateSelector? ItemTemplateSelector
+	{
+		get => (DataTemplateSelector?)GetValue(ItemTemplateSelectorProperty);
+		set => SetValue(ItemTemplateSelectorProperty, value);
 	}
 
 	public StatusCenterButton()
@@ -160,6 +178,8 @@ public sealed partial class StatusCenterButton : Control
 		{
 			_statusCenter.ViewModel = ViewModel;
 			_statusCenter.NoItemsText = NoItemsText;
+			_statusCenter.ItemTemplate = ItemTemplate;
+			_statusCenter.ItemTemplateSelector = ItemTemplateSelector;
 		}
 	}
 
@@ -167,6 +187,18 @@ public sealed partial class StatusCenterButton : Control
 	{
 		if (d is StatusCenterButton button && button._statusCenter is not null)
 			button._statusCenter.NoItemsText = (string)e.NewValue;
+	}
+
+	private static void OnItemTemplateChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+	{
+		if (d is StatusCenterButton button && button._statusCenter is not null)
+			button._statusCenter.ItemTemplate = button.ItemTemplate;
+	}
+
+	private static void OnItemTemplateSelectorChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+	{
+		if (d is StatusCenterButton button && button._statusCenter is not null)
+			button._statusCenter.ItemTemplateSelector = button.ItemTemplateSelector;
 	}
 
     private void StatusCenterFlyout_Opened(object? sender, object e)

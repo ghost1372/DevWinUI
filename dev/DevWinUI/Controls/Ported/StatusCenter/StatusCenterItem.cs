@@ -212,7 +212,7 @@ public sealed partial class StatusCenterItem : INotifyPropertyChanged
 		}
 	}
 
-	internal IconElement? IconElement
+	public IconElement? IconElement
 	{
 		get
 		{
