@@ -174,8 +174,8 @@ internal sealed class StringsPropertyGenerator : IIncrementalGenerator
             resultSpan[i] = keySpan[i] switch
             {
                 '+' => 'P',
-                ' ' or '.' or Constants.ConstantSeparator => '_',
-                _ => keySpan[i],
+                var c when char.IsLetterOrDigit(c) || c == '_' => c,
+                _ => '_',
             };
         }
 
