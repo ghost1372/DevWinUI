@@ -191,10 +191,10 @@ public sealed partial class DataSource
                 group.Items ??= new ObservableCollection<DataItem>();
                 if (group.UsexUid)
                 {
-                    group.Title = InternalLocalizationHelper.GetLocalizedText(group.LocalizeId, ResourceType.Title);
-                    group.SecondaryTitle = InternalLocalizationHelper.GetLocalizedText(group.LocalizeId, ResourceType.SecondaryTitle);
-                    group.Subtitle = InternalLocalizationHelper.GetLocalizedText(group.LocalizeId, ResourceType.Subtitle);
-                    group.Description = InternalLocalizationHelper.GetLocalizedText(group.LocalizeId, ResourceType.Description);
+                    group.Title = DataSourceLocalizationHelper.GetLocalizedText(group.LocalizeId, ResourceType.Title);
+                    group.SecondaryTitle = DataSourceLocalizationHelper.GetLocalizedText(group.LocalizeId, ResourceType.SecondaryTitle);
+                    group.Subtitle = DataSourceLocalizationHelper.GetLocalizedText(group.LocalizeId, ResourceType.Subtitle);
+                    group.Description = DataSourceLocalizationHelper.GetLocalizedText(group.LocalizeId, ResourceType.Description);
                 }
 
                 foreach (var item in group.Items)
@@ -230,10 +230,10 @@ public sealed partial class DataSource
 
                     if (item.UsexUid)
                     {
-                        item.Title = InternalLocalizationHelper.GetLocalizedText(item.LocalizeId, ResourceType.Title);
-                        item.SecondaryTitle = InternalLocalizationHelper.GetLocalizedText(item.LocalizeId, ResourceType.SecondaryTitle);
-                        item.Subtitle = InternalLocalizationHelper.GetLocalizedText(item.LocalizeId, ResourceType.Subtitle);
-                        item.Description = InternalLocalizationHelper.GetLocalizedText(item.LocalizeId, ResourceType.Description);
+                        item.Title = DataSourceLocalizationHelper.GetLocalizedText(item.LocalizeId, ResourceType.Title);
+                        item.SecondaryTitle = DataSourceLocalizationHelper.GetLocalizedText(item.LocalizeId, ResourceType.SecondaryTitle);
+                        item.Subtitle = DataSourceLocalizationHelper.GetLocalizedText(item.LocalizeId, ResourceType.Subtitle);
+                        item.Description = DataSourceLocalizationHelper.GetLocalizedText(item.LocalizeId, ResourceType.Description);
                     }
                 }
             }

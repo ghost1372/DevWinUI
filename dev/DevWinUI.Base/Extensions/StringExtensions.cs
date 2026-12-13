@@ -23,21 +23,11 @@ public static partial class StringExtensions
         {
             return GetLocalizedResource(value, "Resources");
         }
-        internal string GetLocalizedResourceInternal()
+        internal string GetLocalized(string? language = null)
         {
-            return GetLocalizedResource(value, "DevWinUI/Resources");
-        }
-        internal string GetLocalizedResourceInternal(string language)
-        {
-            return GetLocalizedResource(value, language, "DevWinUI/Resources");
-        }
-        internal string GetBaseLocalizedResourceInternal()
-        {
-            return GetLocalizedResource(value, "DevWinUI.Base/Resources");
-        }
-        internal string GetBaseLocalizedResourceInternal(string language)
-        {
-            return GetLocalizedResource(value, language, "DevWinUI.Base/Resources");
+            return language is null
+                ? GetLocalizedResource(value, "DevWinUI.Base/Resources")
+                : GetLocalizedResource(value, language, "DevWinUI.Base/Resources");
         }
 
         public TEnum GetLocalizedEnum<TEnum>() where TEnum : struct, Enum

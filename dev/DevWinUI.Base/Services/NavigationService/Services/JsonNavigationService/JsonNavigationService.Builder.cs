@@ -45,7 +45,7 @@ public partial class JsonNavigationService
         }
         _resourceContext = resourceContext;
         _resourceManager = resourceManager;
-        InternalLocalizationHelper.InitializeInternalLocalization(resourceManager, resourceContext);
+        DataSourceLocalizationHelper.InitializeInternalLocalization(resourceManager, resourceContext);
         var configurationVersion = ++_jsonConfigurationVersion;
         _jsonLoadTask = ConfigureJsonBase(jsonFilePath, useTaskForDeserialization, pathType, orderItems, configurationVersion);
         return this;
@@ -156,7 +156,7 @@ public partial class JsonNavigationService
 
             if (string.IsNullOrEmpty(_autoSuggestBoxNotFoundString))
             {
-                _autoSuggestBoxNotFoundString = "No result found";
+                _autoSuggestBoxNotFoundString = Strings.AutoSuggestBox_NoResult.GetLocalized();
             }
 
             if (string.IsNullOrEmpty(_autoSuggestBoxNotFoundImagePath))

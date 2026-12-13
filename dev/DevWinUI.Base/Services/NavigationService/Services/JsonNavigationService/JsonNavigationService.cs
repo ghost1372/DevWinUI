@@ -123,7 +123,7 @@ public partial class JsonNavigationService : PageServiceEx, IJsonNavigationServi
 
         InitializeBase(_navigationView, Frame, _pageKeyToTypeMap);
 
-        InternalLocalizationHelper.InitializeInternalLocalization(_resourceManager, _resourceContext);
+        DataSourceLocalizationHelper.InitializeInternalLocalization(_resourceManager, _resourceContext);
 
         var configurationVersion = ++_jsonConfigurationVersion;
         _jsonLoadTask = ConfigureJsonBase(JsonFilePath, DataSource.Instance.UseTaskForDeserialization, _pathType, _orderItems, configurationVersion);

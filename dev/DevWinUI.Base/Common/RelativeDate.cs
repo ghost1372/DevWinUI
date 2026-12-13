@@ -41,94 +41,94 @@ public readonly struct RelativeDate : IComparable, IComparable<RelativeDate>, IE
             if (delta < TimeSpan.FromMinutes(1))
             {
                 return delta.Seconds <= 1 ?
-                    GetString("InOneSecond", language) :
-                    GetString("InManySeconds", language, delta.Seconds);
+                    GetString(Strings.InOneSecond, language) :
+                    GetString(Strings.InManySeconds, language, delta.Seconds);
             }
 
             if (delta < TimeSpan.FromMinutes(2))
-                return GetString("InAMinute", language);
+                return GetString(Strings.InAMinute, language);
 
             if (delta < TimeSpan.FromMinutes(45))
-                return GetString("InManyMinutes", language, delta.Minutes);
+                return GetString(Strings.InManyMinutes, language, delta.Minutes);
 
             if (delta < TimeSpan.FromMinutes(90))
-                return GetString("InAnHour", language);
+                return GetString(Strings.InAnHour, language);
 
             if (delta < TimeSpan.FromHours(24))
-                return GetString("InManyHours", language, delta.Hours);
+                return GetString(Strings.InManyHours, language, delta.Hours);
 
             if (delta < TimeSpan.FromHours(48))
-                return GetString("Tomorrow", language);
+                return GetString(Strings.Tomorrow, language);
 
             if (delta < TimeSpan.FromDays(30))
-                return GetString("InManyDays", language, delta.Days);
+                return GetString(Strings.InManyDays, language, delta.Days);
 
             if (delta < TimeSpan.FromDays(365)) // We don't care about leap year
             {
                 var months = Convert.ToInt32(Math.Floor((double)delta.Days / 30));
                 return months <= 1 ?
-                    GetString("InOneMonth", language) :
-                    GetString("InManyMonths", language, months);
+                    GetString(Strings.InOneMonth, language) :
+                    GetString(Strings.InManyMonths, language, months);
             }
             else
             {
                 var years = Convert.ToInt32(Math.Floor((double)delta.Days / 365));
                 return years <= 1 ?
-                    GetString("InOneYear", language) :
-                    GetString("InManyYears", language, years);
+                    GetString(Strings.InOneYear, language) :
+                    GetString(Strings.InManyYears, language, years);
             }
         }
 
         if (delta == TimeSpan.Zero)
-            return GetString("Now", language);
+            return GetString(Strings.Now, language);
 
         if (delta < TimeSpan.FromMinutes(1))
         {
             return delta.Seconds <= 1 ?
-                GetString("OneSecondAgo", language) :
-                GetString("ManySecondsAgo", language, delta.Seconds);
+                GetString(Strings.OneSecondAgo, language) :
+                GetString(Strings.ManySecondsAgo, language, delta.Seconds);
         }
 
         if (delta < TimeSpan.FromMinutes(2))
-            return GetString("AMinuteAgo", language);
+            return GetString(Strings.AMinuteAgo, language);
 
         if (delta < TimeSpan.FromMinutes(45))
-            return GetString("ManyMinutesAgo", language, delta.Minutes);
+            return GetString(Strings.ManyMinutesAgo, language, delta.Minutes);
 
         if (delta < TimeSpan.FromMinutes(90))
-            return GetString("AnHourAgo", language);
+            return GetString(Strings.AnHourAgo, language);
 
         if (delta < TimeSpan.FromHours(24))
-            return GetString("ManyHoursAgo", language, delta.Hours);
+            return GetString(Strings.ManyHoursAgo, language, delta.Hours);
 
         if (delta < TimeSpan.FromHours(48))
-            return GetString("Yesterday", language);
+            return GetString(Strings.Yesterday, language);
 
         if (delta < TimeSpan.FromDays(30))
-            return GetString("ManyDaysAgo", language, delta.Days);
+            return GetString(Strings.ManyDaysAgo, language, delta.Days);
 
         if (delta < TimeSpan.FromDays(365)) // We don't care about leap year
         {
             var months = Convert.ToInt32(Math.Floor((double)delta.Days / 30));
             return months <= 1 ?
-                GetString("OneMonthAgo", language) :
-                GetString("ManyMonthsAgo", language, months);
+                GetString(Strings.OneMonthAgo, language) :
+                GetString(Strings.ManyMonthsAgo, language, months);
         }
         else
         {
             var years = Convert.ToInt32(Math.Floor((double)delta.Days / 365));
             return years <= 1 ?
-                GetString("OneYearAgo", language) :
-                GetString("ManyYearsAgo", language, years);
+                GetString(Strings.OneYearAgo, language) :
+                GetString(Strings.ManyYearsAgo, language, years);
         }
     }
     private string GetString(string key, string language)
     {
-        return StringExtensions.GetBaseLocalizedResourceInternal(key, language);
+        return StringExtensions.GetLocalized(key, language);
     }
     private string GetString(string key, string language, int value)
     {
-        var candidate = StringExtensions.GetBaseLocalizedResourceInternal(key, language);
+        var candidate = StringExtensions.GetLocalized(key, language);
 
         return candidate != null ? string.Format(candidate, value) : key;
     }

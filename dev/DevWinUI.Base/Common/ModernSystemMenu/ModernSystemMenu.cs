@@ -98,7 +98,7 @@ public partial class ModernSystemMenu : INotifyPropertyChanged
         var restoreItem = new MenuFlyoutItem
         {
             Style = menuFlyoutItemStyle,
-            Text = "Restore",
+            Text = Strings.ModernSystemMenu_Restore.GetLocalized(),
             Icon = new FontIcon { Glyph = GeneralHelper.GetGlyph("E923") },
             Command = RestoreCommand
         };
@@ -106,7 +106,7 @@ public partial class ModernSystemMenu : INotifyPropertyChanged
         var moveItem = new MenuFlyoutItem
         {
             Style = menuFlyoutItemStyle,
-            Text = "Move",
+            Text = Strings.ModernSystemMenu_Move.GetLocalized(),
             Command = MoveCommand
         };
         moveItem.CommandParameter = moveItem;
@@ -114,7 +114,7 @@ public partial class ModernSystemMenu : INotifyPropertyChanged
         var sizeItem = new MenuFlyoutItem
         {
             Style = menuFlyoutItemStyle,
-            Text = "Size",
+            Text = Strings.ModernSystemMenu_Size.GetLocalized(),
             Command = SizeCommand
         };
         sizeItem.CommandParameter = sizeItem;
@@ -122,7 +122,7 @@ public partial class ModernSystemMenu : INotifyPropertyChanged
         var minimizeItem = new MenuFlyoutItem
         {
             Style = menuFlyoutItemStyle,
-            Text = "Minimize",
+            Text = Strings.ModernSystemMenu_Minimize.GetLocalized(),
             Icon = new FontIcon { Glyph = GeneralHelper.GetGlyph("E921") },
             Command = MinimizeCommand
         };
@@ -130,7 +130,7 @@ public partial class ModernSystemMenu : INotifyPropertyChanged
         var maximizeItem = new MenuFlyoutItem
         {
             Style = menuFlyoutItemStyle,
-            Text = "Maximize",
+            Text = Strings.ModernSystemMenu_Maximize.GetLocalized(),
             Icon = new FontIcon { Glyph = GeneralHelper.GetGlyph("E922") },
             Command = MaximizeCommand
         };
@@ -138,7 +138,7 @@ public partial class ModernSystemMenu : INotifyPropertyChanged
         var closeItem = new MenuFlyoutItem
         {
             Style = menuFlyoutItemStyle,
-            Text = "Close",
+            Text = Strings.ModernSystemMenu_Close.GetLocalized(),
             Icon = new FontIcon { Glyph = GeneralHelper.GetGlyph("E8BB") },
             Command = CloseCommand
         };

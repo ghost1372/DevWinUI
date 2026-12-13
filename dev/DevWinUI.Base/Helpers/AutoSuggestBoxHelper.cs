@@ -2,7 +2,9 @@
 
 public static partial class AutoSuggestBoxHelper
 {
-    private static string NoResult = "No result found";
+    private static string? customNoResult;
+
+    private static string NoResult => customNoResult ?? Strings.AutoSuggestBox_NoResult.GetLocalized();
 
     /// <summary>
     /// Loads suggestions into an AutoSuggestBox.
@@ -57,7 +59,7 @@ public static partial class AutoSuggestBoxHelper
     /// <param name="noResultString">A message displayed when there are no suggestions available.</param>
     public static void LoadSuggestions(AutoSuggestBox autoSuggestBox, AutoSuggestBoxTextChangedEventArgs args, IList<string> suggestList, string noResultString)
     {
-        NoResult = noResultString;
+        customNoResult = noResultString;
         LoadSuggestions(autoSuggestBox, args, suggestList);
     }
 

@@ -123,6 +123,9 @@
   <data name="AnHourAgo" xml:space="preserve">
     <value>یک ساعت قبل</value>
   </data>
+  <data name="AutoSuggestBox_NoResult" xml:space="preserve">
+    <value>نتیجه‌ای یافت نشد</value>
+  </data>
   <data name="InAMinute" xml:space="preserve">
     <value>در یک دقیقه</value>
   </data>
@@ -173,6 +176,24 @@
   </data>
   <data name="ManyYearsAgo" xml:space="preserve">
     <value>{0} سال قبل</value>
+  </data>
+  <data name="ModernSystemMenu_Close" xml:space="preserve">
+    <value>بستن</value>
+  </data>
+  <data name="ModernSystemMenu_Maximize" xml:space="preserve">
+    <value>بیشینه کردن</value>
+  </data>
+  <data name="ModernSystemMenu_Minimize" xml:space="preserve">
+    <value>کمینه کردن</value>
+  </data>
+  <data name="ModernSystemMenu_Move" xml:space="preserve">
+    <value>جابه‌جایی</value>
+  </data>
+  <data name="ModernSystemMenu_Restore" xml:space="preserve">
+    <value>بازیابی</value>
+  </data>
+  <data name="ModernSystemMenu_Size" xml:space="preserve">
+    <value>اندازه</value>
   </data>
   <data name="Now" xml:space="preserve">
     <value>اکنون</value>
