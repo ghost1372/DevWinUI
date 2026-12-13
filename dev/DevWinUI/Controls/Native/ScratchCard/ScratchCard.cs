@@ -315,10 +315,10 @@ public partial class ScratchCard : Control
 
     internal string GetAutomationName()
     {
-        if (IsRevealed) return "Scratch card, revealed";
+        if (IsRevealed) return Strings.ScratchCard_Revealed.GetLocalized();
 
-        var name = string.IsNullOrEmpty(HintText) ? "Scratch card" : $"Scratch card. {HintText}";
-        return AllowKeyboardReveal ? $"{name}. Press Enter to reveal" : name;
+        var name = string.IsNullOrEmpty(HintText) ? Strings.ScratchCard_Name.GetLocalized() : Strings.ScratchCard_NameWithHintFormat.GetLocalized(HintText);
+        return AllowKeyboardReveal ? Strings.ScratchCard_PressEnterFormat.GetLocalized(name) : name;
     }
 
     private bool IsDarkCover()

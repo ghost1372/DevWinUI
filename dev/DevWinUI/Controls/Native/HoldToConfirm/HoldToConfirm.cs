@@ -416,9 +416,9 @@ public sealed partial class HoldToConfirm : Control
     private void UpdateAutomation()
     {
         double s = Duration / 1000.0;
-        string hint = $"Press and hold for {s:0.##} {(s == 1 ? "second" : "seconds")}";
+        string hint = (s == 1 ? Strings.HoldToConfirm_HoldOneSecondFormat : Strings.HoldToConfirm_HoldSecondsFormat).GetLocalized(s);
         AutomationProperties.SetName(this, _doneVisual ? ConfirmedLabel : Label);
-        AutomationProperties.SetHelpText(this, _doneVisual ? (CanBeCanceled ? "Press to cancel" : string.Empty) : hint);
+        AutomationProperties.SetHelpText(this, _doneVisual ? (CanBeCanceled ? Strings.HoldToConfirm_PressToCancel.GetLocalized() : string.Empty) : hint);
     }
 
     private void UpdateVisualStates()

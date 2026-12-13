@@ -54,7 +54,7 @@ public sealed partial class Reasoning
     }
 
     public static readonly DependencyProperty ThinkingLabelProperty =
-        DependencyProperty.Register(nameof(ThinkingLabel), typeof(string), typeof(Reasoning), new PropertyMetadata("Thinking", (d, _) => ((Reasoning)d).UpdateLabel(false)));
+        DependencyProperty.Register(nameof(ThinkingLabel), typeof(string), typeof(Reasoning), new PropertyMetadata(Strings.Reasoning_ThinkingLabel.GetLocalized(), (d, _) => ((Reasoning)d).UpdateLabel(false)));
 
     public string CompletedLabel
     {
@@ -63,7 +63,7 @@ public sealed partial class Reasoning
     }
 
     public static readonly DependencyProperty CompletedLabelProperty =
-        DependencyProperty.Register(nameof(CompletedLabel), typeof(string), typeof(Reasoning), new PropertyMetadata("Thought", (d, _) => ((Reasoning)d).UpdateLabel(false)));
+        DependencyProperty.Register(nameof(CompletedLabel), typeof(string), typeof(Reasoning), new PropertyMetadata(Strings.Reasoning_CompletedLabel.GetLocalized(), (d, _) => ((Reasoning)d).UpdateLabel(false)));
 
     public string CompletedDurationLabel
     {
@@ -72,7 +72,7 @@ public sealed partial class Reasoning
     }
 
     public static readonly DependencyProperty CompletedDurationLabelProperty =
-        DependencyProperty.Register(nameof(CompletedDurationLabel), typeof(string), typeof(Reasoning), new PropertyMetadata("Thought for {0}", (d, _) => ((Reasoning)d).UpdateLabel(false)));
+        DependencyProperty.Register(nameof(CompletedDurationLabel), typeof(string), typeof(Reasoning), new PropertyMetadata(Strings.Reasoning_CompletedDurationLabel.GetLocalized(), (d, _) => ((Reasoning)d).UpdateLabel(false)));
 
     public object? Body
     {

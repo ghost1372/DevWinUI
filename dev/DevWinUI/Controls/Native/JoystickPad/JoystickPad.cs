@@ -64,8 +64,8 @@ public partial class JoystickPad : Control
     {
         DefaultStyleKey = typeof(JoystickPad);
         ProtectedCursor = InputSystemCursor.Create(InputSystemCursorShape.Hand);
-        AutomationProperties.SetName(this, "Joystick");
-        AutomationProperties.SetHelpText(this, "Use the arrow keys or W, A, S, D to move, Home to recenter.");
+        AutomationProperties.SetName(this, Strings.JoystickPad_Name.GetLocalized());
+        AutomationProperties.SetHelpText(this, Strings.JoystickPad_HelpText.GetLocalized());
 
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;

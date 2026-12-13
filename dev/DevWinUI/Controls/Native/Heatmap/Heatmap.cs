@@ -819,15 +819,15 @@ public sealed partial class Heatmap : Control
     private string Describe(int row, int column)
     {
         var value = _data[row][column];
-        var text = double.IsFinite(value) ? FormatValue(value) : "No data";
+        var text = double.IsFinite(value) ? FormatValue(value) : Strings.Heatmap_NoData.GetLocalized();
 
         if (_calendarActive)
         {
             return $"{DateOf(row, column).ToString("D", CultureInfo.CurrentCulture)}: {text}";
         }
 
-        var rowLabel = row < _rowLabels.Length ? _rowLabels[row] : $"Row {row + 1}";
-        var columnLabel = column < _columnLabels.Length ? _columnLabels[column] : $"Column {column + 1}";
+        var rowLabel = row < _rowLabels.Length ? _rowLabels[row] : Strings.Heatmap_RowFormat.GetLocalized(row + 1);
+        var columnLabel = column < _columnLabels.Length ? _columnLabels[column] : Strings.Heatmap_ColumnFormat.GetLocalized(column + 1);
         return $"{rowLabel}, {columnLabel}: {text}";
     }
 

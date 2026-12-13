@@ -34,7 +34,7 @@ public sealed partial class BatteryIndicatorAutomationPeer(BatteryIndicator owne
             return name;
         }
 
-        return Indicator.IsCharging ? "Battery, charging" : "Battery";
+        return Indicator.IsCharging ? Strings.BatteryIndicator_Charging.GetLocalized() : Strings.BatteryIndicator_Name.GetLocalized();
     }
 
     protected override object GetPatternCore(PatternInterface patternInterface)

@@ -54,7 +54,7 @@ public sealed partial class DonutChart
     }
 
     public static readonly DependencyProperty CenterLabelProperty =
-        DependencyProperty.Register(nameof(CenterLabel), typeof(string), typeof(DonutChart), new PropertyMetadata("Total"));
+        DependencyProperty.Register(nameof(CenterLabel), typeof(string), typeof(DonutChart), new PropertyMetadata(Strings.DonutChart_CenterLabel.GetLocalized()));
 
     public bool ShowLegend
     {

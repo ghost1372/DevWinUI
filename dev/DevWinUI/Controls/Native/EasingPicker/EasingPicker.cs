@@ -221,7 +221,7 @@ public sealed partial class EasingPicker : Control
     }
 
     public static readonly DependencyProperty SearchPlaceholderTextProperty =
-        DependencyProperty.Register(nameof(SearchPlaceholderText), typeof(string), typeof(EasingPicker), new PropertyMetadata("Search"));
+        DependencyProperty.Register(nameof(SearchPlaceholderText), typeof(string), typeof(EasingPicker), new PropertyMetadata(Strings.EasingPicker_SearchPlaceholderText.GetLocalized()));
 
     public string NoResultsText
     {
@@ -230,7 +230,7 @@ public sealed partial class EasingPicker : Control
     }
 
     public static readonly DependencyProperty NoResultsTextProperty =
-        DependencyProperty.Register(nameof(NoResultsText), typeof(string), typeof(EasingPicker), new PropertyMetadata("No matching easings"));
+        DependencyProperty.Register(nameof(NoResultsText), typeof(string), typeof(EasingPicker), new PropertyMetadata(Strings.EasingPicker_NoResultsText.GetLocalized()));
 
     public double GraphWidth
     {
@@ -784,7 +784,7 @@ public sealed partial class EasingPicker : Control
 
         if (_valueText is not null)
         {
-            var text = string.Format(CultureInfo.CurrentCulture, "t = {0:0.00}   value = {1:0.00}", t, value);
+            var text = Strings.EasingPicker_ValueFormat.GetLocalized(t, value);
             if (!string.Equals(text, _lastValueText, StringComparison.Ordinal))
             {
                 _lastValueText = text;

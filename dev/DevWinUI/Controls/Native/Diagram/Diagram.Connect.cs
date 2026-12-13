@@ -98,7 +98,7 @@ public sealed partial class Diagram
         error = null;
         if (a == b || ap.IsOutput == bp.IsOutput)
         {
-            error = "invalid connection";
+            error = Strings.Diagram_InvalidConnection.GetLocalized();
             return false;
         }
 
@@ -106,7 +106,7 @@ public sealed partial class Diagram
 
         if (sp.IsExec != tp.IsExec)
         {
-            error = "kind mismatch: exec vs data";
+            error = Strings.Diagram_KindMismatch.GetLocalized();
             return false;
         }
 
@@ -116,7 +116,7 @@ public sealed partial class Diagram
             var tmp = new Dictionary<int, DiagramTypeRef>(tv.Bindings);
             if (!DiagramTypeRef.Unify(DiagramTypeRef.Parse(tp.Type), src, tmp, out var err))
             {
-                error = $"type mismatch: {err}";
+                error = Strings.Diagram_TypeMismatchFormat.GetLocalized(err);
                 return false;
             }
         }

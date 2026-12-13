@@ -11,8 +11,11 @@
     <CleanTargetFramework>$([System.Text.RegularExpressions.Regex]::Replace('$(TargetFramework)','\.0$',''))</CleanTargetFramework>
     <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackCustomContent</TargetsForTfmSpecificContentInPackage>
   </PropertyGroup>
-  
   <ItemGroup>
+    <AdditionalFiles Include="Strings\en-US\Resources.resw" Link="%(RecursiveDir)%(Filename)%(Extension)" Visible="false"/>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="DevWinUI.SourceGenerator" Version="$(DevWinUISourceGeneratorVersion)" />
     <PackageReference Include="Microsoft.Graphics.Win2D" Version="$(Win2dVersion)" />
     <PackageReference Include="XAMLTools.MSBuild" Version="$(XAMLToolsVersion)">
       <PrivateAssets>all</PrivateAssets>

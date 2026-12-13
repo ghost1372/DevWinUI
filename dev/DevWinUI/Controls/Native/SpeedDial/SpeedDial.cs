@@ -221,7 +221,7 @@ public sealed partial class SpeedDial : Control
     }
 
     public static readonly DependencyProperty MainLabelProperty =
-        DependencyProperty.Register(nameof(MainLabel), typeof(string), typeof(SpeedDial), new PropertyMetadata("Speed dial", OnMainLabelChanged));
+        DependencyProperty.Register(nameof(MainLabel), typeof(string), typeof(SpeedDial), new PropertyMetadata(Strings.SpeedDial_MainLabel.GetLocalized(), OnMainLabelChanged));
 
     public Brush? LabelBackground
     {

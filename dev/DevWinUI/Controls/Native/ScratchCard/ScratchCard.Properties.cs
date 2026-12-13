@@ -108,7 +108,7 @@ public partial class ScratchCard
     }
 
     public static readonly DependencyProperty HintTextProperty =
-        DependencyProperty.Register(nameof(HintText), typeof(string), typeof(ScratchCard), new PropertyMetadata("SCRATCH HERE", OnHintTextChanged));
+        DependencyProperty.Register(nameof(HintText), typeof(string), typeof(ScratchCard), new PropertyMetadata(Strings.ScratchCard_HintText.GetLocalized(), OnHintTextChanged));
 
     public bool IsRevealed
     {

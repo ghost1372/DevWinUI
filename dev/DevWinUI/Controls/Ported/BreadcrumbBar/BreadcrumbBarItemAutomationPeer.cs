@@ -19,7 +19,7 @@ public partial class BreadcrumbBarItemAutomationPeer : FrameworkElementAutomatio
 	// IAutomationPeerOverrides
 	protected override string GetLocalizedControlTypeCore()
 	{
-		return "breadcrumb bar item";
+		return Strings.BreadcrumbBarItem_ControlType.GetLocalized();
 	}
 
 	protected override object GetPatternCore(PatternInterface patternInterface)

@@ -24,3 +24,4 @@ global using Windows.UI;
 global using Windows.Win32;
 global using Windows.Win32.Foundation;
 global using WinRT.Interop;
+global using DevWinUI.Base;

@@ -52,7 +52,7 @@ public sealed partial class SearchBox : Control
     }
 
     public static readonly DependencyProperty PlaceholderTextProperty =
-        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(SearchBox), new PropertyMetadata("Search", OnFlyoutContentOptionChanged));
+        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(SearchBox), new PropertyMetadata(Strings.SearchBox_PlaceholderText.GetLocalized(), OnFlyoutContentOptionChanged));
 
     public string QueryText
     {
@@ -124,7 +124,7 @@ public sealed partial class SearchBox : Control
     }
 
     public static readonly DependencyProperty NoResultsTextProperty =
-        DependencyProperty.Register(nameof(NoResultsText), typeof(string), typeof(SearchBox), new PropertyMetadata("No results found"));
+        DependencyProperty.Register(nameof(NoResultsText), typeof(string), typeof(SearchBox), new PropertyMetadata(Strings.SearchBox_NoResultsText.GetLocalized()));
 
     public string NoResultsDescription
     {
@@ -133,7 +133,7 @@ public sealed partial class SearchBox : Control
     }
 
     public static readonly DependencyProperty NoResultsDescriptionProperty =
-        DependencyProperty.Register(nameof(NoResultsDescription), typeof(string), typeof(SearchBox), new PropertyMetadata("Try a different search term"));
+        DependencyProperty.Register(nameof(NoResultsDescription), typeof(string), typeof(SearchBox), new PropertyMetadata(Strings.SearchBox_NoResultsDescription.GetLocalized()));
 
     public ObservableCollection<SearchResultItem> Results { get; } = [];
 

@@ -104,7 +104,7 @@ public sealed partial class Diagram
 
         if (from.IsExec != to.IsExec)
         {
-            l.Conflict = "kind mismatch: exec vs data";
+            l.Conflict = Strings.Diagram_KindMismatch.GetLocalized();
             return;
         }
 
@@ -113,7 +113,7 @@ public sealed partial class Diagram
         var src = DiagramTypeRef.Subst(DiagramTypeRef.Parse(from.Type), l.From.Bindings, true);
         if (!DiagramTypeRef.TryUnify(DiagramTypeRef.Parse(to.Type), src, l.To.Bindings, out var err))
         {
-            l.Conflict = $"type mismatch: {err}";
+            l.Conflict = Strings.Diagram_TypeMismatchFormat.GetLocalized(err);
             return;
         }
 

@@ -104,7 +104,7 @@ public partial class ClockPicker
     }
 
     public static readonly DependencyProperty PlaceholderTextProperty =
-        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(ClockPicker), new PropertyMetadata(default(string)));
+        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(ClockPicker), new PropertyMetadata(Strings.ClockPicker_PlaceholderText.GetLocalized()));
 
     public object Description
     {
@@ -156,7 +156,7 @@ public partial class ClockPicker
     }
 
     public static readonly DependencyProperty ConfirmButtonContentProperty =
-        DependencyProperty.Register(nameof(ConfirmButtonContent), typeof(object), typeof(ClockPicker), new PropertyMetadata("Confirm"));
+        DependencyProperty.Register(nameof(ConfirmButtonContent), typeof(object), typeof(ClockPicker), new PropertyMetadata(Strings.ClockPicker_ConfirmButtonContent.GetLocalized()));
 
     public Style ConfirmButtonStyle
     {

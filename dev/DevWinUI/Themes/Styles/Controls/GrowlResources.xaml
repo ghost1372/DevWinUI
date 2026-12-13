@@ -332,15 +332,5 @@
     <CornerRadius x:Key="GrowlCardIndicatorRightCornerRadius">0,7,7,0</CornerRadius>
     <CornerRadius x:Key="GrowlCardIndicatorBottomCornerRadius">0,0,7,7</CornerRadius>
 
-    <x:String x:Key="GrowlCardCloseText">Close</x:String>
-    <x:String x:Key="GrowlCardAgeNowText">now</x:String>
-    <x:String x:Key="GrowlCardAgeMinutesFormat">{0}m</x:String>
-    <x:String x:Key="GrowlCardAgeHoursFormat">{0}h</x:String>
-    <x:String x:Key="GrowlCardAgeDaysFormat">{0}d</x:String>
-    <x:String x:Key="GrowlCardAgeWeeksFormat">{0}w</x:String>
-    <x:String x:Key="GrowlCardAgeMonthsFormat">{0}mo</x:String>
-    <x:String x:Key="GrowlCardAgeYearsFormat">{0}y</x:String>
-    <x:String x:Key="GrowlCardCountdownSecondsFormat">{0}s</x:String>
-    <x:String x:Key="GrowlCardCountdownMinutesFormat">{0}:{1:00}</x:String>
 
 </ResourceDictionary>

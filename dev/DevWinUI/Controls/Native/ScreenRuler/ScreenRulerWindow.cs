@@ -12,7 +12,7 @@ internal partial class ScreenRulerWindow : Window
 {
     public ScreenRulerWindow(ScreenRuler ruler, RectInt32 bounds)
     {
-        Title = "Screen Ruler";
+        Title = Strings.ScreenRuler_WindowTitle.GetLocalized();
 
         Ruler = ruler;
         Content = ruler;

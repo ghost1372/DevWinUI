@@ -76,7 +76,7 @@ public sealed partial class BankCard : Hover3DCard
 
         if (_holder is not null)
         {
-            _holder.Text = string.IsNullOrWhiteSpace(CardHolder) ? "CARD HOLDER" : CardHolder.ToUpperInvariant();
+            _holder.Text = string.IsNullOrWhiteSpace(CardHolder) ? Strings.BankCard_CardHolderPlaceholder.GetLocalized() : CardHolder.ToUpperInvariant();
         }
 
         if (_expiry is not null)

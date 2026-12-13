@@ -140,7 +140,7 @@ public partial class TreemapChart
     }
 
     public static readonly DependencyProperty RootLabelProperty =
-        DependencyProperty.Register(nameof(RootLabel), typeof(string), typeof(TreemapChart), new PropertyMetadata("Root", OnBreadcrumbPropertyChanged));
+        DependencyProperty.Register(nameof(RootLabel), typeof(string), typeof(TreemapChart), new PropertyMetadata(Strings.TreemapChart_RootLabel.GetLocalized(), OnBreadcrumbPropertyChanged));
 
     public TreemapChartItem? CurrentRoot
     {
@@ -374,7 +374,7 @@ public partial class TreemapChart
     }
 
     public static readonly DependencyProperty EmptyContentProperty =
-        DependencyProperty.Register(nameof(EmptyContent), typeof(object), typeof(TreemapChart), new PropertyMetadata("No data to display"));
+        DependencyProperty.Register(nameof(EmptyContent), typeof(object), typeof(TreemapChart), new PropertyMetadata(Strings.TreemapChart_EmptyContent.GetLocalized()));
 
     public DataTemplate? EmptyContentTemplate
     {

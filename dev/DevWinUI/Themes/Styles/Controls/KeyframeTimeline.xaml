@@ -255,15 +255,15 @@
 
                             <TextBlock x:Name="NameText" VerticalAlignment="Center" Text="{TemplateBinding TrackName}" TextTrimming="CharacterEllipsis" />
 
-                            <ToggleButton Grid.Column="1" AutomationProperties.Name="Visible" IsChecked="{Binding IsTrackVisible, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}" ToolTipService.ToolTip="Visible">
+                            <ToggleButton x:Uid="KeyframeTimeline_Visible" Grid.Column="1" IsChecked="{Binding IsTrackVisible, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}">
                                 <FontIcon FontSize="12" Glyph="&#xE890;" />
                             </ToggleButton>
 
-                            <ToggleButton Grid.Column="2" AutomationProperties.Name="Locked" IsChecked="{Binding IsTrackLocked, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}" ToolTipService.ToolTip="Locked">
+                            <ToggleButton x:Uid="KeyframeTimeline_Locked" Grid.Column="2" IsChecked="{Binding IsTrackLocked, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}">
                                 <FontIcon FontSize="12" Glyph="&#xE72E;" />
                             </ToggleButton>
 
-                            <ToggleButton Grid.Column="3" AutomationProperties.Name="Muted" IsChecked="{Binding IsTrackMuted, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}" ToolTipService.ToolTip="Muted">
+                            <ToggleButton x:Uid="KeyframeTimeline_Muted" Grid.Column="3" IsChecked="{Binding IsTrackMuted, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}">
                                 <FontIcon FontSize="12" Glyph="&#xE74F;" />
                             </ToggleButton>
                         </Grid>
@@ -301,7 +301,7 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
-                            <Button x:Name="PART_ExpandButton" AutomationProperties.Name="Expand or collapse group" Style="{StaticResource TimelineGroupExpanderButtonStyle}" ToolTipService.ToolTip="Expand or collapse">
+                            <Button x:Uid="KeyframeTimeline_ExpandButton" x:Name="PART_ExpandButton" Style="{StaticResource TimelineGroupExpanderButtonStyle}">
                                 <FontIcon x:Name="Chevron" FontSize="10" Glyph="&#xE70D;" />
                             </Button>
 

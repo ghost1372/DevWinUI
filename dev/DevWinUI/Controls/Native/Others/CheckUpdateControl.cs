@@ -51,7 +51,7 @@ public partial class CheckUpdateControl : Control
     }
 
     public static readonly DependencyProperty UpdateAvailableTitleProperty =
-        DependencyProperty.Register(nameof(UpdateAvailableTitle), typeof(object), typeof(CheckUpdateControl), new PropertyMetadata(null, OnUpdateAvailableTitleChanged));
+        DependencyProperty.Register(nameof(UpdateAvailableTitle), typeof(object), typeof(CheckUpdateControl), new PropertyMetadata(Strings.CheckUpdateControl_UpdateAvailableTitle.GetLocalized(), OnUpdateAvailableTitleChanged));
 
     private static void OnUpdateAvailableTitleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -69,7 +69,7 @@ public partial class CheckUpdateControl : Control
     }
 
     public static readonly DependencyProperty UpdateAvailableVersionTitleProperty =
-        DependencyProperty.Register(nameof(UpdateAvailableVersionTitle), typeof(string), typeof(CheckUpdateControl), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(UpdateAvailableVersionTitle), typeof(string), typeof(CheckUpdateControl), new PropertyMetadata(Strings.CheckUpdateControl_UpdateAvailableVersionTitle.GetLocalized()));
 
     public string UpdateAvailableVersion
     {
@@ -103,7 +103,7 @@ public partial class CheckUpdateControl : Control
     }
 
     public static readonly DependencyProperty UpdateNotAvailableTitleProperty =
-        DependencyProperty.Register(nameof(UpdateNotAvailableTitle), typeof(object), typeof(CheckUpdateControl), new PropertyMetadata(null, OnUpdateNotAvailableTitleChanged));
+        DependencyProperty.Register(nameof(UpdateNotAvailableTitle), typeof(object), typeof(CheckUpdateControl), new PropertyMetadata(Strings.CheckUpdateControl_UpdateNotAvailableTitle.GetLocalized(), OnUpdateNotAvailableTitleChanged));
 
     private static void OnUpdateNotAvailableTitleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -120,7 +120,7 @@ public partial class CheckUpdateControl : Control
     }
 
     public static readonly DependencyProperty LastUpdateCheckTitleProperty =
-        DependencyProperty.Register(nameof(LastUpdateCheckTitle), typeof(string), typeof(CheckUpdateControl), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(LastUpdateCheckTitle), typeof(string), typeof(CheckUpdateControl), new PropertyMetadata(Strings.CheckUpdateControl_LastUpdateCheckTitle.GetLocalized()));
 
 
     public string LastUpdateCheckDate

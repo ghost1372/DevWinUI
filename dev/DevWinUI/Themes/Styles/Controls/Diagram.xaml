@@ -101,17 +101,17 @@
                         <StackPanel x:Name="PART_Stash" Visibility="Collapsed">
                             <Border x:Name="PART_Controls" Margin="12" Padding="2" Background="{TemplateBinding NodeBackground}" BorderBrush="{TemplateBinding NodeBorderBrush}" BorderThickness="1" CornerRadius="8">
                                 <StackPanel Orientation="Horizontal" Spacing="2">
-                                    <Button x:Name="PART_ZoomOut" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}" ToolTipService.ToolTip="Zoom out">
+                                    <Button x:Uid="Diagram_ZoomOut" x:Name="PART_ZoomOut" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}">
                                         <FontIcon FontSize="12" Glyph="&#xE738;" />
                                     </Button>
                                     <TextBlock x:Name="PART_ZoomText" MinWidth="40" VerticalAlignment="Center" FontSize="12" HorizontalTextAlignment="Center" Text="100%" />
-                                    <Button x:Name="PART_ZoomIn" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}" ToolTipService.ToolTip="Zoom in">
+                                    <Button x:Uid="Diagram_ZoomIn" x:Name="PART_ZoomIn" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}">
                                         <FontIcon FontSize="12" Glyph="&#xE710;" />
                                     </Button>
-                                    <Button x:Name="PART_Fit" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}" ToolTipService.ToolTip="Fit to content">
+                                    <Button x:Uid="Diagram_Fit" x:Name="PART_Fit" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}">
                                         <FontIcon FontSize="12" Glyph="&#xE740;" />
                                     </Button>
-                                    <Button x:Name="PART_Arrange" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}" ToolTipService.ToolTip="Auto arrange">
+                                    <Button x:Uid="Diagram_Arrange" x:Name="PART_Arrange" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}">
                                         <FontIcon FontSize="12" Glyph="&#xE895;" />
                                     </Button>
                                 </StackPanel>

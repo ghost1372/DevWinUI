@@ -123,7 +123,7 @@ public sealed partial class ParticleGlobe
     private static string FormatFlight(float hours)
     {
         int totalMin = (int)MathF.Round(hours * 60f);
-        return (totalMin / 60).ToString("00", CultureInfo.InvariantCulture) + "H " + (totalMin % 60).ToString("00", CultureInfo.InvariantCulture) + "M";
+        return (totalMin / 60).ToString("00", CultureInfo.InvariantCulture) + Strings.Globe_HoursUnit.GetLocalized() + " " + (totalMin % 60).ToString("00", CultureInfo.InvariantCulture) + Strings.Globe_MinutesUnit.GetLocalized();
     }
 
     private void DrawCompareArc(CanvasDrawingSession ds)
@@ -228,7 +228,7 @@ public sealed partial class ParticleGlobe
 
         if (s.Path != null)
         {
-            string label = s.DistanceKm.ToString("N0", CultureInfo.InvariantCulture) + " km \u00B7 " + FormatFlight(s.DistanceKm / _cmpSpeed).ToLowerInvariant();
+            string label = s.DistanceKm.ToString("N0", CultureInfo.InvariantCulture) + " " + Strings.Globe_KilometersLabel.GetLocalized() + " \u00B7 " + FormatFlight(s.DistanceKm / _cmpSpeed).ToLowerInvariant();
             Text(label, ArcPoint(s.Path, 0.5f), Smooth01((_time - s.Start - 0.5f) / 0.6f), new Vector2(-label.Length * 3.4f, -20f));
         }
     }
@@ -244,8 +244,8 @@ public sealed partial class ParticleGlobe
         {
             lines = new[]
             {
-                "CMP  " + ShortName(s.A.Name, 16).ToUpperInvariant(),
-                "     SELECT 2ND COUNTRY" + (((int)(t * 2f) & 1) == 0 ? "_" : " "),
+                Strings.Globe_Compare.GetLocalized() + "  " + ShortName(s.A.Name, 16).ToUpperInvariant(),
+                "     " + Strings.Globe_SelectSecondCountry.GetLocalized() + (((int)(t * 2f) & 1) == 0 ? "_" : " "),
             };
         }
         else
@@ -253,10 +253,10 @@ public sealed partial class ParticleGlobe
             float km = s.DistanceKm;
             lines = new[]
             {
-                "CMP  " + ShortName(s.A.Name, 14).ToUpperInvariant() + " > " + ShortName(s.B.Name, 14).ToUpperInvariant(),
-                "DST  " + km.ToString("N0", CultureInfo.InvariantCulture) + " KM / " + (km * 0.621371f).ToString("N0", CultureInfo.InvariantCulture) + " MI",
-                "ETA  " + FormatFlight(km / _cmpSpeed) + " @ " + _cmpSpeed.ToString("0", CultureInfo.InvariantCulture) + " KM/H",
-                "BRG  " + s.BearingDeg.ToString("000", CultureInfo.InvariantCulture) + "\u00B0",
+                Strings.Globe_Compare.GetLocalized() + "  " + ShortName(s.A.Name, 14).ToUpperInvariant() + " > " + ShortName(s.B.Name, 14).ToUpperInvariant(),
+                Strings.Globe_Distance.GetLocalized() + "  " + km.ToString("N0", CultureInfo.InvariantCulture) + " " + Strings.Globe_Kilometers.GetLocalized() + " / " + (km * 0.621371f).ToString("N0", CultureInfo.InvariantCulture) + " " + Strings.Globe_Miles.GetLocalized(),
+                Strings.Globe_Eta.GetLocalized() + "  " + FormatFlight(km / _cmpSpeed) + " @ " + _cmpSpeed.ToString("0", CultureInfo.InvariantCulture) + " " + Strings.Globe_KilometersPerHour.GetLocalized(),
+                Strings.Globe_Bearing.GetLocalized() + "  " + s.BearingDeg.ToString("000", CultureInfo.InvariantCulture) + "\u00B0",
             };
         }
 

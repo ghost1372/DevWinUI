@@ -85,7 +85,7 @@ public partial class TreemapChartToolTipContent : Control
         content.ValueText = info?.ValueText;
         content.PercentText = info?.PercentText;
         content.GroupPercentText = info?.GroupPercentText;
-        content.GroupPercentCaption = info?.GroupLabel is null ? null : $"Share of {info.GroupLabel}";
+        content.GroupPercentCaption = info?.GroupLabel is null ? null : Strings.TreemapChart_ShareOfFormat.GetLocalized(info.GroupLabel);
         content.ColorValueText = info?.ColorValueText;
         content.UpdateVisualStates(false);
     }

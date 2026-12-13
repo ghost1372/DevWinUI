@@ -61,7 +61,7 @@
                 <StackPanel Grid.Column="2" VerticalAlignment="Center">
 
                     <!--  Dismiss Item  -->
-                    <Button x:Name="CloseItemButton" Width="32" Height="32" Padding="0" x:Load="{x:Bind IsInProgress, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}" AutomationProperties.Name="Clear" Background="Transparent" BorderBrush="Transparent" Command="{x:Bind RemoveCommand}" ToolTipService.ToolTip="Clear">
+                    <Button x:Uid="StatusCenterItemTemplates_CloseItemButton" x:Name="CloseItemButton" Width="32" Height="32" Padding="0" x:Load="{x:Bind IsInProgress, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}" Background="Transparent" BorderBrush="Transparent" Command="{x:Bind RemoveCommand}">
                         <Button.Content>
                             <FontIcon FontSize="16" Glyph="&#xE711;" />
                         </Button.Content>
@@ -105,7 +105,7 @@
                     <!--  Speed Text  -->
                     <StackPanel Margin="8,4">
 
-                        <TextBlock x:Name="OperationSpeedStringTextBlock" HorizontalAlignment="Right" VerticalAlignment="Top" FontSize="10" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="Speed:" />
+                        <TextBlock x:Uid="StatusCenterItemTemplates_OperationSpeedStringTextBlock" x:Name="OperationSpeedStringTextBlock" HorizontalAlignment="Right" VerticalAlignment="Top" FontSize="10" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
 
                         <TextBlock x:Name="OperationSpeedPerSecTextBlock" HorizontalAlignment="Right" VerticalAlignment="Top" FontSize="13" Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind SpeedText, Mode=OneWay}" />
 
@@ -123,7 +123,7 @@
                     <StackPanel Spacing="2" Visibility="{x:Bind IsExpanded, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
 
                         <TextBlock x:Name="StatusCenterItemCurrentProcessingItemNameTextBlock" MaxLines="1" Style="{StaticResource BodyTextBlockStyle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" ToolTipService.ToolTip="{x:Bind CurrentProcessingItemName, Mode=OneWay}">
-                            <Run Text="Name:" />
+                            <Run x:Uid="StatusCenterItemTemplates_Name" />
                             <Run Text="{x:Bind CurrentProcessingItemName, Mode=OneWay}" />
                         </TextBlock>
 
@@ -137,7 +137,7 @@
                 <Grid Grid.RowSpan="2" Grid.Column="1" VerticalAlignment="Top">
 
                     <!--  More Options  -->
-                    <Button x:Name="MoreOptionsButton" Width="32" Height="32" Padding="0" x:Load="{x:Bind HasActions, Mode=OneWay}" AutomationProperties.Name="More options..." Background="Transparent" BorderBrush="Transparent" ToolTipService.ToolTip="More options..." Visibility="{x:Bind IsInProgress, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+                    <Button x:Uid="StatusCenterItemTemplates_MoreOptionsButton" x:Name="MoreOptionsButton" Width="32" Height="32" Padding="0" x:Load="{x:Bind HasActions, Mode=OneWay}" Background="Transparent" BorderBrush="Transparent" Visibility="{x:Bind IsInProgress, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
                         <Button.Flyout>
                             <MenuFlyout>
                                 <MenuFlyoutItem x:Name="PauseItemButton" Command="{x:Bind PauseCommand}" DataContext="{x:Bind}" Text="{x:Bind PauseButtonText, Mode=OneWay}" Visibility="{x:Bind IsPausable, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
@@ -145,7 +145,7 @@
                                         <FontIcon FontSize="16" Glyph="{x:Bind PauseButtonIconGlyph, Mode=OneWay}" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <MenuFlyoutItem x:Name="CancelItemButton" Command="{x:Bind CancelCommand}" DataContext="{x:Bind}" IsEnabled="{x:Bind IsCancelable, Mode=OneWay}" Text="Cancel">
+                                <MenuFlyoutItem x:Uid="StatusCenterItemTemplates_CancelItemButton" x:Name="CancelItemButton" Command="{x:Bind CancelCommand}" DataContext="{x:Bind}" IsEnabled="{x:Bind IsCancelable, Mode=OneWay}">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon FontSize="16" Glyph="&#xE711;" />
                                     </MenuFlyoutItem.Icon>

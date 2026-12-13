@@ -1049,9 +1049,9 @@ public partial class SankeyDiagram : Control
             var from = LabelOf(link.From);
             var to = LabelOf(link.To);
             SetTooltip(path, $"{from} → {to}", $"{from} → {to}: {FormatValue(link.Source.Value)}", [
-                ("Value", FormatValue(link.Source.Value)),
-                ($"Of {from} outgoing", (link.Source.Value / link.From.Out).ToString("P1")),
-                ($"Of {to} incoming", (link.Source.Value / link.To.In).ToString("P1")),
+                (Strings.SankeyDiagram_Value.GetLocalized(), FormatValue(link.Source.Value)),
+                (Strings.SankeyDiagram_OfOutgoingFormat.GetLocalized(from), (link.Source.Value / link.From.Out).ToString("P1")),
+                (Strings.SankeyDiagram_OfIncomingFormat.GetLocalized(to), (link.Source.Value / link.To.In).ToString("P1")),
             ]);
 
             path.PointerEntered += (_, _) => SetHoveredLink(link);
@@ -1232,10 +1232,10 @@ public partial class SankeyDiagram : Control
         {
             var rect = CreateNodeShape(n, nodeWidth);
             SetTooltip(rect, LabelOf(n), $"{LabelOf(n)}: {FormatValue(n.Value)}", [
-                ("Value", FormatValue(n.Value)),
-                ("Share of column", n.Share.ToString("P1")),
-                ("Incoming", FormatValue(n.In)),
-                ("Outgoing", FormatValue(n.Out)),
+                (Strings.SankeyDiagram_Value.GetLocalized(), FormatValue(n.Value)),
+                (Strings.SankeyDiagram_ShareOfColumn.GetLocalized(), n.Share.ToString("P1")),
+                (Strings.SankeyDiagram_Incoming.GetLocalized(), FormatValue(n.In)),
+                (Strings.SankeyDiagram_Outgoing.GetLocalized(), FormatValue(n.Out)),
             ]);
             Canvas.SetLeft(rect, n.X);
             Canvas.SetTop(rect, n.Y);

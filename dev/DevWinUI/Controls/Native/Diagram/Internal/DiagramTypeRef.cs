@@ -88,7 +88,7 @@ internal sealed partial class DiagramTypeRef
 
         if (!string.Equals(p.Name, c.Name, StringComparison.OrdinalIgnoreCase) || p.Args.Count != c.Args.Count)
         {
-            err = $"{p} vs {c}";
+            err = Strings.Diagram_VersusFormat.GetLocalized(p, c);
             return false;
         }
 

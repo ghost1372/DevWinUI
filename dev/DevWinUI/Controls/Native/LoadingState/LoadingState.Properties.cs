@@ -11,7 +11,7 @@ public sealed partial class LoadingState
     }
 
     public static readonly DependencyProperty LabelProperty =
-        DependencyProperty.Register(nameof(Label), typeof(string), typeof(LoadingState), new PropertyMetadata("Working", OnLabelChanged));
+        DependencyProperty.Register(nameof(Label), typeof(string), typeof(LoadingState), new PropertyMetadata(Strings.LoadingState_Label.GetLocalized(), OnLabelChanged));
 
     public LoadingStateMode Mode
     {

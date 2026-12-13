@@ -18,7 +18,7 @@ public sealed partial class SpoilerBlock
     }
 
     public static readonly DependencyProperty HintTextProperty =
-        DependencyProperty.Register(nameof(HintText), typeof(string), typeof(SpoilerBlock), new PropertyMetadata("Reveal spoiler", OnHintTextChanged));
+        DependencyProperty.Register(nameof(HintText), typeof(string), typeof(SpoilerBlock), new PropertyMetadata(Strings.SpoilerBlock_HintText.GetLocalized(), OnHintTextChanged));
 
     public string HiddenAutomationName
     {
@@ -27,7 +27,7 @@ public sealed partial class SpoilerBlock
     }
 
     public static readonly DependencyProperty HiddenAutomationNameProperty =
-        DependencyProperty.Register(nameof(HiddenAutomationName), typeof(string), typeof(SpoilerBlock), new PropertyMetadata("Spoiler", OnAutomationTextChanged));
+        DependencyProperty.Register(nameof(HiddenAutomationName), typeof(string), typeof(SpoilerBlock), new PropertyMetadata(Strings.SpoilerBlock_HiddenAutomationName.GetLocalized(), OnAutomationTextChanged));
 
     public bool CanUserHide
     {

@@ -1,0 +1,1479 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AlignmentPicker_BottomCenterName" xml:space="preserve">
+    <value>پایین وسط</value>
+  </data>
+  <data name="AlignmentPicker_BottomLeftName" xml:space="preserve">
+    <value>پایین چپ</value>
+  </data>
+  <data name="AlignmentPicker_BottomRightName" xml:space="preserve">
+    <value>پایین راست</value>
+  </data>
+  <data name="AlignmentPicker_CellNameFormat" xml:space="preserve">
+    <value>سطر {0}، ستون {1}</value>
+  </data>
+  <data name="AlignmentPicker_CenterName" xml:space="preserve">
+    <value>وسط</value>
+  </data>
+  <data name="AlignmentPicker_ColumnNameFormat" xml:space="preserve">
+    <value>ستون {0}</value>
+  </data>
+  <data name="AlignmentPicker_MiddleLeftName" xml:space="preserve">
+    <value>وسط چپ</value>
+  </data>
+  <data name="AlignmentPicker_MiddleRightName" xml:space="preserve">
+    <value>وسط راست</value>
+  </data>
+  <data name="AlignmentPicker_RowNameFormat" xml:space="preserve">
+    <value>سطر {0}</value>
+  </data>
+  <data name="AlignmentPicker_TopCenterName" xml:space="preserve">
+    <value>بالا وسط</value>
+  </data>
+  <data name="AlignmentPicker_TopLeftName" xml:space="preserve">
+    <value>بالا چپ</value>
+  </data>
+  <data name="AlignmentPicker_TopRightName" xml:space="preserve">
+    <value>بالا راست</value>
+  </data>
+  <data name="AllLandingPage_itemGridView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>موارد گروه</value>
+  </data>
+  <data name="AnimatedToc_Title" xml:space="preserve">
+    <value>در این صفحه</value>
+  </data>
+  <data name="BackToTop_BackToStartText" xml:space="preserve">
+    <value>بازگشت به ابتدا</value>
+  </data>
+  <data name="BackToTop_BackToTopText" xml:space="preserve">
+    <value>بازگشت به بالا</value>
+  </data>
+  <data name="BackToTop_GoToBottomText" xml:space="preserve">
+    <value>رفتن به پایین</value>
+  </data>
+  <data name="BackToTop_GoToEndText" xml:space="preserve">
+    <value>رفتن به انتها</value>
+  </data>
+  <data name="BackToTop_NewContentAnnouncementFormat" xml:space="preserve">
+    <value>{0} مورد جدید</value>
+  </data>
+  <data name="BackToTop_ProgressAnnouncementFormat" xml:space="preserve">
+    <value>{0:P0} پیمایش شد</value>
+  </data>
+  <data name="BackToTop_ReadingTimeFormat" xml:space="preserve">
+    <value>حدود {0} دقیقه باقی مانده</value>
+  </data>
+  <data name="BackToTop_ReadingTimeLessThanMinuteText" xml:space="preserve">
+    <value>کمتر از یک دقیقه باقی مانده</value>
+  </data>
+  <data name="BackToTop_ReturnToolTipText" xml:space="preserve">
+    <value>بازگشت به جایی که بودید</value>
+  </data>
+  <data name="BankCard_CARDHOLDER.Text" xml:space="preserve">
+    <value>دارنده کارت</value>
+  </data>
+  <data name="BankCard_CVV2.Text" xml:space="preserve">
+    <value>CVV2</value>
+  </data>
+  <data name="BankCard_CardHolderPlaceholder" xml:space="preserve">
+    <value>دارنده کارت</value>
+  </data>
+  <data name="BankCard_EXPIRES.Text" xml:space="preserve">
+    <value>انقضا</value>
+  </data>
+  <data name="BaseShortcut_ErrorTitle" xml:space="preserve">
+    <value>میانبر نامعتبر</value>
+  </data>
+  <data name="BaseShortcut_InfoTitle" xml:space="preserve">
+    <value>فقط میانبرهایی که با کلید Windows، Ctrl، Alt یا Shift شروع می‌شوند معتبرند.</value>
+  </data>
+  <data name="BaseShortcut_Title" xml:space="preserve">
+    <value>برای تغییر این میانبر، ترکیبی از کلیدها را فشار دهید</value>
+  </data>
+  <data name="BaseShortcut_WarningTitle" xml:space="preserve">
+    <value>احتمال تداخل میانبر با Alt Gr</value>
+  </data>
+  <data name="BaseShortcut_WarningToolTip" xml:space="preserve">
+    <value>میانبرهای دارای **Ctrl** و **Alt** ممکن است قابلیتی را از برخی صفحه‌کلیدهای بین‌المللی حذف کنند، زیرا در آن‌ها **Ctrl** + **Alt** برابر **Alt Gr** است.</value>
+  </data>
+  <data name="BatteryIndicator_Charging" xml:space="preserve">
+    <value>باتری، در حال شارژ</value>
+  </data>
+  <data name="BatteryIndicator_Name" xml:space="preserve">
+    <value>باتری</value>
+  </data>
+  <data name="BottomSheet_Handle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>برای تغییر اندازه برگه، آن را بکشید یا از کلیدهای جهت‌نما استفاده کنید. Escape آن را جمع می‌کند.</value>
+  </data>
+  <data name="BottomSheet_Handle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>دستگیره برگه</value>
+  </data>
+  <data name="BreadcrumbBarItem_ControlType" xml:space="preserve">
+    <value>مورد نوار مسیر</value>
+  </data>
+  <data name="BreadcrumbBar_ItemChevronButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>پیکان</value>
+  </data>
+  <data name="CheckUpdateControl_LastUpdateCheckTitle" xml:space="preserve">
+    <value>آخرین بررسی: </value>
+  </data>
+  <data name="CheckUpdateControl_UpdateAvailableTitle" xml:space="preserve">
+    <value>به‌روزرسانی موجود است</value>
+  </data>
+  <data name="CheckUpdateControl_UpdateAvailableVersionTitle" xml:space="preserve">
+    <value>نسخه</value>
+  </data>
+  <data name="CheckUpdateControl_UpdateNotAvailableTitle" xml:space="preserve">
+    <value>برنامه به‌روز است</value>
+  </data>
+  <data name="ChipGroup_OverflowAutomationNameFormat" xml:space="preserve">
+    <value>نمایش {0} مورد دیگر</value>
+  </data>
+  <data name="Chip_RemoveButtonAutomationNameFormat" xml:space="preserve">
+    <value>حذف {0}</value>
+  </data>
+  <data name="ChordDiagramGroup_ControlType" xml:space="preserve">
+    <value>نمودار وتری</value>
+  </data>
+  <data name="City_CapeTown" xml:space="preserve">
+    <value>کیپ‌تاون</value>
+  </data>
+  <data name="City_Dubai" xml:space="preserve">
+    <value>دبی</value>
+  </data>
+  <data name="City_Frankfurt" xml:space="preserve">
+    <value>فرانکفورت</value>
+  </data>
+  <data name="City_London" xml:space="preserve">
+    <value>لندن</value>
+  </data>
+  <data name="City_LosAngeles" xml:space="preserve">
+    <value>لس‌آنجلس</value>
+  </data>
+  <data name="City_Moscow" xml:space="preserve">
+    <value>مسکو</value>
+  </data>
+  <data name="City_Mumbai" xml:space="preserve">
+    <value>بمبئی</value>
+  </data>
+  <data name="City_NewYork" xml:space="preserve">
+    <value>نیویورک</value>
+  </data>
+  <data name="City_SaoPaulo" xml:space="preserve">
+    <value>سائوپائولو</value>
+  </data>
+  <data name="City_Singapore" xml:space="preserve">
+    <value>سنگاپور</value>
+  </data>
+  <data name="City_Sydney" xml:space="preserve">
+    <value>سیدنی</value>
+  </data>
+  <data name="City_Tokyo" xml:space="preserve">
+    <value>توکیو</value>
+  </data>
+  <data name="ClockPicker_ConfirmButtonContent" xml:space="preserve">
+    <value>تأیید</value>
+  </data>
+  <data name="ClockPicker_PlaceholderText" xml:space="preserve">
+    <value>یک زمان انتخاب کنید</value>
+  </data>
+  <data name="Clock_ButtonAm.Content" xml:space="preserve">
+    <value>ق.ظ</value>
+  </data>
+  <data name="Clock_ButtonPm.Content" xml:space="preserve">
+    <value>ب.ظ</value>
+  </data>
+  <data name="ColorArchiveScroll_Title" xml:space="preserve">
+    <value>بایگانی پروژه</value>
+  </data>
+  <data name="ColorPalette_Amber" xml:space="preserve">
+    <value>کهربایی</value>
+  </data>
+  <data name="ColorPalette_Black" xml:space="preserve">
+    <value>سیاه</value>
+  </data>
+  <data name="ColorPalette_Blue" xml:space="preserve">
+    <value>آبی</value>
+  </data>
+  <data name="ColorPalette_BlueGray" xml:space="preserve">
+    <value>آبی خاکستری</value>
+  </data>
+  <data name="ColorPalette_Brown" xml:space="preserve">
+    <value>قهوه‌ای</value>
+  </data>
+  <data name="ColorPalette_CadetBlue" xml:space="preserve">
+    <value>آبی کادتی</value>
+  </data>
+  <data name="ColorPalette_Coral" xml:space="preserve">
+    <value>مرجانی</value>
+  </data>
+  <data name="ColorPalette_Crimson" xml:space="preserve">
+    <value>زرشکی</value>
+  </data>
+  <data name="ColorPalette_Cyan" xml:space="preserve">
+    <value>فیروزه‌ای</value>
+  </data>
+  <data name="ColorPalette_DarkCyan" xml:space="preserve">
+    <value>فیروزه‌ای تیره</value>
+  </data>
+  <data name="ColorPalette_DarkMagenta" xml:space="preserve">
+    <value>سرخابی تیره</value>
+  </data>
+  <data name="ColorPalette_DarkOliveGreen" xml:space="preserve">
+    <value>سبز زیتونی تیره</value>
+  </data>
+  <data name="ColorPalette_DarkOrange" xml:space="preserve">
+    <value>نارنجی تیره</value>
+  </data>
+  <data name="ColorPalette_DarkOrangeRed" xml:space="preserve">
+    <value>نارنجی مایل به قرمز تیره</value>
+  </data>
+  <data name="ColorPalette_DarkSeaGreen" xml:space="preserve">
+    <value>سبز دریایی تیره</value>
+  </data>
+  <data name="ColorPalette_DarkSlateGray" xml:space="preserve">
+    <value>خاکستری سنگی تیره</value>
+  </data>
+  <data name="ColorPalette_DarkViolet" xml:space="preserve">
+    <value>بنفش تیره</value>
+  </data>
+  <data name="ColorPalette_DeepOrange" xml:space="preserve">
+    <value>نارنجی سیر</value>
+  </data>
+  <data name="ColorPalette_DeepPink" xml:space="preserve">
+    <value>صورتی سیر</value>
+  </data>
+  <data name="ColorPalette_DeepPurple" xml:space="preserve">
+    <value>بنفش سیر</value>
+  </data>
+  <data name="ColorPalette_DeepSkyBlue" xml:space="preserve">
+    <value>آبی آسمانی سیر</value>
+  </data>
+  <data name="ColorPalette_DimGray" xml:space="preserve">
+    <value>خاکستری مات</value>
+  </data>
+  <data name="ColorPalette_Emerald" xml:space="preserve">
+    <value>زمردی</value>
+  </data>
+  <data name="ColorPalette_FireBrick" xml:space="preserve">
+    <value>آجری</value>
+  </data>
+  <data name="ColorPalette_ForestGreen" xml:space="preserve">
+    <value>سبز جنگلی</value>
+  </data>
+  <data name="ColorPalette_Fuchsia" xml:space="preserve">
+    <value>فوشیا</value>
+  </data>
+  <data name="ColorPalette_Gray" xml:space="preserve">
+    <value>خاکستری</value>
+  </data>
+  <data name="ColorPalette_Green" xml:space="preserve">
+    <value>سبز</value>
+  </data>
+  <data name="ColorPalette_Grey" xml:space="preserve">
+    <value>خاکستری</value>
+  </data>
+  <data name="ColorPalette_Indigo" xml:space="preserve">
+    <value>نیلی</value>
+  </data>
+  <data name="ColorPalette_LightBlue" xml:space="preserve">
+    <value>آبی روشن</value>
+  </data>
+  <data name="ColorPalette_LightGreen" xml:space="preserve">
+    <value>سبز روشن</value>
+  </data>
+  <data name="ColorPalette_LightSlateBlue" xml:space="preserve">
+    <value>آبی سنگی روشن</value>
+  </data>
+  <data name="ColorPalette_LightSlateGray" xml:space="preserve">
+    <value>خاکستری سنگی روشن</value>
+  </data>
+  <data name="ColorPalette_LightSteelBlue" xml:space="preserve">
+    <value>آبی فولادی روشن</value>
+  </data>
+  <data name="ColorPalette_Lime" xml:space="preserve">
+    <value>لیمویی</value>
+  </data>
+  <data name="ColorPalette_Magenta" xml:space="preserve">
+    <value>سرخابی</value>
+  </data>
+  <data name="ColorPalette_MediumBlue" xml:space="preserve">
+    <value>آبی متوسط</value>
+  </data>
+  <data name="ColorPalette_MediumOrchid" xml:space="preserve">
+    <value>ارکیده‌ای متوسط</value>
+  </data>
+  <data name="ColorPalette_MediumPurple" xml:space="preserve">
+    <value>بنفش متوسط</value>
+  </data>
+  <data name="ColorPalette_MediumSeaGreen" xml:space="preserve">
+    <value>سبز دریایی متوسط</value>
+  </data>
+  <data name="ColorPalette_MediumTurquoise" xml:space="preserve">
+    <value>فیروزه‌ای متوسط</value>
+  </data>
+  <data name="ColorPalette_OliveDrab" xml:space="preserve">
+    <value>زیتونی مات</value>
+  </data>
+  <data name="ColorPalette_OliveGreen" xml:space="preserve">
+    <value>سبز زیتونی</value>
+  </data>
+  <data name="ColorPalette_Orange" xml:space="preserve">
+    <value>نارنجی</value>
+  </data>
+  <data name="ColorPalette_OrangeRed" xml:space="preserve">
+    <value>نارنجی مایل به قرمز</value>
+  </data>
+  <data name="ColorPalette_Orchid" xml:space="preserve">
+    <value>ارکیده‌ای</value>
+  </data>
+  <data name="ColorPalette_Pink" xml:space="preserve">
+    <value>صورتی</value>
+  </data>
+  <data name="ColorPalette_Pumpkin" xml:space="preserve">
+    <value>کدویی</value>
+  </data>
+  <data name="ColorPalette_Purple" xml:space="preserve">
+    <value>بنفش</value>
+  </data>
+  <data name="ColorPalette_RebeccaPurple" xml:space="preserve">
+    <value>بنفش ربکا</value>
+  </data>
+  <data name="ColorPalette_Red" xml:space="preserve">
+    <value>قرمز</value>
+  </data>
+  <data name="ColorPalette_Rose" xml:space="preserve">
+    <value>گلی</value>
+  </data>
+  <data name="ColorPalette_RosePink" xml:space="preserve">
+    <value>صورتی گلی</value>
+  </data>
+  <data name="ColorPalette_RoyalBlue" xml:space="preserve">
+    <value>آبی سلطنتی</value>
+  </data>
+  <data name="ColorPalette_SaddleBrown" xml:space="preserve">
+    <value>قهوه‌ای زینی</value>
+  </data>
+  <data name="ColorPalette_Scarlet" xml:space="preserve">
+    <value>سرخ روشن</value>
+  </data>
+  <data name="ColorPalette_SeaGreen" xml:space="preserve">
+    <value>سبز دریایی</value>
+  </data>
+  <data name="ColorPalette_SlateBlue" xml:space="preserve">
+    <value>آبی سنگی</value>
+  </data>
+  <data name="ColorPalette_SlateGray" xml:space="preserve">
+    <value>خاکستری سنگی</value>
+  </data>
+  <data name="ColorPalette_SteelBlue" xml:space="preserve">
+    <value>آبی فولادی</value>
+  </data>
+  <data name="ColorPalette_Tan" xml:space="preserve">
+    <value>خرمایی روشن</value>
+  </data>
+  <data name="ColorPalette_Teal" xml:space="preserve">
+    <value>سبزآبی</value>
+  </data>
+  <data name="ColorPalette_Transparent" xml:space="preserve">
+    <value>شفاف</value>
+  </data>
+  <data name="ColorPalette_Violet" xml:space="preserve">
+    <value>بنفشه‌ای</value>
+  </data>
+  <data name="ColorPalette_Yellow" xml:space="preserve">
+    <value>زرد</value>
+  </data>
+  <data name="Common_Collapsed" xml:space="preserve">
+    <value>بسته</value>
+  </data>
+  <data name="Common_Current" xml:space="preserve">
+    <value>فعلی</value>
+  </data>
+  <data name="Common_CurrentTitle" xml:space="preserve">
+    <value>فعلی</value>
+  </data>
+  <data name="Common_Expanded" xml:space="preserve">
+    <value>باز</value>
+  </data>
+  <data name="Common_Selected" xml:space="preserve">
+    <value>انتخاب شده</value>
+  </data>
+  <data name="CopyButton_ToolTip" xml:space="preserve">
+    <value>کپی در کلیپ‌بورد</value>
+  </data>
+  <data name="DateTimePicker_ConfirmButtonContent" xml:space="preserve">
+    <value>تأیید</value>
+  </data>
+  <data name="DateTimePicker_PlaceholderText" xml:space="preserve">
+    <value>تاریخ و زمان را انتخاب کنید</value>
+  </data>
+  <data name="Diagram_Arrange.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>چیدمان خودکار</value>
+  </data>
+  <data name="Diagram_Collapse" xml:space="preserve">
+    <value>بستن</value>
+  </data>
+  <data name="Diagram_ConditionFormat" xml:space="preserve">
+    <value>شرط {0}</value>
+  </data>
+  <data name="Diagram_ConditionIf" xml:space="preserve">
+    <value>اگر</value>
+  </data>
+  <data name="Diagram_ConflictsFormat" xml:space="preserve">
+    <value>تداخل‌ها ({0})</value>
+  </data>
+  <data name="Diagram_ConnectionTypes" xml:space="preserve">
+    <value>انواع اتصال</value>
+  </data>
+  <data name="Diagram_Expand" xml:space="preserve">
+    <value>باز کردن</value>
+  </data>
+  <data name="Diagram_Fit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>متناسب با محتوا</value>
+  </data>
+  <data name="Diagram_Hint" xml:space="preserve">
+    <value>برای اتصال، یک پین را بکشید  ·  برای انتخاب کلیک کنید  ·  برای حذف Delete را بزنید</value>
+  </data>
+  <data name="Diagram_InvalidConnection" xml:space="preserve">
+    <value>اتصال نامعتبر</value>
+  </data>
+  <data name="Diagram_KindMismatch" xml:space="preserve">
+    <value>ناسازگاری نوع پین: اجرا و داده</value>
+  </data>
+  <data name="Diagram_Select" xml:space="preserve">
+    <value>انتخاب کنید…</value>
+  </data>
+  <data name="Diagram_TypeMismatchFormat" xml:space="preserve">
+    <value>ناسازگاری نوع: {0}</value>
+  </data>
+  <data name="Diagram_VersusFormat" xml:space="preserve">
+    <value>{0} در برابر {1}</value>
+  </data>
+  <data name="Diagram_ZoomIn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>بزرگ‌نمایی</value>
+  </data>
+  <data name="Diagram_ZoomOut.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>کوچک‌نمایی</value>
+  </data>
+  <data name="DiffView_AddedLineFormat" xml:space="preserve">
+    <value>افزوده شده: {0}</value>
+  </data>
+  <data name="DiffView_AfterText" xml:space="preserve">
+    <value>بعد</value>
+  </data>
+  <data name="DiffView_ApproximateText" xml:space="preserve">
+    <value>تقریبی</value>
+  </data>
+  <data name="DiffView_BeforeText" xml:space="preserve">
+    <value>قبل</value>
+  </data>
+  <data name="DiffView_CopyText" xml:space="preserve">
+    <value>کپی</value>
+  </data>
+  <data name="DiffView_ExpandAutomationFormat" xml:space="preserve">
+    <value>باز کردن {0} سطر بدون تغییر</value>
+  </data>
+  <data name="DiffView_ExpanderFormat" xml:space="preserve">
+    <value>⋯  {0:N0} سطر بدون تغییر</value>
+  </data>
+  <data name="DiffView_FileAutomationFormat" xml:space="preserve">
+    <value>تفاوت فایل: {0}</value>
+  </data>
+  <data name="DiffView_InlineText" xml:space="preserve">
+    <value>درون‌خطی</value>
+  </data>
+  <data name="DiffView_RemovedLineFormat" xml:space="preserve">
+    <value>حذف شده: {0}</value>
+  </data>
+  <data name="DiffView_SelectAllText" xml:space="preserve">
+    <value>انتخاب همه</value>
+  </data>
+  <data name="DiffView_SummaryAutomationFormat" xml:space="preserve">
+    <value>{0} افزوده، {1} حذف شده</value>
+  </data>
+  <data name="DonutChart_CenterLabel" xml:space="preserve">
+    <value>مجموع</value>
+  </data>
+  <data name="DonutChart_Name" xml:space="preserve">
+    <value>نمودار حلقوی</value>
+  </data>
+  <data name="DotMatrixDisplay_Bitmap" xml:space="preserve">
+    <value>تصویر نقطه‌ای</value>
+  </data>
+  <data name="Drawer_Panel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>کشو</value>
+  </data>
+  <data name="EasingPicker_NoResultsText" xml:space="preserve">
+    <value>تابع نرمی مطابقی یافت نشد</value>
+  </data>
+  <data name="EasingPicker_PresetList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>توابع نرمی</value>
+  </data>
+  <data name="EasingPicker_SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>جستجوی توابع نرمی</value>
+  </data>
+  <data name="EasingPicker_SearchPlaceholderText" xml:space="preserve">
+    <value>جستجو</value>
+  </data>
+  <data name="EasingPicker_ValueFormat" xml:space="preserve">
+    <value>t = {0:0.00}   مقدار = {1:0.00}</value>
+  </data>
+  <data name="EyeTracking_Name" xml:space="preserve">
+    <value>چشم‌های متحرک</value>
+  </data>
+  <data name="FlightStatusCard_NameFormat" xml:space="preserve">
+    <value>پرواز از {0} {1} به {2} {3}، {4:0}٪ طی شده</value>
+  </data>
+  <data name="FontPicker_EmptyText.Text" xml:space="preserve">
+    <value>قلمی یافت نشد</value>
+  </data>
+  <data name="FontPicker_List.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>قلم‌ها</value>
+  </data>
+  <data name="FontPicker_PlaceholderText" xml:space="preserve">
+    <value>یک قلم انتخاب کنید</value>
+  </data>
+  <data name="FontPicker_Search.PlaceholderText" xml:space="preserve">
+    <value>جستجوی قلم‌ها</value>
+  </data>
+  <data name="FontPicker_Search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>جستجوی قلم‌ها</value>
+  </data>
+  <data name="GitHubActivityGrid_DayNameFormat" xml:space="preserve">
+    <value>{0} {1} در {2:d MMMM yyyy}</value>
+  </data>
+  <data name="GitHubActivityGrid_Less" xml:space="preserve">
+    <value>کمتر</value>
+  </data>
+  <data name="GitHubActivityGrid_More" xml:space="preserve">
+    <value>بیشتر</value>
+  </data>
+  <data name="GitHubActivityGrid_UnitPlural" xml:space="preserve">
+    <value>مشارکت</value>
+  </data>
+  <data name="GitHubActivityGrid_UnitSingular" xml:space="preserve">
+    <value>مشارکت</value>
+  </data>
+  <data name="GlobeProfiler_BarsFx" xml:space="preserve">
+    <value>میله‌ها/جلوه‌ها</value>
+  </data>
+  <data name="GlobeProfiler_Body" xml:space="preserve">
+    <value>بدنه</value>
+  </data>
+  <data name="GlobeProfiler_BorderFlow" xml:space="preserve">
+    <value>مرز+جریان</value>
+  </data>
+  <data name="GlobeProfiler_FrameFormat" xml:space="preserve">
+    <value>FPS {0,5:0.0}   فریم {1,5:0.0} ms</value>
+  </data>
+  <data name="GlobeProfiler_HeadsMarkers" xml:space="preserve">
+    <value>سرها/نشانگرها</value>
+  </data>
+  <data name="GlobeProfiler_Lines" xml:space="preserve">
+    <value>خطوط</value>
+  </data>
+  <data name="GlobeProfiler_MemoryFormat" xml:space="preserve">
+    <value>حافظه {0:0.0} MB   تخصیص {1:0} KB/s   gen0 {2:0.0}/s</value>
+  </data>
+  <data name="GlobeProfiler_Particles" xml:space="preserve">
+    <value>ذرات</value>
+  </data>
+  <data name="GlobeProfiler_ParticlesFormat" xml:space="preserve">
+    <value>ذرات {0:N0}/{1:N0}   کیفیت {2:0}٪</value>
+  </data>
+  <data name="GlobeProfiler_Stars" xml:space="preserve">
+    <value>ستاره‌ها</value>
+  </data>
+  <data name="GlobeProfiler_TextHud" xml:space="preserve">
+    <value>متن/HUD</value>
+  </data>
+  <data name="GlobeProfiler_UpdateFormat" xml:space="preserve">
+    <value>به‌روزرسانی {0,5:0.00} ms   رسم (CPU) {1,5:0.00} ms</value>
+  </data>
+  <data name="Globe_Altitude" xml:space="preserve">
+    <value>ارتفاع</value>
+  </data>
+  <data name="Globe_Bearing" xml:space="preserve">
+    <value>سمت</value>
+  </data>
+  <data name="Globe_Center" xml:space="preserve">
+    <value>مرکز</value>
+  </data>
+  <data name="Globe_Compare" xml:space="preserve">
+    <value>مقایسه</value>
+  </data>
+  <data name="Globe_Distance" xml:space="preserve">
+    <value>فاصله</value>
+  </data>
+  <data name="Globe_East" xml:space="preserve">
+    <value>خ</value>
+  </data>
+  <data name="Globe_Eta" xml:space="preserve">
+    <value>زمان رسیدن</value>
+  </data>
+  <data name="Globe_HoursUnit" xml:space="preserve">
+    <value>س</value>
+  </data>
+  <data name="Globe_Kilometers" xml:space="preserve">
+    <value>کیلومتر</value>
+  </data>
+  <data name="Globe_KilometersLabel" xml:space="preserve">
+    <value>کیلومتر</value>
+  </data>
+  <data name="Globe_KilometersPerHour" xml:space="preserve">
+    <value>کیلومتر/ساعت</value>
+  </data>
+  <data name="Globe_Miles" xml:space="preserve">
+    <value>مایل</value>
+  </data>
+  <data name="Globe_MinutesUnit" xml:space="preserve">
+    <value>د</value>
+  </data>
+  <data name="Globe_North" xml:space="preserve">
+    <value>ش</value>
+  </data>
+  <data name="Globe_Offline" xml:space="preserve">
+    <value>آفلاین</value>
+  </data>
+  <data name="Globe_SatellitePrefix" xml:space="preserve">
+    <value>ماهواره-</value>
+  </data>
+  <data name="Globe_Satellites" xml:space="preserve">
+    <value>ماهواره</value>
+  </data>
+  <data name="Globe_SelectSecondCountry" xml:space="preserve">
+    <value>کشور دوم را انتخاب کنید</value>
+  </data>
+  <data name="Globe_South" xml:space="preserve">
+    <value>ج</value>
+  </data>
+  <data name="Globe_Tracking" xml:space="preserve">
+    <value>در حال ردیابی</value>
+  </data>
+  <data name="Globe_Utc" xml:space="preserve">
+    <value>UTC</value>
+  </data>
+  <data name="Globe_West" xml:space="preserve">
+    <value>غ</value>
+  </data>
+  <data name="GoToCard_ActionTitle" xml:space="preserve">
+    <value>بیشتر بخوانید</value>
+  </data>
+  <data name="GotoTop_ToolTip" xml:space="preserve">
+    <value>رفتن به بالا</value>
+  </data>
+  <data name="GradientEditor_CaptionFormat" xml:space="preserve">
+    <value>خطی، {0:0.##}°</value>
+  </data>
+  <data name="GradientEditor_ControlType" xml:space="preserve">
+    <value>ویرایشگر گرادیان</value>
+  </data>
+  <data name="GradientEditor_StopFormat" xml:space="preserve">
+    <value>نقطه گرادیان، {0:P0}</value>
+  </data>
+  <data name="GrowlCard_AgeDaysFormat" xml:space="preserve">
+    <value>{0} روز</value>
+  </data>
+  <data name="GrowlCard_AgeHoursFormat" xml:space="preserve">
+    <value>{0} ساعت</value>
+  </data>
+  <data name="GrowlCard_AgeMinutesFormat" xml:space="preserve">
+    <value>{0} دقیقه</value>
+  </data>
+  <data name="GrowlCard_AgeMonthsFormat" xml:space="preserve">
+    <value>{0} ماه</value>
+  </data>
+  <data name="GrowlCard_AgeNow" xml:space="preserve">
+    <value>اکنون</value>
+  </data>
+  <data name="GrowlCard_AgeWeeksFormat" xml:space="preserve">
+    <value>{0} هفته</value>
+  </data>
+  <data name="GrowlCard_AgeYearsFormat" xml:space="preserve">
+    <value>{0} سال</value>
+  </data>
+  <data name="GrowlCard_Close" xml:space="preserve">
+    <value>بستن</value>
+  </data>
+  <data name="GrowlCard_CountdownSecondsFormat" xml:space="preserve">
+    <value>{0} ثانیه</value>
+  </data>
+  <data name="Heatmap_ColumnFormat" xml:space="preserve">
+    <value>ستون {0}</value>
+  </data>
+  <data name="Heatmap_NoData" xml:space="preserve">
+    <value>بدون داده</value>
+  </data>
+  <data name="Heatmap_RowFormat" xml:space="preserve">
+    <value>سطر {0}</value>
+  </data>
+  <data name="HoldToConfirm_ConfirmedLabel" xml:space="preserve">
+    <value>تأیید شد</value>
+  </data>
+  <data name="HoldToConfirm_HoldOneSecondFormat" xml:space="preserve">
+    <value>{0:0.##} ثانیه فشار داده و نگه دارید</value>
+  </data>
+  <data name="HoldToConfirm_HoldSecondsFormat" xml:space="preserve">
+    <value>{0:0.##} ثانیه فشار داده و نگه دارید</value>
+  </data>
+  <data name="HoldToConfirm_Label" xml:space="preserve">
+    <value>برای تأیید نگه دارید</value>
+  </data>
+  <data name="HoldToConfirm_PressToCancel" xml:space="preserve">
+    <value>برای لغو فشار دهید</value>
+  </data>
+  <data name="HomePageHeader_HeaderText" xml:space="preserve">
+    <value>همه</value>
+  </data>
+  <data name="HorizontalScrollContainer_ScrollBackButtonToolTipText" xml:space="preserve">
+    <value>پیمایش به چپ</value>
+  </data>
+  <data name="HorizontalScrollContainer_ScrollForwardButtonToolTipText" xml:space="preserve">
+    <value>پیمایش به راست</value>
+  </data>
+  <data name="HotkeyBox_ClearButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>پاک کردن میانبر</value>
+  </data>
+  <data name="HotkeyBox_ClearButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>پاک کردن میانبر</value>
+  </data>
+  <data name="HotkeyBox_PlaceholderText" xml:space="preserve">
+    <value>یک میانبر را فشار دهید</value>
+  </data>
+  <data name="ItemsPageBase_HeaderText" xml:space="preserve">
+    <value>همه</value>
+  </data>
+  <data name="JoystickPad_HelpText" xml:space="preserve">
+    <value>برای حرکت از کلیدهای جهت‌نما یا W، A، S، D و برای بازگشت به مرکز از Home استفاده کنید.</value>
+  </data>
+  <data name="JoystickPad_Name" xml:space="preserve">
+    <value>دسته بازی</value>
+  </data>
+  <data name="KeyframeTimeline_ControlType" xml:space="preserve">
+    <value>خط زمانی</value>
+  </data>
+  <data name="KeyframeTimeline_Copy" xml:space="preserve">
+    <value>کپی</value>
+  </data>
+  <data name="KeyframeTimeline_CubicBezier" xml:space="preserve">
+    <value>بزیه مکعبی</value>
+  </data>
+  <data name="KeyframeTimeline_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="KeyframeTimeline_Duplicate" xml:space="preserve">
+    <value>تکثیر</value>
+  </data>
+  <data name="KeyframeTimeline_EaseIn" xml:space="preserve">
+    <value>نرمی ورود</value>
+  </data>
+  <data name="KeyframeTimeline_EaseInOut" xml:space="preserve">
+    <value>نرمی ورود و خروج</value>
+  </data>
+  <data name="KeyframeTimeline_EaseOut" xml:space="preserve">
+    <value>نرمی خروج</value>
+  </data>
+  <data name="KeyframeTimeline_ExpandButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>باز یا بسته کردن گروه</value>
+  </data>
+  <data name="KeyframeTimeline_ExpandButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>باز یا بسته کردن</value>
+  </data>
+  <data name="KeyframeTimeline_KeyframeNameFormat" xml:space="preserve">
+    <value>{0}، فریم کلیدی در {1}، مقدار {2:0.###}، نرمی {3}</value>
+  </data>
+  <data name="KeyframeTimeline_Locked.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>قفل</value>
+  </data>
+  <data name="KeyframeTimeline_Locked.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>قفل</value>
+  </data>
+  <data name="KeyframeTimeline_Muted.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>بی‌صدا</value>
+  </data>
+  <data name="KeyframeTimeline_Muted.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>بی‌صدا</value>
+  </data>
+  <data name="KeyframeTimeline_Name" xml:space="preserve">
+    <value>خط زمانی فریم کلیدی</value>
+  </data>
+  <data name="KeyframeTimeline_PasteAtPlayhead" xml:space="preserve">
+    <value>چسباندن در نشانگر پخش</value>
+  </data>
+  <data name="KeyframeTimeline_SetEasing" xml:space="preserve">
+    <value>تنظیم نرمی</value>
+  </data>
+  <data name="KeyframeTimeline_Visible.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>نمایان</value>
+  </data>
+  <data name="KeyframeTimeline_Visible.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>نمایان</value>
+  </data>
+  <data name="LoadingIndicator_Name" xml:space="preserve">
+    <value>در حال بارگیری</value>
+  </data>
+  <data name="LoadingState_Label" xml:space="preserve">
+    <value>در حال کار</value>
+  </data>
+  <data name="Lyrics_NotFound" xml:space="preserve">
+    <value>یافت نشد</value>
+  </data>
+  <data name="MagicKeyboard_Name" xml:space="preserve">
+    <value>صفحه‌کلید</value>
+  </data>
+  <data name="MainLandingPage_ItemsInGroup.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>موارد گروه</value>
+  </data>
+  <data name="MainLandingPage_NewGroupText" xml:space="preserve">
+    <value>تازه افزوده‌شده</value>
+  </data>
+  <data name="MainLandingPage_PreviewGroupText" xml:space="preserve">
+    <value>پیش‌نمایش</value>
+  </data>
+  <data name="MainLandingPage_UpdatedGroupText" xml:space="preserve">
+    <value>تازه به‌روزشده</value>
+  </data>
+  <data name="MdiHost_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>بستن</value>
+  </data>
+  <data name="MdiHost_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>بستن</value>
+  </data>
+  <data name="MdiHost_EmptyText" xml:space="preserve">
+    <value>هیچ پنجره‌ای باز نیست</value>
+  </data>
+  <data name="MdiHost_MaximizeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>بیشینه کردن</value>
+  </data>
+  <data name="MdiHost_MaximizeButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>بیشینه کردن</value>
+  </data>
+  <data name="MdiHost_RestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>بازیابی</value>
+  </data>
+  <data name="MdiHost_RestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>بازیابی</value>
+  </data>
+  <data name="Minimap_LineRangeFormat" xml:space="preserve">
+    <value>سطر {0}–{1}</value>
+  </data>
+  <data name="MorphingWizard_BackText" xml:space="preserve">
+    <value>قبلی</value>
+  </data>
+  <data name="MorphingWizard_ContinueText" xml:space="preserve">
+    <value>ادامه</value>
+  </data>
+  <data name="MorphingWizard_CounterFormat" xml:space="preserve">
+    <value>مرحله {0} از {1}</value>
+  </data>
+  <data name="MorphingWizard_FinishText" xml:space="preserve">
+    <value>پایان</value>
+  </data>
+  <data name="MultiSelectComboBox_ApplyButtonText" xml:space="preserve">
+    <value>اعمال</value>
+  </data>
+  <data name="MultiSelectComboBox_ClearAllText" xml:space="preserve">
+    <value>پاک کردن همه</value>
+  </data>
+  <data name="MultiSelectComboBox_ClearButtonAutomationName" xml:space="preserve">
+    <value>پاک کردن انتخاب</value>
+  </data>
+  <data name="MultiSelectComboBox_CollapseItemFormat" xml:space="preserve">
+    <value>بستن {0}</value>
+  </data>
+  <data name="MultiSelectComboBox_CountFormat" xml:space="preserve">
+    <value>{0} از {1} انتخاب شده</value>
+  </data>
+  <data name="MultiSelectComboBox_ExpandItemFormat" xml:space="preserve">
+    <value>باز کردن {0}</value>
+  </data>
+  <data name="MultiSelectComboBox_NoItemsText" xml:space="preserve">
+    <value>موردی وجود ندارد</value>
+  </data>
+  <data name="MultiSelectComboBox_NoMatchesText" xml:space="preserve">
+    <value>موردی مطابقت ندارد</value>
+  </data>
+  <data name="MultiSelectComboBox_PartlySelectedItemFormat" xml:space="preserve">
+    <value>{0}، تا حدی انتخاب شده</value>
+  </data>
+  <data name="MultiSelectComboBox_PlaceholderText" xml:space="preserve">
+    <value>موارد را انتخاب کنید…</value>
+  </data>
+  <data name="MultiSelectComboBox_RemoveChipFormat" xml:space="preserve">
+    <value>حذف {0}</value>
+  </data>
+  <data name="MultiSelectComboBox_SearchBoxAutomationName" xml:space="preserve">
+    <value>جستجوی موارد</value>
+  </data>
+  <data name="MultiSelectComboBox_SearchPlaceholderText" xml:space="preserve">
+    <value>جستجو…</value>
+  </data>
+  <data name="MultiSelectComboBox_SelectAllResultsText" xml:space="preserve">
+    <value>انتخاب همه نتایج</value>
+  </data>
+  <data name="MultiSelectComboBox_SelectAllText" xml:space="preserve">
+    <value>انتخاب همه</value>
+  </data>
+  <data name="MultiSelectComboBox_SelectedItemFormat" xml:space="preserve">
+    <value>{0}، انتخاب شده</value>
+  </data>
+  <data name="MultiSelectComboBox_SummaryChipFormat" xml:space="preserve">
+    <value>{0} انتخاب شده</value>
+  </data>
+  <data name="MultiSelectComboBox_UnselectedItemFormat" xml:space="preserve">
+    <value>{0}، انتخاب نشده</value>
+  </data>
+  <data name="OrbitCard_Cards" xml:space="preserve">
+    <value>کارت‌ها</value>
+  </data>
+  <data name="OrbitCard_LinkLabel" xml:space="preserve">
+    <value>باز کردن</value>
+  </data>
+  <data name="PagerControl_FirstPage" xml:space="preserve">
+    <value>صفحه اول</value>
+  </data>
+  <data name="PagerControl_LastPage" xml:space="preserve">
+    <value>صفحه آخر</value>
+  </data>
+  <data name="PagerControl_NextPage" xml:space="preserve">
+    <value>صفحه بعد</value>
+  </data>
+  <data name="PagerControl_Page" xml:space="preserve">
+    <value>صفحه</value>
+  </data>
+  <data name="PagerControl_PageNumberFormat" xml:space="preserve">
+    <value>صفحه {0}</value>
+  </data>
+  <data name="PagerControl_PreviousPage" xml:space="preserve">
+    <value>صفحه قبل</value>
+  </data>
+  <data name="ProgressStepper_Completed" xml:space="preserve">
+    <value>تکمیل شده</value>
+  </data>
+  <data name="ProgressStepper_InProgress" xml:space="preserve">
+    <value>در حال انجام</value>
+  </data>
+  <data name="ProgressStepper_NotStarted" xml:space="preserve">
+    <value>شروع نشده</value>
+  </data>
+  <data name="ProgressStepper_Skipped" xml:space="preserve">
+    <value>رد شده</value>
+  </data>
+  <data name="ProgressStepper_StepLabelFormat" xml:space="preserve">
+    <value>مرحله {0}</value>
+  </data>
+  <data name="RealClock_ButtonAm.Content" xml:space="preserve">
+    <value>ق.ظ</value>
+  </data>
+  <data name="RealClock_ButtonPm.Content" xml:space="preserve">
+    <value>ب.ظ</value>
+  </data>
+  <data name="Reasoning_CodingRowFormat" xml:space="preserve">
+    <value>{0}، {1} افزوده، {2} حذف شده</value>
+  </data>
+  <data name="Reasoning_CompletedDurationLabel" xml:space="preserve">
+    <value>{0} فکر کرد</value>
+  </data>
+  <data name="Reasoning_CompletedLabel" xml:space="preserve">
+    <value>فکر کرد</value>
+  </data>
+  <data name="Reasoning_Done" xml:space="preserve">
+    <value>انجام شد</value>
+  </data>
+  <data name="Reasoning_InProgress" xml:space="preserve">
+    <value>در حال انجام</value>
+  </data>
+  <data name="Reasoning_MinutesSecondsFormat" xml:space="preserve">
+    <value>{0} دقیقه و {1} ثانیه</value>
+  </data>
+  <data name="Reasoning_Pending" xml:space="preserve">
+    <value>در انتظار</value>
+  </data>
+  <data name="Reasoning_SecondsFormat" xml:space="preserve">
+    <value>{0} ثانیه</value>
+  </data>
+  <data name="Reasoning_Selected" xml:space="preserve">
+    <value>انتخاب شده</value>
+  </data>
+  <data name="Reasoning_ThinkingLabel" xml:space="preserve">
+    <value>در حال فکر کردن</value>
+  </data>
+  <data name="SankeyDiagram_Incoming" xml:space="preserve">
+    <value>ورودی</value>
+  </data>
+  <data name="SankeyDiagram_OfIncomingFormat" xml:space="preserve">
+    <value>از ورودی {0}</value>
+  </data>
+  <data name="SankeyDiagram_OfOutgoingFormat" xml:space="preserve">
+    <value>از خروجی {0}</value>
+  </data>
+  <data name="SankeyDiagram_Outgoing" xml:space="preserve">
+    <value>خروجی</value>
+  </data>
+  <data name="SankeyDiagram_ShareOfColumn" xml:space="preserve">
+    <value>سهم از ستون</value>
+  </data>
+  <data name="SankeyDiagram_Value" xml:space="preserve">
+    <value>مقدار</value>
+  </data>
+  <data name="ScratchCard_HintText" xml:space="preserve">
+    <value>اینجا را بخراشید</value>
+  </data>
+  <data name="ScratchCard_Name" xml:space="preserve">
+    <value>کارت خراشیدنی</value>
+  </data>
+  <data name="ScratchCard_NameWithHintFormat" xml:space="preserve">
+    <value>کارت خراشیدنی. {0}</value>
+  </data>
+  <data name="ScratchCard_PressEnterFormat" xml:space="preserve">
+    <value>{0}. برای آشکار کردن Enter را بزنید</value>
+  </data>
+  <data name="ScratchCard_Revealed" xml:space="preserve">
+    <value>کارت خراشیدنی، آشکار شده</value>
+  </data>
+  <data name="ScreenRuler_BoundsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>محدوده</value>
+  </data>
+  <data name="ScreenRuler_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>بستن (Esc)</value>
+  </data>
+  <data name="ScreenRuler_HorizontalSpacingButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>فاصله افقی</value>
+  </data>
+  <data name="ScreenRuler_SpacingButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>فاصله</value>
+  </data>
+  <data name="ScreenRuler_UnitText.Text" xml:space="preserve">
+    <value>پیکسل</value>
+  </data>
+  <data name="ScreenRuler_VerticalSpacingButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>فاصله عمودی</value>
+  </data>
+  <data name="ScreenRuler_WindowTitle" xml:space="preserve">
+    <value>خط‌کش صفحه</value>
+  </data>
+  <data name="ScrollSplitCard_Hint" xml:space="preserve">
+    <value>پیمایش کنید</value>
+  </data>
+  <data name="ScrollSplitCard_Label" xml:space="preserve">
+    <value>کارت دوبخشی پیمایشی</value>
+  </data>
+  <data name="SearchBoxTemplates_MoreOptions.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>گزینه‌های بیشتر</value>
+  </data>
+  <data name="SearchBoxTemplates_MoreOptions.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>گزینه‌های بیشتر</value>
+  </data>
+  <data name="SearchBoxTemplates_Open.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>باز کردن</value>
+  </data>
+  <data name="SearchBoxTemplates_Open.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>باز کردن</value>
+  </data>
+  <data name="SearchBox_NoResultsDescription" xml:space="preserve">
+    <value>عبارت دیگری را جستجو کنید</value>
+  </data>
+  <data name="SearchBox_NoResultsText" xml:space="preserve">
+    <value>نتیجه‌ای یافت نشد</value>
+  </data>
+  <data name="SearchBox_OpenButton.Content" xml:space="preserve">
+    <value>باز کردن</value>
+  </data>
+  <data name="SearchBox_PlaceholderText" xml:space="preserve">
+    <value>جستجو</value>
+  </data>
+  <data name="SectionPage_itemGridView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>موارد گروه</value>
+  </data>
+  <data name="SegmentedToggle_NewBadge" xml:space="preserve">
+    <value>جدید</value>
+  </data>
+  <data name="SettingsExpander_ExpandCollapseChevronBorder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>نمایش همه تنظیمات</value>
+  </data>
+  <data name="Shortcut_CloseButtonText" xml:space="preserve">
+    <value>لغو</value>
+  </data>
+  <data name="Shortcut_ContentDialogTitle" xml:space="preserve">
+    <value>میانبر فعال‌سازی</value>
+  </data>
+  <data name="Shortcut_PrimaryButtonText" xml:space="preserve">
+    <value>ذخیره</value>
+  </data>
+  <data name="Shortcut_SecondaryButtonText" xml:space="preserve">
+    <value>بازنشانی</value>
+  </data>
+  <data name="Shortcut_WarningTitle" xml:space="preserve">
+    <value>استفاده از یک کلید تکی به‌عنوان میانبر ممکن است در تایپ عادی یا رفتار سیستم اختلال ایجاد کند.</value>
+  </data>
+  <data name="Shortcut_WarningToolTip" xml:space="preserve">
+    <value>توصیه می‌شود همراه آن از یک کلید ترکیبی (مانند Ctrl، Alt یا Win) استفاده کنید.</value>
+  </data>
+  <data name="ShowMore_Label" xml:space="preserve">
+    <value>جزئیات</value>
+  </data>
+  <data name="ShowMore_LessLabel" xml:space="preserve">
+    <value>نمایش کمتر</value>
+  </data>
+  <data name="ShowMore_MoreLabel" xml:space="preserve">
+    <value>نمایش بیشتر</value>
+  </data>
+  <data name="SidebarView_MenuItemsHost.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>نوار کناری</value>
+  </data>
+  <data name="SignalStrength_LevelFormat" xml:space="preserve">
+    <value>قدرت سیگنال {0} از {1} خط</value>
+  </data>
+  <data name="SignalStrength_Offline" xml:space="preserve">
+    <value>قدرت سیگنال: آفلاین</value>
+  </data>
+  <data name="SpeedDial_MainLabel" xml:space="preserve">
+    <value>شماره‌گیر سریع</value>
+  </data>
+  <data name="SpeedGraph_NoDataText" xml:space="preserve">
+    <value>داده‌ای از سرعت در دسترس نیست!</value>
+  </data>
+  <data name="SpeedGraph_SpeedText" xml:space="preserve">
+    <value>--- مگابایت/ثانیه</value>
+  </data>
+  <data name="SpeedUnit_Bytes" xml:space="preserve">
+    <value>بایت/ثانیه</value>
+  </data>
+  <data name="SpeedUnit_Gigabytes" xml:space="preserve">
+    <value>گیگابایت/ثانیه</value>
+  </data>
+  <data name="SpeedUnit_Kilobytes" xml:space="preserve">
+    <value>کیلوبایت/ثانیه</value>
+  </data>
+  <data name="SpeedUnit_Megabytes" xml:space="preserve">
+    <value>مگابایت/ثانیه</value>
+  </data>
+  <data name="SpeedUnit_Terabytes" xml:space="preserve">
+    <value>ترابایت/ثانیه</value>
+  </data>
+  <data name="SpoilerBlock_HiddenAutomationName" xml:space="preserve">
+    <value>اسپویلر</value>
+  </data>
+  <data name="SpoilerBlock_HintText" xml:space="preserve">
+    <value>نمایش اسپویلر</value>
+  </data>
+  <data name="SpoilerTextBlock_HiddenAutomationName" xml:space="preserve">
+    <value>اسپویلر</value>
+  </data>
+  <data name="StatusCenterButton_MedianOperationProgressRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>حلقه پیشرفت مرکز وضعیت</value>
+  </data>
+  <data name="StatusCenterButton_NoItemsText" xml:space="preserve">
+    <value>هیچ عملیات فایلی در حال انجام نیست</value>
+  </data>
+  <data name="StatusCenterButton_ShowStatusCenterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>مرکز وضعیت</value>
+  </data>
+  <data name="StatusCenterButton_StatusCenterFlyout.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>مرکز وضعیت</value>
+  </data>
+  <data name="StatusCenterItemTemplates_CancelItemButton.Text" xml:space="preserve">
+    <value>لغو</value>
+  </data>
+  <data name="StatusCenterItemTemplates_CloseItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>پاک کردن</value>
+  </data>
+  <data name="StatusCenterItemTemplates_CloseItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>پاک کردن</value>
+  </data>
+  <data name="StatusCenterItemTemplates_MoreOptionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>گزینه‌های بیشتر...</value>
+  </data>
+  <data name="StatusCenterItemTemplates_MoreOptionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>گزینه‌های بیشتر...</value>
+  </data>
+  <data name="StatusCenterItemTemplates_Name.Text" xml:space="preserve">
+    <value>نام:</value>
+  </data>
+  <data name="StatusCenterItemTemplates_OperationSpeedStringTextBlock.Text" xml:space="preserve">
+    <value>سرعت:</value>
+  </data>
+  <data name="StatusCenterItem_CancelingFormat" xml:space="preserve">
+    <value>در حال لغو - {0}</value>
+  </data>
+  <data name="StatusCenterItem_ItemsPerSecondFormat" xml:space="preserve">
+    <value>{0:0} مورد/ثانیه</value>
+  </data>
+  <data name="StatusCenterItem_NotAvailable" xml:space="preserve">
+    <value>نامشخص</value>
+  </data>
+  <data name="StatusCenterItem_Pause" xml:space="preserve">
+    <value>مکث</value>
+  </data>
+  <data name="StatusCenterItem_PerSecondFormat" xml:space="preserve">
+    <value>{0}/ثانیه</value>
+  </data>
+  <data name="StatusCenterItem_Resume" xml:space="preserve">
+    <value>ادامه</value>
+  </data>
+  <data name="StatusCenter_CloseAllItemsButton.Content" xml:space="preserve">
+    <value>پاک کردن تکمیل‌شده‌ها</value>
+  </data>
+  <data name="StatusCenter_NoItemsText" xml:space="preserve">
+    <value>هیچ عملیات فایلی در حال انجام نیست</value>
+  </data>
+  <data name="StatusCenter_StatusCenter.Text" xml:space="preserve">
+    <value>مرکز وضعیت</value>
+  </data>
+  <data name="StatusMark_Cancelled" xml:space="preserve">
+    <value>لغو شد</value>
+  </data>
+  <data name="StatusMark_Done" xml:space="preserve">
+    <value>انجام شد</value>
+  </data>
+  <data name="StatusMark_Failed" xml:space="preserve">
+    <value>ناموفق</value>
+  </data>
+  <data name="StatusMark_InProgress" xml:space="preserve">
+    <value>در حال انجام</value>
+  </data>
+  <data name="StatusMark_InProgressFormat" xml:space="preserve">
+    <value>در حال انجام، {0}٪</value>
+  </data>
+  <data name="StatusMark_Pending" xml:space="preserve">
+    <value>در انتظار</value>
+  </data>
+  <data name="StoreCarouselItem_ActionButtonText" xml:space="preserve">
+    <value>مشاهده جزئیات</value>
+  </data>
+  <data name="StoreCarousel_NextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>پیمایش به جلو</value>
+  </data>
+  <data name="StoreCarousel_PreviousBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>پیمایش به عقب</value>
+  </data>
+  <data name="StoriesViewer_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>بستن</value>
+  </data>
+  <data name="StoriesViewer_LoadTimeout" xml:space="preserve">
+    <value>مهلت بارگیری به پایان رسید.</value>
+  </data>
+  <data name="StoriesViewer_PictureFailed" xml:space="preserve">
+    <value>بارگیری تصویر ناموفق بود.</value>
+  </data>
+  <data name="StreamGraph_ShareFormat" xml:space="preserve">
+    <value>{0:P0} از کل</value>
+  </data>
+  <data name="SunburstChart_ControlType" xml:space="preserve">
+    <value>نمودار خورشیدی</value>
+  </data>
+  <data name="SunburstChart_Name" xml:space="preserve">
+    <value>نمودار خورشیدی</value>
+  </data>
+  <data name="SunburstChart_SelectionFormat" xml:space="preserve">
+    <value>{0}، {1} انتخاب شده</value>
+  </data>
+  <data name="TableOfContents_Label" xml:space="preserve">
+    <value>در این صفحه</value>
+  </data>
+  <data name="TimeSpanPicker_AcceptButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>پذیرفتن</value>
+  </data>
+  <data name="TimeSpanPicker_DaysHeader" xml:space="preserve">
+    <value>روز</value>
+  </data>
+  <data name="TimeSpanPicker_DismissButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>رد کردن</value>
+  </data>
+  <data name="TimeSpanPicker_HoursHeader" xml:space="preserve">
+    <value>ساعت</value>
+  </data>
+  <data name="TimeSpanPicker_MillisecondsHeader" xml:space="preserve">
+    <value>میلی‌ثانیه</value>
+  </data>
+  <data name="TimeSpanPicker_MinutesHeader" xml:space="preserve">
+    <value>دقیقه</value>
+  </data>
+  <data name="TimeSpanPicker_PlaceholderText" xml:space="preserve">
+    <value>یک مدت زمان انتخاب کنید</value>
+  </data>
+  <data name="TimeSpanPicker_SecondsHeader" xml:space="preserve">
+    <value>ثانیه</value>
+  </data>
+  <data name="Timeline_DarkMode" xml:space="preserve">
+    <value>حالت تاریک</value>
+  </data>
+  <data name="Timeline_HelpTextFormat" xml:space="preserve">
+    <value>آغاز {0}، پایان {1}، طلوع {2}، غروب {3}</value>
+  </data>
+  <data name="Timeline_LightMode" xml:space="preserve">
+    <value>حالت روشن</value>
+  </data>
+  <data name="Timeline_RangeFormat" xml:space="preserve">
+    <value>خط زمانی از {0} تا {1}</value>
+  </data>
+  <data name="Timeline_SunriseFormat" xml:space="preserve">
+    <value>طلوع: {0}</value>
+  </data>
+  <data name="Timeline_SunsetFormat" xml:space="preserve">
+    <value>غروب: {0}</value>
+  </data>
+  <data name="Toolbar_OverflowButton.Label" xml:space="preserve">
+    <value>دکمه موارد بیشتر</value>
+  </data>
+  <data name="TreemapChart_EmptyContent" xml:space="preserve">
+    <value>داده‌ای برای نمایش نیست</value>
+  </data>
+  <data name="TreemapChart_Metric.Text" xml:space="preserve">
+    <value>شاخص</value>
+  </data>
+  <data name="TreemapChart_RootLabel" xml:space="preserve">
+    <value>ریشه</value>
+  </data>
+  <data name="TreemapChart_ShareOfFormat" xml:space="preserve">
+    <value>سهم از {0}</value>
+  </data>
+  <data name="TreemapChart_ShareOfTotal.Text" xml:space="preserve">
+    <value>سهم از کل</value>
+  </data>
+  <data name="TreemapChart_Value.Text" xml:space="preserve">
+    <value>مقدار</value>
+  </data>
+  <data name="TypingIndicator_ControlType" xml:space="preserve">
+    <value>نشانگر تایپ</value>
+  </data>
+  <data name="WeekStrip_CustomLanguage" xml:space="preserve">
+    <value>fa-IR</value>
+  </data>
+  <data name="WeekStrip_NextWeekText" xml:space="preserve">
+    <value>هفته بعد</value>
+  </data>
+  <data name="WeekStrip_PreviousWeekText" xml:space="preserve">
+    <value>هفته قبل</value>
+  </data>
+  <data name="WeekStrip_TodayText" xml:space="preserve">
+    <value>امروز</value>
+  </data>
+  <data name="WorldMap_ResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>بازنشانی نما</value>
+  </data>
+  <data name="WorldMap_ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>بزرگ‌نمایی</value>
+  </data>
+  <data name="WorldMap_ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>کوچک‌نمایی</value>
+  </data>
+</root>

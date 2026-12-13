@@ -20,7 +20,7 @@
     <DevWinUI_MinorVersion>2</DevWinUI_MinorVersion>
     <DevWinUI_Base_MinorVersion>1</DevWinUI_Base_MinorVersion>
     <DevWinUI_ContextMenu_MinorVersion>1</DevWinUI_ContextMenu_MinorVersion>
-    <DevWinUI_SourceGenerator_MinorVersion>0</DevWinUI_SourceGenerator_MinorVersion>
+    <DevWinUI_SourceGenerator_MinorVersion>2</DevWinUI_SourceGenerator_MinorVersion>
     <DevWinUI_Shader_MinorVersion>1</DevWinUI_Shader_MinorVersion>
     <DevWinUI_Gallery_MinorVersion>2</DevWinUI_Gallery_MinorVersion>
 
@@ -41,6 +41,7 @@
     <ComputeSharpVersion>3.2.0</ComputeSharpVersion>
     <WASDKWinUIVersion>2.3.6</WASDKWinUIVersion>
     <BuildToolsMSIXVersion>1.7.261119100</BuildToolsMSIXVersion>
+    <DevWinUISourceGeneratorVersion>11.2.0</DevWinUISourceGeneratorVersion>
   </PropertyGroup>
 
   <PropertyGroup>

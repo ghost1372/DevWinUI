@@ -434,7 +434,7 @@ public sealed partial class FlightStatusCard : Control
     private void Refresh()
     {
         AutomationProperties.SetName(this,
-            $"Flight from {DepartureCity} {DepartureCode} to {ArrivalCity} {ArrivalCode}, {Clamp(Progress):0}% complete");
+            Strings.FlightStatusCard_NameFormat.GetLocalized(DepartureCity, DepartureCode, ArrivalCity, ArrivalCode, Clamp(Progress)));
     }
 
     private void UpdateModel()

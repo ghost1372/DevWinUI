@@ -24,7 +24,7 @@ public sealed partial class SignalStrengthAutomationPeer(SignalStrength owner) :
 
         var owner = (SignalStrength)Owner;
         return owner.IsOffline
-            ? "Signal strength offline"
-            : $"Signal strength {owner.EffectiveLevel} of {owner.EffectiveBarCount} bars";
+            ? Strings.SignalStrength_Offline.GetLocalized()
+            : Strings.SignalStrength_LevelFormat.GetLocalized(owner.EffectiveLevel, owner.EffectiveBarCount);
     }
 }

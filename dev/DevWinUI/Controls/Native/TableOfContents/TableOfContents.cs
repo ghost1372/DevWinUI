@@ -460,7 +460,7 @@ public sealed partial class TableOfContents : Control
         {
             bool on = _activeSet.Contains((string)_buttons[i].Tag);
             _labels[i].Foreground = on ? ActiveLinkForeground : LinkForeground;
-            AutomationProperties.SetItemStatus(_buttons[i], on ? "current" : string.Empty);
+            AutomationProperties.SetItemStatus(_buttons[i], on ? Strings.Common_Current.GetLocalized() : string.Empty);
 
             if (on && i < _bounds.Count)
             {

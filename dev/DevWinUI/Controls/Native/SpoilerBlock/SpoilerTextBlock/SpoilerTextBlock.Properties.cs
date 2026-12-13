@@ -54,7 +54,7 @@ public sealed partial class SpoilerTextBlock
     }
 
     public static readonly DependencyProperty HiddenAutomationNameProperty =
-        DependencyProperty.Register(nameof(HiddenAutomationName), typeof(string), typeof(SpoilerTextBlock), new PropertyMetadata("spoiler", OnHiddenAutomationNameChanged));
+        DependencyProperty.Register(nameof(HiddenAutomationName), typeof(string), typeof(SpoilerTextBlock), new PropertyMetadata(Strings.SpoilerTextBlock_HiddenAutomationName.GetLocalized(), OnHiddenAutomationNameChanged));
 
     public bool IsHoverEnabled
     {

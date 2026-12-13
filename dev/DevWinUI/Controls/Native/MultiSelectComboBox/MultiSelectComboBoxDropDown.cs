@@ -51,7 +51,7 @@ public sealed partial class MultiSelectComboBoxDropDown : Control
     }
 
     public static readonly DependencyProperty SearchPlaceholderTextProperty =
-        DependencyProperty.Register(nameof(SearchPlaceholderText), typeof(string), typeof(MultiSelectComboBoxDropDown), new PropertyMetadata("Search…"));
+        DependencyProperty.Register(nameof(SearchPlaceholderText), typeof(string), typeof(MultiSelectComboBoxDropDown), new PropertyMetadata(Strings.MultiSelectComboBox_SearchPlaceholderText.GetLocalized()));
 
     public string SearchBoxAutomationName
     {
@@ -60,7 +60,7 @@ public sealed partial class MultiSelectComboBoxDropDown : Control
     }
 
     public static readonly DependencyProperty SearchBoxAutomationNameProperty =
-        DependencyProperty.Register(nameof(SearchBoxAutomationName), typeof(string), typeof(MultiSelectComboBoxDropDown), new PropertyMetadata("Search items"));
+        DependencyProperty.Register(nameof(SearchBoxAutomationName), typeof(string), typeof(MultiSelectComboBoxDropDown), new PropertyMetadata(Strings.MultiSelectComboBox_SearchBoxAutomationName.GetLocalized()));
 
     public string NoMatchesText
     {
@@ -69,7 +69,7 @@ public sealed partial class MultiSelectComboBoxDropDown : Control
     }
 
     public static readonly DependencyProperty NoMatchesTextProperty =
-        DependencyProperty.Register(nameof(NoMatchesText), typeof(string), typeof(MultiSelectComboBoxDropDown), new PropertyMetadata("No matches"));
+        DependencyProperty.Register(nameof(NoMatchesText), typeof(string), typeof(MultiSelectComboBoxDropDown), new PropertyMetadata(Strings.MultiSelectComboBox_NoMatchesText.GetLocalized()));
 
     public string ClearAllText
     {
@@ -78,7 +78,7 @@ public sealed partial class MultiSelectComboBoxDropDown : Control
     }
 
     public static readonly DependencyProperty ClearAllTextProperty =
-        DependencyProperty.Register(nameof(ClearAllText), typeof(string), typeof(MultiSelectComboBoxDropDown), new PropertyMetadata("Clear all"));
+        DependencyProperty.Register(nameof(ClearAllText), typeof(string), typeof(MultiSelectComboBoxDropDown), new PropertyMetadata(Strings.MultiSelectComboBox_ClearAllText.GetLocalized()));
 
     public string ApplyButtonText
     {
@@ -87,7 +87,7 @@ public sealed partial class MultiSelectComboBoxDropDown : Control
     }
 
     public static readonly DependencyProperty ApplyButtonTextProperty =
-        DependencyProperty.Register(nameof(ApplyButtonText), typeof(string), typeof(MultiSelectComboBoxDropDown), new PropertyMetadata("Apply"));
+        DependencyProperty.Register(nameof(ApplyButtonText), typeof(string), typeof(MultiSelectComboBoxDropDown), new PropertyMetadata(Strings.MultiSelectComboBox_ApplyButtonText.GetLocalized()));
 
     public MultiSelectComboBoxDropDown()
     {

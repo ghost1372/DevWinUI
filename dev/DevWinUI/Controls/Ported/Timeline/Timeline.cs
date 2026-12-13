@@ -152,7 +152,7 @@ public partial class Timeline : Control
         UpdateSunriseSunsetTicksLayout();
         UpdateSunPanelsLayout();
         UpdateMajorTickLabelsLayout();
-        AutomationProperties.SetHelpText(this, $"Start={StartTime};End={EndTime};Sunrise={Sunrise};Sunset={Sunset}");
+        AutomationProperties.SetHelpText(this, Strings.Timeline_HelpTextFormat.GetLocalized(StartTime, EndTime, Sunrise, Sunset));
     }
 
     // ===== Ticks =====
@@ -238,6 +238,7 @@ public partial class Timeline : Control
         if (isDark)
         {
             r.Style = (Style)Application.Current.Resources["DarkBandStyle"];
+            ToolTipService.SetToolTip(r, Strings.Timeline_DarkMode.GetLocalized());
             FontIcon icon = new FontIcon();
             icon.Style = (Style)Application.Current.Resources["DarkBandIconStyle"];
             r.Child = icon;
@@ -245,6 +246,7 @@ public partial class Timeline : Control
         else
         {
             r.Style = (Style)Application.Current.Resources["LightBandStyle"];
+            ToolTipService.SetToolTip(r, Strings.Timeline_LightMode.GetLocalized());
         }
 
         Canvas.SetZIndex(r, 5); // below ticks/labels
@@ -520,7 +522,7 @@ public partial class Timeline : Control
         {
             if (Sunrise.HasValue)
             {
-                ToolTipService.SetToolTip(_sunrisePanel, $"Sunrise: {TimeSpanHelper.Convert(Sunrise.Value)}");
+                ToolTipService.SetToolTip(_sunrisePanel, Strings.Timeline_SunriseFormat.GetLocalized(TimeSpanHelper.Convert(Sunrise.Value)));
                 _sunrisePanel.Visibility = Visibility.Visible;
                 Place(_sunrisePanel, Sunrise.Value);
             }
@@ -535,7 +537,7 @@ public partial class Timeline : Control
         {
             if (Sunset.HasValue)
             {
-                ToolTipService.SetToolTip(_sunsetPanel, $"Sunset: {TimeSpanHelper.Convert(Sunset.Value)}");
+                ToolTipService.SetToolTip(_sunsetPanel, Strings.Timeline_SunsetFormat.GetLocalized(TimeSpanHelper.Convert(Sunset.Value)));
                 _sunsetPanel.Visibility = Visibility.Visible;
                 Place(_sunsetPanel, Sunset.Value);
             }

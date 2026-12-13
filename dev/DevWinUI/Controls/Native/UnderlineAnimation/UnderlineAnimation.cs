@@ -149,7 +149,7 @@ public sealed partial class UnderlineAnimation : Control
 
     private void OnActiveChanged()
     {
-        AutomationProperties.SetItemStatus(this, Active ? "current" : string.Empty);
+        AutomationProperties.SetItemStatus(this, Active ? Strings.Common_Current.GetLocalized() : string.Empty);
         Evaluate();
     }
 

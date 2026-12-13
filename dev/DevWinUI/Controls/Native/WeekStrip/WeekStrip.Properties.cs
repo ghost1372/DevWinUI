@@ -56,7 +56,7 @@ public partial class WeekStrip
     }
 
     public static readonly DependencyProperty CustomLanguageProperty =
-        DependencyProperty.Register(nameof(CustomLanguage), typeof(string), typeof(WeekStrip), new PropertyMetadata("en-US", OnFormattingPropertyChanged));
+        DependencyProperty.Register(nameof(CustomLanguage), typeof(string), typeof(WeekStrip), new PropertyMetadata(Strings.WeekStrip_CustomLanguage.GetLocalized(), OnFormattingPropertyChanged));
 
     public WeekStripNumeralMode NumeralMode
     {
@@ -74,7 +74,7 @@ public partial class WeekStrip
     }
 
     public static readonly DependencyProperty TodayTextProperty =
-        DependencyProperty.Register(nameof(TodayText), typeof(string), typeof(WeekStrip), new PropertyMetadata("Today"));
+        DependencyProperty.Register(nameof(TodayText), typeof(string), typeof(WeekStrip), new PropertyMetadata(Strings.WeekStrip_TodayText.GetLocalized()));
 
     public string PreviousWeekText
     {
@@ -83,7 +83,7 @@ public partial class WeekStrip
     }
 
     public static readonly DependencyProperty PreviousWeekTextProperty =
-        DependencyProperty.Register(nameof(PreviousWeekText), typeof(string), typeof(WeekStrip), new PropertyMetadata("Previous week"));
+        DependencyProperty.Register(nameof(PreviousWeekText), typeof(string), typeof(WeekStrip), new PropertyMetadata(Strings.WeekStrip_PreviousWeekText.GetLocalized()));
 
     public string NextWeekText
     {
@@ -92,7 +92,7 @@ public partial class WeekStrip
     }
 
     public static readonly DependencyProperty NextWeekTextProperty =
-        DependencyProperty.Register(nameof(NextWeekText), typeof(string), typeof(WeekStrip), new PropertyMetadata("Next week"));
+        DependencyProperty.Register(nameof(NextWeekText), typeof(string), typeof(WeekStrip), new PropertyMetadata(Strings.WeekStrip_NextWeekText.GetLocalized()));
 
     public event TypedEventHandler<WeekStrip, WeekStripSelectedDateChangedEventArgs>? SelectedDateChanged;
 }

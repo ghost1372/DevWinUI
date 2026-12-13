@@ -46,18 +46,6 @@
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
-    <x:String x:Key="FileDiffApproximateText">approximate</x:String>
-    <x:String x:Key="FileDiffInlineText">Inline</x:String>
-    <x:String x:Key="FileDiffBeforeText">Before</x:String>
-    <x:String x:Key="FileDiffAfterText">After</x:String>
-    <x:String x:Key="FileDiffCopyText">Copy</x:String>
-    <x:String x:Key="FileDiffSelectAllText">Select all</x:String>
-    <x:String x:Key="FileDiffExpanderFormat">⋯  {0:N0} unchanged lines</x:String>
-    <x:String x:Key="FileDiffExpandAutomationFormat">Expand {0} unchanged lines</x:String>
-    <x:String x:Key="FileDiffAddedLineFormat">Added: {0}</x:String>
-    <x:String x:Key="FileDiffRemovedLineFormat">Removed: {0}</x:String>
-    <x:String x:Key="FileDiffFileAutomationFormat">File diff: {0}</x:String>
-    <x:String x:Key="FileDiffSummaryAutomationFormat">{0} added, {1} removed</x:String>
 
     <Style BasedOn="{StaticResource DefaultDiffViewStyle}" TargetType="local:DiffView" />
 
@@ -80,18 +68,6 @@
         <Setter Property="HighlightForeground" Value="{ThemeResource FileDiffHighlightForegroundBrush}" />
         <Setter Property="SelectionBackground" Value="{ThemeResource FileDiffSelectionBackgroundBrush}" />
         <Setter Property="SelectionForeground" Value="{ThemeResource FileDiffSelectionForegroundBrush}" />
-        <Setter Property="ApproximateText" Value="{StaticResource FileDiffApproximateText}" />
-        <Setter Property="InlineText" Value="{StaticResource FileDiffInlineText}" />
-        <Setter Property="BeforeText" Value="{StaticResource FileDiffBeforeText}" />
-        <Setter Property="AfterText" Value="{StaticResource FileDiffAfterText}" />
-        <Setter Property="CopyText" Value="{StaticResource FileDiffCopyText}" />
-        <Setter Property="SelectAllText" Value="{StaticResource FileDiffSelectAllText}" />
-        <Setter Property="ExpanderFormat" Value="{StaticResource FileDiffExpanderFormat}" />
-        <Setter Property="ExpandAutomationFormat" Value="{StaticResource FileDiffExpandAutomationFormat}" />
-        <Setter Property="AddedLineFormat" Value="{StaticResource FileDiffAddedLineFormat}" />
-        <Setter Property="RemovedLineFormat" Value="{StaticResource FileDiffRemovedLineFormat}" />
-        <Setter Property="FileAutomationFormat" Value="{StaticResource FileDiffFileAutomationFormat}" />
-        <Setter Property="SummaryAutomationFormat" Value="{StaticResource FileDiffSummaryAutomationFormat}" />
         <Setter Property="SelectionBase" Value="{ThemeResource FileDiffSelectionBaseBrush}" />
         <Setter Property="Template">
             <Setter.Value>

@@ -23,7 +23,7 @@ public partial class HorizontalScrollContainer : Control
     }
 
     public static readonly DependencyProperty ScrollBackButtonToolTipTextProperty =
-        DependencyProperty.Register(nameof(ScrollBackButtonToolTipText), typeof(string), typeof(HorizontalScrollContainer), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(ScrollBackButtonToolTipText), typeof(string), typeof(HorizontalScrollContainer), new PropertyMetadata(Strings.HorizontalScrollContainer_ScrollBackButtonToolTipText.GetLocalized()));
 
     public string ScrollForwardButtonToolTipText
     {
@@ -32,7 +32,7 @@ public partial class HorizontalScrollContainer : Control
     }
 
     public static readonly DependencyProperty ScrollForwardButtonToolTipTextProperty =
-        DependencyProperty.Register(nameof(ScrollForwardButtonToolTipText), typeof(string), typeof(HorizontalScrollContainer), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(ScrollForwardButtonToolTipText), typeof(string), typeof(HorizontalScrollContainer), new PropertyMetadata(Strings.HorizontalScrollContainer_ScrollForwardButtonToolTipText.GetLocalized()));
 
     public object Source
     {

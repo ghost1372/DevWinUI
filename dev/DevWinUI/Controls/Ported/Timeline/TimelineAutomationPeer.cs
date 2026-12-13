@@ -31,6 +31,6 @@ internal partial class TimelineAutomationPeer : FrameworkElementAutomationPeer
         var name = AutomationProperties.GetName(owner);
         return !string.IsNullOrEmpty(name)
             ? name
-            : $"Timeline from {owner.StartTime} to {owner.EndTime}";
+            : Strings.Timeline_RangeFormat.GetLocalized(owner.StartTime, owner.EndTime);
     }
 }

@@ -233,7 +233,7 @@ public sealed partial class Diagram
         v.Toggler.Content = expanded
             ? new FontIcon { Glyph = glyph, FontSize = 10 }
             : new TextBlock { Text = v.Children.Count.ToString(), FontSize = 11 };
-        AutomationProperties.SetName(v.Toggler, expanded ? "Collapse" : "Expand");
+        AutomationProperties.SetName(v.Toggler, expanded ? Strings.Diagram_Collapse.GetLocalized() : Strings.Diagram_Expand.GetLocalized());
     }
 
     private UIElement BuildConditionRow(DiagramNodeView v, DiagramCondition cond)
@@ -255,10 +255,10 @@ public sealed partial class Diagram
         {
             ItemsSource = cond.Options,
             SelectedItem = cond.Value,
-            PlaceholderText = cond.Placeholder ?? "Select…",
+            PlaceholderText = cond.Placeholder ?? Strings.Diagram_Select.GetLocalized(),
             HorizontalAlignment = HorizontalAlignment.Stretch,
         };
-        AutomationProperties.SetName(combo, $"{cond.Label} condition");
+        AutomationProperties.SetName(combo, Strings.Diagram_ConditionFormat.GetLocalized(cond.Label));
 
         combo.SelectionChanged += (_, _) =>
         {

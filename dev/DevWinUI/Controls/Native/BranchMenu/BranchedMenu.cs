@@ -214,7 +214,7 @@ public sealed partial class BranchedMenu : Control
                 section.Chevron = chevron;
                 Grid.SetColumn(chevron, 1);
                 headerGrid.Children.Add(chevron);
-                AutomationProperties.SetItemStatus(header, section.IsOpen ? "Expanded" : "Collapsed");
+                AutomationProperties.SetItemStatus(header, section.IsOpen ? Strings.Common_Expanded.GetLocalized() : Strings.Common_Collapsed.GetLocalized());
             }
 
             header.Content = headerGrid;
@@ -477,7 +477,7 @@ public sealed partial class BranchedMenu : Control
             entry.Icon.Opacity = active ? 1 : IdleOpacity;
         }
 
-        AutomationProperties.SetItemStatus(entry.Button, active ? "Selected" : "");
+        AutomationProperties.SetItemStatus(entry.Button, active ? Strings.Common_Selected.GetLocalized() : "");
     }
 
     private void DrawAccent(BranchedMenuEntry entry, bool animate)
@@ -586,7 +586,7 @@ public sealed partial class BranchedMenu : Control
         var wrapper = section.Wrapper;
         bool open = !section.IsOpen;
         section.IsOpen = open;
-        AutomationProperties.SetItemStatus(section.Header, open ? "Expanded" : "Collapsed");
+        AutomationProperties.SetItemStatus(section.Header, open ? Strings.Common_Expanded.GetLocalized() : Strings.Common_Collapsed.GetLocalized());
 
         double target = open ? section.ContentHeight : 0;
         double angle = open ? 0 : -90;

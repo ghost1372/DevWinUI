@@ -72,7 +72,7 @@ public sealed partial class StatusCenter : Control
     }
 
     public static readonly DependencyProperty NoItemsTextProperty =
-        DependencyProperty.Register(nameof(NoItemsText), typeof(string), typeof(StatusCenter), new PropertyMetadata("No ongoing file operations"));
+        DependencyProperty.Register(nameof(NoItemsText), typeof(string), typeof(StatusCenter), new PropertyMetadata(Strings.StatusCenter_NoItemsText.GetLocalized()));
 
     public string NoItemsText
     {

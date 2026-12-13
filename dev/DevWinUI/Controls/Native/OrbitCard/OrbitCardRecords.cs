@@ -23,6 +23,10 @@ public sealed record OrbitCardItem(
     }
 }
 
-public sealed record OrbitCardLabels(string Group = "Cards", string Link = "Open");
+public sealed record OrbitCardLabels(string? Group = null, string? Link = null)
+{
+    public string Group { get; init; } = Group ?? Strings.OrbitCard_Cards.GetLocalized();
+    public string Link { get; init; } = Link ?? Strings.OrbitCard_LinkLabel.GetLocalized();
+}
 
 internal readonly record struct OrbitPose(double X, double Y, double Rot, double Scale);

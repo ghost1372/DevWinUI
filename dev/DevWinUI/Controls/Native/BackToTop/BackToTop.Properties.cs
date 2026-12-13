@@ -442,7 +442,7 @@ public partial class BackToTop
     }
 
     public static readonly DependencyProperty BackToTopTextProperty =
-        DependencyProperty.Register(nameof(BackToTopText), typeof(string), typeof(BackToTop), new PropertyMetadata("Back to top", OnTextChanged));
+        DependencyProperty.Register(nameof(BackToTopText), typeof(string), typeof(BackToTop), new PropertyMetadata(Strings.BackToTop_BackToTopText.GetLocalized(), OnTextChanged));
 
     public string? GoToBottomText
     {
@@ -451,7 +451,7 @@ public partial class BackToTop
     }
 
     public static readonly DependencyProperty GoToBottomTextProperty =
-        DependencyProperty.Register(nameof(GoToBottomText), typeof(string), typeof(BackToTop), new PropertyMetadata("Go to bottom", OnTextChanged));
+        DependencyProperty.Register(nameof(GoToBottomText), typeof(string), typeof(BackToTop), new PropertyMetadata(Strings.BackToTop_GoToBottomText.GetLocalized(), OnTextChanged));
 
     public string? BackToStartText
     {
@@ -460,7 +460,7 @@ public partial class BackToTop
     }
 
     public static readonly DependencyProperty BackToStartTextProperty =
-        DependencyProperty.Register(nameof(BackToStartText), typeof(string), typeof(BackToTop), new PropertyMetadata("Back to start", OnTextChanged));
+        DependencyProperty.Register(nameof(BackToStartText), typeof(string), typeof(BackToTop), new PropertyMetadata(Strings.BackToTop_BackToStartText.GetLocalized(), OnTextChanged));
 
     public string? GoToEndText
     {
@@ -469,7 +469,7 @@ public partial class BackToTop
     }
 
     public static readonly DependencyProperty GoToEndTextProperty =
-        DependencyProperty.Register(nameof(GoToEndText), typeof(string), typeof(BackToTop), new PropertyMetadata("Go to end", OnTextChanged));
+        DependencyProperty.Register(nameof(GoToEndText), typeof(string), typeof(BackToTop), new PropertyMetadata(Strings.BackToTop_GoToEndText.GetLocalized(), OnTextChanged));
 
     public string? ReturnToolTipText
     {
@@ -478,7 +478,7 @@ public partial class BackToTop
     }
 
     public static readonly DependencyProperty ReturnToolTipTextProperty =
-        DependencyProperty.Register(nameof(ReturnToolTipText), typeof(string), typeof(BackToTop), new PropertyMetadata("Back to where you were", OnTextChanged));
+        DependencyProperty.Register(nameof(ReturnToolTipText), typeof(string), typeof(BackToTop), new PropertyMetadata(Strings.BackToTop_ReturnToolTipText.GetLocalized(), OnTextChanged));
 
     public string? ProgressAnnouncementFormat
     {
@@ -487,7 +487,7 @@ public partial class BackToTop
     }
 
     public static readonly DependencyProperty ProgressAnnouncementFormatProperty =
-        DependencyProperty.Register(nameof(ProgressAnnouncementFormat), typeof(string), typeof(BackToTop), new PropertyMetadata("Scrolled {0:P0}"));
+        DependencyProperty.Register(nameof(ProgressAnnouncementFormat), typeof(string), typeof(BackToTop), new PropertyMetadata(Strings.BackToTop_ProgressAnnouncementFormat.GetLocalized()));
 
     public string? TopShortcutText
     {
@@ -541,7 +541,7 @@ public partial class BackToTop
     }
 
     public static readonly DependencyProperty ReadingTimeFormatProperty =
-        DependencyProperty.Register(nameof(ReadingTimeFormat), typeof(string), typeof(BackToTop), new PropertyMetadata("about {0} min left", OnTextChanged));
+        DependencyProperty.Register(nameof(ReadingTimeFormat), typeof(string), typeof(BackToTop), new PropertyMetadata(Strings.BackToTop_ReadingTimeFormat.GetLocalized(), OnTextChanged));
 
     public string? ReadingTimeLessThanMinuteText
     {
@@ -550,7 +550,7 @@ public partial class BackToTop
     }
 
     public static readonly DependencyProperty ReadingTimeLessThanMinuteTextProperty =
-        DependencyProperty.Register(nameof(ReadingTimeLessThanMinuteText), typeof(string), typeof(BackToTop), new PropertyMetadata("less than a minute left", OnTextChanged));
+        DependencyProperty.Register(nameof(ReadingTimeLessThanMinuteText), typeof(string), typeof(BackToTop), new PropertyMetadata(Strings.BackToTop_ReadingTimeLessThanMinuteText.GetLocalized(), OnTextChanged));
 
     public string? NewContentAnnouncementFormat
     {
@@ -559,7 +559,7 @@ public partial class BackToTop
     }
 
     public static readonly DependencyProperty NewContentAnnouncementFormatProperty =
-        DependencyProperty.Register(nameof(NewContentAnnouncementFormat), typeof(string), typeof(BackToTop), new PropertyMetadata("{0} new items"));
+        DependencyProperty.Register(nameof(NewContentAnnouncementFormat), typeof(string), typeof(BackToTop), new PropertyMetadata(Strings.BackToTop_NewContentAnnouncementFormat.GetLocalized()));
 
     private static void OnTextChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {

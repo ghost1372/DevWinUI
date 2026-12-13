@@ -6,8 +6,6 @@
     <Style BasedOn="{StaticResource DefaultShortcutStyle}" TargetType="local:Shortcut" />
 
     <Style x:Key="DefaultShortcutStyle" TargetType="local:Shortcut">
-        <Setter Property="WarningTitle" Value="Using a single key as a shortcut may interfere with regular typing or system behavior." />
-        <Setter Property="WarningToolTip" Value="It's recommended to use a modifier key (like Ctrl, Alt, or Win) along with it." />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:Shortcut">

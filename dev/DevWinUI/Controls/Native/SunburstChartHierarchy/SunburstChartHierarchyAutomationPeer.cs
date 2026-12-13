@@ -16,7 +16,7 @@ public sealed partial class SunburstChartHierarchyAutomationPeer(SunburstChartHi
 
     protected override string GetLocalizedControlTypeCore()
     {
-        return "sunburst chart";
+        return Strings.SunburstChart_ControlType.GetLocalized();
     }
 
     protected override string GetNameCore()
@@ -24,10 +24,10 @@ public sealed partial class SunburstChartHierarchyAutomationPeer(SunburstChartHi
         var name = base.GetNameCore();
         if (string.IsNullOrEmpty(name))
         {
-            name = "Sunburst chart";
+            name = Strings.SunburstChart_Name.GetLocalized();
         }
 
         var selection = ((SunburstChartHierarchy)Owner).DescribeSelection();
-        return selection is null ? name : $"{name}, selected {selection}";
+        return selection is null ? name : Strings.SunburstChart_SelectionFormat.GetLocalized(name, selection);
     }
 }

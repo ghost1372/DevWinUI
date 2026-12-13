@@ -21,6 +21,10 @@ public sealed partial class CopyButton : Button
     {
         Click -= CopyButton_Click;
         base.OnApplyTemplate();
+        if (ToolTipService.GetToolTip(this) is null)
+            ToolTipService.SetToolTip(this, Strings.CopyButton_ToolTip.GetLocalized());
+        if (string.IsNullOrEmpty(Microsoft.UI.Xaml.Automation.AutomationProperties.GetName(this)))
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(this, Strings.CopyButton_ToolTip.GetLocalized());
         Click += CopyButton_Click;
     }
 }

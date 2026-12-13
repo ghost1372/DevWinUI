@@ -59,7 +59,7 @@ internal sealed partial class KeyframeTimelineKeyframeThumbAutomationPeer(Keyfra
 
         return string.Format(
             CultureInfo.CurrentCulture,
-            "{0}, keyframe at {1}, value {2:0.###}, {3} easing",
+            Strings.KeyframeTimeline_KeyframeNameFormat.GetLocalized(),
             _owner.Track.Name,
             _owner.Timeline.FormatTime(keyframe.Time),
             keyframe.Value,

@@ -94,7 +94,7 @@ public partial class PagerControl : Control
     {
         if (string.IsNullOrEmpty(PrefixText))
         {
-            PrefixText = "Page";
+            PrefixText = Strings.PagerControl_Page.GetLocalized();
         }
         if (string.IsNullOrEmpty(SuffixText))
         {
@@ -110,26 +110,26 @@ public partial class PagerControl : Control
         {
             firstPageButton = firstPageButtonTemplate;
             firstPageButton.Click += FirstPageButton_Click;
-            AutomationProperties.SetName(firstPageButtonTemplate, "First page");
+            AutomationProperties.SetName(firstPageButtonTemplate, Strings.PagerControl_FirstPage.GetLocalized());
         }
         if (GetTemplateChild(c_previousPageButtonName) is Button previousPageButtonTemplate)
         {
             previousPageButton = previousPageButtonTemplate;
             previousPageButton.Click += PreviousPageButton_Click;
-            AutomationProperties.SetName(previousPageButtonTemplate, "Previous page");
+            AutomationProperties.SetName(previousPageButtonTemplate, Strings.PagerControl_PreviousPage.GetLocalized());
 
         }
         if (GetTemplateChild(c_nextPageButtonName) is Button nextPageButtonTemplate)
         {
             nextPageButton = nextPageButtonTemplate;
             nextPageButton.Click += NextPageButton_Click;
-            AutomationProperties.SetName(nextPageButtonTemplate, "Next page");
+            AutomationProperties.SetName(nextPageButtonTemplate, Strings.PagerControl_NextPage.GetLocalized());
         }
         if (GetTemplateChild(c_lastPageButtonName) is Button lastPageButtonTemplate)
         {
             lastPageButton = lastPageButtonTemplate;
             lastPageButton.Click += LastPageButton_Click;
-            AutomationProperties.SetName(lastPageButtonTemplate, "Last page");
+            AutomationProperties.SetName(lastPageButtonTemplate, Strings.PagerControl_LastPage.GetLocalized());
         }
         if (GetTemplateChild(c_comboBoxName) is ComboBox comboBoxTemplate)
         {
@@ -137,14 +137,14 @@ public partial class PagerControl : Control
             comboBox.SelectionChanged += ComboBox_SelectionChanged;
             FillComboBoxCollectionToSize(NumberOfPages);
             comboBox.SelectedIndex = SelectedPageIndex - 1;
-            AutomationProperties.SetName(comboBox, "Page");
+            AutomationProperties.SetName(comboBox, Strings.PagerControl_Page.GetLocalized());
         }
         if (GetTemplateChild(c_numberBoxName) is NumberBox numberBoxTemplate)
         {
             numberBox = numberBoxTemplate;
             numberBox.ValueChanged += NumberBox_ValueChanged;
             numberBox.Value = SelectedPageIndex + 1;
-            AutomationProperties.SetName(numberBox, "Page");
+            AutomationProperties.SetName(numberBox, Strings.PagerControl_Page.GetLocalized());
         }
 
         numberPanelRepeater = GetTemplateChild(c_numberPanelRepeaterName) as ItemsRepeater;
@@ -749,7 +749,7 @@ public partial class PagerControl : Control
         {
             button.Style = style;
         }
-        AutomationProperties.SetName(button, "Page" + pageNumber);
+        AutomationProperties.SetName(button, Strings.PagerControl_PageNumberFormat.GetLocalized(pageNumber));
         AutomationProperties.SetPositionInSet(button, pageNumber);
         AutomationProperties.SetSizeOfSet(button, numberOfPages);
         numberPanelElements.Add(button);

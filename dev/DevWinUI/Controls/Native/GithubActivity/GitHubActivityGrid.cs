@@ -213,7 +213,7 @@ public sealed partial class GitHubActivityGrid : Control
                 colFirst[col] = d;
             }
 
-            string label = string.Format(CultureInfo.CurrentCulture, "{0} {1} on {2:MMMM d, yyyy}", day.Count, Unit(day.Count), d);
+            string label = Strings.GitHubActivityGrid_DayNameFormat.GetLocalized(day.Count, Unit(day.Count), d);
 
             int level = LevelFor(day.Count, max);
             var t = new CompositeTransform();

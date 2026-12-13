@@ -51,7 +51,7 @@ public sealed partial class GitHubActivityGrid
 
     public static readonly DependencyProperty UnitSingularProperty =
         DependencyProperty.Register(nameof(UnitSingular), typeof(string), typeof(GitHubActivityGrid),
-            new PropertyMetadata("contribution", (d, e) => ((GitHubActivityGrid)d).Rebuild()));
+            new PropertyMetadata(Strings.GitHubActivityGrid_UnitSingular.GetLocalized(), (d, e) => ((GitHubActivityGrid)d).Rebuild()));
 
     public string UnitPlural
     {
@@ -61,7 +61,7 @@ public sealed partial class GitHubActivityGrid
 
     public static readonly DependencyProperty UnitPluralProperty =
         DependencyProperty.Register(nameof(UnitPlural), typeof(string), typeof(GitHubActivityGrid),
-            new PropertyMetadata("contributions", (d, e) => ((GitHubActivityGrid)d).Rebuild()));
+            new PropertyMetadata(Strings.GitHubActivityGrid_UnitPlural.GetLocalized(), (d, e) => ((GitHubActivityGrid)d).Rebuild()));
 
     public string LessText
     {
@@ -71,7 +71,7 @@ public sealed partial class GitHubActivityGrid
 
     public static readonly DependencyProperty LessTextProperty =
         DependencyProperty.Register(nameof(LessText), typeof(string), typeof(GitHubActivityGrid),
-            new PropertyMetadata("Less", (d, e) => ((GitHubActivityGrid)d).Rebuild()));
+            new PropertyMetadata(Strings.GitHubActivityGrid_Less.GetLocalized(), (d, e) => ((GitHubActivityGrid)d).Rebuild()));
 
     public string MoreText
     {
@@ -81,7 +81,7 @@ public sealed partial class GitHubActivityGrid
 
     public static readonly DependencyProperty MoreTextProperty =
         DependencyProperty.Register(nameof(MoreText), typeof(string), typeof(GitHubActivityGrid),
-            new PropertyMetadata("More", (d, e) => ((GitHubActivityGrid)d).Rebuild()));
+            new PropertyMetadata(Strings.GitHubActivityGrid_More.GetLocalized(), (d, e) => ((GitHubActivityGrid)d).Rebuild()));
 
     public Brush? Level0Brush
     {

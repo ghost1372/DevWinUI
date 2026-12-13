@@ -36,7 +36,7 @@ public sealed partial class ShowMore
     }
 
     public static readonly DependencyProperty MoreLabelProperty =
-        DependencyProperty.Register(nameof(MoreLabel), typeof(string), typeof(ShowMore), new PropertyMetadata("Show more", OnToggleLabelChanged));
+        DependencyProperty.Register(nameof(MoreLabel), typeof(string), typeof(ShowMore), new PropertyMetadata(Strings.ShowMore_MoreLabel.GetLocalized(), OnToggleLabelChanged));
 
     public string LessLabel
     {
@@ -45,7 +45,7 @@ public sealed partial class ShowMore
     }
 
     public static readonly DependencyProperty LessLabelProperty =
-        DependencyProperty.Register(nameof(LessLabel), typeof(string), typeof(ShowMore), new PropertyMetadata("Show less", OnToggleLabelChanged));
+        DependencyProperty.Register(nameof(LessLabel), typeof(string), typeof(ShowMore), new PropertyMetadata(Strings.ShowMore_LessLabel.GetLocalized(), OnToggleLabelChanged));
 
     public string Label
     {
@@ -54,7 +54,7 @@ public sealed partial class ShowMore
     }
 
     public static readonly DependencyProperty LabelProperty =
-        DependencyProperty.Register(nameof(Label), typeof(string), typeof(ShowMore), new PropertyMetadata("Details", OnLabelChanged));
+        DependencyProperty.Register(nameof(Label), typeof(string), typeof(ShowMore), new PropertyMetadata(Strings.ShowMore_Label.GetLocalized(), OnLabelChanged));
 
     public Brush? VeilBrush
     {

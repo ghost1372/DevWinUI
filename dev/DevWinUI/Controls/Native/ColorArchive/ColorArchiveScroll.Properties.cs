@@ -143,6 +143,6 @@ public sealed partial class ColorArchiveScroll
 
     public static readonly DependencyProperty LabelProperty =
         DependencyProperty.Register(nameof(Label), typeof(string), typeof(ColorArchiveScroll),
-            new PropertyMetadata("Project archive", (d, e) =>
+            new PropertyMetadata(Strings.ColorArchiveScroll_Title.GetLocalized(), (d, e) =>
                 AutomationProperties.SetName((ColorArchiveScroll)d, (string)e.NewValue)));
 }

@@ -44,6 +44,13 @@ public partial class GotoTop : Button
         set => SetValue(AutoHidingProperty, value);
     }
 
+    protected override void OnApplyTemplate()
+    {
+        base.OnApplyTemplate();
+        if (ToolTipService.GetToolTip(this) is null)
+            ToolTipService.SetToolTip(this, Strings.GotoTop_ToolTip.GetLocalized());
+    }
+
     public GotoTop()
     {
         this.DefaultStyleKey = typeof(GotoTop);

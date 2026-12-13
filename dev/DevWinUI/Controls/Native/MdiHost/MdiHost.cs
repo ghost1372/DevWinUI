@@ -97,7 +97,7 @@ public partial class MdiHost : Control
     }
 
     public static readonly DependencyProperty EmptyTextProperty =
-        DependencyProperty.Register(nameof(EmptyText), typeof(string), typeof(MdiHost), new PropertyMetadata("No windows open"));
+        DependencyProperty.Register(nameof(EmptyText), typeof(string), typeof(MdiHost), new PropertyMetadata(Strings.MdiHost_EmptyText.GetLocalized()));
 
     public bool CloseWindowsOnUnload
     {

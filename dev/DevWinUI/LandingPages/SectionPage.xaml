@@ -32,6 +32,6 @@
             </VisualStateGroup>
         </VisualStateManager.VisualStateGroups>
         <TextBlock x:Name="TitleTxt" Margin="36,24,36,24" Style="{StaticResource TitleTextBlockStyle}" />
-        <GridView x:Name="itemGridView" Grid.Row="1" Padding="36,24,36,0" AutomationProperties.AutomationId="ItemGridView" AutomationProperties.Name="Items In Group" ContainerContentChanging="OnItemGridViewContainerContentChanging" IsItemClickEnabled="True" IsSwipeEnabled="False" ItemClick="OnItemGridViewItemClick" ItemContainerStyle="{StaticResource GridViewItemStyle}" ItemTemplate="{StaticResource ControlItemTemplate}" ItemsSource="{x:Bind Items, Mode=OneWay}" Loaded="OnItemGridViewLoaded" SelectionMode="None" TabIndex="1" />
+        <GridView x:Uid="SectionPage_itemGridView" x:Name="itemGridView" Grid.Row="1" Padding="36,24,36,0" AutomationProperties.AutomationId="ItemGridView" ContainerContentChanging="OnItemGridViewContainerContentChanging" IsItemClickEnabled="True" IsSwipeEnabled="False" ItemClick="OnItemGridViewItemClick" ItemContainerStyle="{StaticResource GridViewItemStyle}" ItemTemplate="{StaticResource ControlItemTemplate}" ItemsSource="{x:Bind Items, Mode=OneWay}" Loaded="OnItemGridViewLoaded" SelectionMode="None" TabIndex="1" />
     </Grid>
 </local:ItemsPageBase>

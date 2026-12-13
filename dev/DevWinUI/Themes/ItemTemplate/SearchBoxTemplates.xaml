@@ -25,8 +25,8 @@
                     </StackPanel>
 
                     <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="{ThemeResource SearchBoxItemActionSpacing}" Visibility="{x:Bind local:SearchBox.ToVisibility(IsSelected), Mode=OneWay}">
-                        <Button Width="{ThemeResource SearchBoxItemActionSize}" Height="{ThemeResource SearchBoxItemActionSize}" Padding="{ThemeResource SearchBoxItemActionPadding}" AutomationProperties.Name="{ThemeResource SearchBoxItemMoreText}" Click="MoreButton_Click" Content="&#xE712;" FontFamily="{ThemeResource SymbolThemeFontFamily}" Style="{StaticResource SubtleButtonStyle}" Tag="{x:Bind}" ToolTipService.ToolTip="{ThemeResource SearchBoxItemMoreText}" />
-                        <Button Width="{ThemeResource SearchBoxItemActionSize}" Height="{ThemeResource SearchBoxItemActionSize}" Padding="{ThemeResource SearchBoxItemActionPadding}" AutomationProperties.Name="{ThemeResource SearchBoxItemOpenText}" Click="OpenItem_Click" Content="&#xE8A7;" FontFamily="{ThemeResource SymbolThemeFontFamily}" Style="{StaticResource SubtleButtonStyle}" Tag="{x:Bind}" ToolTipService.ToolTip="{ThemeResource SearchBoxItemOpenText}" />
+                        <Button x:Uid="SearchBoxTemplates_MoreOptions" Width="{ThemeResource SearchBoxItemActionSize}" Height="{ThemeResource SearchBoxItemActionSize}" Padding="{ThemeResource SearchBoxItemActionPadding}" Click="MoreButton_Click" Content="&#xE712;" FontFamily="{ThemeResource SymbolThemeFontFamily}" Style="{StaticResource SubtleButtonStyle}" Tag="{x:Bind}" />
+                        <Button x:Uid="SearchBoxTemplates_Open" Width="{ThemeResource SearchBoxItemActionSize}" Height="{ThemeResource SearchBoxItemActionSize}" Padding="{ThemeResource SearchBoxItemActionPadding}" Click="OpenItem_Click" Content="&#xE8A7;" FontFamily="{ThemeResource SymbolThemeFontFamily}" Style="{StaticResource SubtleButtonStyle}" Tag="{x:Bind}" />
                     </StackPanel>
                 </Grid>
 

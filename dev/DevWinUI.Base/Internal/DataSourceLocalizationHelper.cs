@@ -1,7 +1,7 @@
 ﻿using Microsoft.Windows.ApplicationModel.Resources;
 
 namespace DevWinUI;
-internal static class InternalLocalizationHelper
+internal static partial class DataSourceLocalizationHelper
 {
     internal static ResourceManager? _resourceManager;
     internal static ResourceContext? _resourceContext;

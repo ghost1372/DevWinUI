@@ -1,0 +1,1479 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AlignmentPicker_BottomCenterName" xml:space="preserve">
+    <value>Bottom center</value>
+  </data>
+  <data name="AlignmentPicker_BottomLeftName" xml:space="preserve">
+    <value>Bottom left</value>
+  </data>
+  <data name="AlignmentPicker_BottomRightName" xml:space="preserve">
+    <value>Bottom right</value>
+  </data>
+  <data name="AlignmentPicker_CellNameFormat" xml:space="preserve">
+    <value>Row {0}, column {1}</value>
+  </data>
+  <data name="AlignmentPicker_CenterName" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="AlignmentPicker_ColumnNameFormat" xml:space="preserve">
+    <value>Column {0}</value>
+  </data>
+  <data name="AlignmentPicker_MiddleLeftName" xml:space="preserve">
+    <value>Middle left</value>
+  </data>
+  <data name="AlignmentPicker_MiddleRightName" xml:space="preserve">
+    <value>Middle right</value>
+  </data>
+  <data name="AlignmentPicker_RowNameFormat" xml:space="preserve">
+    <value>Row {0}</value>
+  </data>
+  <data name="AlignmentPicker_TopCenterName" xml:space="preserve">
+    <value>Top center</value>
+  </data>
+  <data name="AlignmentPicker_TopLeftName" xml:space="preserve">
+    <value>Top left</value>
+  </data>
+  <data name="AlignmentPicker_TopRightName" xml:space="preserve">
+    <value>Top right</value>
+  </data>
+  <data name="AllLandingPage_itemGridView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Items In Group</value>
+  </data>
+  <data name="AnimatedToc_Title" xml:space="preserve">
+    <value>On this page</value>
+  </data>
+  <data name="BackToTop_BackToStartText" xml:space="preserve">
+    <value>Back to start</value>
+  </data>
+  <data name="BackToTop_BackToTopText" xml:space="preserve">
+    <value>Back to top</value>
+  </data>
+  <data name="BackToTop_GoToBottomText" xml:space="preserve">
+    <value>Go to bottom</value>
+  </data>
+  <data name="BackToTop_GoToEndText" xml:space="preserve">
+    <value>Go to end</value>
+  </data>
+  <data name="BackToTop_NewContentAnnouncementFormat" xml:space="preserve">
+    <value>{0} new items</value>
+  </data>
+  <data name="BackToTop_ProgressAnnouncementFormat" xml:space="preserve">
+    <value>Scrolled {0:P0}</value>
+  </data>
+  <data name="BackToTop_ReadingTimeFormat" xml:space="preserve">
+    <value>about {0} min left</value>
+  </data>
+  <data name="BackToTop_ReadingTimeLessThanMinuteText" xml:space="preserve">
+    <value>less than a minute left</value>
+  </data>
+  <data name="BackToTop_ReturnToolTipText" xml:space="preserve">
+    <value>Back to where you were</value>
+  </data>
+  <data name="BankCard_CARDHOLDER.Text" xml:space="preserve">
+    <value>CARD HOLDER</value>
+  </data>
+  <data name="BankCard_CVV2.Text" xml:space="preserve">
+    <value>CVV2</value>
+  </data>
+  <data name="BankCard_CardHolderPlaceholder" xml:space="preserve">
+    <value>CARD HOLDER</value>
+  </data>
+  <data name="BankCard_EXPIRES.Text" xml:space="preserve">
+    <value>EXPIRES</value>
+  </data>
+  <data name="BaseShortcut_ErrorTitle" xml:space="preserve">
+    <value>Invalid shortcut</value>
+  </data>
+  <data name="BaseShortcut_InfoTitle" xml:space="preserve">
+    <value>Only shortcuts that start with Windows key, Ctrl, Alt or Shift are valid.</value>
+  </data>
+  <data name="BaseShortcut_Title" xml:space="preserve">
+    <value>Press a combination of keys to change this shortcut</value>
+  </data>
+  <data name="BaseShortcut_WarningTitle" xml:space="preserve">
+    <value>Possible shortcut interference with Alt Gr</value>
+  </data>
+  <data name="BaseShortcut_WarningToolTip" xml:space="preserve">
+    <value>Shortcuts with **Ctrl** and **Alt** may remove functionality from some international keyboards, because **Ctrl** + **Alt** = **Alt Gr** in those keyboards.</value>
+  </data>
+  <data name="BatteryIndicator_Charging" xml:space="preserve">
+    <value>Battery, charging</value>
+  </data>
+  <data name="BatteryIndicator_Name" xml:space="preserve">
+    <value>Battery</value>
+  </data>
+  <data name="BottomSheet_Handle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Drag, or use the arrow keys, to resize the sheet. Escape collapses it.</value>
+  </data>
+  <data name="BottomSheet_Handle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sheet handle</value>
+  </data>
+  <data name="BreadcrumbBarItem_ControlType" xml:space="preserve">
+    <value>breadcrumb bar item</value>
+  </data>
+  <data name="BreadcrumbBar_ItemChevronButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Chevron</value>
+  </data>
+  <data name="CheckUpdateControl_LastUpdateCheckTitle" xml:space="preserve">
+    <value>Last checked: </value>
+  </data>
+  <data name="CheckUpdateControl_UpdateAvailableTitle" xml:space="preserve">
+    <value>Update Available</value>
+  </data>
+  <data name="CheckUpdateControl_UpdateAvailableVersionTitle" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="CheckUpdateControl_UpdateNotAvailableTitle" xml:space="preserve">
+    <value>You're up to date</value>
+  </data>
+  <data name="ChipGroup_OverflowAutomationNameFormat" xml:space="preserve">
+    <value>Show {0} more</value>
+  </data>
+  <data name="Chip_RemoveButtonAutomationNameFormat" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="ChordDiagramGroup_ControlType" xml:space="preserve">
+    <value>chord diagram</value>
+  </data>
+  <data name="City_CapeTown" xml:space="preserve">
+    <value>Cape Town</value>
+  </data>
+  <data name="City_Dubai" xml:space="preserve">
+    <value>Dubai</value>
+  </data>
+  <data name="City_Frankfurt" xml:space="preserve">
+    <value>Frankfurt</value>
+  </data>
+  <data name="City_London" xml:space="preserve">
+    <value>London</value>
+  </data>
+  <data name="City_LosAngeles" xml:space="preserve">
+    <value>Los Angeles</value>
+  </data>
+  <data name="City_Moscow" xml:space="preserve">
+    <value>Moscow</value>
+  </data>
+  <data name="City_Mumbai" xml:space="preserve">
+    <value>Mumbai</value>
+  </data>
+  <data name="City_NewYork" xml:space="preserve">
+    <value>New York</value>
+  </data>
+  <data name="City_SaoPaulo" xml:space="preserve">
+    <value>São Paulo</value>
+  </data>
+  <data name="City_Singapore" xml:space="preserve">
+    <value>Singapore</value>
+  </data>
+  <data name="City_Sydney" xml:space="preserve">
+    <value>Sydney</value>
+  </data>
+  <data name="City_Tokyo" xml:space="preserve">
+    <value>Tokyo</value>
+  </data>
+  <data name="ClockPicker_ConfirmButtonContent" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="ClockPicker_PlaceholderText" xml:space="preserve">
+    <value>select a time</value>
+  </data>
+  <data name="Clock_ButtonAm.Content" xml:space="preserve">
+    <value>am</value>
+  </data>
+  <data name="Clock_ButtonPm.Content" xml:space="preserve">
+    <value>pm</value>
+  </data>
+  <data name="ColorArchiveScroll_Title" xml:space="preserve">
+    <value>Project archive</value>
+  </data>
+  <data name="ColorPalette_Amber" xml:space="preserve">
+    <value>Amber</value>
+  </data>
+  <data name="ColorPalette_Black" xml:space="preserve">
+    <value>Black</value>
+  </data>
+  <data name="ColorPalette_Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="ColorPalette_BlueGray" xml:space="preserve">
+    <value>Blue Gray</value>
+  </data>
+  <data name="ColorPalette_Brown" xml:space="preserve">
+    <value>Brown</value>
+  </data>
+  <data name="ColorPalette_CadetBlue" xml:space="preserve">
+    <value>Cadet Blue</value>
+  </data>
+  <data name="ColorPalette_Coral" xml:space="preserve">
+    <value>Coral</value>
+  </data>
+  <data name="ColorPalette_Crimson" xml:space="preserve">
+    <value>Crimson</value>
+  </data>
+  <data name="ColorPalette_Cyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="ColorPalette_DarkCyan" xml:space="preserve">
+    <value>Dark Cyan</value>
+  </data>
+  <data name="ColorPalette_DarkMagenta" xml:space="preserve">
+    <value>Dark Magenta</value>
+  </data>
+  <data name="ColorPalette_DarkOliveGreen" xml:space="preserve">
+    <value>Dark Olive Green</value>
+  </data>
+  <data name="ColorPalette_DarkOrange" xml:space="preserve">
+    <value>Dark Orange</value>
+  </data>
+  <data name="ColorPalette_DarkOrangeRed" xml:space="preserve">
+    <value>Dark Orange Red</value>
+  </data>
+  <data name="ColorPalette_DarkSeaGreen" xml:space="preserve">
+    <value>Dark Sea Green</value>
+  </data>
+  <data name="ColorPalette_DarkSlateGray" xml:space="preserve">
+    <value>Dark Slate Gray</value>
+  </data>
+  <data name="ColorPalette_DarkViolet" xml:space="preserve">
+    <value>Dark Violet</value>
+  </data>
+  <data name="ColorPalette_DeepOrange" xml:space="preserve">
+    <value>Deep Orange</value>
+  </data>
+  <data name="ColorPalette_DeepPink" xml:space="preserve">
+    <value>Deep Pink</value>
+  </data>
+  <data name="ColorPalette_DeepPurple" xml:space="preserve">
+    <value>Deep Purple</value>
+  </data>
+  <data name="ColorPalette_DeepSkyBlue" xml:space="preserve">
+    <value>Deep Sky Blue</value>
+  </data>
+  <data name="ColorPalette_DimGray" xml:space="preserve">
+    <value>Dim Gray</value>
+  </data>
+  <data name="ColorPalette_Emerald" xml:space="preserve">
+    <value>Emerald</value>
+  </data>
+  <data name="ColorPalette_FireBrick" xml:space="preserve">
+    <value>Fire Brick</value>
+  </data>
+  <data name="ColorPalette_ForestGreen" xml:space="preserve">
+    <value>Forest Green</value>
+  </data>
+  <data name="ColorPalette_Fuchsia" xml:space="preserve">
+    <value>Fuchsia</value>
+  </data>
+  <data name="ColorPalette_Gray" xml:space="preserve">
+    <value>Gray</value>
+  </data>
+  <data name="ColorPalette_Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="ColorPalette_Grey" xml:space="preserve">
+    <value>Grey</value>
+  </data>
+  <data name="ColorPalette_Indigo" xml:space="preserve">
+    <value>Indigo</value>
+  </data>
+  <data name="ColorPalette_LightBlue" xml:space="preserve">
+    <value>Light Blue</value>
+  </data>
+  <data name="ColorPalette_LightGreen" xml:space="preserve">
+    <value>Light Green</value>
+  </data>
+  <data name="ColorPalette_LightSlateBlue" xml:space="preserve">
+    <value>Light Slate Blue</value>
+  </data>
+  <data name="ColorPalette_LightSlateGray" xml:space="preserve">
+    <value>Light Slate Gray</value>
+  </data>
+  <data name="ColorPalette_LightSteelBlue" xml:space="preserve">
+    <value>Light Steel Blue</value>
+  </data>
+  <data name="ColorPalette_Lime" xml:space="preserve">
+    <value>Lime</value>
+  </data>
+  <data name="ColorPalette_Magenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="ColorPalette_MediumBlue" xml:space="preserve">
+    <value>Medium Blue</value>
+  </data>
+  <data name="ColorPalette_MediumOrchid" xml:space="preserve">
+    <value>Medium Orchid</value>
+  </data>
+  <data name="ColorPalette_MediumPurple" xml:space="preserve">
+    <value>Medium Purple</value>
+  </data>
+  <data name="ColorPalette_MediumSeaGreen" xml:space="preserve">
+    <value>Medium Sea Green</value>
+  </data>
+  <data name="ColorPalette_MediumTurquoise" xml:space="preserve">
+    <value>Medium Turquoise</value>
+  </data>
+  <data name="ColorPalette_OliveDrab" xml:space="preserve">
+    <value>Olive Drab</value>
+  </data>
+  <data name="ColorPalette_OliveGreen" xml:space="preserve">
+    <value>Olive Green</value>
+  </data>
+  <data name="ColorPalette_Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="ColorPalette_OrangeRed" xml:space="preserve">
+    <value>Orange Red</value>
+  </data>
+  <data name="ColorPalette_Orchid" xml:space="preserve">
+    <value>Orchid</value>
+  </data>
+  <data name="ColorPalette_Pink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="ColorPalette_Pumpkin" xml:space="preserve">
+    <value>Pumpkin</value>
+  </data>
+  <data name="ColorPalette_Purple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="ColorPalette_RebeccaPurple" xml:space="preserve">
+    <value>Rebecca Purple</value>
+  </data>
+  <data name="ColorPalette_Red" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="ColorPalette_Rose" xml:space="preserve">
+    <value>Rose</value>
+  </data>
+  <data name="ColorPalette_RosePink" xml:space="preserve">
+    <value>Rose Pink</value>
+  </data>
+  <data name="ColorPalette_RoyalBlue" xml:space="preserve">
+    <value>Royal Blue</value>
+  </data>
+  <data name="ColorPalette_SaddleBrown" xml:space="preserve">
+    <value>Saddle Brown</value>
+  </data>
+  <data name="ColorPalette_Scarlet" xml:space="preserve">
+    <value>Scarlet</value>
+  </data>
+  <data name="ColorPalette_SeaGreen" xml:space="preserve">
+    <value>Sea Green</value>
+  </data>
+  <data name="ColorPalette_SlateBlue" xml:space="preserve">
+    <value>Slate Blue</value>
+  </data>
+  <data name="ColorPalette_SlateGray" xml:space="preserve">
+    <value>Slate Gray</value>
+  </data>
+  <data name="ColorPalette_SteelBlue" xml:space="preserve">
+    <value>Steel Blue</value>
+  </data>
+  <data name="ColorPalette_Tan" xml:space="preserve">
+    <value>Tan</value>
+  </data>
+  <data name="ColorPalette_Teal" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="ColorPalette_Transparent" xml:space="preserve">
+    <value>Transparent</value>
+  </data>
+  <data name="ColorPalette_Violet" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="ColorPalette_Yellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="Common_Collapsed" xml:space="preserve">
+    <value>Collapsed</value>
+  </data>
+  <data name="Common_Current" xml:space="preserve">
+    <value>current</value>
+  </data>
+  <data name="Common_CurrentTitle" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="Common_Expanded" xml:space="preserve">
+    <value>Expanded</value>
+  </data>
+  <data name="Common_Selected" xml:space="preserve">
+    <value>Selected</value>
+  </data>
+  <data name="CopyButton_ToolTip" xml:space="preserve">
+    <value>Copy to clipboard</value>
+  </data>
+  <data name="DateTimePicker_ConfirmButtonContent" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="DateTimePicker_PlaceholderText" xml:space="preserve">
+    <value>select a DateTime</value>
+  </data>
+  <data name="Diagram_Arrange.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Auto arrange</value>
+  </data>
+  <data name="Diagram_Collapse" xml:space="preserve">
+    <value>Collapse</value>
+  </data>
+  <data name="Diagram_ConditionFormat" xml:space="preserve">
+    <value>{0} condition</value>
+  </data>
+  <data name="Diagram_ConditionIf" xml:space="preserve">
+    <value>If</value>
+  </data>
+  <data name="Diagram_ConflictsFormat" xml:space="preserve">
+    <value>Conflicts ({0})</value>
+  </data>
+  <data name="Diagram_ConnectionTypes" xml:space="preserve">
+    <value>CONNECTION TYPES</value>
+  </data>
+  <data name="Diagram_Expand" xml:space="preserve">
+    <value>Expand</value>
+  </data>
+  <data name="Diagram_Fit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Fit to content</value>
+  </data>
+  <data name="Diagram_Hint" xml:space="preserve">
+    <value>Drag a pin to connect  ·  Click to select  ·  Delete to remove</value>
+  </data>
+  <data name="Diagram_InvalidConnection" xml:space="preserve">
+    <value>invalid connection</value>
+  </data>
+  <data name="Diagram_KindMismatch" xml:space="preserve">
+    <value>kind mismatch: exec vs data</value>
+  </data>
+  <data name="Diagram_Select" xml:space="preserve">
+    <value>Select…</value>
+  </data>
+  <data name="Diagram_TypeMismatchFormat" xml:space="preserve">
+    <value>type mismatch: {0}</value>
+  </data>
+  <data name="Diagram_VersusFormat" xml:space="preserve">
+    <value>{0} vs {1}</value>
+  </data>
+  <data name="Diagram_ZoomIn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="Diagram_ZoomOut.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="DiffView_AddedLineFormat" xml:space="preserve">
+    <value>Added: {0}</value>
+  </data>
+  <data name="DiffView_AfterText" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="DiffView_ApproximateText" xml:space="preserve">
+    <value>approximate</value>
+  </data>
+  <data name="DiffView_BeforeText" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="DiffView_CopyText" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="DiffView_ExpandAutomationFormat" xml:space="preserve">
+    <value>Expand {0} unchanged lines</value>
+  </data>
+  <data name="DiffView_ExpanderFormat" xml:space="preserve">
+    <value>⋯  {0:N0} unchanged lines</value>
+  </data>
+  <data name="DiffView_FileAutomationFormat" xml:space="preserve">
+    <value>File diff: {0}</value>
+  </data>
+  <data name="DiffView_InlineText" xml:space="preserve">
+    <value>Inline</value>
+  </data>
+  <data name="DiffView_RemovedLineFormat" xml:space="preserve">
+    <value>Removed: {0}</value>
+  </data>
+  <data name="DiffView_SelectAllText" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="DiffView_SummaryAutomationFormat" xml:space="preserve">
+    <value>{0} added, {1} removed</value>
+  </data>
+  <data name="DonutChart_CenterLabel" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="DonutChart_Name" xml:space="preserve">
+    <value>Donut chart</value>
+  </data>
+  <data name="DotMatrixDisplay_Bitmap" xml:space="preserve">
+    <value>Bitmap</value>
+  </data>
+  <data name="Drawer_Panel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Drawer</value>
+  </data>
+  <data name="EasingPicker_NoResultsText" xml:space="preserve">
+    <value>No matching easings</value>
+  </data>
+  <data name="EasingPicker_PresetList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Easing presets</value>
+  </data>
+  <data name="EasingPicker_SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search easing presets</value>
+  </data>
+  <data name="EasingPicker_SearchPlaceholderText" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="EasingPicker_ValueFormat" xml:space="preserve">
+    <value>t = {0:0.00}   value = {1:0.00}</value>
+  </data>
+  <data name="EyeTracking_Name" xml:space="preserve">
+    <value>Animated eyes</value>
+  </data>
+  <data name="FlightStatusCard_NameFormat" xml:space="preserve">
+    <value>Flight from {0} {1} to {2} {3}, {4:0}% complete</value>
+  </data>
+  <data name="FontPicker_EmptyText.Text" xml:space="preserve">
+    <value>No fonts found</value>
+  </data>
+  <data name="FontPicker_List.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Fonts</value>
+  </data>
+  <data name="FontPicker_PlaceholderText" xml:space="preserve">
+    <value>Select a font</value>
+  </data>
+  <data name="FontPicker_Search.PlaceholderText" xml:space="preserve">
+    <value>Search fonts</value>
+  </data>
+  <data name="FontPicker_Search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search fonts</value>
+  </data>
+  <data name="GitHubActivityGrid_DayNameFormat" xml:space="preserve">
+    <value>{0} {1} on {2:MMMM d, yyyy}</value>
+  </data>
+  <data name="GitHubActivityGrid_Less" xml:space="preserve">
+    <value>Less</value>
+  </data>
+  <data name="GitHubActivityGrid_More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="GitHubActivityGrid_UnitPlural" xml:space="preserve">
+    <value>contributions</value>
+  </data>
+  <data name="GitHubActivityGrid_UnitSingular" xml:space="preserve">
+    <value>contribution</value>
+  </data>
+  <data name="GlobeProfiler_BarsFx" xml:space="preserve">
+    <value>Bars/Fx</value>
+  </data>
+  <data name="GlobeProfiler_Body" xml:space="preserve">
+    <value>Body</value>
+  </data>
+  <data name="GlobeProfiler_BorderFlow" xml:space="preserve">
+    <value>Border+Flow</value>
+  </data>
+  <data name="GlobeProfiler_FrameFormat" xml:space="preserve">
+    <value>FPS {0,5:0.0}   frame {1,5:0.0} ms</value>
+  </data>
+  <data name="GlobeProfiler_HeadsMarkers" xml:space="preserve">
+    <value>Heads/Mk</value>
+  </data>
+  <data name="GlobeProfiler_Lines" xml:space="preserve">
+    <value>Lines</value>
+  </data>
+  <data name="GlobeProfiler_MemoryFormat" xml:space="preserve">
+    <value>mem {0:0.0} MB   alloc {1:0} KB/s   gen0 {2:0.0}/s</value>
+  </data>
+  <data name="GlobeProfiler_Particles" xml:space="preserve">
+    <value>Particles</value>
+  </data>
+  <data name="GlobeProfiler_ParticlesFormat" xml:space="preserve">
+    <value>particles {0:N0}/{1:N0}   quality {2:0}%</value>
+  </data>
+  <data name="GlobeProfiler_Stars" xml:space="preserve">
+    <value>Stars</value>
+  </data>
+  <data name="GlobeProfiler_TextHud" xml:space="preserve">
+    <value>Text/HUD</value>
+  </data>
+  <data name="GlobeProfiler_UpdateFormat" xml:space="preserve">
+    <value>update {0,5:0.00} ms   draw(CPU) {1,5:0.00} ms</value>
+  </data>
+  <data name="Globe_Altitude" xml:space="preserve">
+    <value>ALT</value>
+  </data>
+  <data name="Globe_Bearing" xml:space="preserve">
+    <value>BRG</value>
+  </data>
+  <data name="Globe_Center" xml:space="preserve">
+    <value>CTR</value>
+  </data>
+  <data name="Globe_Compare" xml:space="preserve">
+    <value>CMP</value>
+  </data>
+  <data name="Globe_Distance" xml:space="preserve">
+    <value>DST</value>
+  </data>
+  <data name="Globe_East" xml:space="preserve">
+    <value>E</value>
+  </data>
+  <data name="Globe_Eta" xml:space="preserve">
+    <value>ETA</value>
+  </data>
+  <data name="Globe_HoursUnit" xml:space="preserve">
+    <value>H</value>
+  </data>
+  <data name="Globe_Kilometers" xml:space="preserve">
+    <value>KM</value>
+  </data>
+  <data name="Globe_KilometersLabel" xml:space="preserve">
+    <value>km</value>
+  </data>
+  <data name="Globe_KilometersPerHour" xml:space="preserve">
+    <value>KM/H</value>
+  </data>
+  <data name="Globe_Miles" xml:space="preserve">
+    <value>MI</value>
+  </data>
+  <data name="Globe_MinutesUnit" xml:space="preserve">
+    <value>M</value>
+  </data>
+  <data name="Globe_North" xml:space="preserve">
+    <value>N</value>
+  </data>
+  <data name="Globe_Offline" xml:space="preserve">
+    <value>OFFLINE</value>
+  </data>
+  <data name="Globe_SatellitePrefix" xml:space="preserve">
+    <value>SAT-</value>
+  </data>
+  <data name="Globe_Satellites" xml:space="preserve">
+    <value>SAT</value>
+  </data>
+  <data name="Globe_SelectSecondCountry" xml:space="preserve">
+    <value>SELECT 2ND COUNTRY</value>
+  </data>
+  <data name="Globe_South" xml:space="preserve">
+    <value>S</value>
+  </data>
+  <data name="Globe_Tracking" xml:space="preserve">
+    <value>TRACKING</value>
+  </data>
+  <data name="Globe_Utc" xml:space="preserve">
+    <value>UTC</value>
+  </data>
+  <data name="Globe_West" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="GoToCard_ActionTitle" xml:space="preserve">
+    <value>Read more</value>
+  </data>
+  <data name="GotoTop_ToolTip" xml:space="preserve">
+    <value>Go To Top</value>
+  </data>
+  <data name="GradientEditor_CaptionFormat" xml:space="preserve">
+    <value>Linear, {0:0.##}°</value>
+  </data>
+  <data name="GradientEditor_ControlType" xml:space="preserve">
+    <value>gradient editor</value>
+  </data>
+  <data name="GradientEditor_StopFormat" xml:space="preserve">
+    <value>Gradient stop, {0:P0}</value>
+  </data>
+  <data name="GrowlCard_AgeDaysFormat" xml:space="preserve">
+    <value>{0}d</value>
+  </data>
+  <data name="GrowlCard_AgeHoursFormat" xml:space="preserve">
+    <value>{0}h</value>
+  </data>
+  <data name="GrowlCard_AgeMinutesFormat" xml:space="preserve">
+    <value>{0}m</value>
+  </data>
+  <data name="GrowlCard_AgeMonthsFormat" xml:space="preserve">
+    <value>{0}mo</value>
+  </data>
+  <data name="GrowlCard_AgeNow" xml:space="preserve">
+    <value>now</value>
+  </data>
+  <data name="GrowlCard_AgeWeeksFormat" xml:space="preserve">
+    <value>{0}w</value>
+  </data>
+  <data name="GrowlCard_AgeYearsFormat" xml:space="preserve">
+    <value>{0}y</value>
+  </data>
+  <data name="GrowlCard_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="GrowlCard_CountdownSecondsFormat" xml:space="preserve">
+    <value>{0}s</value>
+  </data>
+  <data name="Heatmap_ColumnFormat" xml:space="preserve">
+    <value>Column {0}</value>
+  </data>
+  <data name="Heatmap_NoData" xml:space="preserve">
+    <value>No data</value>
+  </data>
+  <data name="Heatmap_RowFormat" xml:space="preserve">
+    <value>Row {0}</value>
+  </data>
+  <data name="HoldToConfirm_ConfirmedLabel" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="HoldToConfirm_HoldOneSecondFormat" xml:space="preserve">
+    <value>Press and hold for {0:0.##} second</value>
+  </data>
+  <data name="HoldToConfirm_HoldSecondsFormat" xml:space="preserve">
+    <value>Press and hold for {0:0.##} seconds</value>
+  </data>
+  <data name="HoldToConfirm_Label" xml:space="preserve">
+    <value>Hold to confirm</value>
+  </data>
+  <data name="HoldToConfirm_PressToCancel" xml:space="preserve">
+    <value>Press to cancel</value>
+  </data>
+  <data name="HomePageHeader_HeaderText" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="HorizontalScrollContainer_ScrollBackButtonToolTipText" xml:space="preserve">
+    <value>Scroll left</value>
+  </data>
+  <data name="HorizontalScrollContainer_ScrollForwardButtonToolTipText" xml:space="preserve">
+    <value>Scroll right</value>
+  </data>
+  <data name="HotkeyBox_ClearButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Clear shortcut</value>
+  </data>
+  <data name="HotkeyBox_ClearButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Clear shortcut</value>
+  </data>
+  <data name="HotkeyBox_PlaceholderText" xml:space="preserve">
+    <value>Press a shortcut</value>
+  </data>
+  <data name="ItemsPageBase_HeaderText" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="JoystickPad_HelpText" xml:space="preserve">
+    <value>Use the arrow keys or W, A, S, D to move, Home to recenter.</value>
+  </data>
+  <data name="JoystickPad_Name" xml:space="preserve">
+    <value>Joystick</value>
+  </data>
+  <data name="KeyframeTimeline_ControlType" xml:space="preserve">
+    <value>timeline</value>
+  </data>
+  <data name="KeyframeTimeline_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="KeyframeTimeline_CubicBezier" xml:space="preserve">
+    <value>Cubic Bézier</value>
+  </data>
+  <data name="KeyframeTimeline_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="KeyframeTimeline_Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="KeyframeTimeline_EaseIn" xml:space="preserve">
+    <value>Ease in</value>
+  </data>
+  <data name="KeyframeTimeline_EaseInOut" xml:space="preserve">
+    <value>Ease in/out</value>
+  </data>
+  <data name="KeyframeTimeline_EaseOut" xml:space="preserve">
+    <value>Ease out</value>
+  </data>
+  <data name="KeyframeTimeline_ExpandButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Expand or collapse group</value>
+  </data>
+  <data name="KeyframeTimeline_ExpandButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Expand or collapse</value>
+  </data>
+  <data name="KeyframeTimeline_KeyframeNameFormat" xml:space="preserve">
+    <value>{0}, keyframe at {1}, value {2:0.###}, {3} easing</value>
+  </data>
+  <data name="KeyframeTimeline_Locked.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Locked</value>
+  </data>
+  <data name="KeyframeTimeline_Locked.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Locked</value>
+  </data>
+  <data name="KeyframeTimeline_Muted.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Muted</value>
+  </data>
+  <data name="KeyframeTimeline_Muted.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Muted</value>
+  </data>
+  <data name="KeyframeTimeline_Name" xml:space="preserve">
+    <value>Keyframe timeline</value>
+  </data>
+  <data name="KeyframeTimeline_PasteAtPlayhead" xml:space="preserve">
+    <value>Paste at playhead</value>
+  </data>
+  <data name="KeyframeTimeline_SetEasing" xml:space="preserve">
+    <value>Set easing</value>
+  </data>
+  <data name="KeyframeTimeline_Visible.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Visible</value>
+  </data>
+  <data name="KeyframeTimeline_Visible.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Visible</value>
+  </data>
+  <data name="LoadingIndicator_Name" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="LoadingState_Label" xml:space="preserve">
+    <value>Working</value>
+  </data>
+  <data name="Lyrics_NotFound" xml:space="preserve">
+    <value>Not Found</value>
+  </data>
+  <data name="MagicKeyboard_Name" xml:space="preserve">
+    <value>Keyboard</value>
+  </data>
+  <data name="MainLandingPage_ItemsInGroup.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Items In Group</value>
+  </data>
+  <data name="MainLandingPage_NewGroupText" xml:space="preserve">
+    <value>Recently added</value>
+  </data>
+  <data name="MainLandingPage_PreviewGroupText" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="MainLandingPage_UpdatedGroupText" xml:space="preserve">
+    <value>Recently updated</value>
+  </data>
+  <data name="MdiHost_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="MdiHost_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="MdiHost_EmptyText" xml:space="preserve">
+    <value>No windows open</value>
+  </data>
+  <data name="MdiHost_MaximizeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Maximize</value>
+  </data>
+  <data name="MdiHost_MaximizeButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Maximize</value>
+  </data>
+  <data name="MdiHost_RestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="MdiHost_RestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Minimap_LineRangeFormat" xml:space="preserve">
+    <value>Ln {0}–{1}</value>
+  </data>
+  <data name="MorphingWizard_BackText" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="MorphingWizard_ContinueText" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="MorphingWizard_CounterFormat" xml:space="preserve">
+    <value>Step {0} of {1}</value>
+  </data>
+  <data name="MorphingWizard_FinishText" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="MultiSelectComboBox_ApplyButtonText" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="MultiSelectComboBox_ClearAllText" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="MultiSelectComboBox_ClearButtonAutomationName" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="MultiSelectComboBox_CollapseItemFormat" xml:space="preserve">
+    <value>Collapse {0}</value>
+  </data>
+  <data name="MultiSelectComboBox_CountFormat" xml:space="preserve">
+    <value>{0} of {1} selected</value>
+  </data>
+  <data name="MultiSelectComboBox_ExpandItemFormat" xml:space="preserve">
+    <value>Expand {0}</value>
+  </data>
+  <data name="MultiSelectComboBox_NoItemsText" xml:space="preserve">
+    <value>No items</value>
+  </data>
+  <data name="MultiSelectComboBox_NoMatchesText" xml:space="preserve">
+    <value>No matches</value>
+  </data>
+  <data name="MultiSelectComboBox_PartlySelectedItemFormat" xml:space="preserve">
+    <value>{0}, partly selected</value>
+  </data>
+  <data name="MultiSelectComboBox_PlaceholderText" xml:space="preserve">
+    <value>Select items…</value>
+  </data>
+  <data name="MultiSelectComboBox_RemoveChipFormat" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="MultiSelectComboBox_SearchBoxAutomationName" xml:space="preserve">
+    <value>Search items</value>
+  </data>
+  <data name="MultiSelectComboBox_SearchPlaceholderText" xml:space="preserve">
+    <value>Search…</value>
+  </data>
+  <data name="MultiSelectComboBox_SelectAllResultsText" xml:space="preserve">
+    <value>Select all results</value>
+  </data>
+  <data name="MultiSelectComboBox_SelectAllText" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="MultiSelectComboBox_SelectedItemFormat" xml:space="preserve">
+    <value>{0}, selected</value>
+  </data>
+  <data name="MultiSelectComboBox_SummaryChipFormat" xml:space="preserve">
+    <value>{0} selected</value>
+  </data>
+  <data name="MultiSelectComboBox_UnselectedItemFormat" xml:space="preserve">
+    <value>{0}, not selected</value>
+  </data>
+  <data name="OrbitCard_Cards" xml:space="preserve">
+    <value>Cards</value>
+  </data>
+  <data name="OrbitCard_LinkLabel" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="PagerControl_FirstPage" xml:space="preserve">
+    <value>First page</value>
+  </data>
+  <data name="PagerControl_LastPage" xml:space="preserve">
+    <value>Last page</value>
+  </data>
+  <data name="PagerControl_NextPage" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+  <data name="PagerControl_Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="PagerControl_PageNumberFormat" xml:space="preserve">
+    <value>Page {0}</value>
+  </data>
+  <data name="PagerControl_PreviousPage" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+  <data name="ProgressStepper_Completed" xml:space="preserve">
+    <value>completed</value>
+  </data>
+  <data name="ProgressStepper_InProgress" xml:space="preserve">
+    <value>in progress</value>
+  </data>
+  <data name="ProgressStepper_NotStarted" xml:space="preserve">
+    <value>not started</value>
+  </data>
+  <data name="ProgressStepper_Skipped" xml:space="preserve">
+    <value>skipped</value>
+  </data>
+  <data name="ProgressStepper_StepLabelFormat" xml:space="preserve">
+    <value>Step {0}</value>
+  </data>
+  <data name="RealClock_ButtonAm.Content" xml:space="preserve">
+    <value>am</value>
+  </data>
+  <data name="RealClock_ButtonPm.Content" xml:space="preserve">
+    <value>pm</value>
+  </data>
+  <data name="Reasoning_CodingRowFormat" xml:space="preserve">
+    <value>{0}, {1} added, {2} removed</value>
+  </data>
+  <data name="Reasoning_CompletedDurationLabel" xml:space="preserve">
+    <value>Thought for {0}</value>
+  </data>
+  <data name="Reasoning_CompletedLabel" xml:space="preserve">
+    <value>Thought</value>
+  </data>
+  <data name="Reasoning_Done" xml:space="preserve">
+    <value>done</value>
+  </data>
+  <data name="Reasoning_InProgress" xml:space="preserve">
+    <value>in progress</value>
+  </data>
+  <data name="Reasoning_MinutesSecondsFormat" xml:space="preserve">
+    <value>{0}m {1}s</value>
+  </data>
+  <data name="Reasoning_Pending" xml:space="preserve">
+    <value>pending</value>
+  </data>
+  <data name="Reasoning_SecondsFormat" xml:space="preserve">
+    <value>{0}s</value>
+  </data>
+  <data name="Reasoning_Selected" xml:space="preserve">
+    <value>selected</value>
+  </data>
+  <data name="Reasoning_ThinkingLabel" xml:space="preserve">
+    <value>Thinking</value>
+  </data>
+  <data name="SankeyDiagram_Incoming" xml:space="preserve">
+    <value>Incoming</value>
+  </data>
+  <data name="SankeyDiagram_OfIncomingFormat" xml:space="preserve">
+    <value>Of {0} incoming</value>
+  </data>
+  <data name="SankeyDiagram_OfOutgoingFormat" xml:space="preserve">
+    <value>Of {0} outgoing</value>
+  </data>
+  <data name="SankeyDiagram_Outgoing" xml:space="preserve">
+    <value>Outgoing</value>
+  </data>
+  <data name="SankeyDiagram_ShareOfColumn" xml:space="preserve">
+    <value>Share of column</value>
+  </data>
+  <data name="SankeyDiagram_Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="ScratchCard_HintText" xml:space="preserve">
+    <value>SCRATCH HERE</value>
+  </data>
+  <data name="ScratchCard_Name" xml:space="preserve">
+    <value>Scratch card</value>
+  </data>
+  <data name="ScratchCard_NameWithHintFormat" xml:space="preserve">
+    <value>Scratch card. {0}</value>
+  </data>
+  <data name="ScratchCard_PressEnterFormat" xml:space="preserve">
+    <value>{0}. Press Enter to reveal</value>
+  </data>
+  <data name="ScratchCard_Revealed" xml:space="preserve">
+    <value>Scratch card, revealed</value>
+  </data>
+  <data name="ScreenRuler_BoundsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bounds</value>
+  </data>
+  <data name="ScreenRuler_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Close (Esc)</value>
+  </data>
+  <data name="ScreenRuler_HorizontalSpacingButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Horizontal spacing</value>
+  </data>
+  <data name="ScreenRuler_SpacingButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Spacing</value>
+  </data>
+  <data name="ScreenRuler_UnitText.Text" xml:space="preserve">
+    <value>px</value>
+  </data>
+  <data name="ScreenRuler_VerticalSpacingButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Vertical spacing</value>
+  </data>
+  <data name="ScreenRuler_WindowTitle" xml:space="preserve">
+    <value>Screen Ruler</value>
+  </data>
+  <data name="ScrollSplitCard_Hint" xml:space="preserve">
+    <value>Scroll</value>
+  </data>
+  <data name="ScrollSplitCard_Label" xml:space="preserve">
+    <value>Scroll split card</value>
+  </data>
+  <data name="SearchBoxTemplates_MoreOptions.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="SearchBoxTemplates_MoreOptions.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="SearchBoxTemplates_Open.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="SearchBoxTemplates_Open.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="SearchBox_NoResultsDescription" xml:space="preserve">
+    <value>Try a different search term</value>
+  </data>
+  <data name="SearchBox_NoResultsText" xml:space="preserve">
+    <value>No results found</value>
+  </data>
+  <data name="SearchBox_OpenButton.Content" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="SearchBox_PlaceholderText" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SectionPage_itemGridView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Items In Group</value>
+  </data>
+  <data name="SegmentedToggle_NewBadge" xml:space="preserve">
+    <value>new</value>
+  </data>
+  <data name="SettingsExpander_ExpandCollapseChevronBorder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Show all settings</value>
+  </data>
+  <data name="Shortcut_CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Shortcut_ContentDialogTitle" xml:space="preserve">
+    <value>Activation shortcut</value>
+  </data>
+  <data name="Shortcut_PrimaryButtonText" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Shortcut_SecondaryButtonText" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Shortcut_WarningTitle" xml:space="preserve">
+    <value>Using a single key as a shortcut may interfere with regular typing or system behavior.</value>
+  </data>
+  <data name="Shortcut_WarningToolTip" xml:space="preserve">
+    <value>It's recommended to use a modifier key (like Ctrl, Alt, or Win) along with it.</value>
+  </data>
+  <data name="ShowMore_Label" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="ShowMore_LessLabel" xml:space="preserve">
+    <value>Show less</value>
+  </data>
+  <data name="ShowMore_MoreLabel" xml:space="preserve">
+    <value>Show more</value>
+  </data>
+  <data name="SidebarView_MenuItemsHost.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sidebar pane</value>
+  </data>
+  <data name="SignalStrength_LevelFormat" xml:space="preserve">
+    <value>Signal strength {0} of {1} bars</value>
+  </data>
+  <data name="SignalStrength_Offline" xml:space="preserve">
+    <value>Signal strength offline</value>
+  </data>
+  <data name="SpeedDial_MainLabel" xml:space="preserve">
+    <value>Speed dial</value>
+  </data>
+  <data name="SpeedGraph_NoDataText" xml:space="preserve">
+    <value>No speed data available!</value>
+  </data>
+  <data name="SpeedGraph_SpeedText" xml:space="preserve">
+    <value>--- MB/s</value>
+  </data>
+  <data name="SpeedUnit_Bytes" xml:space="preserve">
+    <value>B/s</value>
+  </data>
+  <data name="SpeedUnit_Gigabytes" xml:space="preserve">
+    <value>GB/s</value>
+  </data>
+  <data name="SpeedUnit_Kilobytes" xml:space="preserve">
+    <value>KB/s</value>
+  </data>
+  <data name="SpeedUnit_Megabytes" xml:space="preserve">
+    <value>MB/s</value>
+  </data>
+  <data name="SpeedUnit_Terabytes" xml:space="preserve">
+    <value>TB/s</value>
+  </data>
+  <data name="SpoilerBlock_HiddenAutomationName" xml:space="preserve">
+    <value>Spoiler</value>
+  </data>
+  <data name="SpoilerBlock_HintText" xml:space="preserve">
+    <value>Reveal spoiler</value>
+  </data>
+  <data name="SpoilerTextBlock_HiddenAutomationName" xml:space="preserve">
+    <value>spoiler</value>
+  </data>
+  <data name="StatusCenterButton_MedianOperationProgressRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Status center progress ring</value>
+  </data>
+  <data name="StatusCenterButton_NoItemsText" xml:space="preserve">
+    <value>No ongoing file operations</value>
+  </data>
+  <data name="StatusCenterButton_ShowStatusCenterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Status center</value>
+  </data>
+  <data name="StatusCenterButton_StatusCenterFlyout.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Status center</value>
+  </data>
+  <data name="StatusCenterItemTemplates_CancelItemButton.Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="StatusCenterItemTemplates_CloseItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="StatusCenterItemTemplates_CloseItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="StatusCenterItemTemplates_MoreOptionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>More options...</value>
+  </data>
+  <data name="StatusCenterItemTemplates_MoreOptionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>More options...</value>
+  </data>
+  <data name="StatusCenterItemTemplates_Name.Text" xml:space="preserve">
+    <value>Name:</value>
+  </data>
+  <data name="StatusCenterItemTemplates_OperationSpeedStringTextBlock.Text" xml:space="preserve">
+    <value>Speed:</value>
+  </data>
+  <data name="StatusCenterItem_CancelingFormat" xml:space="preserve">
+    <value>Canceling - {0}</value>
+  </data>
+  <data name="StatusCenterItem_ItemsPerSecondFormat" xml:space="preserve">
+    <value>{0:0} items/s</value>
+  </data>
+  <data name="StatusCenterItem_NotAvailable" xml:space="preserve">
+    <value>N/A</value>
+  </data>
+  <data name="StatusCenterItem_Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="StatusCenterItem_PerSecondFormat" xml:space="preserve">
+    <value>{0}/s</value>
+  </data>
+  <data name="StatusCenterItem_Resume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="StatusCenter_CloseAllItemsButton.Content" xml:space="preserve">
+    <value>Clear completed</value>
+  </data>
+  <data name="StatusCenter_NoItemsText" xml:space="preserve">
+    <value>No ongoing file operations</value>
+  </data>
+  <data name="StatusCenter_StatusCenter.Text" xml:space="preserve">
+    <value>Status center</value>
+  </data>
+  <data name="StatusMark_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="StatusMark_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="StatusMark_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="StatusMark_InProgress" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="StatusMark_InProgressFormat" xml:space="preserve">
+    <value>In progress, {0}%</value>
+  </data>
+  <data name="StatusMark_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="StoreCarouselItem_ActionButtonText" xml:space="preserve">
+    <value>See details</value>
+  </data>
+  <data name="StoreCarousel_NextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Scroll Forward</value>
+  </data>
+  <data name="StoreCarousel_PreviousBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Scroll Backward</value>
+  </data>
+  <data name="StoriesViewer_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="StoriesViewer_LoadTimeout" xml:space="preserve">
+    <value>Timed out while loading.</value>
+  </data>
+  <data name="StoriesViewer_PictureFailed" xml:space="preserve">
+    <value>The picture failed to load.</value>
+  </data>
+  <data name="StreamGraph_ShareFormat" xml:space="preserve">
+    <value>{0:P0} of total</value>
+  </data>
+  <data name="SunburstChart_ControlType" xml:space="preserve">
+    <value>sunburst chart</value>
+  </data>
+  <data name="SunburstChart_Name" xml:space="preserve">
+    <value>Sunburst chart</value>
+  </data>
+  <data name="SunburstChart_SelectionFormat" xml:space="preserve">
+    <value>{0}, selected {1}</value>
+  </data>
+  <data name="TableOfContents_Label" xml:space="preserve">
+    <value>On this page</value>
+  </data>
+  <data name="TimeSpanPicker_AcceptButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="TimeSpanPicker_DaysHeader" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="TimeSpanPicker_DismissButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+  <data name="TimeSpanPicker_HoursHeader" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="TimeSpanPicker_MillisecondsHeader" xml:space="preserve">
+    <value>ms</value>
+  </data>
+  <data name="TimeSpanPicker_MinutesHeader" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="TimeSpanPicker_PlaceholderText" xml:space="preserve">
+    <value>Select a duration</value>
+  </data>
+  <data name="TimeSpanPicker_SecondsHeader" xml:space="preserve">
+    <value>sec</value>
+  </data>
+  <data name="Timeline_DarkMode" xml:space="preserve">
+    <value>Dark mode</value>
+  </data>
+  <data name="Timeline_HelpTextFormat" xml:space="preserve">
+    <value>Start {0}, end {1}, sunrise {2}, sunset {3}</value>
+  </data>
+  <data name="Timeline_LightMode" xml:space="preserve">
+    <value>Light mode</value>
+  </data>
+  <data name="Timeline_RangeFormat" xml:space="preserve">
+    <value>Timeline from {0} to {1}</value>
+  </data>
+  <data name="Timeline_SunriseFormat" xml:space="preserve">
+    <value>Sunrise: {0}</value>
+  </data>
+  <data name="Timeline_SunsetFormat" xml:space="preserve">
+    <value>Sunset: {0}</value>
+  </data>
+  <data name="Toolbar_OverflowButton.Label" xml:space="preserve">
+    <value>Overflow Button</value>
+  </data>
+  <data name="TreemapChart_EmptyContent" xml:space="preserve">
+    <value>No data to display</value>
+  </data>
+  <data name="TreemapChart_Metric.Text" xml:space="preserve">
+    <value>Metric</value>
+  </data>
+  <data name="TreemapChart_RootLabel" xml:space="preserve">
+    <value>Root</value>
+  </data>
+  <data name="TreemapChart_ShareOfFormat" xml:space="preserve">
+    <value>Share of {0}</value>
+  </data>
+  <data name="TreemapChart_ShareOfTotal.Text" xml:space="preserve">
+    <value>Share of total</value>
+  </data>
+  <data name="TreemapChart_Value.Text" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="TypingIndicator_ControlType" xml:space="preserve">
+    <value>typing indicator</value>
+  </data>
+  <data name="WeekStrip_CustomLanguage" xml:space="preserve">
+    <value>en-US</value>
+  </data>
+  <data name="WeekStrip_NextWeekText" xml:space="preserve">
+    <value>Next week</value>
+  </data>
+  <data name="WeekStrip_PreviousWeekText" xml:space="preserve">
+    <value>Previous week</value>
+  </data>
+  <data name="WeekStrip_TodayText" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="WorldMap_ResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Reset view</value>
+  </data>
+  <data name="WorldMap_ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="WorldMap_ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+</root>

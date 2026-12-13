@@ -137,9 +137,9 @@
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
 
-                                <AutoSuggestBox x:Name="SearchBox" Margin="8,8,8,4" AutomationProperties.Name="Search easing presets" PlaceholderText="{TemplateBinding SearchPlaceholderText}" QueryIcon="Find" Text="{Binding SearchText, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                <AutoSuggestBox x:Uid="EasingPicker_SearchBox" x:Name="SearchBox" Margin="8,8,8,4" PlaceholderText="{TemplateBinding SearchPlaceholderText}" QueryIcon="Find" Text="{Binding SearchText, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
-                                <ListView x:Name="PART_PresetList" Grid.Row="1" AutomationProperties.Name="Easing presets" SelectionMode="Single" />
+                                <ListView x:Uid="EasingPicker_PresetList" x:Name="PART_PresetList" Grid.Row="1" SelectionMode="Single" />
 
                                 <TextBlock x:Name="NoResultsText" Grid.Row="1" Margin="12" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="{ThemeResource EasingPickerSecondaryForeground}" Style="{ThemeResource CaptionTextBlockStyle}" Text="{TemplateBinding NoResultsText}" TextAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed" />
                             </Grid>

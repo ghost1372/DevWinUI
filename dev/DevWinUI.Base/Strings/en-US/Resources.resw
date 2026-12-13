@@ -123,6 +123,9 @@
   <data name="AnHourAgo" xml:space="preserve">
     <value>an hour ago</value>
   </data>
+  <data name="AutoSuggestBox_NoResult" xml:space="preserve">
+    <value>No result found</value>
+  </data>
   <data name="InAMinute" xml:space="preserve">
     <value>in a minute</value>
   </data>
@@ -173,6 +176,24 @@
   </data>
   <data name="ManyYearsAgo" xml:space="preserve">
     <value>{0} years ago</value>
+  </data>
+  <data name="ModernSystemMenu_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ModernSystemMenu_Maximize" xml:space="preserve">
+    <value>Maximize</value>
+  </data>
+  <data name="ModernSystemMenu_Minimize" xml:space="preserve">
+    <value>Minimize</value>
+  </data>
+  <data name="ModernSystemMenu_Move" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="ModernSystemMenu_Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="ModernSystemMenu_Size" xml:space="preserve">
+    <value>Size</value>
   </data>
   <data name="Now" xml:space="preserve">
     <value>now</value>

@@ -88,7 +88,7 @@ public sealed partial class ReasoningRowItem : Control
         AutomationProperties.SetName(_button, Kind switch
         {
             RowsKind.Search => $"{row.Label}, {row.Url?.Host}",
-            RowsKind.Coding => $"{row.Label}, {row.Added} added, {row.Removed} removed",
+            RowsKind.Coding => Strings.Reasoning_CodingRowFormat.GetLocalized(row.Label, row.Added, row.Removed),
             _ => row.Label,
         });
 
@@ -96,11 +96,11 @@ public sealed partial class ReasoningRowItem : Control
         {
             RowsKind.Steps => row.Status switch
             {
-                ReasoningStepStatus.Done => "done",
-                ReasoningStepStatus.Active => "in progress",
-                _ => "pending",
+                ReasoningStepStatus.Done => Strings.Reasoning_Done.GetLocalized(),
+                ReasoningStepStatus.Active => Strings.Reasoning_InProgress.GetLocalized(),
+                _ => Strings.Reasoning_Pending.GetLocalized(),
             },
-            RowsKind.Coding when IsSelected => "selected",
+            RowsKind.Coding when IsSelected => Strings.Reasoning_Selected.GetLocalized(),
             _ => string.Empty,
         });
     }

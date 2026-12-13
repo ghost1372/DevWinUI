@@ -21,7 +21,7 @@ public sealed partial class TypingIndicatorAutomationPeer : FrameworkElementAuto
 
     protected override string GetLocalizedControlTypeCore()
     {
-        return "typing indicator";
+        return Strings.TypingIndicator_ControlType.GetLocalized();
     }
 
     protected override string GetNameCore()

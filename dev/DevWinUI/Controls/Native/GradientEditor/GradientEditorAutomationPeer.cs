@@ -16,6 +16,6 @@ public sealed partial class GradientEditorAutomationPeer(GradientEditor owner) :
 
     protected override string GetLocalizedControlTypeCore()
     {
-        return "gradient editor";
+        return Strings.GradientEditor_ControlType.GetLocalized();
     }
 }

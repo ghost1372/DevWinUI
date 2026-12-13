@@ -29,7 +29,7 @@ public partial class LoadingIndicator : Control
     public LoadingIndicator()
     {
         DefaultStyleKey = typeof(LoadingIndicator);
-        AutomationProperties.SetName(this, "Loading");
+        AutomationProperties.SetName(this, Strings.LoadingIndicator_Name.GetLocalized());
 
         RegisterPropertyChangedCallback(ForegroundProperty, (_, _) => Rebuild());
 

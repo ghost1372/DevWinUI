@@ -46,7 +46,7 @@ public partial class GoToCard : Control
     }
 
     public static readonly DependencyProperty ActionTitleProperty =
-        DependencyProperty.Register(nameof(ActionTitle), typeof(string), typeof(GoToCard), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(ActionTitle), typeof(string), typeof(GoToCard), new PropertyMetadata(Strings.GoToCard_ActionTitle.GetLocalized()));
 
     public IconSource ActionIcon
     {

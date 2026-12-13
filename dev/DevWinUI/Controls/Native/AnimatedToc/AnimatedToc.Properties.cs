@@ -38,7 +38,7 @@ public sealed partial class AnimatedToc
     }
 
     public static readonly DependencyProperty TitleProperty =
-        DependencyProperty.Register(nameof(Title), typeof(string), typeof(AnimatedToc), new PropertyMetadata("On this page", OnLayoutChanged));
+        DependencyProperty.Register(nameof(Title), typeof(string), typeof(AnimatedToc), new PropertyMetadata(Strings.AnimatedToc_Title.GetLocalized(), OnLayoutChanged));
 
     public Brush? RailBrush
     {
