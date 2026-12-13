@@ -81,8 +81,8 @@
                             <!--  Keyboard focus target for the minute hand; arrow keys step by MinuteIncrement  -->
                             <ContentControl x:Name="PART_MinuteFocus" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" IsHitTestVisible="False" IsTabStop="True" TabIndex="2" UseSystemFocusVisuals="False" />
 
-                            <local:ClockRadioButton x:Uid="Clock_ButtonAm" x:Name="PART_ButtonAm" Grid.RowSpan="3" Grid.ColumnSpan="3" Width="44" Height="44" Margin="-34.5,0,0,5.5" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsChecked="True" Style="{StaticResource AmPmClockRadioButtonStyle}" TabIndex="3" />
-                            <local:ClockRadioButton x:Uid="Clock_ButtonPm" x:Name="PART_ButtonPm" Grid.RowSpan="3" Grid.ColumnSpan="3" Width="44" Height="44" Margin="0,0,-34.5,5.5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Style="{StaticResource AmPmClockRadioButtonStyle}" TabIndex="4" />
+                            <local:ClockRadioButton x:Name="PART_ButtonAm" x:Uid="/DevWinUI/Resources/Clock_ButtonAm" Grid.RowSpan="3" Grid.ColumnSpan="3" Width="44" Height="44" Margin="-34.5,0,0,5.5" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsChecked="True" Style="{StaticResource AmPmClockRadioButtonStyle}" TabIndex="3" />
+                            <local:ClockRadioButton x:Name="PART_ButtonPm" x:Uid="/DevWinUI/Resources/Clock_ButtonPm" Grid.RowSpan="3" Grid.ColumnSpan="3" Width="44" Height="44" Margin="0,0,-34.5,5.5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Style="{StaticResource AmPmClockRadioButtonStyle}" TabIndex="4" />
                         </Grid>
                     </Grid>
                 </ControlTemplate>

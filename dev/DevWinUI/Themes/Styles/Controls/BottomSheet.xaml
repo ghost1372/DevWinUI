@@ -212,7 +212,7 @@
                                     <ColumnDefinition x:Name="PART_Column1" Width="Auto" />
                                 </Grid.ColumnDefinitions>
 
-                                <local:BottomSheetHandle x:Uid="BottomSheet_Handle" x:Name="PART_Handle" GripBrush="{TemplateBinding HandleBrush}" GripCornerRadius="{TemplateBinding HandleCornerRadius}" GripLength="{TemplateBinding HandleWidth}" GripThickness="{TemplateBinding HandleHeight}" IsGripVisible="{TemplateBinding HandleVisible}" />
+                                <local:BottomSheetHandle x:Name="PART_Handle" x:Uid="/DevWinUI/Resources/BottomSheet_Handle" GripBrush="{TemplateBinding HandleBrush}" GripCornerRadius="{TemplateBinding HandleCornerRadius}" GripLength="{TemplateBinding HandleWidth}" GripThickness="{TemplateBinding HandleHeight}" IsGripVisible="{TemplateBinding HandleVisible}" />
                                 <ContentPresenter x:Name="PART_Header" Grid.Row="1" HorizontalContentAlignment="Stretch" Background="Transparent" Content="{TemplateBinding HeaderContent}" />
                                 <ContentPresenter x:Name="PART_Body" Grid.Row="2" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" Content="{TemplateBinding SheetContent}" />
                             </Grid>

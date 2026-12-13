@@ -6312,15 +6312,15 @@ Themes\Styles\Controls\WorldMap.xaml
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Bottom">
-                  <TextBlock x:Uid="BankCard_CARDHOLDER" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
+                  <TextBlock x:Uid="/DevWinUI/Resources/BankCard_CARDHOLDER" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
                   <TextBlock x:Name="HolderText" FontSize="14" Foreground="{TemplateBinding Foreground}" TextTrimming="CharacterEllipsis" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" VerticalAlignment="Bottom">
-                  <TextBlock x:Uid="BankCard_EXPIRES" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
+                  <TextBlock x:Uid="/DevWinUI/Resources/BankCard_EXPIRES" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
                   <TextBlock x:Name="ExpiryText" FontFamily="Consolas" FontSize="14" Foreground="{TemplateBinding Foreground}" />
                 </StackPanel>
                 <StackPanel Grid.Column="2" VerticalAlignment="Bottom">
-                  <TextBlock x:Uid="BankCard_CVV2" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
+                  <TextBlock x:Uid="/DevWinUI/Resources/BankCard_CVV2" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
                   <TextBlock x:Name="CvvText" FontFamily="Consolas" FontSize="14" Foreground="{TemplateBinding Foreground}" />
                 </StackPanel>
               </Grid>
@@ -6571,7 +6571,7 @@ Themes\Styles\Controls\WorldMap.xaml
                   <ColumnDefinition x:Name="PART_Column0" Width="*" />
                   <ColumnDefinition x:Name="PART_Column1" Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <local:BottomSheetHandle x:Uid="BottomSheet_Handle" x:Name="PART_Handle" GripBrush="{TemplateBinding HandleBrush}" GripCornerRadius="{TemplateBinding HandleCornerRadius}" GripLength="{TemplateBinding HandleWidth}" GripThickness="{TemplateBinding HandleHeight}" IsGripVisible="{TemplateBinding HandleVisible}" />
+                <local:BottomSheetHandle x:Name="PART_Handle" x:Uid="/DevWinUI/Resources/BottomSheet_Handle" GripBrush="{TemplateBinding HandleBrush}" GripCornerRadius="{TemplateBinding HandleCornerRadius}" GripLength="{TemplateBinding HandleWidth}" GripThickness="{TemplateBinding HandleHeight}" IsGripVisible="{TemplateBinding HandleVisible}" />
                 <ContentPresenter x:Name="PART_Header" Grid.Row="1" HorizontalContentAlignment="Stretch" Background="Transparent" Content="{TemplateBinding HeaderContent}" />
                 <ContentPresenter x:Name="PART_Body" Grid.Row="2" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" Content="{TemplateBinding SheetContent}" />
               </Grid>
@@ -7526,7 +7526,7 @@ Themes\Styles\Controls\WorldMap.xaml
               </ContentPresenter.RenderTransform>
             </ContentPresenter>
             <Grid x:Name="PART_Scrim" AutomationProperties.AccessibilityView="Raw" Background="{ThemeResource DrawerScrimBrush}" Opacity="0" Visibility="Collapsed" />
-            <Border x:Uid="Drawer_Panel" x:Name="PART_Panel" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" Translation="0,0,32" Visibility="Collapsed">
+            <Border x:Name="PART_Panel" x:Uid="/DevWinUI/Resources/Drawer_Panel" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" Translation="0,0,32" Visibility="Collapsed">
               <Border.Shadow>
                 <ThemeShadow x:Name="PART_PanelShadow" />
               </Border.Shadow>
@@ -7674,8 +7674,8 @@ Themes\Styles\Controls\WorldMap.xaml
                   <RowDefinition Height="Auto" />
                   <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <AutoSuggestBox x:Uid="EasingPicker_SearchBox" x:Name="SearchBox" Margin="8,8,8,4" PlaceholderText="{TemplateBinding SearchPlaceholderText}" QueryIcon="Find" Text="{Binding SearchText, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                <ListView x:Uid="EasingPicker_PresetList" x:Name="PART_PresetList" Grid.Row="1" SelectionMode="Single" />
+                <AutoSuggestBox x:Name="SearchBox" x:Uid="/DevWinUI/Resources/EasingPicker_SearchBox" Margin="8,8,8,4" PlaceholderText="{TemplateBinding SearchPlaceholderText}" QueryIcon="Find" Text="{Binding SearchText, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <ListView x:Name="PART_PresetList" x:Uid="/DevWinUI/Resources/EasingPicker_PresetList" Grid.Row="1" SelectionMode="Single" />
                 <TextBlock x:Name="NoResultsText" Grid.Row="1" Margin="12" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="{ThemeResource EasingPickerSecondaryForeground}" Style="{ThemeResource CaptionTextBlockStyle}" Text="{TemplateBinding NoResultsText}" TextAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed" />
               </Grid>
             </Border>
@@ -9432,7 +9432,7 @@ Themes\Styles\Controls\WorldMap.xaml
                 </ItemsControl.ItemsPanel>
               </ItemsControl>
               <TextBlock x:Name="PART_Placeholder" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Foreground="{ThemeResource HotkeyBoxPlaceholderForeground}" IsHitTestVisible="False" Text="{TemplateBinding PlaceholderText}" TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
-              <Button x:Uid="HotkeyBox_ClearButton" x:Name="PART_ClearButton" Grid.Column="1" Width="28" Height="24" Padding="0" VerticalAlignment="Center" AllowFocusOnInteraction="False" BorderThickness="0" IsTabStop="False" Visibility="Collapsed">
+              <Button x:Name="PART_ClearButton" x:Uid="/DevWinUI/Resources/HotkeyBox_ClearButton" Grid.Column="1" Width="28" Height="24" Padding="0" VerticalAlignment="Center" AllowFocusOnInteraction="False" BorderThickness="0" IsTabStop="False" Visibility="Collapsed">
                 <FontIcon FontSize="10" Glyph="" />
               </Button>
             </Grid>
@@ -12527,8 +12527,8 @@ Themes\Styles\Controls\WorldMap.xaml
                   <Ellipse Width="{TemplateBinding CenterPointWidth}" Height="{TemplateBinding CenterPointHeight}" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{TemplateBinding CenterPointFill}" Stroke="{TemplateBinding CenterPointStroke}" StrokeThickness="2" />
                 </Grid>
               </Viewbox>
-              <local:ClockRadioButton x:Uid="RealClock_ButtonAm" x:Name="PART_ButtonAm" Grid.RowSpan="3" Grid.ColumnSpan="3" Width="35" Height="35" Margin="-30,0,0,10" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsChecked="True" IsHitTestVisible="False" />
-              <local:ClockRadioButton x:Uid="RealClock_ButtonPm" x:Name="PART_ButtonPm" Grid.RowSpan="3" Grid.ColumnSpan="3" Width="35" Height="35" Margin="0,0,-30,10" HorizontalAlignment="Right" VerticalAlignment="Bottom" IsHitTestVisible="False" />
+              <local:ClockRadioButton x:Name="PART_ButtonAm" x:Uid="/DevWinUI/Resources/RealClock_ButtonAm" Grid.RowSpan="3" Grid.ColumnSpan="3" Width="35" Height="35" Margin="-30,0,0,10" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsChecked="True" IsHitTestVisible="False" />
+              <local:ClockRadioButton x:Name="PART_ButtonPm" x:Uid="/DevWinUI/Resources/RealClock_ButtonPm" Grid.RowSpan="3" Grid.ColumnSpan="3" Width="35" Height="35" Margin="0,0,-30,10" HorizontalAlignment="Right" VerticalAlignment="Bottom" IsHitTestVisible="False" />
             </Grid>
           </Grid>
         </ControlTemplate>
@@ -16441,7 +16441,7 @@ Themes\Styles\Controls\WorldMap.xaml
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
-              <TextBlock x:Uid="TreemapChart_Value" Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" />
+              <TextBlock x:Uid="/DevWinUI/Resources/TreemapChart_Value" Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" />
               <TextBlock Grid.Column="1" Text="{TemplateBinding ValueText}" />
             </Grid>
             <Grid x:Name="PercentRow" ColumnSpacing="16">
@@ -16449,7 +16449,7 @@ Themes\Styles\Controls\WorldMap.xaml
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
-              <TextBlock x:Uid="TreemapChart_ShareOfTotal" Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" />
+              <TextBlock x:Uid="/DevWinUI/Resources/TreemapChart_ShareOfTotal" Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" />
               <TextBlock Grid.Column="1" Text="{TemplateBinding PercentText}" />
             </Grid>
             <Grid x:Name="GroupPercentRow" ColumnSpacing="16">
@@ -16465,7 +16465,7 @@ Themes\Styles\Controls\WorldMap.xaml
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
-              <TextBlock x:Uid="TreemapChart_Metric" Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" />
+              <TextBlock x:Uid="/DevWinUI/Resources/TreemapChart_Metric" Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" />
               <TextBlock Grid.Column="1" Text="{TemplateBinding ColorValueText}" />
             </Grid>
           </StackPanel>
@@ -16661,13 +16661,13 @@ Themes\Styles\Controls\WorldMap.xaml
               <TextBlock x:Name="PART_ToolTipText" Foreground="{ThemeResource ToolTipForeground}" TextWrapping="NoWrap" />
             </Border>
             <StackPanel x:Name="PART_ZoomPanel" Margin="12" HorizontalAlignment="Right" VerticalAlignment="Bottom" Spacing="4">
-              <Button x:Uid="WorldMap_ZoomInButton" x:Name="PART_ZoomInButton" Width="32" Height="32" Padding="0">
+              <Button x:Name="PART_ZoomInButton" x:Uid="/DevWinUI/Resources/WorldMap_ZoomInButton" Width="32" Height="32" Padding="0">
                 <FontIcon FontSize="14" Glyph="" />
               </Button>
-              <Button x:Uid="WorldMap_ZoomOutButton" x:Name="PART_ZoomOutButton" Width="32" Height="32" Padding="0">
+              <Button x:Name="PART_ZoomOutButton" x:Uid="/DevWinUI/Resources/WorldMap_ZoomOutButton" Width="32" Height="32" Padding="0">
                 <FontIcon FontSize="14" Glyph="" />
               </Button>
-              <Button x:Uid="WorldMap_ResetButton" x:Name="PART_ResetButton" Width="32" Height="32" Padding="0">
+              <Button x:Name="PART_ResetButton" x:Uid="/DevWinUI/Resources/WorldMap_ResetButton" Width="32" Height="32" Padding="0">
                 <FontIcon FontSize="14" Glyph="" />
               </Button>
             </StackPanel>
@@ -17495,7 +17495,7 @@ Themes\Styles\Controls\WorldMap.xaml
               </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
             <ContentPresenter x:Name="ContentPresenter" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" AutomationProperties.AccessibilityView="Raw" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTransitions="{TemplateBinding ContentTransitions}" Foreground="{TemplateBinding Foreground}" />
-            <ContentControl x:Name="ExpandCollapseChevronBorder" x:Uid="SettingsExpander_ExpandCollapseChevronBorder" Grid.Column="1" Width="{StaticResource SettingsExpanderChevronButtonWidth}" Height="{StaticResource SettingsExpanderChevronButtonHeight}" Margin="0,0,8,0" HorizontalAlignment="Center" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="{ThemeResource ExpanderChevronBackground}" BorderBrush="{ThemeResource ExpanderChevronBorderBrush}" BorderThickness="{ThemeResource ExpanderChevronBorderThickness}" CornerRadius="{ThemeResource ControlCornerRadius}" FocusVisualMargin="-3" IsTabStop="False" UseSystemFocusVisuals="True">
+            <ContentControl x:Name="ExpandCollapseChevronBorder" x:Uid="/DevWinUI/Resources/SettingsExpander_ExpandCollapseChevronBorder" Grid.Column="1" Width="{StaticResource SettingsExpanderChevronButtonWidth}" Height="{StaticResource SettingsExpanderChevronButtonHeight}" Margin="0,0,8,0" HorizontalAlignment="Center" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="{ThemeResource ExpanderChevronBackground}" BorderBrush="{ThemeResource ExpanderChevronBorderBrush}" BorderThickness="{ThemeResource ExpanderChevronBorderThickness}" CornerRadius="{ThemeResource ControlCornerRadius}" FocusVisualMargin="-3" IsTabStop="False" UseSystemFocusVisuals="True">
               <AnimatedIcon x:Name="ExpandCollapseChevron" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" AnimatedIcon.State="NormalOff" AutomationProperties.AccessibilityView="Raw" Foreground="{ThemeResource ExpanderChevronForeground}" RenderTransformOrigin="0.5, 0.5">
                 <animatedvisuals:AnimatedChevronUpDownSmallVisualSource />
                 <AnimatedIcon.FallbackIconSource>
@@ -17810,9 +17810,9 @@ Themes\Styles\Controls\WorldMap.xaml
             <!--  Header  -->
             <Grid x:Name="HeaderGrid" Padding="12,8,12,8">
               <!--  Header Texts  -->
-              <TextBlock x:Uid="StatusCenter_StatusCenter" Margin="4" VerticalAlignment="Center" FontSize="14" Style="{StaticResource BodyStrongTextBlockStyle}" />
+              <TextBlock x:Uid="/DevWinUI/Resources/StatusCenter_StatusCenter" Margin="4" VerticalAlignment="Center" FontSize="14" Style="{StaticResource BodyStrongTextBlockStyle}" />
               <!--  Remove All Cards Button  -->
-              <Button x:Uid="StatusCenter_CloseAllItemsButton" x:Name="CloseAllItemsButton" Height="24" Padding="8,0" HorizontalAlignment="Right" FontSize="12" IsEnabled="{TemplateBinding HasAnyItem}" />
+              <Button x:Name="CloseAllItemsButton" x:Uid="/DevWinUI/Resources/StatusCenter_CloseAllItemsButton" Height="24" Padding="8,0" HorizontalAlignment="Right" FontSize="12" IsEnabled="{TemplateBinding HasAnyItem}" />
             </Grid>
             <!--  Status Center Items  -->
             <ListView x:Name="StatusCenterItemsListView" Grid.Row="1" Padding="12,0,12,12" VerticalAlignment="Stretch" ItemsSource="{TemplateBinding StatusCenterItems}" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollMode="Enabled" SelectionMode="None">
@@ -20783,7 +20783,7 @@ Themes\Styles\Controls\WorldMap.xaml
               </ItemsRepeater>
               <StackPanel x:Name="OverflowStackPanel" Grid.Column="1" Orientation="Horizontal" Spacing="{ThemeResource ToolbarItemSpacing}" Visibility="Visible">
                 <local:ToolbarSeparator />
-                <local:ToolbarButton x:Uid="Toolbar_OverflowButton" MinWidth="40" MinHeight="32" IconSize="16" ThemedIcon="{StaticResource App.ThemedIcons.More}" />
+                <local:ToolbarButton x:Uid="/DevWinUI/Resources/Toolbar_OverflowButton" MinWidth="40" MinHeight="32" IconSize="16" ThemedIcon="{StaticResource App.ThemedIcons.More}" />
               </StackPanel>
             </Grid>
           </Border>
@@ -27626,8 +27626,8 @@ Themes\Styles\Controls\WorldMap.xaml
               </Viewbox>
               <!--  Keyboard focus target for the minute hand; arrow keys step by MinuteIncrement  -->
               <ContentControl x:Name="PART_MinuteFocus" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" IsHitTestVisible="False" IsTabStop="True" TabIndex="2" UseSystemFocusVisuals="False" />
-              <local:ClockRadioButton x:Uid="Clock_ButtonAm" x:Name="PART_ButtonAm" Grid.RowSpan="3" Grid.ColumnSpan="3" Width="44" Height="44" Margin="-34.5,0,0,5.5" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsChecked="True" Style="{StaticResource AmPmClockRadioButtonStyle}" TabIndex="3" />
-              <local:ClockRadioButton x:Uid="Clock_ButtonPm" x:Name="PART_ButtonPm" Grid.RowSpan="3" Grid.ColumnSpan="3" Width="44" Height="44" Margin="0,0,-34.5,5.5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Style="{StaticResource AmPmClockRadioButtonStyle}" TabIndex="4" />
+              <local:ClockRadioButton x:Name="PART_ButtonAm" x:Uid="/DevWinUI/Resources/Clock_ButtonAm" Grid.RowSpan="3" Grid.ColumnSpan="3" Width="44" Height="44" Margin="-34.5,0,0,5.5" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsChecked="True" Style="{StaticResource AmPmClockRadioButtonStyle}" TabIndex="3" />
+              <local:ClockRadioButton x:Name="PART_ButtonPm" x:Uid="/DevWinUI/Resources/Clock_ButtonPm" Grid.RowSpan="3" Grid.ColumnSpan="3" Width="44" Height="44" Margin="0,0,-34.5,5.5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Style="{StaticResource AmPmClockRadioButtonStyle}" TabIndex="4" />
             </Grid>
           </Grid>
         </ControlTemplate>
@@ -28240,17 +28240,17 @@ Themes\Styles\Controls\WorldMap.xaml
             <StackPanel x:Name="PART_Stash" Visibility="Collapsed">
               <Border x:Name="PART_Controls" Margin="12" Padding="2" Background="{TemplateBinding NodeBackground}" BorderBrush="{TemplateBinding NodeBorderBrush}" BorderThickness="1" CornerRadius="8">
                 <StackPanel Orientation="Horizontal" Spacing="2">
-                  <Button x:Uid="Diagram_ZoomOut" x:Name="PART_ZoomOut" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}">
+                  <Button x:Name="PART_ZoomOut" x:Uid="/DevWinUI/Resources/Diagram_ZoomOut" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}">
                     <FontIcon FontSize="12" Glyph="" />
                   </Button>
                   <TextBlock x:Name="PART_ZoomText" MinWidth="40" VerticalAlignment="Center" FontSize="12" HorizontalTextAlignment="Center" Text="100%" />
-                  <Button x:Uid="Diagram_ZoomIn" x:Name="PART_ZoomIn" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}">
+                  <Button x:Name="PART_ZoomIn" x:Uid="/DevWinUI/Resources/Diagram_ZoomIn" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}">
                     <FontIcon FontSize="12" Glyph="" />
                   </Button>
-                  <Button x:Uid="Diagram_Fit" x:Name="PART_Fit" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}">
+                  <Button x:Name="PART_Fit" x:Uid="/DevWinUI/Resources/Diagram_Fit" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}">
                     <FontIcon FontSize="12" Glyph="" />
                   </Button>
-                  <Button x:Uid="Diagram_Arrange" x:Name="PART_Arrange" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}">
+                  <Button x:Name="PART_Arrange" x:Uid="/DevWinUI/Resources/Diagram_Arrange" Width="32" Height="32" Padding="0" Style="{StaticResource SubtleButtonStyle}">
                     <FontIcon FontSize="12" Glyph="" />
                   </Button>
                 </StackPanel>
@@ -28724,9 +28724,9 @@ Themes\Styles\Controls\WorldMap.xaml
                       <RowDefinition Height="Auto" />
                       <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <TextBox x:Uid="FontPicker_Search" x:Name="PART_Search" IsSpellCheckEnabled="False" />
-                    <ListView x:Uid="FontPicker_List" x:Name="PART_List" Grid.Row="1" MaxHeight="320" IsItemClickEnabled="True" ItemContainerStyle="{StaticResource DefaultFontPickerItemStyle}" ItemTemplate="{TemplateBinding FontItemTemplate}" SelectionMode="Single" />
-                    <TextBlock x:Uid="FontPicker_EmptyText" x:Name="PART_EmptyText" Grid.Row="1" Margin="12" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="{ThemeResource FontPickerSecondaryForeground}" Visibility="Collapsed" />
+                    <TextBox x:Name="PART_Search" x:Uid="/DevWinUI/Resources/FontPicker_Search" IsSpellCheckEnabled="False" />
+                    <ListView x:Name="PART_List" x:Uid="/DevWinUI/Resources/FontPicker_List" Grid.Row="1" MaxHeight="320" IsItemClickEnabled="True" ItemContainerStyle="{StaticResource DefaultFontPickerItemStyle}" ItemTemplate="{TemplateBinding FontItemTemplate}" SelectionMode="Single" />
+                    <TextBlock x:Name="PART_EmptyText" x:Uid="/DevWinUI/Resources/FontPicker_EmptyText" Grid.Row="1" Margin="12" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="{ThemeResource FontPickerSecondaryForeground}" Visibility="Collapsed" />
                   </Grid>
                 </Flyout>
               </DropDownButton.Flyout>
@@ -29452,13 +29452,13 @@ Themes\Styles\Controls\WorldMap.xaml
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
               <TextBlock x:Name="NameText" VerticalAlignment="Center" Text="{TemplateBinding TrackName}" TextTrimming="CharacterEllipsis" />
-              <ToggleButton x:Uid="KeyframeTimeline_Visible" Grid.Column="1" IsChecked="{Binding IsTrackVisible, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}">
+              <ToggleButton x:Uid="/DevWinUI/Resources/KeyframeTimeline_Visible" Grid.Column="1" IsChecked="{Binding IsTrackVisible, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}">
                 <FontIcon FontSize="12" Glyph="" />
               </ToggleButton>
-              <ToggleButton x:Uid="KeyframeTimeline_Locked" Grid.Column="2" IsChecked="{Binding IsTrackLocked, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}">
+              <ToggleButton x:Uid="/DevWinUI/Resources/KeyframeTimeline_Locked" Grid.Column="2" IsChecked="{Binding IsTrackLocked, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}">
                 <FontIcon FontSize="12" Glyph="" />
               </ToggleButton>
-              <ToggleButton x:Uid="KeyframeTimeline_Muted" Grid.Column="3" IsChecked="{Binding IsTrackMuted, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}">
+              <ToggleButton x:Uid="/DevWinUI/Resources/KeyframeTimeline_Muted" Grid.Column="3" IsChecked="{Binding IsTrackMuted, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=TwoWay}" Style="{StaticResource TimelineTrackToggleButtonStyle}">
                 <FontIcon FontSize="12" Glyph="" />
               </ToggleButton>
             </Grid>
@@ -29491,7 +29491,7 @@ Themes\Styles\Controls\WorldMap.xaml
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
               </Grid.ColumnDefinitions>
-              <Button x:Uid="KeyframeTimeline_ExpandButton" x:Name="PART_ExpandButton" Style="{StaticResource TimelineGroupExpanderButtonStyle}">
+              <Button x:Name="PART_ExpandButton" x:Uid="/DevWinUI/Resources/KeyframeTimeline_ExpandButton" Style="{StaticResource TimelineGroupExpanderButtonStyle}">
                 <FontIcon x:Name="Chevron" FontSize="10" Glyph="" />
               </Button>
               <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource BodyStrongTextBlockStyle}" Text="{TemplateBinding GroupName}" TextTrimming="CharacterEllipsis" />
@@ -29989,13 +29989,13 @@ Themes\Styles\Controls\WorldMap.xaml
               <Button x:Name="PART_TitleButton" Padding="10,4" AutomationProperties.Name="{TemplateBinding Title}" Style="{StaticResource MdiDockedItemButtonStyle}">
                 <TextBlock MaxWidth="140" MaxLines="1" Text="{TemplateBinding Title}" TextTrimming="CharacterEllipsis" />
               </Button>
-              <Button x:Uid="MdiHost_RestoreButton" x:Name="PART_RestoreButton" Style="{StaticResource MdiDockedItemButtonStyle}">
+              <Button x:Name="PART_RestoreButton" x:Uid="/DevWinUI/Resources/MdiHost_RestoreButton" Style="{StaticResource MdiDockedItemButtonStyle}">
                 <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="10" Glyph="" />
               </Button>
-              <Button x:Uid="MdiHost_MaximizeButton" x:Name="PART_MaximizeButton" Style="{StaticResource MdiDockedItemButtonStyle}">
+              <Button x:Name="PART_MaximizeButton" x:Uid="/DevWinUI/Resources/MdiHost_MaximizeButton" Style="{StaticResource MdiDockedItemButtonStyle}">
                 <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="10" Glyph="" />
               </Button>
-              <Button x:Uid="MdiHost_CloseButton" x:Name="PART_CloseButton" Style="{StaticResource MdiDockedItemButtonStyle}">
+              <Button x:Name="PART_CloseButton" x:Uid="/DevWinUI/Resources/MdiHost_CloseButton" Style="{StaticResource MdiDockedItemButtonStyle}">
                 <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="10" Glyph="" />
               </Button>
             </StackPanel>
@@ -31220,27 +31220,27 @@ Themes\Styles\Controls\WorldMap.xaml
                     <TextBlock x:Name="PART_PrimaryText" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" />
                     <TextBlock x:Name="SeparatorText" Margin="6,0" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipSecondaryForegroundBrush}" Text="×" />
                     <TextBlock x:Name="PART_SecondaryText" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" />
-                    <TextBlock x:Uid="ScreenRuler_UnitText" x:Name="PART_UnitText" Margin="4,0,0,0" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" />
+                    <TextBlock x:Name="PART_UnitText" x:Uid="/DevWinUI/Resources/ScreenRuler_UnitText" Margin="4,0,0,0" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" />
                   </StackPanel>
                 </Border>
               </Canvas>
             </local:ScreenRulerSurface>
             <Border x:Name="Toolbar" Margin="0,24,0,0" Padding="4" HorizontalAlignment="Center" VerticalAlignment="Top" Background="{ThemeResource ScreenRulerToolbarBackgroundBrush}" BorderBrush="{ThemeResource ScreenRulerToolbarBorderBrush}" BorderThickness="1" CornerRadius="{ThemeResource OverlayCornerRadius}" Visibility="Collapsed">
               <StackPanel Orientation="Horizontal" Spacing="2">
-                <ToggleButton x:Uid="ScreenRuler_BoundsButton" x:Name="PART_BoundsButton" Style="{StaticResource ScreenRulerToggleButtonStyle}">
+                <ToggleButton x:Name="PART_BoundsButton" x:Uid="/DevWinUI/Resources/ScreenRuler_BoundsButton" Style="{StaticResource ScreenRulerToggleButtonStyle}">
                   <PathIcon Data="M0,0 H13 V13 H0 Z M1,1 V12 H12 V1 Z" />
                 </ToggleButton>
-                <ToggleButton x:Uid="ScreenRuler_SpacingButton" x:Name="PART_SpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}">
+                <ToggleButton x:Name="PART_SpacingButton" x:Uid="/DevWinUI/Resources/ScreenRuler_SpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}">
                   <PathIcon Data="M1,6 H7 V7 H1 Z M7,6 H12 V7 H7 Z M6,1 H7 V6 H6 Z M6,7 H7 V12 H6 Z M0,3 H1 V10 H0 Z M12,3 H13 V10 H12 Z M3,0 H10 V1 H3 Z M3,12 H10 V13 H3 Z" />
                 </ToggleButton>
-                <ToggleButton x:Uid="ScreenRuler_HorizontalSpacingButton" x:Name="PART_HorizontalSpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}">
+                <ToggleButton x:Name="PART_HorizontalSpacingButton" x:Uid="/DevWinUI/Resources/ScreenRuler_HorizontalSpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}">
                   <PathIcon Data="M1,3 H12 V4 H1 Z M0,0 H1 V7 H0 Z M12,0 H13 V7 H12 Z" />
                 </ToggleButton>
-                <ToggleButton x:Uid="ScreenRuler_VerticalSpacingButton" x:Name="PART_VerticalSpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}">
+                <ToggleButton x:Name="PART_VerticalSpacingButton" x:Uid="/DevWinUI/Resources/ScreenRuler_VerticalSpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}">
                   <PathIcon Data="M3,1 H4 V12 H3 Z M0,0 H7 V1 H0 Z M0,12 H7 V13 H0 Z" />
                 </ToggleButton>
                 <Rectangle Width="1" Margin="4,6" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
-                <Button x:Uid="ScreenRuler_CloseButton" x:Name="PART_CloseButton" Style="{StaticResource ScreenRulerButtonStyle}">
+                <Button x:Name="PART_CloseButton" x:Uid="/DevWinUI/Resources/ScreenRuler_CloseButton" Style="{StaticResource ScreenRulerButtonStyle}">
                   <FontIcon FontSize="12" Glyph="" />
                 </Button>
               </StackPanel>
@@ -31323,7 +31323,7 @@ Themes\Styles\Controls\WorldMap.xaml
                     </Border.Resources>
                     <Grid>
                       <TextBox x:Name="PART_SearchTextBox" Margin="{ThemeResource SearchBoxEditorTextBoxMargin}" VerticalAlignment="Top" AutomationProperties.Name="{TemplateBinding PlaceholderText}" />
-                      <Button x:Uid="SearchBox_OpenButton" x:Name="PART_OpenButton" Margin="{ThemeResource SearchBoxOpenButtonMargin}" HorizontalAlignment="Right" VerticalAlignment="Bottom" CornerRadius="{ThemeResource SearchBoxOpenButtonCornerRadius}" Style="{StaticResource AccentButtonStyle}" />
+                      <Button x:Name="PART_OpenButton" x:Uid="/DevWinUI/Resources/SearchBox_OpenButton" Margin="{ThemeResource SearchBoxOpenButtonMargin}" HorizontalAlignment="Right" VerticalAlignment="Bottom" CornerRadius="{ThemeResource SearchBoxOpenButtonCornerRadius}" Style="{StaticResource AccentButtonStyle}" />
                     </Grid>
                   </Border>
                 </Grid>
@@ -32968,13 +32968,13 @@ Themes\Styles\Controls\WorldMap.xaml
               <local:CompositionShadow Width="{Binding ElementName=PART_PreviousBtn, Path=Width}" Height="{Binding ElementName=PART_PreviousBtn, Path=Height}" Margin="{Binding ElementName=PART_PreviousBtn, Path=Margin}" HorizontalAlignment="{Binding ElementName=PART_PreviousBtn, Path=HorizontalAlignment}" VerticalAlignment="{Binding ElementName=PART_PreviousBtn, Path=VerticalAlignment}" BlurRadius="{ThemeResource StoreCarouselNavButtonBlurAmount}" Visibility="{Binding ElementName=PART_PreviousBtn, Path=Visibility}">
                 <Rectangle x:Name="PART_PreviousBtnRectangle" Opacity="{ThemeResource StoreCarouselNavButtonRectangleOpacity}" RadiusX="16" RadiusY="16" />
               </local:CompositionShadow>
-              <Button x:Uid="StoreCarousel_PreviousBtn" x:Name="PART_PreviousBtn" Width="32" Height="32" Margin="-10,0,0,0" BorderThickness="{ThemeResource StoreCarouselNavButtonBorderThickness}" CornerRadius="16" Foreground="{ThemeResource StoreCarouselNavButtonForegroundColor}" Visibility="Collapsed">
+              <Button x:Name="PART_PreviousBtn" x:Uid="/DevWinUI/Resources/StoreCarousel_PreviousBtn" Width="32" Height="32" Margin="-10,0,0,0" BorderThickness="{ThemeResource StoreCarouselNavButtonBorderThickness}" CornerRadius="16" Foreground="{ThemeResource StoreCarouselNavButtonForegroundColor}" Visibility="Collapsed">
                 <FontIcon FontSize="{ThemeResource FlipViewButtonFontSize}" Glyph="" />
               </Button>
               <local:CompositionShadow Width="{Binding ElementName=PART_NextBtn, Path=Width}" Height="{Binding ElementName=PART_NextBtn, Path=Height}" Margin="{Binding ElementName=PART_NextBtn, Path=Margin}" HorizontalAlignment="{Binding ElementName=PART_NextBtn, Path=HorizontalAlignment}" VerticalAlignment="{Binding ElementName=PART_NextBtn, Path=VerticalAlignment}" BlurRadius="{ThemeResource StoreCarouselNavButtonBlurAmount}" Visibility="{Binding ElementName=PART_NextBtn, Path=Visibility}">
                 <Rectangle x:Name="PART_NextBtnRectangle" Opacity="{ThemeResource StoreCarouselNavButtonRectangleOpacity}" RadiusX="16" RadiusY="16" />
               </local:CompositionShadow>
-              <Button x:Uid="StoreCarousel_NextBtn" x:Name="PART_NextBtn" Width="32" Height="32" Margin="0,0,-10,0" HorizontalAlignment="Right" BorderThickness="{ThemeResource StoreCarouselNavButtonBorderThickness}" CornerRadius="16" Foreground="{ThemeResource StoreCarouselNavButtonForegroundColor}" Visibility="Collapsed">
+              <Button x:Name="PART_NextBtn" x:Uid="/DevWinUI/Resources/StoreCarousel_NextBtn" Width="32" Height="32" Margin="0,0,-10,0" HorizontalAlignment="Right" BorderThickness="{ThemeResource StoreCarouselNavButtonBorderThickness}" CornerRadius="16" Foreground="{ThemeResource StoreCarouselNavButtonForegroundColor}" Visibility="Collapsed">
                 <FontIcon FontSize="{ThemeResource FlipViewButtonFontSize}" Glyph="" />
               </Button>
             </Grid>
@@ -33117,7 +33117,7 @@ Themes\Styles\Controls\WorldMap.xaml
                     <ColumnDefinition Width="Auto" />
                   </Grid.ColumnDefinitions>
                   <ContentPresenter x:Name="PART_Header" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" Content="{TemplateBinding HeaderContent}" />
-                  <Button x:Uid="StoriesViewer_CloseButton" x:Name="PART_CloseButton" Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource StoriesViewerCloseButtonStyle}" />
+                  <Button x:Name="PART_CloseButton" x:Uid="/DevWinUI/Resources/StoriesViewer_CloseButton" Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource StoriesViewerCloseButtonStyle}" />
                 </Grid>
                 <TextBlock x:Name="PART_Caption" Grid.Row="3" Margin="4,0,4,8" FontSize="16" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" TextWrapping="Wrap" Visibility="Collapsed" />
                 <ContentPresenter x:Name="PART_Footer" Grid.Row="4" Content="{TemplateBinding FooterContent}" />
@@ -33556,8 +33556,8 @@ Themes\Styles\Controls\WorldMap.xaml
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
-                      <Button x:Uid="TimeSpanPicker_AcceptButton" x:Name="PART_AcceptButton" Height="40" Content="" FontSize="16" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
-                      <Button x:Uid="TimeSpanPicker_DismissButton" x:Name="PART_DismissButton" Grid.Column="1" Height="40" Content="" FontSize="16" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
+                      <Button x:Name="PART_AcceptButton" x:Uid="/DevWinUI/Resources/TimeSpanPicker_AcceptButton" Height="40" Content="" FontSize="16" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
+                      <Button x:Name="PART_DismissButton" x:Uid="/DevWinUI/Resources/TimeSpanPicker_DismissButton" Grid.Column="1" Height="40" Content="" FontSize="16" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
                     </Grid>
                   </Grid>
                 </Flyout>
@@ -34090,7 +34090,7 @@ Themes\Styles\Controls\WorldMap.xaml
                 <ContentPresenter x:Name="PART_ItemContentPresenter" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" AutomationProperties.AccessibilityView="Raw" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTransitions="{TemplateBinding ContentTransitions}" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}" Foreground="{ThemeResource BreadcrumbBarForegroundBrush}" TextLineBounds="Tight" />
               </Button>
               <!--  Chevron  -->
-              <Button x:Uid="BreadcrumbBar_ItemChevronButton" x:Name="PART_ItemChevronButton" Margin="{StaticResource BreadcrumbBarItemMargin}" Padding="{StaticResource BreadcrumbBarChevronPadding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" AutomationProperties.AccessibilityView="Raw" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{StaticResource BreadcrumbBarChevronCornerRaduis}" Style="{StaticResource BreadcrumbBarItemChevronButtonStyle}" ToolTipService.ToolTip="{TemplateBinding ChevronToolTip}" UseSystemFocusVisuals="True">
+              <Button x:Name="PART_ItemChevronButton" x:Uid="/DevWinUI/Resources/BreadcrumbBar_ItemChevronButton" Margin="{StaticResource BreadcrumbBarItemMargin}" Padding="{StaticResource BreadcrumbBarChevronPadding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" AutomationProperties.AccessibilityView="Raw" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{StaticResource BreadcrumbBarChevronCornerRaduis}" Style="{StaticResource BreadcrumbBarItemChevronButtonStyle}" ToolTipService.ToolTip="{TemplateBinding ChevronToolTip}" UseSystemFocusVisuals="True">
                 <Button.Resources>
                   <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{ThemeResource SubtleFillColorSecondary}" />
                   <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{ThemeResource SubtleFillColorTertiary}" />
@@ -34591,17 +34591,17 @@ Themes\Styles\Controls\WorldMap.xaml
                 </VisualState>
               </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
-            <Button x:Name="ShowStatusCenterButton" x:Uid="StatusCenterButton_ShowStatusCenterButton" Padding="0" Style="{StaticResource StatusCenterButtonStyle}" ToolTipService.ToolTip="{Binding Path=(ToolTipService.ToolTip), RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, TargetNullValue=Status center}">
+            <Button x:Name="ShowStatusCenterButton" x:Uid="/DevWinUI/Resources/StatusCenterButton_ShowStatusCenterButton" Padding="0" Style="{StaticResource StatusCenterButtonStyle}" ToolTipService.ToolTip="{Binding Path=(ToolTipService.ToolTip), RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, TargetNullValue=Status center}">
               <Grid Margin="-16">
                 <Grid Visibility="{Binding ShowProgressRing, RelativeSource={RelativeSource TemplatedParent}, Converter={ThemeResource BoolToVisibilityReConverter}, Mode=OneWay}">
                   <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Content="{TemplateBinding Icon}" Visibility="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}, Converter={ThemeResource NullToVisibilityConverter}, Mode=OneWay}" />
                   <local:ThemedIcon x:Name="StatusCenterIcon" Width="16" Height="16" Style="{StaticResource App.ThemedIcons.StatusCenter}" Visibility="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}, Converter={ThemeResource NullToVisibilityReConverter}, Mode=OneWay}" />
                 </Grid>
-                <ProgressRing x:Name="MedianOperationProgressRing" x:Uid="StatusCenterButton_MedianOperationProgressRing" HorizontalAlignment="Center" VerticalAlignment="Center" IsIndeterminate="{Binding IsOperationProgressIndeterminate, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Visibility="{Binding ShowProgressRing, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Value="{Binding AverageOperationProgressValue, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
+                <ProgressRing x:Name="MedianOperationProgressRing" x:Uid="/DevWinUI/Resources/StatusCenterButton_MedianOperationProgressRing" HorizontalAlignment="Center" VerticalAlignment="Center" IsIndeterminate="{Binding IsOperationProgressIndeterminate, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Visibility="{Binding ShowProgressRing, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Value="{Binding AverageOperationProgressValue, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
                 <InfoBadge x:Name="StatusInfoBadge" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding ShowProgressRing, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Value="{Binding InfoBadgeValue, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
               </Grid>
               <Button.Flyout>
-                <Flyout x:Name="StatusCenterFlyout" x:Uid="StatusCenterButton_StatusCenterFlyout" ShouldConstrainToRootBounds="False">
+                <Flyout x:Name="StatusCenterFlyout" x:Uid="/DevWinUI/Resources/StatusCenterButton_StatusCenterFlyout" ShouldConstrainToRootBounds="False">
                   <Flyout.FlyoutPresenterStyle>
                     <Style TargetType="FlyoutPresenter">
                       <Setter Property="Padding" Value="0" />

@@ -19,10 +19,10 @@
                         <Grid x:Name="HeaderGrid" Padding="12,8,12,8">
 
                             <!--  Header Texts  -->
-                            <TextBlock x:Uid="StatusCenter_StatusCenter" Margin="4" VerticalAlignment="Center" FontSize="14" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock x:Uid="/DevWinUI/Resources/StatusCenter_StatusCenter" Margin="4" VerticalAlignment="Center" FontSize="14" Style="{StaticResource BodyStrongTextBlockStyle}" />
 
                             <!--  Remove All Cards Button  -->
-                            <Button x:Uid="StatusCenter_CloseAllItemsButton" x:Name="CloseAllItemsButton" Height="24" Padding="8,0" HorizontalAlignment="Right" FontSize="12" IsEnabled="{TemplateBinding HasAnyItem}" />
+                            <Button x:Name="CloseAllItemsButton" x:Uid="/DevWinUI/Resources/StatusCenter_CloseAllItemsButton" Height="24" Padding="8,0" HorizontalAlignment="Right" FontSize="12" IsEnabled="{TemplateBinding HasAnyItem}" />
 
                         </Grid>
 

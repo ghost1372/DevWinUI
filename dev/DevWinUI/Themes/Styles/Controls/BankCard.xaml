@@ -94,17 +94,17 @@
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel VerticalAlignment="Bottom">
-                                    <TextBlock x:Uid="BankCard_CARDHOLDER" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
+                                    <TextBlock x:Uid="/DevWinUI/Resources/BankCard_CARDHOLDER" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
                                     <TextBlock x:Name="HolderText" FontSize="14" Foreground="{TemplateBinding Foreground}" TextTrimming="CharacterEllipsis" />
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="1" VerticalAlignment="Bottom">
-                                    <TextBlock x:Uid="BankCard_EXPIRES" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
+                                    <TextBlock x:Uid="/DevWinUI/Resources/BankCard_EXPIRES" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
                                     <TextBlock x:Name="ExpiryText" FontFamily="Consolas" FontSize="14" Foreground="{TemplateBinding Foreground}" />
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="2" VerticalAlignment="Bottom">
-                                    <TextBlock x:Uid="BankCard_CVV2" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
+                                    <TextBlock x:Uid="/DevWinUI/Resources/BankCard_CVV2" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
                                     <TextBlock x:Name="CvvText" FontFamily="Consolas" FontSize="14" Foreground="{TemplateBinding Foreground}" />
                                 </StackPanel>
                             </Grid>

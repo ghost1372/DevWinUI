@@ -142,7 +142,7 @@
                                         </Border.Resources>
                                         <Grid>
                                             <TextBox x:Name="PART_SearchTextBox" Margin="{ThemeResource SearchBoxEditorTextBoxMargin}" VerticalAlignment="Top" AutomationProperties.Name="{TemplateBinding PlaceholderText}" />
-                                            <Button x:Uid="SearchBox_OpenButton" x:Name="PART_OpenButton" Margin="{ThemeResource SearchBoxOpenButtonMargin}" HorizontalAlignment="Right" VerticalAlignment="Bottom" CornerRadius="{ThemeResource SearchBoxOpenButtonCornerRadius}" Style="{StaticResource AccentButtonStyle}" />
+                                            <Button x:Name="PART_OpenButton" x:Uid="/DevWinUI/Resources/SearchBox_OpenButton" Margin="{ThemeResource SearchBoxOpenButtonMargin}" HorizontalAlignment="Right" VerticalAlignment="Bottom" CornerRadius="{ThemeResource SearchBoxOpenButtonCornerRadius}" Style="{StaticResource AccentButtonStyle}" />
                                         </Grid>
                                     </Border>
                                 </Grid>

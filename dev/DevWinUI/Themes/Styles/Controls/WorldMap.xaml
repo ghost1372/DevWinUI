@@ -50,13 +50,13 @@
                             <TextBlock x:Name="PART_ToolTipText" Foreground="{ThemeResource ToolTipForeground}" TextWrapping="NoWrap" />
                         </Border>
                         <StackPanel x:Name="PART_ZoomPanel" Margin="12" HorizontalAlignment="Right" VerticalAlignment="Bottom" Spacing="4">
-                            <Button x:Uid="WorldMap_ZoomInButton" x:Name="PART_ZoomInButton" Width="32" Height="32" Padding="0">
+                            <Button x:Name="PART_ZoomInButton" x:Uid="/DevWinUI/Resources/WorldMap_ZoomInButton" Width="32" Height="32" Padding="0">
                                 <FontIcon FontSize="14" Glyph="&#xE710;" />
                             </Button>
-                            <Button x:Uid="WorldMap_ZoomOutButton" x:Name="PART_ZoomOutButton" Width="32" Height="32" Padding="0">
+                            <Button x:Name="PART_ZoomOutButton" x:Uid="/DevWinUI/Resources/WorldMap_ZoomOutButton" Width="32" Height="32" Padding="0">
                                 <FontIcon FontSize="14" Glyph="&#xE738;" />
                             </Button>
-                            <Button x:Uid="WorldMap_ResetButton" x:Name="PART_ResetButton" Width="32" Height="32" Padding="0">
+                            <Button x:Name="PART_ResetButton" x:Uid="/DevWinUI/Resources/WorldMap_ResetButton" Width="32" Height="32" Padding="0">
                                 <FontIcon FontSize="14" Glyph="&#xE80F;" />
                             </Button>
                         </StackPanel>
