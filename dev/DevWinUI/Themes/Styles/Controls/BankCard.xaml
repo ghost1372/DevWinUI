@@ -94,7 +94,7 @@
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel VerticalAlignment="Bottom">
-                                    <TextBlock x:Uid="/DevWinUI/Resources/BankCard_CARDHOLDER" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
+                                    <TextBlock x:Uid="/DevWinUI/Resources/BankCard_CardHolder" FontSize="9" Foreground="{TemplateBinding LabelForeground}" />
                                     <TextBlock x:Name="HolderText" FontSize="14" Foreground="{TemplateBinding Foreground}" TextTrimming="CharacterEllipsis" />
                                 </StackPanel>
 

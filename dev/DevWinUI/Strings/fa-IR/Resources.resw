@@ -186,7 +186,7 @@
   <data name="BackToTop_ReturnToolTipText" xml:space="preserve">
     <value>بازگشت به جایی که بودید</value>
   </data>
-  <data name="BankCard_CARDHOLDER.Text" xml:space="preserve">
+  <data name="BankCard_CardHolder.Text" xml:space="preserve">
     <value>دارنده کارت</value>
   </data>
   <data name="BankCard_CVV2.Text" xml:space="preserve">
@@ -1475,5 +1475,11 @@
   </data>
   <data name="WorldMap_ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>کوچک‌نمایی</value>
+  </data>
+  <data name="City_Lagos" xml:space="preserve">
+    <value>لاگوس</value>
+  </data>
+  <data name="City_Tehran" xml:space="preserve">
+    <value>تهران</value>
   </data>
 </root>
