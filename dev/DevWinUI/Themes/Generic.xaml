@@ -34537,27 +34537,6 @@ Themes\Styles\Controls\WorldMap.xaml
                 </Style>
               </ResourceDictionary>
             </Grid.Resources>
-            <Button x:Uid="StatusCenterButton_ShowStatusCenterButton" x:Name="ShowStatusCenterButton" Padding="0" Style="{StaticResource StatusCenterButtonStyle}" ToolTipService.ToolTip="{Binding Path=(ToolTipService.ToolTip), RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, TargetNullValue=Status center}">
-              <Grid Margin="-16">
-                <Grid Visibility="{Binding ShowProgressRing, RelativeSource={RelativeSource TemplatedParent}, Converter={ThemeResource BoolToVisibilityReConverter}, Mode=OneWay}">
-                  <ContentPresenter Content="{TemplateBinding Icon}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}, Converter={ThemeResource NullToVisibilityConverter}, Mode=OneWay}" />
-                  <local:ThemedIcon x:Name="StatusCenterIcon" Width="16" Height="16" Style="{StaticResource App.ThemedIcons.StatusCenter}" Visibility="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}, Converter={ThemeResource NullToVisibilityReConverter}, Mode=OneWay}" />
-                </Grid>
-                <ProgressRing x:Uid="StatusCenterButton_MedianOperationProgressRing" x:Name="MedianOperationProgressRing" HorizontalAlignment="Center" VerticalAlignment="Center" IsIndeterminate="{Binding IsOperationProgressIndeterminate, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Visibility="{Binding ShowProgressRing, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Value="{Binding AverageOperationProgressValue, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
-                <InfoBadge x:Name="StatusInfoBadge" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding ShowProgressRing, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Value="{Binding InfoBadgeValue, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
-              </Grid>
-              <Button.Flyout>
-                <Flyout x:Uid="StatusCenterButton_StatusCenterFlyout" x:Name="StatusCenterFlyout" Placement="{Binding FlyoutPlacement, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" ShouldConstrainToRootBounds="False">
-                  <Flyout.FlyoutPresenterStyle>
-                    <Style TargetType="FlyoutPresenter">
-                      <Setter Property="Padding" Value="0" />
-                      <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadius}" />
-                    </Style>
-                  </Flyout.FlyoutPresenterStyle>
-                  <local:StatusCenter x:Name="OngoingTasksControl" Width="400" MinHeight="120" MaxHeight="500" IsTabStop="True" />
-                </Flyout>
-              </Button.Flyout>
-            </Button>
             <VisualStateManager.VisualStateGroups>
               <VisualStateGroup x:Name="StatusIconStates">
                 <VisualState x:Name="TasksSuccess">
@@ -34612,6 +34591,27 @@ Themes\Styles\Controls\WorldMap.xaml
                 </VisualState>
               </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
+            <Button x:Name="ShowStatusCenterButton" x:Uid="StatusCenterButton_ShowStatusCenterButton" Padding="0" Style="{StaticResource StatusCenterButtonStyle}" ToolTipService.ToolTip="{Binding Path=(ToolTipService.ToolTip), RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, TargetNullValue=Status center}">
+              <Grid Margin="-16">
+                <Grid Visibility="{Binding ShowProgressRing, RelativeSource={RelativeSource TemplatedParent}, Converter={ThemeResource BoolToVisibilityReConverter}, Mode=OneWay}">
+                  <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Content="{TemplateBinding Icon}" Visibility="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}, Converter={ThemeResource NullToVisibilityConverter}, Mode=OneWay}" />
+                  <local:ThemedIcon x:Name="StatusCenterIcon" Width="16" Height="16" Style="{StaticResource App.ThemedIcons.StatusCenter}" Visibility="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}, Converter={ThemeResource NullToVisibilityReConverter}, Mode=OneWay}" />
+                </Grid>
+                <ProgressRing x:Name="MedianOperationProgressRing" x:Uid="StatusCenterButton_MedianOperationProgressRing" HorizontalAlignment="Center" VerticalAlignment="Center" IsIndeterminate="{Binding IsOperationProgressIndeterminate, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Visibility="{Binding ShowProgressRing, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Value="{Binding AverageOperationProgressValue, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
+                <InfoBadge x:Name="StatusInfoBadge" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding ShowProgressRing, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Value="{Binding InfoBadgeValue, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
+              </Grid>
+              <Button.Flyout>
+                <Flyout x:Name="StatusCenterFlyout" x:Uid="StatusCenterButton_StatusCenterFlyout" ShouldConstrainToRootBounds="False">
+                  <Flyout.FlyoutPresenterStyle>
+                    <Style TargetType="FlyoutPresenter">
+                      <Setter Property="Padding" Value="0" />
+                      <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadius}" />
+                    </Style>
+                  </Flyout.FlyoutPresenterStyle>
+                  <local:StatusCenter x:Name="OngoingTasksControl" Width="400" MinHeight="120" MaxHeight="500" IsTabStop="True" />
+                </Flyout>
+              </Button.Flyout>
+            </Button>
           </Grid>
         </ControlTemplate>
       </Setter.Value>
