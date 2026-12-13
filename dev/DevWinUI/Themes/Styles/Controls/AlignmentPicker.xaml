@@ -102,18 +102,6 @@
 
     <Thickness x:Key="AlignmentPickerCellBorderThemeThickness">1</Thickness>
 
-    <x:String x:Key="AlignmentPickerTopLeftName">Top left</x:String>
-    <x:String x:Key="AlignmentPickerTopCenterName">Top center</x:String>
-    <x:String x:Key="AlignmentPickerTopRightName">Top right</x:String>
-    <x:String x:Key="AlignmentPickerMiddleLeftName">Middle left</x:String>
-    <x:String x:Key="AlignmentPickerCenterName">Center</x:String>
-    <x:String x:Key="AlignmentPickerMiddleRightName">Middle right</x:String>
-    <x:String x:Key="AlignmentPickerBottomLeftName">Bottom left</x:String>
-    <x:String x:Key="AlignmentPickerBottomCenterName">Bottom center</x:String>
-    <x:String x:Key="AlignmentPickerBottomRightName">Bottom right</x:String>
-    <x:String x:Key="AlignmentPickerRowNameFormat">Row {0}</x:String>
-    <x:String x:Key="AlignmentPickerColumnNameFormat">Column {0}</x:String>
-    <x:String x:Key="AlignmentPickerCellNameFormat">Row {0}, column {1}</x:String>
 
     <Style x:Key="DefaultAlignmentPickerCellStyle" TargetType="local:AlignmentPickerCell">
         <Setter Property="Background" Value="{ThemeResource AlignmentPickerCellBackground}" />
@@ -218,18 +206,6 @@
         <Setter Property="CellSize" Value="32" />
         <Setter Property="CellSpacing" Value="4" />
         <Setter Property="CellCornerRadius" Value="6" />
-        <Setter Property="TopLeftName" Value="{ThemeResource AlignmentPickerTopLeftName}" />
-        <Setter Property="TopCenterName" Value="{ThemeResource AlignmentPickerTopCenterName}" />
-        <Setter Property="TopRightName" Value="{ThemeResource AlignmentPickerTopRightName}" />
-        <Setter Property="MiddleLeftName" Value="{ThemeResource AlignmentPickerMiddleLeftName}" />
-        <Setter Property="CenterName" Value="{ThemeResource AlignmentPickerCenterName}" />
-        <Setter Property="MiddleRightName" Value="{ThemeResource AlignmentPickerMiddleRightName}" />
-        <Setter Property="BottomLeftName" Value="{ThemeResource AlignmentPickerBottomLeftName}" />
-        <Setter Property="BottomCenterName" Value="{ThemeResource AlignmentPickerBottomCenterName}" />
-        <Setter Property="BottomRightName" Value="{ThemeResource AlignmentPickerBottomRightName}" />
-        <Setter Property="RowNameFormat" Value="{ThemeResource AlignmentPickerRowNameFormat}" />
-        <Setter Property="ColumnNameFormat" Value="{ThemeResource AlignmentPickerColumnNameFormat}" />
-        <Setter Property="CellNameFormat" Value="{ThemeResource AlignmentPickerCellNameFormat}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:AlignmentPicker">

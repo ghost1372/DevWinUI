@@ -125,7 +125,7 @@ public sealed partial class MagicKeyboard : Control
             ReleaseStaleKeys();
         };
 
-        AutomationProperties.SetName(this, "Keyboard");
+        AutomationProperties.SetName(this, Strings.MagicKeyboard_Name.GetLocalized());
 
         Loaded += (_, _) =>
         {

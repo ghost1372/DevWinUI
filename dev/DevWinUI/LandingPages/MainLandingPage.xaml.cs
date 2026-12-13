@@ -10,7 +10,7 @@ public sealed partial class MainLandingPage : ItemsPageBase
     }
 
     public static readonly DependencyProperty PreviewGroupTextProperty =
-        DependencyProperty.Register(nameof(PreviewGroupText), typeof(string), typeof(MainLandingPage), new PropertyMetadata("Preview"));
+        DependencyProperty.Register(nameof(PreviewGroupText), typeof(string), typeof(MainLandingPage), new PropertyMetadata(Strings.MainLandingPage_PreviewGroupText.GetLocalized()));
 
     public string UpdatedGroupText
     {
@@ -19,7 +19,7 @@ public sealed partial class MainLandingPage : ItemsPageBase
     }
 
     public static readonly DependencyProperty UpdatedGroupTextProperty =
-        DependencyProperty.Register(nameof(UpdatedGroupText), typeof(string), typeof(MainLandingPage), new PropertyMetadata("Recently updated"));
+        DependencyProperty.Register(nameof(UpdatedGroupText), typeof(string), typeof(MainLandingPage), new PropertyMetadata(Strings.MainLandingPage_UpdatedGroupText.GetLocalized()));
 
     public string NewGroupText
     {
@@ -28,7 +28,7 @@ public sealed partial class MainLandingPage : ItemsPageBase
     }
 
     public static readonly DependencyProperty NewGroupTextProperty =
-        DependencyProperty.Register(nameof(NewGroupText), typeof(string), typeof(MainLandingPage), new PropertyMetadata("Recently added"));
+        DependencyProperty.Register(nameof(NewGroupText), typeof(string), typeof(MainLandingPage), new PropertyMetadata(Strings.MainLandingPage_NewGroupText.GetLocalized()));
 
     public object HeaderContent
     {

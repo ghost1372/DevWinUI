@@ -6,8 +6,6 @@
     <Style BasedOn="{StaticResource DefaultHorizontalScrollContainerStyle}" TargetType="local:HorizontalScrollContainer" />
 
     <Style x:Key="DefaultHorizontalScrollContainerStyle" TargetType="local:HorizontalScrollContainer">
-        <Setter Property="ScrollBackButtonToolTipText" Value="Scroll left" />
-        <Setter Property="ScrollForwardButtonToolTipText" Value="Scroll right" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:HorizontalScrollContainer">

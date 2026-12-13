@@ -50,7 +50,7 @@ public sealed partial class MinimapScrollViewer
         {
             var firstVisible = (int)Math.Floor((top - _padTop) / _lineHeight) + 1;
             var lastVisible = (int)Math.Ceiling((top + height - _padTop) / _lineHeight);
-            _badgeText.Text = $"Ln {Math.Max(firstVisible, 1)}\u2013{Math.Min(lastVisible, _lines.Length)}";
+            _badgeText.Text = Strings.Minimap_LineRangeFormat.GetLocalized(Math.Max(firstVisible, 1), Math.Min(lastVisible, _lines.Length));
             VisualStateManager.GoToState(this, "BadgeVisible", false);
         }
         else

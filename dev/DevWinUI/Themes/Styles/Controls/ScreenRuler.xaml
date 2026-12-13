@@ -164,7 +164,7 @@
                                         <TextBlock x:Name="PART_PrimaryText" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" />
                                         <TextBlock x:Name="SeparatorText" Margin="6,0" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipSecondaryForegroundBrush}" Text="&#215;" />
                                         <TextBlock x:Name="PART_SecondaryText" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" />
-                                        <TextBlock x:Name="PART_UnitText" Margin="4,0,0,0" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" Text="px" />
+                                        <TextBlock x:Uid="ScreenRuler_UnitText" x:Name="PART_UnitText" Margin="4,0,0,0" FontSize="14" Foreground="{ThemeResource ScreenRulerTooltipForegroundBrush}" />
                                     </StackPanel>
                                 </Border>
                             </Canvas>
@@ -172,20 +172,20 @@
 
                         <Border x:Name="Toolbar" Margin="0,24,0,0" Padding="4" HorizontalAlignment="Center" VerticalAlignment="Top" Background="{ThemeResource ScreenRulerToolbarBackgroundBrush}" BorderBrush="{ThemeResource ScreenRulerToolbarBorderBrush}" BorderThickness="1" CornerRadius="{ThemeResource OverlayCornerRadius}" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal" Spacing="2">
-                                <ToggleButton x:Name="PART_BoundsButton" Style="{StaticResource ScreenRulerToggleButtonStyle}" ToolTipService.ToolTip="Bounds">
+                                <ToggleButton x:Uid="ScreenRuler_BoundsButton" x:Name="PART_BoundsButton" Style="{StaticResource ScreenRulerToggleButtonStyle}">
                                     <PathIcon Data="M0,0 H13 V13 H0 Z M1,1 V12 H12 V1 Z" />
                                 </ToggleButton>
-                                <ToggleButton x:Name="PART_SpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}" ToolTipService.ToolTip="Spacing">
+                                <ToggleButton x:Uid="ScreenRuler_SpacingButton" x:Name="PART_SpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}">
                                     <PathIcon Data="M1,6 H7 V7 H1 Z M7,6 H12 V7 H7 Z M6,1 H7 V6 H6 Z M6,7 H7 V12 H6 Z M0,3 H1 V10 H0 Z M12,3 H13 V10 H12 Z M3,0 H10 V1 H3 Z M3,12 H10 V13 H3 Z" />
                                 </ToggleButton>
-                                <ToggleButton x:Name="PART_HorizontalSpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}" ToolTipService.ToolTip="Horizontal spacing">
+                                <ToggleButton x:Uid="ScreenRuler_HorizontalSpacingButton" x:Name="PART_HorizontalSpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}">
                                     <PathIcon Data="M1,3 H12 V4 H1 Z M0,0 H1 V7 H0 Z M12,0 H13 V7 H12 Z" />
                                 </ToggleButton>
-                                <ToggleButton x:Name="PART_VerticalSpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}" ToolTipService.ToolTip="Vertical spacing">
+                                <ToggleButton x:Uid="ScreenRuler_VerticalSpacingButton" x:Name="PART_VerticalSpacingButton" Style="{StaticResource ScreenRulerToggleButtonStyle}">
                                     <PathIcon Data="M3,1 H4 V12 H3 Z M0,0 H7 V1 H0 Z M0,12 H7 V13 H0 Z" />
                                 </ToggleButton>
                                 <Rectangle Width="1" Margin="4,6" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
-                                <Button x:Name="PART_CloseButton" Style="{StaticResource ScreenRulerButtonStyle}" ToolTipService.ToolTip="Close (Esc)">
+                                <Button x:Uid="ScreenRuler_CloseButton" x:Name="PART_CloseButton" Style="{StaticResource ScreenRulerButtonStyle}">
                                     <FontIcon FontSize="12" Glyph="&#xE711;" />
                                 </Button>
                             </StackPanel>

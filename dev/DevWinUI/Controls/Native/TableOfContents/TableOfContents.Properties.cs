@@ -94,7 +94,7 @@ public sealed partial class TableOfContents
     }
 
     public static readonly DependencyProperty LabelProperty =
-        DependencyProperty.Register(nameof(Label), typeof(string), typeof(TableOfContents), new PropertyMetadata("On this page"));
+        DependencyProperty.Register(nameof(Label), typeof(string), typeof(TableOfContents), new PropertyMetadata(Strings.TableOfContents_Label.GetLocalized()));
 
     public Style? LinkStyle
     {

@@ -467,7 +467,7 @@ public sealed partial class VisualStepper : Control
         {
             _rows[i].Root.Opacity = i == active ? 1.0 : InactiveStepOpacity;
             _rows[i].Fill.ScaleY = i < active ? 1 : 0;
-            AutomationProperties.SetItemStatus(_rows[i].Root, i == active ? "current" : string.Empty);
+            AutomationProperties.SetItemStatus(_rows[i].Root, i == active ? Strings.Common_Current.GetLocalized() : string.Empty);
         }
 
         if (!_loaded || active < 0 || active >= _rows.Count) return;

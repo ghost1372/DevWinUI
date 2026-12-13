@@ -17,7 +17,7 @@ public partial class BaseShortcut : Control
     }
 
     public static readonly DependencyProperty TitleProperty =
-        DependencyProperty.Register(nameof(Title), typeof(object), typeof(BaseShortcut), new PropertyMetadata("Press a combination of keys to change this shortcut", OnPropertyChanged));
+        DependencyProperty.Register(nameof(Title), typeof(object), typeof(BaseShortcut), new PropertyMetadata(Strings.BaseShortcut_Title.GetLocalized(), OnPropertyChanged));
 
     public DataTemplate TitleTemplate
     {
@@ -54,7 +54,7 @@ public partial class BaseShortcut : Control
     }
 
     public static readonly DependencyProperty ErrorTitleProperty =
-        DependencyProperty.Register(nameof(ErrorTitle), typeof(string), typeof(BaseShortcut), new PropertyMetadata("Invalid shortcut", OnPropertyChanged));
+        DependencyProperty.Register(nameof(ErrorTitle), typeof(string), typeof(BaseShortcut), new PropertyMetadata(Strings.BaseShortcut_ErrorTitle.GetLocalized(), OnPropertyChanged));
     public string ErrorToolTip
     {
         get { return (string)GetValue(ErrorToolTipProperty); }
@@ -80,7 +80,7 @@ public partial class BaseShortcut : Control
     }
 
     public static readonly DependencyProperty WarningTitleProperty =
-        DependencyProperty.Register(nameof(WarningTitle), typeof(string), typeof(BaseShortcut), new PropertyMetadata("Possible shortcut interference with Alt Gr", OnPropertyChanged));
+        DependencyProperty.Register(nameof(WarningTitle), typeof(string), typeof(BaseShortcut), new PropertyMetadata(Strings.BaseShortcut_WarningTitle.GetLocalized(), OnPropertyChanged));
 
     public string WarningToolTip
     {
@@ -89,7 +89,7 @@ public partial class BaseShortcut : Control
     }
 
     public static readonly DependencyProperty WarningToolTipProperty =
-        DependencyProperty.Register(nameof(WarningToolTip), typeof(string), typeof(BaseShortcut), new PropertyMetadata("Shortcuts with **Ctrl** and **Alt** may remove functionality from some international keyboards, because **Ctrl** + **Alt** = **Alt Gr** in those keyboards.", OnPropertyChanged));
+        DependencyProperty.Register(nameof(WarningToolTip), typeof(string), typeof(BaseShortcut), new PropertyMetadata(Strings.BaseShortcut_WarningToolTip.GetLocalized(), OnPropertyChanged));
     public bool IsInfo
     {
         get { return (bool)GetValue(IsInfoProperty); }
@@ -106,7 +106,7 @@ public partial class BaseShortcut : Control
     }
 
     public static readonly DependencyProperty InfoTitleProperty =
-        DependencyProperty.Register(nameof(InfoTitle), typeof(string), typeof(BaseShortcut), new PropertyMetadata("Only shortcuts that start with Windows key, Ctrl, Alt or Shift are valid.", OnPropertyChanged));
+        DependencyProperty.Register(nameof(InfoTitle), typeof(string), typeof(BaseShortcut), new PropertyMetadata(Strings.BaseShortcut_InfoTitle.GetLocalized(), OnPropertyChanged));
 
     public string InfoToolTip
     {

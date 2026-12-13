@@ -243,7 +243,7 @@ public partial class StreamGraph
     }
 
     public static readonly DependencyProperty ShareFormatProperty =
-        DependencyProperty.Register(nameof(ShareFormat), typeof(string), typeof(StreamGraph), new PropertyMetadata("{0:P0} of total"));
+        DependencyProperty.Register(nameof(ShareFormat), typeof(string), typeof(StreamGraph), new PropertyMetadata(Strings.StreamGraph_ShareFormat.GetLocalized()));
 
     public StreamGraphSeries? SelectedSeries
     {

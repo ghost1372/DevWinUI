@@ -173,7 +173,7 @@ public partial class AlignmentPicker
     }
 
     public static readonly DependencyProperty TopLeftNameProperty =
-        DependencyProperty.Register(nameof(TopLeftName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(string.Empty, OnCellNameChanged));
+        DependencyProperty.Register(nameof(TopLeftName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(Strings.AlignmentPicker_TopLeftName.GetLocalized(), OnCellNameChanged));
 
     public string TopCenterName
     {
@@ -182,7 +182,7 @@ public partial class AlignmentPicker
     }
 
     public static readonly DependencyProperty TopCenterNameProperty =
-        DependencyProperty.Register(nameof(TopCenterName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(string.Empty, OnCellNameChanged));
+        DependencyProperty.Register(nameof(TopCenterName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(Strings.AlignmentPicker_TopCenterName.GetLocalized(), OnCellNameChanged));
 
     public string TopRightName
     {
@@ -191,7 +191,7 @@ public partial class AlignmentPicker
     }
 
     public static readonly DependencyProperty TopRightNameProperty =
-        DependencyProperty.Register(nameof(TopRightName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(string.Empty, OnCellNameChanged));
+        DependencyProperty.Register(nameof(TopRightName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(Strings.AlignmentPicker_TopRightName.GetLocalized(), OnCellNameChanged));
 
     public string MiddleLeftName
     {
@@ -200,7 +200,7 @@ public partial class AlignmentPicker
     }
 
     public static readonly DependencyProperty MiddleLeftNameProperty =
-        DependencyProperty.Register(nameof(MiddleLeftName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(string.Empty, OnCellNameChanged));
+        DependencyProperty.Register(nameof(MiddleLeftName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(Strings.AlignmentPicker_MiddleLeftName.GetLocalized(), OnCellNameChanged));
 
     public string CenterName
     {
@@ -209,7 +209,7 @@ public partial class AlignmentPicker
     }
 
     public static readonly DependencyProperty CenterNameProperty =
-        DependencyProperty.Register(nameof(CenterName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(string.Empty, OnCellNameChanged));
+        DependencyProperty.Register(nameof(CenterName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(Strings.AlignmentPicker_CenterName.GetLocalized(), OnCellNameChanged));
 
     public string MiddleRightName
     {
@@ -218,7 +218,7 @@ public partial class AlignmentPicker
     }
 
     public static readonly DependencyProperty MiddleRightNameProperty =
-        DependencyProperty.Register(nameof(MiddleRightName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(string.Empty, OnCellNameChanged));
+        DependencyProperty.Register(nameof(MiddleRightName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(Strings.AlignmentPicker_MiddleRightName.GetLocalized(), OnCellNameChanged));
 
     public string BottomLeftName
     {
@@ -227,7 +227,7 @@ public partial class AlignmentPicker
     }
 
     public static readonly DependencyProperty BottomLeftNameProperty =
-        DependencyProperty.Register(nameof(BottomLeftName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(string.Empty, OnCellNameChanged));
+        DependencyProperty.Register(nameof(BottomLeftName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(Strings.AlignmentPicker_BottomLeftName.GetLocalized(), OnCellNameChanged));
 
     public string BottomCenterName
     {
@@ -236,7 +236,7 @@ public partial class AlignmentPicker
     }
 
     public static readonly DependencyProperty BottomCenterNameProperty =
-        DependencyProperty.Register(nameof(BottomCenterName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(string.Empty, OnCellNameChanged));
+        DependencyProperty.Register(nameof(BottomCenterName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(Strings.AlignmentPicker_BottomCenterName.GetLocalized(), OnCellNameChanged));
 
     public string BottomRightName
     {
@@ -245,7 +245,7 @@ public partial class AlignmentPicker
     }
 
     public static readonly DependencyProperty BottomRightNameProperty =
-        DependencyProperty.Register(nameof(BottomRightName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(string.Empty, OnCellNameChanged));
+        DependencyProperty.Register(nameof(BottomRightName), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(Strings.AlignmentPicker_BottomRightName.GetLocalized(), OnCellNameChanged));
 
     public string RowNameFormat
     {
@@ -254,7 +254,7 @@ public partial class AlignmentPicker
     }
 
     public static readonly DependencyProperty RowNameFormatProperty =
-        DependencyProperty.Register(nameof(RowNameFormat), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(string.Empty, OnCellNameChanged));
+        DependencyProperty.Register(nameof(RowNameFormat), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(Strings.AlignmentPicker_RowNameFormat.GetLocalized(), OnCellNameChanged));
 
     public string ColumnNameFormat
     {
@@ -263,7 +263,7 @@ public partial class AlignmentPicker
     }
 
     public static readonly DependencyProperty ColumnNameFormatProperty =
-        DependencyProperty.Register(nameof(ColumnNameFormat), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(string.Empty, OnCellNameChanged));
+        DependencyProperty.Register(nameof(ColumnNameFormat), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(Strings.AlignmentPicker_ColumnNameFormat.GetLocalized(), OnCellNameChanged));
 
     public string CellNameFormat
     {
@@ -272,7 +272,7 @@ public partial class AlignmentPicker
     }
 
     public static readonly DependencyProperty CellNameFormatProperty =
-        DependencyProperty.Register(nameof(CellNameFormat), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(string.Empty, OnCellNameChanged));
+        DependencyProperty.Register(nameof(CellNameFormat), typeof(string), typeof(AlignmentPicker), new PropertyMetadata(Strings.AlignmentPicker_CellNameFormat.GetLocalized(), OnCellNameChanged));
 
     private static void OnCellNameChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {

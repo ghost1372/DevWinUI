@@ -64,11 +64,11 @@ public sealed partial class KeyframeTimelineAutomationPeer(KeyframeTimeline owne
 
     protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Custom;
 
-    protected override string GetLocalizedControlTypeCore() => "timeline";
+    protected override string GetLocalizedControlTypeCore() => Strings.KeyframeTimeline_ControlType.GetLocalized();
 
     protected override string GetNameCore()
     {
         var name = base.GetNameCore();
-        return string.IsNullOrEmpty(name) ? "Keyframe timeline" : name;
+        return string.IsNullOrEmpty(name) ? Strings.KeyframeTimeline_Name.GetLocalized() : name;
     }
 }

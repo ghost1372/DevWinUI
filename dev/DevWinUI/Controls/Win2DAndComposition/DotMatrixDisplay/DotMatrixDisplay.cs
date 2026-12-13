@@ -401,7 +401,7 @@ public sealed partial class DotMatrixDisplay : Control
             _message = _bitmapColumns;
             _colorArgb = new int[_bitmapColumns.Length];
             _pixelArgb = _bitmapPixels;
-            PlainText = "Bitmap";
+            PlainText = Strings.DotMatrixDisplay_Bitmap.GetLocalized();
             return;
         }
 

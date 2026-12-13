@@ -149,8 +149,8 @@ public static partial class LyricDataExtensions
             {
                 StartMs = 0,
                 EndMs = (int)TimeSpan.FromMinutes(99).TotalMilliseconds,
-                PrimaryText = "Not Found",
-                PrimarySyllables = [new BaseLyric { Text = "Not Found", StartMs = 0, EndMs = (int)TimeSpan.FromMinutes(99).TotalMilliseconds }],
+                PrimaryText = Strings.Lyrics_NotFound.GetLocalized(),
+                PrimarySyllables = [new BaseLyric { Text = Strings.Lyrics_NotFound.GetLocalized(), StartMs = 0, EndMs = (int)TimeSpan.FromMinutes(99).TotalMilliseconds }],
             }]);
         }
 

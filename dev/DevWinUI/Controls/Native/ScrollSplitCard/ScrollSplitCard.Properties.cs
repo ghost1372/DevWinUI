@@ -54,7 +54,7 @@ public sealed partial class ScrollSplitCard
     }
 
     public static readonly DependencyProperty HintProperty =
-        DependencyProperty.Register(nameof(Hint), typeof(string), typeof(ScrollSplitCard), new PropertyMetadata("Scroll", (d, _) => ((ScrollSplitCard)d).UpdateTexts()));
+        DependencyProperty.Register(nameof(Hint), typeof(string), typeof(ScrollSplitCard), new PropertyMetadata(Strings.ScrollSplitCard_Hint.GetLocalized(), (d, _) => ((ScrollSplitCard)d).UpdateTexts()));
 
     public string EndLabel
     {
@@ -72,7 +72,7 @@ public sealed partial class ScrollSplitCard
     }
 
     public static readonly DependencyProperty LabelProperty =
-        DependencyProperty.Register(nameof(Label), typeof(string), typeof(ScrollSplitCard), new PropertyMetadata("Scroll split card", (d, _) => ((ScrollSplitCard)d).UpdateAutomation()));
+        DependencyProperty.Register(nameof(Label), typeof(string), typeof(ScrollSplitCard), new PropertyMetadata(Strings.ScrollSplitCard_Label.GetLocalized(), (d, _) => ((ScrollSplitCard)d).UpdateAutomation()));
 
     public bool IsAnimationEnabled
     {

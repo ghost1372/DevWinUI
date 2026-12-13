@@ -36,7 +36,7 @@
 
                                 <local:ToolbarSeparator />
 
-                                <local:ToolbarButton MinWidth="40" MinHeight="32" IconSize="16" Label="Overflow Button" ThemedIcon="{StaticResource App.ThemedIcons.More}" />
+                                <local:ToolbarButton x:Uid="Toolbar_OverflowButton" MinWidth="40" MinHeight="32" IconSize="16" ThemedIcon="{StaticResource App.ThemedIcons.More}" />
 
                             </StackPanel>
                         </Grid>

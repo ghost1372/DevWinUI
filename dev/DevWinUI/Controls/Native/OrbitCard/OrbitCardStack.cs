@@ -343,7 +343,7 @@ public sealed partial class OrbitCardStack : Control
             Canvas.SetZIndex(card, z);
             card.IsTabStop = i == a;
             card.LinkTabStop = open && i == a;
-            AutomationProperties.SetItemStatus(card, i == a ? "current" : string.Empty);
+            AutomationProperties.SetItemStatus(card, i == a ? Strings.Common_Current.GetLocalized() : string.Empty);
             Tween(card, pose, animate);
         }
     }

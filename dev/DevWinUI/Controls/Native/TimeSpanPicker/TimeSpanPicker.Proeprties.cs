@@ -54,7 +54,7 @@ public partial class TimeSpanPicker
     }
 
     public static readonly DependencyProperty PlaceholderTextProperty =
-        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(TimeSpanPicker), new PropertyMetadata("Select a duration", OnDisplayPropertyChanged));
+        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(TimeSpanPicker), new PropertyMetadata(Strings.TimeSpanPicker_PlaceholderText.GetLocalized(), OnDisplayPropertyChanged));
 
     public string DisplayText
     {
@@ -189,7 +189,7 @@ public partial class TimeSpanPicker
     }
 
     public static readonly DependencyProperty DaysHeaderProperty =
-        DependencyProperty.Register(nameof(DaysHeader), typeof(string), typeof(TimeSpanPicker), new PropertyMetadata("days"));
+        DependencyProperty.Register(nameof(DaysHeader), typeof(string), typeof(TimeSpanPicker), new PropertyMetadata(Strings.TimeSpanPicker_DaysHeader.GetLocalized()));
 
     public string HoursHeader
     {
@@ -198,7 +198,7 @@ public partial class TimeSpanPicker
     }
 
     public static readonly DependencyProperty HoursHeaderProperty =
-        DependencyProperty.Register(nameof(HoursHeader), typeof(string), typeof(TimeSpanPicker), new PropertyMetadata("hours"));
+        DependencyProperty.Register(nameof(HoursHeader), typeof(string), typeof(TimeSpanPicker), new PropertyMetadata(Strings.TimeSpanPicker_HoursHeader.GetLocalized()));
 
     public string MinutesHeader
     {
@@ -207,7 +207,7 @@ public partial class TimeSpanPicker
     }
 
     public static readonly DependencyProperty MinutesHeaderProperty =
-        DependencyProperty.Register(nameof(MinutesHeader), typeof(string), typeof(TimeSpanPicker), new PropertyMetadata("min"));
+        DependencyProperty.Register(nameof(MinutesHeader), typeof(string), typeof(TimeSpanPicker), new PropertyMetadata(Strings.TimeSpanPicker_MinutesHeader.GetLocalized()));
 
     public string SecondsHeader
     {
@@ -216,7 +216,7 @@ public partial class TimeSpanPicker
     }
 
     public static readonly DependencyProperty SecondsHeaderProperty =
-        DependencyProperty.Register(nameof(SecondsHeader), typeof(string), typeof(TimeSpanPicker), new PropertyMetadata("sec"));
+        DependencyProperty.Register(nameof(SecondsHeader), typeof(string), typeof(TimeSpanPicker), new PropertyMetadata(Strings.TimeSpanPicker_SecondsHeader.GetLocalized()));
 
     public string MillisecondsHeader
     {
@@ -225,5 +225,5 @@ public partial class TimeSpanPicker
     }
 
     public static readonly DependencyProperty MillisecondsHeaderProperty =
-        DependencyProperty.Register(nameof(MillisecondsHeader), typeof(string), typeof(TimeSpanPicker), new PropertyMetadata("ms"));
+        DependencyProperty.Register(nameof(MillisecondsHeader), typeof(string), typeof(TimeSpanPicker), new PropertyMetadata(Strings.TimeSpanPicker_MillisecondsHeader.GetLocalized()));
 }

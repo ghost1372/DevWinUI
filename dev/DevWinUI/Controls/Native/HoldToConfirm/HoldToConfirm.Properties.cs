@@ -12,7 +12,7 @@ public sealed partial class HoldToConfirm
     }
 
     public static readonly DependencyProperty LabelProperty =
-        DependencyProperty.Register(nameof(Label), typeof(string), typeof(HoldToConfirm), new PropertyMetadata("Hold to confirm", OnTextChanged));
+        DependencyProperty.Register(nameof(Label), typeof(string), typeof(HoldToConfirm), new PropertyMetadata(Strings.HoldToConfirm_Label.GetLocalized(), OnTextChanged));
 
     public string ConfirmedLabel
     {
@@ -21,7 +21,7 @@ public sealed partial class HoldToConfirm
     }
 
     public static readonly DependencyProperty ConfirmedLabelProperty =
-        DependencyProperty.Register(nameof(ConfirmedLabel), typeof(string), typeof(HoldToConfirm), new PropertyMetadata("Confirmed", OnTextChanged));
+        DependencyProperty.Register(nameof(ConfirmedLabel), typeof(string), typeof(HoldToConfirm), new PropertyMetadata(Strings.HoldToConfirm_ConfirmedLabel.GetLocalized(), OnTextChanged));
 
     public HoldToConfirmKind Kind
     {

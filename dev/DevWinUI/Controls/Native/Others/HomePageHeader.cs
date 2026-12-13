@@ -63,7 +63,7 @@ public partial class HomePageHeader : Control
     }
 
     public static readonly DependencyProperty HeaderTextProperty =
-        DependencyProperty.Register(nameof(HeaderText), typeof(string), typeof(HomePageHeader), new PropertyMetadata("All"));
+        DependencyProperty.Register(nameof(HeaderText), typeof(string), typeof(HomePageHeader), new PropertyMetadata(Strings.HomePageHeader_HeaderText.GetLocalized()));
 
     public string HeaderImage
     {

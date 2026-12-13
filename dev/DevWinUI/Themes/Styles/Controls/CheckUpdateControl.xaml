@@ -6,10 +6,6 @@
     <Style BasedOn="{StaticResource DefaultCheckUpdateControlStyle}" TargetType="local:CheckUpdateControl" />
 
     <Style x:Key="DefaultCheckUpdateControlStyle" TargetType="local:CheckUpdateControl">
-        <Setter Property="LastUpdateCheckTitle" Value="Last checked: " />
-        <Setter Property="UpdateNotAvailableTitle" Value="You're up to date" />
-        <Setter Property="UpdateAvailableTitle" Value="Update Available" />
-        <Setter Property="UpdateAvailableVersionTitle" Value="Version" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:CheckUpdateControl">

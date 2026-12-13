@@ -51,7 +51,7 @@ public sealed partial class DonutChart : Control
     public DonutChart()
     {
         DefaultStyleKey = typeof(DonutChart);
-        AutomationProperties.SetName(this, "Donut chart");
+        AutomationProperties.SetName(this, Strings.DonutChart_Name.GetLocalized());
 
         Loaded += (_, _) =>
         {

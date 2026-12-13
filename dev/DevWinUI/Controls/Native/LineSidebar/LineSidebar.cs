@@ -247,7 +247,7 @@ public sealed partial class LineSidebar : Control
         foreach (var n in _nodes)
         {
             if (!n.IsTick)
-                AutomationProperties.SetItemStatus(n.Row, n.ItemIndex == active ? "Selected" : "");
+                AutomationProperties.SetItemStatus(n.Row, n.ItemIndex == active ? Strings.Common_Selected.GetLocalized() : "");
         }
     }
 

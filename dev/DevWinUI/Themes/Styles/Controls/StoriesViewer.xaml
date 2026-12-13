@@ -213,7 +213,7 @@
 
                                     <ContentPresenter x:Name="PART_Header" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" Content="{TemplateBinding HeaderContent}" />
 
-                                    <Button x:Name="PART_CloseButton" Grid.Column="1" VerticalAlignment="Center" AutomationProperties.Name="Close" Style="{StaticResource StoriesViewerCloseButtonStyle}" />
+                                    <Button x:Uid="StoriesViewer_CloseButton" x:Name="PART_CloseButton" Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource StoriesViewerCloseButtonStyle}" />
                                 </Grid>
 
                                 <TextBlock x:Name="PART_Caption" Grid.Row="3" Margin="4,0,4,8" FontSize="16" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" TextWrapping="Wrap" Visibility="Collapsed" />

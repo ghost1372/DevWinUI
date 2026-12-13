@@ -146,7 +146,7 @@ public sealed partial class StatusCenterItem : INotifyPropertyChanged
 
 	public GraphState SpeedGraphState => IsPaused ? GraphState.Warning : GraphState.Normal;
 
-	public string PauseButtonText => IsPaused ? "Resume" : "Pause";
+	public string PauseButtonText => IsPaused ? Strings.StatusCenterItem_Resume.GetLocalized() : Strings.StatusCenterItem_Pause.GetLocalized();
 
 	public string PauseButtonIconGlyph => IsPaused ? "\uE768" : "\uE769";
 
@@ -460,11 +460,11 @@ public sealed partial class StatusCenterItem : INotifyPropertyChanged
 	private void UpdateSpeedText(StatusCenterItemProgressModel value)
 		=> SpeedText = (value.TotalSize, value.ItemsCount, value.ProcessedSize, value.ProcessedItemsCount) switch
 		{
-			(not 0, _, _, _) => $"{value.ProcessingSizeSpeed.ToSizeString(_viewModel.SizeUnitFormat)}/s",
-			(0, not 0, _, _) => $"{value.ProcessingItemsCountSpeed:0} items/s",
-			(_, _, not 0, _) => $"{value.ProcessingSizeSpeed.ToSizeString(_viewModel.SizeUnitFormat)}/s",
-			(_, _, _, not 0) => $"{value.ProcessingItemsCountSpeed:0} items/s",
-			_ => "N/A",
+			(not 0, _, _, _) => Strings.StatusCenterItem_PerSecondFormat.GetLocalized(value.ProcessingSizeSpeed.ToSizeString(_viewModel.SizeUnitFormat)),
+			(0, not 0, _, _) => Strings.StatusCenterItem_ItemsPerSecondFormat.GetLocalized(value.ProcessingItemsCountSpeed),
+			(_, _, not 0, _) => Strings.StatusCenterItem_PerSecondFormat.GetLocalized(value.ProcessingSizeSpeed.ToSizeString(_viewModel.SizeUnitFormat)),
+			(_, _, _, not 0) => Strings.StatusCenterItem_ItemsPerSecondFormat.GetLocalized(value.ProcessingItemsCountSpeed),
+			_ => Strings.StatusCenterItem_NotAvailable.GetLocalized(),
 		};
 
 	public async Task ExecutePauseCommandAsync()
@@ -488,7 +488,7 @@ public sealed partial class StatusCenterItem : INotifyPropertyChanged
 			IsCancelable = false;
 			IsExpanded = false;
 			IsSpeedAndProgressAvailable = false;
-			Header = $"Canceling - {Header}";
+			Header = Strings.StatusCenterItem_CancelingFormat.GetLocalized(Header);
 		}
 	}
 

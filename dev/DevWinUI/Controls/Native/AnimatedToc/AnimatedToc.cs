@@ -424,7 +424,7 @@ public sealed partial class AnimatedToc : Control
     private void SetSelected(int index, bool selected)
     {
         ApplyStyle(_labels[index], selected ? _selectedLabelStyle : _labelStyle);
-        AutomationProperties.SetItemStatus(_buttons[index], selected ? "Current" : string.Empty);
+        AutomationProperties.SetItemStatus(_buttons[index], selected ? Strings.Common_CurrentTitle.GetLocalized() : string.Empty);
     }
 
     private void StartRendering()

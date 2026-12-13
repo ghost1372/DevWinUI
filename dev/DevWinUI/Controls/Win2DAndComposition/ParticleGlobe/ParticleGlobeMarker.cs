@@ -29,9 +29,9 @@ public sealed partial class ParticleGlobeMarker
 
     public static ObservableCollection<ParticleGlobeMarker> CreateDefaults() => new()
     {
-        new(40.7, -74.0, "New York"),   new(51.5, -0.1, "London"),     new(50.1, 8.7, "Frankfurt"),   new(35.7, 139.7, "Tokyo"),
-        new(-33.9, 151.2, "Sydney"),    new(-23.5, -46.6, "São Paulo"), new(-33.9, 18.4, "Cape Town"), new(19.1, 72.9, "Mumbai"),
-        new(1.35, 103.8, "Singapore"),  new(25.2, 55.3, "Dubai"),      new(34.0, -118.2, "Los Angeles"), new(55.8, 37.6, "Moscow"),
+        new(40.7, -74.0, Strings.City_NewYork.GetLocalized()),   new(51.5, -0.1, Strings.City_London.GetLocalized()),     new(50.1, 8.7, Strings.City_Frankfurt.GetLocalized()),   new(35.7, 139.7, Strings.City_Tokyo.GetLocalized()),
+        new(-33.9, 151.2, Strings.City_Sydney.GetLocalized()),    new(-23.5, -46.6, Strings.City_SaoPaulo.GetLocalized()), new(-33.9, 18.4, Strings.City_CapeTown.GetLocalized()), new(19.1, 72.9, Strings.City_Mumbai.GetLocalized()),
+        new(1.35, 103.8, Strings.City_Singapore.GetLocalized()),  new(25.2, 55.3, Strings.City_Dubai.GetLocalized()),      new(34.0, -118.2, Strings.City_LosAngeles.GetLocalized()), new(55.8, 37.6, Strings.City_Moscow.GetLocalized()),
         new(6.5, 3.4, "Lagos"),
                 new(35.69, 51.39, "Tehran"),
     };

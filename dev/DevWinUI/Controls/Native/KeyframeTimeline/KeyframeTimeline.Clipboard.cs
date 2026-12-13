@@ -203,15 +203,15 @@ public sealed partial class KeyframeTimeline
         var flyout = new MenuFlyout();
         flyout.Opening += ThumbFlyout_Opening;
 
-        _pasteItem = CreateMenuItem("Paste at playhead", "Ctrl+V", (_, _) => PasteKeyframes());
+        _pasteItem = CreateMenuItem(Strings.KeyframeTimeline_PasteAtPlayhead.GetLocalized(), "Ctrl+V", (_, _) => PasteKeyframes());
 
-        flyout.Items.Add(CreateMenuItem("Delete", "Del", (_, _) => RemoveSelectedKeyframes()));
-        flyout.Items.Add(CreateMenuItem("Duplicate", "Ctrl+D", (_, _) => DuplicateSelectedKeyframes()));
-        flyout.Items.Add(CreateMenuItem("Copy", "Ctrl+C", (_, _) => CopySelectedKeyframes()));
+        flyout.Items.Add(CreateMenuItem(Strings.KeyframeTimeline_Delete.GetLocalized(), "Del", (_, _) => RemoveSelectedKeyframes()));
+        flyout.Items.Add(CreateMenuItem(Strings.KeyframeTimeline_Duplicate.GetLocalized(), "Ctrl+D", (_, _) => DuplicateSelectedKeyframes()));
+        flyout.Items.Add(CreateMenuItem(Strings.KeyframeTimeline_Copy.GetLocalized(), "Ctrl+C", (_, _) => CopySelectedKeyframes()));
         flyout.Items.Add(_pasteItem);
         flyout.Items.Add(new MenuFlyoutSeparator());
 
-        var easingMenu = new MenuFlyoutSubItem { Text = "Set easing" };
+        var easingMenu = new MenuFlyoutSubItem { Text = Strings.KeyframeTimeline_SetEasing.GetLocalized() };
 
         foreach (var easing in Enum.GetValues<KeyframeTimelineEasing>())
         {
@@ -245,10 +245,10 @@ public sealed partial class KeyframeTimeline
 
     internal static string GetEasingDisplayName(KeyframeTimelineEasing easing) => easing switch
     {
-        KeyframeTimelineEasing.EaseIn => "Ease in",
-        KeyframeTimelineEasing.EaseOut => "Ease out",
-        KeyframeTimelineEasing.EaseInOut => "Ease in/out",
-        KeyframeTimelineEasing.CubicBezier => "Cubic Bézier",
+        KeyframeTimelineEasing.EaseIn => Strings.KeyframeTimeline_EaseIn.GetLocalized(),
+        KeyframeTimelineEasing.EaseOut => Strings.KeyframeTimeline_EaseOut.GetLocalized(),
+        KeyframeTimelineEasing.EaseInOut => Strings.KeyframeTimeline_EaseInOut.GetLocalized(),
+        KeyframeTimelineEasing.CubicBezier => Strings.KeyframeTimeline_CubicBezier.GetLocalized(),
         _ => easing.ToString(),
     };
 

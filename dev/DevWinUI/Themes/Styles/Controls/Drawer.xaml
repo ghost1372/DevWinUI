@@ -80,7 +80,7 @@
 
                         <Grid x:Name="PART_Scrim" AutomationProperties.AccessibilityView="Raw" Background="{ThemeResource DrawerScrimBrush}" Opacity="0" Visibility="Collapsed" />
 
-                        <Border x:Name="PART_Panel" AutomationProperties.Name="Drawer" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" Translation="0,0,32" Visibility="Collapsed">
+                        <Border x:Uid="Drawer_Panel" x:Name="PART_Panel" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" Translation="0,0,32" Visibility="Collapsed">
                             <Border.Shadow>
                                 <ThemeShadow x:Name="PART_PanelShadow" />
                             </Border.Shadow>

@@ -52,7 +52,7 @@ public sealed partial class Reasoning : Control
     static string DefaultFormat(double seconds)
     {
         int total = (int)Math.Round(seconds);
-        return total < 60 ? $"{total}s" : $"{total / 60}m {total % 60}s";
+        return total < 60 ? Strings.Reasoning_SecondsFormat.GetLocalized(total) : Strings.Reasoning_MinutesSecondsFormat.GetLocalized(total / 60, total % 60);
     }
 
     void OnTriggerClick(object sender, RoutedEventArgs e) => OnUserToggle(null);

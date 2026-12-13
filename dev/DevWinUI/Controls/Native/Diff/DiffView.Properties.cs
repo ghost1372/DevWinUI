@@ -279,7 +279,7 @@ public sealed partial class DiffView
     }
 
     public static readonly DependencyProperty ApproximateTextProperty =
-        DependencyProperty.Register(nameof(ApproximateText), typeof(string), typeof(DiffView), new PropertyMetadata(null, OnChromeChanged));
+        DependencyProperty.Register(nameof(ApproximateText), typeof(string), typeof(DiffView), new PropertyMetadata(Strings.DiffView_ApproximateText.GetLocalized(), OnChromeChanged));
 
     public string? InlineText
     {
@@ -288,7 +288,7 @@ public sealed partial class DiffView
     }
 
     public static readonly DependencyProperty InlineTextProperty =
-        DependencyProperty.Register(nameof(InlineText), typeof(string), typeof(DiffView), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(InlineText), typeof(string), typeof(DiffView), new PropertyMetadata(Strings.DiffView_InlineText.GetLocalized()));
 
     public string? BeforeText
     {
@@ -297,7 +297,7 @@ public sealed partial class DiffView
     }
 
     public static readonly DependencyProperty BeforeTextProperty =
-        DependencyProperty.Register(nameof(BeforeText), typeof(string), typeof(DiffView), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(BeforeText), typeof(string), typeof(DiffView), new PropertyMetadata(Strings.DiffView_BeforeText.GetLocalized()));
 
     public string? AfterText
     {
@@ -306,7 +306,7 @@ public sealed partial class DiffView
     }
 
     public static readonly DependencyProperty AfterTextProperty =
-        DependencyProperty.Register(nameof(AfterText), typeof(string), typeof(DiffView), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(AfterText), typeof(string), typeof(DiffView), new PropertyMetadata(Strings.DiffView_AfterText.GetLocalized()));
 
     public string? CopyText
     {
@@ -315,7 +315,7 @@ public sealed partial class DiffView
     }
 
     public static readonly DependencyProperty CopyTextProperty =
-        DependencyProperty.Register(nameof(CopyText), typeof(string), typeof(DiffView), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(CopyText), typeof(string), typeof(DiffView), new PropertyMetadata(Strings.DiffView_CopyText.GetLocalized()));
 
     public string? SelectAllText
     {
@@ -324,7 +324,7 @@ public sealed partial class DiffView
     }
 
     public static readonly DependencyProperty SelectAllTextProperty =
-        DependencyProperty.Register(nameof(SelectAllText), typeof(string), typeof(DiffView), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(SelectAllText), typeof(string), typeof(DiffView), new PropertyMetadata(Strings.DiffView_SelectAllText.GetLocalized()));
 
     public string? ExpanderFormat
     {
@@ -333,7 +333,7 @@ public sealed partial class DiffView
     }
 
     public static readonly DependencyProperty ExpanderFormatProperty =
-        DependencyProperty.Register(nameof(ExpanderFormat), typeof(string), typeof(DiffView), new PropertyMetadata(null, OnRowsChanged));
+        DependencyProperty.Register(nameof(ExpanderFormat), typeof(string), typeof(DiffView), new PropertyMetadata(Strings.DiffView_ExpanderFormat.GetLocalized(), OnRowsChanged));
 
     public string? ExpandAutomationFormat
     {
@@ -342,7 +342,7 @@ public sealed partial class DiffView
     }
 
     public static readonly DependencyProperty ExpandAutomationFormatProperty =
-        DependencyProperty.Register(nameof(ExpandAutomationFormat), typeof(string), typeof(DiffView), new PropertyMetadata(null, OnRowsChanged));
+        DependencyProperty.Register(nameof(ExpandAutomationFormat), typeof(string), typeof(DiffView), new PropertyMetadata(Strings.DiffView_ExpandAutomationFormat.GetLocalized(), OnRowsChanged));
 
     public string? AddedLineFormat
     {
@@ -351,7 +351,7 @@ public sealed partial class DiffView
     }
 
     public static readonly DependencyProperty AddedLineFormatProperty =
-        DependencyProperty.Register(nameof(AddedLineFormat), typeof(string), typeof(DiffView), new PropertyMetadata(null, OnRowsChanged));
+        DependencyProperty.Register(nameof(AddedLineFormat), typeof(string), typeof(DiffView), new PropertyMetadata(Strings.DiffView_AddedLineFormat.GetLocalized(), OnRowsChanged));
 
     public string? RemovedLineFormat
     {
@@ -360,7 +360,7 @@ public sealed partial class DiffView
     }
 
     public static readonly DependencyProperty RemovedLineFormatProperty =
-        DependencyProperty.Register(nameof(RemovedLineFormat), typeof(string), typeof(DiffView), new PropertyMetadata(null, OnRowsChanged));
+        DependencyProperty.Register(nameof(RemovedLineFormat), typeof(string), typeof(DiffView), new PropertyMetadata(Strings.DiffView_RemovedLineFormat.GetLocalized(), OnRowsChanged));
 
     public string? FileAutomationFormat
     {
@@ -369,7 +369,7 @@ public sealed partial class DiffView
     }
 
     public static readonly DependencyProperty FileAutomationFormatProperty =
-        DependencyProperty.Register(nameof(FileAutomationFormat), typeof(string), typeof(DiffView), new PropertyMetadata(null, OnChromeChanged));
+        DependencyProperty.Register(nameof(FileAutomationFormat), typeof(string), typeof(DiffView), new PropertyMetadata(Strings.DiffView_FileAutomationFormat.GetLocalized(), OnChromeChanged));
 
     public string? SummaryAutomationFormat
     {
@@ -378,7 +378,7 @@ public sealed partial class DiffView
     }
 
     public static readonly DependencyProperty SummaryAutomationFormatProperty =
-        DependencyProperty.Register(nameof(SummaryAutomationFormat), typeof(string), typeof(DiffView), new PropertyMetadata(null, OnChromeChanged));
+        DependencyProperty.Register(nameof(SummaryAutomationFormat), typeof(string), typeof(DiffView), new PropertyMetadata(Strings.DiffView_SummaryAutomationFormat.GetLocalized(), OnChromeChanged));
 
     private static void OnChromeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {

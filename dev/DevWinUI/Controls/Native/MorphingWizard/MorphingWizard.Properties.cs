@@ -35,7 +35,7 @@ public sealed partial class MorphingWizard
     }
 
     public static readonly DependencyProperty BackTextProperty =
-        DependencyProperty.Register(nameof(BackText), typeof(string), typeof(MorphingWizard), new PropertyMetadata("Back"));
+        DependencyProperty.Register(nameof(BackText), typeof(string), typeof(MorphingWizard), new PropertyMetadata(Strings.MorphingWizard_BackText.GetLocalized()));
 
     public string ContinueText
     {
@@ -44,7 +44,7 @@ public sealed partial class MorphingWizard
     }
 
     public static readonly DependencyProperty ContinueTextProperty =
-        DependencyProperty.Register(nameof(ContinueText), typeof(string), typeof(MorphingWizard), new PropertyMetadata("Continue", OnChromeChanged));
+        DependencyProperty.Register(nameof(ContinueText), typeof(string), typeof(MorphingWizard), new PropertyMetadata(Strings.MorphingWizard_ContinueText.GetLocalized(), OnChromeChanged));
 
     public string FinishText
     {
@@ -53,7 +53,7 @@ public sealed partial class MorphingWizard
     }
 
     public static readonly DependencyProperty FinishTextProperty =
-        DependencyProperty.Register(nameof(FinishText), typeof(string), typeof(MorphingWizard), new PropertyMetadata("Finish", OnChromeChanged));
+        DependencyProperty.Register(nameof(FinishText), typeof(string), typeof(MorphingWizard), new PropertyMetadata(Strings.MorphingWizard_FinishText.GetLocalized(), OnChromeChanged));
 
     public string CounterFormat
     {
@@ -62,7 +62,7 @@ public sealed partial class MorphingWizard
     }
 
     public static readonly DependencyProperty CounterFormatProperty =
-        DependencyProperty.Register(nameof(CounterFormat), typeof(string), typeof(MorphingWizard), new PropertyMetadata("Step {0} of {1}", OnChromeChanged));
+        DependencyProperty.Register(nameof(CounterFormat), typeof(string), typeof(MorphingWizard), new PropertyMetadata(Strings.MorphingWizard_CounterFormat.GetLocalized(), OnChromeChanged));
 
     public Brush? CounterForeground
     {

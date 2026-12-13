@@ -62,7 +62,7 @@ public partial class SpeedGraph
     }
 
     public static readonly DependencyProperty SpeedTextProperty =
-        DependencyProperty.Register(nameof(SpeedText), typeof(string), typeof(SpeedGraph), new PropertyMetadata("--- MB/s"));
+        DependencyProperty.Register(nameof(SpeedText), typeof(string), typeof(SpeedGraph), new PropertyMetadata(Strings.SpeedGraph_SpeedText.GetLocalized()));
 
     public string NoDataText
     {
@@ -71,7 +71,7 @@ public partial class SpeedGraph
     }
 
     public static readonly DependencyProperty NoDataTextProperty =
-        DependencyProperty.Register(nameof(NoDataText), typeof(string), typeof(SpeedGraph), new PropertyMetadata("No speed data available!"));
+        DependencyProperty.Register(nameof(NoDataText), typeof(string), typeof(SpeedGraph), new PropertyMetadata(Strings.SpeedGraph_NoDataText.GetLocalized()));
 
     public bool AutoUpdateSpeedText
     {

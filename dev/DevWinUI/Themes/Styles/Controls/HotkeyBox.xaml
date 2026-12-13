@@ -198,7 +198,7 @@
 
                             <TextBlock x:Name="PART_Placeholder" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Foreground="{ThemeResource HotkeyBoxPlaceholderForeground}" IsHitTestVisible="False" Text="{TemplateBinding PlaceholderText}" TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
 
-                            <Button x:Name="PART_ClearButton" Grid.Column="1" Width="28" Height="24" Padding="0" VerticalAlignment="Center" AllowFocusOnInteraction="False" AutomationProperties.Name="Clear shortcut" BorderThickness="0" IsTabStop="False" ToolTipService.ToolTip="Clear shortcut" Visibility="Collapsed">
+                            <Button x:Uid="HotkeyBox_ClearButton" x:Name="PART_ClearButton" Grid.Column="1" Width="28" Height="24" Padding="0" VerticalAlignment="Center" AllowFocusOnInteraction="False" BorderThickness="0" IsTabStop="False" Visibility="Collapsed">
                                 <FontIcon FontSize="10" Glyph="&#xE711;" />
                             </Button>
                         </Grid>

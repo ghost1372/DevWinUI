@@ -27,7 +27,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty PlaceholderTextProperty =
-        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("Select items…", OnAppearanceChanged));
+        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_PlaceholderText.GetLocalized(), OnAppearanceChanged));
 
     public string CompactPlaceholderFormat
     {
@@ -45,7 +45,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty SearchPlaceholderTextProperty =
-        DependencyProperty.Register(nameof(SearchPlaceholderText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("Search…"));
+        DependencyProperty.Register(nameof(SearchPlaceholderText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_SearchPlaceholderText.GetLocalized()));
 
     public string SearchBoxAutomationName
     {
@@ -54,7 +54,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty SearchBoxAutomationNameProperty =
-        DependencyProperty.Register(nameof(SearchBoxAutomationName), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("Search items"));
+        DependencyProperty.Register(nameof(SearchBoxAutomationName), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_SearchBoxAutomationName.GetLocalized()));
 
     public string SelectAllText
     {
@@ -63,7 +63,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty SelectAllTextProperty =
-        DependencyProperty.Register(nameof(SelectAllText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("Select all", OnAppearanceChanged));
+        DependencyProperty.Register(nameof(SelectAllText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_SelectAllText.GetLocalized(), OnAppearanceChanged));
 
     public string SelectAllResultsText
     {
@@ -72,7 +72,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty SelectAllResultsTextProperty =
-        DependencyProperty.Register(nameof(SelectAllResultsText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("Select all results", OnAppearanceChanged));
+        DependencyProperty.Register(nameof(SelectAllResultsText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_SelectAllResultsText.GetLocalized(), OnAppearanceChanged));
 
     public string SelectAllFormat
     {
@@ -90,7 +90,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty NoMatchesTextProperty =
-        DependencyProperty.Register(nameof(NoMatchesText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("No matches"));
+        DependencyProperty.Register(nameof(NoMatchesText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_NoMatchesText.GetLocalized()));
 
     public string ClearAllText
     {
@@ -99,7 +99,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty ClearAllTextProperty =
-        DependencyProperty.Register(nameof(ClearAllText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("Clear all"));
+        DependencyProperty.Register(nameof(ClearAllText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_ClearAllText.GetLocalized()));
 
     public string ClearButtonAutomationName
     {
@@ -108,7 +108,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty ClearButtonAutomationNameProperty =
-        DependencyProperty.Register(nameof(ClearButtonAutomationName), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("Clear selection"));
+        DependencyProperty.Register(nameof(ClearButtonAutomationName), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_ClearButtonAutomationName.GetLocalized()));
 
     public string CountFormat
     {
@@ -117,7 +117,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty CountFormatProperty =
-        DependencyProperty.Register(nameof(CountFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("{0} of {1} selected", OnAppearanceChanged));
+        DependencyProperty.Register(nameof(CountFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_CountFormat.GetLocalized(), OnAppearanceChanged));
 
     public string NoItemsText
     {
@@ -126,7 +126,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty NoItemsTextProperty =
-        DependencyProperty.Register(nameof(NoItemsText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("No items", OnAppearanceChanged));
+        DependencyProperty.Register(nameof(NoItemsText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_NoItemsText.GetLocalized(), OnAppearanceChanged));
 
     public string ApplyButtonText
     {
@@ -135,7 +135,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty ApplyButtonTextProperty =
-        DependencyProperty.Register(nameof(ApplyButtonText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("Apply"));
+        DependencyProperty.Register(nameof(ApplyButtonText), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_ApplyButtonText.GetLocalized()));
 
     public string SummaryChipFormat
     {
@@ -144,7 +144,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty SummaryChipFormatProperty =
-        DependencyProperty.Register(nameof(SummaryChipFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("{0} selected", OnAppearanceChanged));
+        DependencyProperty.Register(nameof(SummaryChipFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_SummaryChipFormat.GetLocalized(), OnAppearanceChanged));
 
     public string OverflowChipFormat
     {
@@ -162,7 +162,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty RemoveChipFormatProperty =
-        DependencyProperty.Register(nameof(RemoveChipFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("Remove {0}", OnAppearanceChanged));
+        DependencyProperty.Register(nameof(RemoveChipFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_RemoveChipFormat.GetLocalized(), OnAppearanceChanged));
 
     public string ItemCountFormat
     {
@@ -180,7 +180,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty ExpandItemFormatProperty =
-        DependencyProperty.Register(nameof(ExpandItemFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("Expand {0}", OnAppearanceChanged));
+        DependencyProperty.Register(nameof(ExpandItemFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_ExpandItemFormat.GetLocalized(), OnAppearanceChanged));
 
     public string CollapseItemFormat
     {
@@ -189,7 +189,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty CollapseItemFormatProperty =
-        DependencyProperty.Register(nameof(CollapseItemFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("Collapse {0}", OnAppearanceChanged));
+        DependencyProperty.Register(nameof(CollapseItemFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_CollapseItemFormat.GetLocalized(), OnAppearanceChanged));
 
     public string SelectedItemFormat
     {
@@ -198,7 +198,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty SelectedItemFormatProperty =
-        DependencyProperty.Register(nameof(SelectedItemFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("{0}, selected", OnAppearanceChanged));
+        DependencyProperty.Register(nameof(SelectedItemFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_SelectedItemFormat.GetLocalized(), OnAppearanceChanged));
 
     public string PartlySelectedItemFormat
     {
@@ -207,7 +207,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty PartlySelectedItemFormatProperty =
-        DependencyProperty.Register(nameof(PartlySelectedItemFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("{0}, partly selected", OnAppearanceChanged));
+        DependencyProperty.Register(nameof(PartlySelectedItemFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_PartlySelectedItemFormat.GetLocalized(), OnAppearanceChanged));
 
     public string UnselectedItemFormat
     {
@@ -216,7 +216,7 @@ public partial class MultiSelectComboBox
     }
 
     public static readonly DependencyProperty UnselectedItemFormatProperty =
-        DependencyProperty.Register(nameof(UnselectedItemFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata("{0}, not selected", OnAppearanceChanged));
+        DependencyProperty.Register(nameof(UnselectedItemFormat), typeof(string), typeof(MultiSelectComboBox), new PropertyMetadata(Strings.MultiSelectComboBox_UnselectedItemFormat.GetLocalized(), OnAppearanceChanged));
 
     public string SelectedItemsSeparator
     {

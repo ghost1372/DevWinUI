@@ -87,7 +87,7 @@ public partial class DateTimePicker
     }
 
     public static readonly DependencyProperty PlaceholderTextProperty =
-        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(DateTimePicker), new PropertyMetadata(default(string)));
+        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(DateTimePicker), new PropertyMetadata(Strings.DateTimePicker_PlaceholderText.GetLocalized()));
     public object Description
     {
         get { return (object)GetValue(DescriptionProperty); }
@@ -135,7 +135,7 @@ public partial class DateTimePicker
     }
 
     public static readonly DependencyProperty ConfirmButtonContentProperty =
-        DependencyProperty.Register(nameof(ConfirmButtonContent), typeof(object), typeof(DateTimePicker), new PropertyMetadata("Confirm"));
+        DependencyProperty.Register(nameof(ConfirmButtonContent), typeof(object), typeof(DateTimePicker), new PropertyMetadata(Strings.DateTimePicker_ConfirmButtonContent.GetLocalized()));
 
     public Style ConfirmButtonStyle
     {

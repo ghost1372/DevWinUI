@@ -702,7 +702,7 @@ public partial class StoriesViewer : Control
                         _loading = true;
                         break;
                     case StoryLoadState.Failed:
-                        immediateFailure = item.LoadError ?? "The picture failed to load.";
+                        immediateFailure = item.LoadError ?? Strings.StoriesViewer_PictureFailed.GetLocalized();
                         break;
                     default:
                         _consecutiveFailures = 0;
@@ -1018,7 +1018,7 @@ public partial class StoriesViewer : Control
             _loadingMs += dt;
             if (_loadingMs > MaxLoadingMs)
             {
-                HandleFailure("Timed out while loading.");
+                HandleFailure(Strings.StoriesViewer_LoadTimeout.GetLocalized());
                 return;
             }
         }

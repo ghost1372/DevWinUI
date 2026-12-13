@@ -9,7 +9,7 @@ namespace DevWinUI;
 public sealed partial class StatusCenterButton : Control
 {
 	public static readonly DependencyProperty NoItemsTextProperty =
-		DependencyProperty.Register(nameof(NoItemsText), typeof(string), typeof(StatusCenterButton), new PropertyMetadata("No ongoing file operations", OnNoItemsTextChanged));
+		DependencyProperty.Register(nameof(NoItemsText), typeof(string), typeof(StatusCenterButton), new PropertyMetadata(Strings.StatusCenterButton_NoItemsText.GetLocalized(), OnNoItemsTextChanged));
 
 	public static readonly DependencyProperty FlyoutPlacementProperty =
 		DependencyProperty.Register(nameof(FlyoutPlacement), typeof(FlyoutPlacementMode), typeof(StatusCenterButton), new PropertyMetadata(FlyoutPlacementMode.BottomEdgeAlignedRight));

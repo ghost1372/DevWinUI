@@ -27,7 +27,7 @@ public sealed partial class OrbitCard
     }
 
     public static readonly DependencyProperty LinkLabelProperty =
-        DependencyProperty.Register(nameof(LinkLabel), typeof(string), typeof(OrbitCard), new PropertyMetadata("Open", (d, _) => ((OrbitCard)d).Apply()));
+        DependencyProperty.Register(nameof(LinkLabel), typeof(string), typeof(OrbitCard), new PropertyMetadata(Strings.OrbitCard_LinkLabel.GetLocalized(), (d, _) => ((OrbitCard)d).Apply()));
 
     public bool ShowDescription
     {

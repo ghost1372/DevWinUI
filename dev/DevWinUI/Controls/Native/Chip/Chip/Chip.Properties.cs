@@ -101,7 +101,7 @@ public partial class Chip
     }
 
     public static readonly DependencyProperty RemoveButtonAutomationNameFormatProperty =
-        DependencyProperty.Register(nameof(RemoveButtonAutomationNameFormat), typeof(string), typeof(Chip), new PropertyMetadata("Remove {0}", OnRemoveButtonAutomationNameFormatChanged));
+        DependencyProperty.Register(nameof(RemoveButtonAutomationNameFormat), typeof(string), typeof(Chip), new PropertyMetadata(Strings.Chip_RemoveButtonAutomationNameFormat.GetLocalized(), OnRemoveButtonAutomationNameFormatChanged));
 
     public ICommand? RemoveCommand
     {

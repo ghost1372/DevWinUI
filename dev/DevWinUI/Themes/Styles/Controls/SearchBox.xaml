@@ -32,8 +32,6 @@
     <x:Double x:Key="SearchBoxPreviewMaxHeight">190</x:Double>
     <GridLength x:Key="SearchBoxItemIconColumnWidth">32</GridLength>
 
-    <x:String x:Key="SearchBoxItemMoreText">More options</x:String>
-    <x:String x:Key="SearchBoxItemOpenText">Open</x:String>
 
     <CornerRadius x:Key="SearchBoxTriggerCornerRadius">18</CornerRadius>
     <CornerRadius x:Key="SearchBoxFlyoutCornerRadius">16</CornerRadius>
@@ -58,7 +56,6 @@
     <x:Double x:Key="SearchBoxNoResultsSpacing">8</x:Double>
     <Thickness x:Key="SearchBoxNoResultsPadding">24,40</Thickness>
 
-    <x:String x:Key="SearchBoxOpenButtonText">Open</x:String>
 
     <Style x:Key="SearchBoxPillButtonStyle" BasedOn="{StaticResource DefaultButtonStyle}" TargetType="Button">
         <Setter Property="Background" Value="{ThemeResource ControlFillColorDefaultBrush}" />
@@ -145,7 +142,7 @@
                                         </Border.Resources>
                                         <Grid>
                                             <TextBox x:Name="PART_SearchTextBox" Margin="{ThemeResource SearchBoxEditorTextBoxMargin}" VerticalAlignment="Top" AutomationProperties.Name="{TemplateBinding PlaceholderText}" />
-                                            <Button x:Name="PART_OpenButton" Margin="{ThemeResource SearchBoxOpenButtonMargin}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Content="{ThemeResource SearchBoxOpenButtonText}" CornerRadius="{ThemeResource SearchBoxOpenButtonCornerRadius}" Style="{StaticResource AccentButtonStyle}" />
+                                            <Button x:Uid="SearchBox_OpenButton" x:Name="PART_OpenButton" Margin="{ThemeResource SearchBoxOpenButtonMargin}" HorizontalAlignment="Right" VerticalAlignment="Bottom" CornerRadius="{ThemeResource SearchBoxOpenButtonCornerRadius}" Style="{StaticResource AccentButtonStyle}" />
                                         </Grid>
                                     </Border>
                                 </Grid>

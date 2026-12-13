@@ -17,8 +17,8 @@ public sealed partial class ParticleGlobe
     {
         float la = lat * 180f / MathF.PI;
         float lo = lon * 180f / MathF.PI;
-        string ns = la >= 0f ? "N" : "S";
-        string ew = lo >= 0f ? "E" : "W";
+        string ns = la >= 0f ? Strings.Globe_North.GetLocalized() : Strings.Globe_South.GetLocalized();
+        string ew = lo >= 0f ? Strings.Globe_East.GetLocalized() : Strings.Globe_West.GetLocalized();
         return $"{MathF.Abs(la).ToString("00.00", CultureInfo.InvariantCulture)}\u00B0{ns}  {MathF.Abs(lo).ToString("000.00", CultureInfo.InvariantCulture)}\u00B0{ew}";
     }
 

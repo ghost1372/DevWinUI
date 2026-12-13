@@ -229,7 +229,7 @@ public sealed partial class GradientEditor : Control
     }
 
     public static readonly DependencyProperty CaptionFormatProperty =
-        DependencyProperty.Register(nameof(CaptionFormat), typeof(string), typeof(GradientEditor), new PropertyMetadata("Linear, {0:0.##}°", OnCaptionPropertyChanged));
+        DependencyProperty.Register(nameof(CaptionFormat), typeof(string), typeof(GradientEditor), new PropertyMetadata(Strings.GradientEditor_CaptionFormat.GetLocalized(), OnCaptionPropertyChanged));
 
     public int MinStops
     {
@@ -1301,7 +1301,7 @@ public sealed partial class GradientEditor : Control
             handle.ClearValue(Control.BackgroundProperty);
         }
 
-        AutomationProperties.SetName(handle, string.Format(CultureInfo.CurrentCulture, "Gradient stop, {0:P0}", stop.Offset));
+        AutomationProperties.SetName(handle, Strings.GradientEditor_StopFormat.GetLocalized(stop.Offset));
     }
 
     private double OffsetFromX(double x)

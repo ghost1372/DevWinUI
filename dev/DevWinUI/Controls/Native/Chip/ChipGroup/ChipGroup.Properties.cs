@@ -193,7 +193,7 @@ public partial class ChipGroup
     }
 
     public static readonly DependencyProperty OverflowAutomationNameFormatProperty =
-        DependencyProperty.Register(nameof(OverflowAutomationNameFormat), typeof(string), typeof(ChipGroup), new PropertyMetadata("Show {0} more", OnLayoutPropertyChanged));
+        DependencyProperty.Register(nameof(OverflowAutomationNameFormat), typeof(string), typeof(ChipGroup), new PropertyMetadata(Strings.ChipGroup_OverflowAutomationNameFormat.GetLocalized(), OnLayoutPropertyChanged));
 
     #endregion
 

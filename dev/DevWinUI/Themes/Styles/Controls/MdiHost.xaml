@@ -236,13 +236,13 @@
                             <Button x:Name="PART_TitleButton" Padding="10,4" AutomationProperties.Name="{TemplateBinding Title}" Style="{StaticResource MdiDockedItemButtonStyle}">
                                 <TextBlock MaxWidth="140" MaxLines="1" Text="{TemplateBinding Title}" TextTrimming="CharacterEllipsis" />
                             </Button>
-                            <Button x:Name="PART_RestoreButton" AutomationProperties.Name="Restore" Style="{StaticResource MdiDockedItemButtonStyle}" ToolTipService.ToolTip="Restore">
+                            <Button x:Uid="MdiHost_RestoreButton" x:Name="PART_RestoreButton" Style="{StaticResource MdiDockedItemButtonStyle}">
                                 <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="10" Glyph="&#xE923;" />
                             </Button>
-                            <Button x:Name="PART_MaximizeButton" AutomationProperties.Name="Maximize" Style="{StaticResource MdiDockedItemButtonStyle}" ToolTipService.ToolTip="Maximize">
+                            <Button x:Uid="MdiHost_MaximizeButton" x:Name="PART_MaximizeButton" Style="{StaticResource MdiDockedItemButtonStyle}">
                                 <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="10" Glyph="&#xE922;" />
                             </Button>
-                            <Button x:Name="PART_CloseButton" AutomationProperties.Name="Close" Style="{StaticResource MdiDockedItemButtonStyle}" ToolTipService.ToolTip="Close">
+                            <Button x:Uid="MdiHost_CloseButton" x:Name="PART_CloseButton" Style="{StaticResource MdiDockedItemButtonStyle}">
                                 <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="10" Glyph="&#xE8BB;" />
                             </Button>
                         </StackPanel>

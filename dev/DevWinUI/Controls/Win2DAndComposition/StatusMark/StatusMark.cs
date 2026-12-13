@@ -139,12 +139,12 @@ public sealed partial class StatusMark : ContentControl
     private string StateText() => Status switch
     {
         StatusMarkStatus.Running => double.IsNaN(Progress)
-            ? "In progress"
-            : $"In progress, {Math.Round(NormalizedProgress * 100)}%",
-        StatusMarkStatus.Done => "Done",
-        StatusMarkStatus.Failed => "Failed",
-        StatusMarkStatus.Cancelled => "Cancelled",
-        _ => "Pending",
+            ? Strings.StatusMark_InProgress.GetLocalized()
+            : Strings.StatusMark_InProgressFormat.GetLocalized(Math.Round(NormalizedProgress * 100)),
+        StatusMarkStatus.Done => Strings.StatusMark_Done.GetLocalized(),
+        StatusMarkStatus.Failed => Strings.StatusMark_Failed.GetLocalized(),
+        StatusMarkStatus.Cancelled => Strings.StatusMark_Cancelled.GetLocalized(),
+        _ => Strings.StatusMark_Pending.GetLocalized(),
     };
 
     private void ApplyVisuals()

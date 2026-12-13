@@ -11,7 +11,7 @@ internal sealed partial class ChordDiagramGroupAutomationPeer(ChordDiagramGroup 
 
     protected override string GetLocalizedControlTypeCore()
     {
-        return "chord diagram";
+        return Strings.ChordDiagramGroup_ControlType.GetLocalized();
     }
 
     protected override AutomationControlType GetAutomationControlTypeCore()

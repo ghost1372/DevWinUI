@@ -87,7 +87,7 @@ public partial class Shortcut : BaseShortcut
     }
 
     public static readonly DependencyProperty ContentDialogTitleProperty =
-        DependencyProperty.Register(nameof(ContentDialogTitle), typeof(string), typeof(Shortcut), new PropertyMetadata("Activation shortcut", OnUpdateProperties));
+        DependencyProperty.Register(nameof(ContentDialogTitle), typeof(string), typeof(Shortcut), new PropertyMetadata(Strings.Shortcut_ContentDialogTitle.GetLocalized(), OnUpdateProperties));
 
     public string PrimaryButtonText
     {
@@ -96,7 +96,7 @@ public partial class Shortcut : BaseShortcut
     }
 
     public static readonly DependencyProperty PrimaryButtonTextProperty =
-        DependencyProperty.Register(nameof(PrimaryButtonText), typeof(string), typeof(Shortcut), new PropertyMetadata("Save", OnUpdateProperties));
+        DependencyProperty.Register(nameof(PrimaryButtonText), typeof(string), typeof(Shortcut), new PropertyMetadata(Strings.Shortcut_PrimaryButtonText.GetLocalized(), OnUpdateProperties));
 
     public string SecondaryButtonText
     {
@@ -105,7 +105,7 @@ public partial class Shortcut : BaseShortcut
     }
 
     public static readonly DependencyProperty SecondaryButtonTextProperty =
-        DependencyProperty.Register(nameof(SecondaryButtonText), typeof(string), typeof(Shortcut), new PropertyMetadata("Reset", OnUpdateProperties));
+        DependencyProperty.Register(nameof(SecondaryButtonText), typeof(string), typeof(Shortcut), new PropertyMetadata(Strings.Shortcut_SecondaryButtonText.GetLocalized(), OnUpdateProperties));
 
     public string CloseButtonText
     {
@@ -114,7 +114,7 @@ public partial class Shortcut : BaseShortcut
     }
 
     public static readonly DependencyProperty CloseButtonTextProperty =
-        DependencyProperty.Register(nameof(CloseButtonText), typeof(string), typeof(Shortcut), new PropertyMetadata("Cancel", OnUpdateProperties));
+        DependencyProperty.Register(nameof(CloseButtonText), typeof(string), typeof(Shortcut), new PropertyMetadata(Strings.Shortcut_CloseButtonText.GetLocalized(), OnUpdateProperties));
 
 
     protected override void OnBasePropertyChanged(DependencyProperty property, object oldValue, object newValue)
@@ -173,6 +173,8 @@ public partial class Shortcut : BaseShortcut
     public Shortcut()
     {
         DefaultStyleKey = typeof(Shortcut);
+        WarningTitle = Strings.Shortcut_WarningTitle.GetLocalized();
+        WarningToolTip = Strings.Shortcut_WarningToolTip.GetLocalized();
 
         if (Icon == null)
         {

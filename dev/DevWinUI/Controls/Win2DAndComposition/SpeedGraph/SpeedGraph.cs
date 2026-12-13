@@ -17,7 +17,7 @@ public partial class SpeedGraph : Control
     private const string PART_GraphScale = "PART_GraphScale";
     private const string PART_Shape = "PART_Shape";
 
-    private static readonly string[] speedUnits = { "B/s", "KB/s", "MB/s", "GB/s", "TB/s" };
+    private static readonly string[] speedUnits = { Strings.SpeedUnit_Bytes.GetLocalized(), Strings.SpeedUnit_Kilobytes.GetLocalized(), Strings.SpeedUnit_Megabytes.GetLocalized(), Strings.SpeedUnit_Gigabytes.GetLocalized(), Strings.SpeedUnit_Terabytes.GetLocalized() };
 
     private CanvasControl? canvas;
     private TextBlock? noDataAvailableTextBlock;

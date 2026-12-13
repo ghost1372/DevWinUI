@@ -16,9 +16,7 @@
         <Setter Property="FocusVisualMargin" Value="-3" />
         <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
         <Setter Property="CalendarViewStyle" Value="{ThemeResource DefaultDevWinUICalendarViewStyle}" />
-        <Setter Property="PlaceholderText" Value="select a DateTime" />
         <Setter Property="CalendarViewBorderThickness" Value="0" />
-        <Setter Property="ConfirmButtonContent" Value="Confirm" />
         <Setter Property="ConfirmButtonStyle" Value="{StaticResource AccentButtonStyle}" />
         <Setter Property="ShowConfirmButton" Value="True" />
         <Setter Property="ShowAccentBorderOnHeader" Value="True" />

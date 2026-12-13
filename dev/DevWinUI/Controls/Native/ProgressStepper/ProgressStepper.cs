@@ -67,7 +67,7 @@ public sealed partial class ProgressStepper : Control
     }
 
     public static readonly DependencyProperty StepLabelFormatProperty =
-        DependencyProperty.Register(nameof(StepLabelFormat), typeof(string), typeof(ProgressStepper), new PropertyMetadata("Step {0}", LayoutChanged));
+        DependencyProperty.Register(nameof(StepLabelFormat), typeof(string), typeof(ProgressStepper), new PropertyMetadata(Strings.ProgressStepper_StepLabelFormat.GetLocalized(), LayoutChanged));
 
     public DataTemplate? TitleTemplate
     {
@@ -466,10 +466,10 @@ public sealed partial class ProgressStepper : Control
 
     private static string StateText(ProgressStepperStepStatus s) => s switch
     {
-        ProgressStepperStepStatus.Completed => "completed",
-        ProgressStepperStepStatus.InProgress => "in progress",
-        ProgressStepperStepStatus.Skipped => "skipped",
-        _ => "not started"
+        ProgressStepperStepStatus.Completed => Strings.ProgressStepper_Completed.GetLocalized(),
+        ProgressStepperStepStatus.InProgress => Strings.ProgressStepper_InProgress.GetLocalized(),
+        ProgressStepperStepStatus.Skipped => Strings.ProgressStepper_Skipped.GetLocalized(),
+        _ => Strings.ProgressStepper_NotStarted.GetLocalized()
     };
 
     private void Update(bool animate)
@@ -510,7 +510,7 @@ public sealed partial class ProgressStepper : Control
 
             string title = v.Title is TextBlock t ? t.Text : v.Step.Title;
             AutomationProperties.SetName(v.Row, $"{title}, {StateText(st)}");
-            AutomationProperties.SetItemStatus(v.Row, st == ProgressStepperStepStatus.InProgress ? "current" : string.Empty);
+            AutomationProperties.SetItemStatus(v.Row, st == ProgressStepperStepStatus.InProgress ? Strings.Common_Current.GetLocalized() : string.Empty);
         }
     }
 

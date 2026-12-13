@@ -1235,7 +1235,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" Text="Value" />
+                            <TextBlock x:Uid="TreemapChart_Value" Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" />
                             <TextBlock Grid.Column="1" Text="{TemplateBinding ValueText}" />
                         </Grid>
 
@@ -1244,7 +1244,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" Text="Share of total" />
+                            <TextBlock x:Uid="TreemapChart_ShareOfTotal" Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" />
                             <TextBlock Grid.Column="1" Text="{TemplateBinding PercentText}" />
                         </Grid>
 
@@ -1262,7 +1262,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" Text="Metric" />
+                            <TextBlock x:Uid="TreemapChart_Metric" Foreground="{ThemeResource TreemapToolTipSecondaryForeground}" />
                             <TextBlock Grid.Column="1" Text="{TemplateBinding ColorValueText}" />
                         </Grid>
                     </StackPanel>

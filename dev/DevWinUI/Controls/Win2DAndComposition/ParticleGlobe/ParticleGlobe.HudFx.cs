@@ -184,7 +184,7 @@ public sealed partial class ParticleGlobe
     private static string Coord(float latRad, float lonRad, string latFmt = "00.00", string lonFmt = "000.00")
     {
         float la = latRad * 180f / MathF.PI, lo = lonRad * 180f / MathF.PI;
-        return $"{MathF.Abs(la).ToString(latFmt, CultureInfo.InvariantCulture)}\u00B0{(la >= 0f ? 'N' : 'S')} {MathF.Abs(lo).ToString(lonFmt, CultureInfo.InvariantCulture)}\u00B0{(lo >= 0f ? 'E' : 'W')}";
+        return $"{MathF.Abs(la).ToString(latFmt, CultureInfo.InvariantCulture)}\u00B0{(la >= 0f ? Strings.Globe_North.GetLocalized() : Strings.Globe_South.GetLocalized())} {MathF.Abs(lo).ToString(lonFmt, CultureInfo.InvariantCulture)}\u00B0{(lo >= 0f ? Strings.Globe_East.GetLocalized() : Strings.Globe_West.GetLocalized())}";
     }
 
     private string BuildTickerUnit()
@@ -197,8 +197,8 @@ public sealed partial class ParticleGlobe
             float lat = MathF.Asin(Math.Clamp(w.Y / len, -1f, 1f));
             float lon = MathF.Atan2(w.X, w.Z);
             float alt = (len - 1f) * 6371f;
-            sb.Append("SAT-").Append((i + 1).ToString("00", CultureInfo.InvariantCulture)).Append(' ')
-              .Append(Coord(lat, lon, "00.0", "000.0")).Append(" ALT ").Append(alt.ToString("0000", CultureInfo.InvariantCulture)).Append("KM   \u25C6   ");
+            sb.Append(Strings.Globe_SatellitePrefix.GetLocalized()).Append((i + 1).ToString("00", CultureInfo.InvariantCulture)).Append(' ')
+              .Append(Coord(lat, lon, "00.0", "000.0")).Append(' ').Append(Strings.Globe_Altitude.GetLocalized()).Append(' ').Append(alt.ToString("0000", CultureInfo.InvariantCulture)).Append(Strings.Globe_Kilometers.GetLocalized()).Append("   \u25C6   ");
         }
 
         return sb.ToString();
@@ -260,9 +260,9 @@ public sealed partial class ParticleGlobe
         string cursor = ((int)(t * 2f) & 1) == 0 ? "_" : " ";
         string[] lines =
         {
-            "CTR  " + (_haveCtr ? Coord(_ctrLat, _ctrLon) : "--.--\u00B0- ---.--\u00B0-"),
-            "UTC  " + utc + cursor,
-            "SAT  " + _sats.Length.ToString("00", CultureInfo.InvariantCulture) + (_showSats ? " TRACKING" : " OFFLINE"),
+            Strings.Globe_Center.GetLocalized() + "  " + (_haveCtr ? Coord(_ctrLat, _ctrLon) : "--.--\u00B0- ---.--\u00B0-"),
+            Strings.Globe_Utc.GetLocalized() + "  " + utc + cursor,
+            Strings.Globe_Satellites.GetLocalized() + "  " + _sats.Length.ToString("00", CultureInfo.InvariantCulture) + " " + (_showSats ? Strings.Globe_Tracking.GetLocalized() : Strings.Globe_Offline.GetLocalized()),
         };
 
         float pw = 26f * _charW + pad * 2f, ph = lines.Length * _lineH + pad * 1.5f;

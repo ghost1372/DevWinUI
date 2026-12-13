@@ -63,7 +63,7 @@ public abstract partial class ItemsPageBase
     }
 
     public static readonly DependencyProperty HeaderTextProperty =
-        DependencyProperty.Register(nameof(HeaderText), typeof(string), typeof(ItemsPageBase), new PropertyMetadata("All"));
+        DependencyProperty.Register(nameof(HeaderText), typeof(string), typeof(ItemsPageBase), new PropertyMetadata(Strings.ItemsPageBase_HeaderText.GetLocalized()));
 
 
     public Stretch Stretch

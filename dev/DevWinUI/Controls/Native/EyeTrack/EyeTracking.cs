@@ -35,7 +35,7 @@ public sealed partial class EyeTracking : Control
     {
         DefaultStyleKey = typeof(EyeTracking);
         _pointerHandler = OnRootPointerMoved;
-        AutomationProperties.SetName(this, "Animated eyes");
+        AutomationProperties.SetName(this, Strings.EyeTracking_Name.GetLocalized());
 
         Loaded += (_, _) =>
         {

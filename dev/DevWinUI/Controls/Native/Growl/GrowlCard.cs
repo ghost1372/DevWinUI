@@ -222,7 +222,6 @@ public sealed partial class GrowlCard : ContentControl
 
         _root = GetTemplateChild(PartRoot) as Border;
         _surface = GetTemplateChild(PartSurface) as Grid;
-        GrowlStrings.SetDefaults(_surface?.Resources);
         _snapshot = GetTemplateChild(PartSnapshot) as Image;
         _iconPresenter = GetTemplateChild(PartIconPresenter) as ContentPresenter;
         _iconMark = GetTemplateChild(PartIconMark) as Path;

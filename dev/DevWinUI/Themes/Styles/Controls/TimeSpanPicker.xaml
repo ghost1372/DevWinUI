@@ -294,8 +294,8 @@
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <Button x:Name="PART_AcceptButton" Height="40" AutomationProperties.Name="Accept" Content="&#xE8FB;" FontSize="16" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
-                                            <Button x:Name="PART_DismissButton" Grid.Column="1" Height="40" AutomationProperties.Name="Dismiss" Content="&#xE711;" FontSize="16" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
+                                            <Button x:Uid="TimeSpanPicker_AcceptButton" x:Name="PART_AcceptButton" Height="40" Content="&#xE8FB;" FontSize="16" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
+                                            <Button x:Uid="TimeSpanPicker_DismissButton" x:Name="PART_DismissButton" Grid.Column="1" Height="40" Content="&#xE711;" FontSize="16" Style="{StaticResource TimeSpanPickerSubtleButtonStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Flyout>

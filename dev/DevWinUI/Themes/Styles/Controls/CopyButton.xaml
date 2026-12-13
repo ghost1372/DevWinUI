@@ -15,8 +15,6 @@
         <Setter Property="BorderThickness" Value="{ThemeResource ButtonBorderThemeThickness}" />
         <Setter Property="Padding" Value="6" />
         <Setter Property="FontSize" Value="16" />
-        <Setter Property="AutomationProperties.Name" Value="Copy to clipboard" />
-        <Setter Property="ToolTipService.ToolTip" Value="Copy to clipboard" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="FontFamily" Value="{ThemeResource SymbolThemeFontFamily}" />

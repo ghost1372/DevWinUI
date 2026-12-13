@@ -40,7 +40,7 @@ public sealed partial class Diagram
         var stack = new StackPanel { Spacing = 4, Padding = new Thickness(12, 8, 12, 10) };
         stack.Children.Add(new TextBlock
         {
-            Text = "CONNECTION TYPES",
+            Text = Strings.Diagram_ConnectionTypes.GetLocalized(),
             FontSize = 10,
             CharacterSpacing = 60,
             Foreground = NodeCaptionForeground,
@@ -129,7 +129,7 @@ public sealed partial class Diagram
         var stack = new StackPanel { Spacing = 8, Padding = new Thickness(12, 8, 12, 10) };
         stack.Children.Add(new TextBlock
         {
-            Text = $"Conflicts ({Conflicts.Count})",
+            Text = Strings.Diagram_ConflictsFormat.GetLocalized(Conflicts.Count),
             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
             Foreground = ConflictFill,
         });
@@ -253,7 +253,7 @@ public sealed partial class Diagram
 
     public static readonly DependencyProperty HintTextProperty =
         DependencyProperty.Register(nameof(HintText), typeof(string), typeof(Diagram),
-            new PropertyMetadata("Drag a pin to connect  \u00B7  Click to select  \u00B7  Delete to remove", (d, e) => ((Diagram)d).UpdateHint()));
+            new PropertyMetadata(Strings.Diagram_Hint.GetLocalized(), (d, e) => ((Diagram)d).UpdateHint()));
 
     public bool ShowNodeIds
     {

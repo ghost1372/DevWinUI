@@ -95,7 +95,7 @@ public sealed partial class FontPicker : Control
     }
 
     public static readonly DependencyProperty PlaceholderTextProperty =
-        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(FontPicker), new PropertyMetadata("Select a font", OnPlaceholderTextChanged));
+        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(FontPicker), new PropertyMetadata(Strings.FontPicker_PlaceholderText.GetLocalized(), OnPlaceholderTextChanged));
 
     public bool ShowFontPreview
     {

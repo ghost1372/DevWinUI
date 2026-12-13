@@ -78,7 +78,7 @@ public sealed partial class HotkeyBox : Control
     }
 
     public static readonly DependencyProperty PlaceholderTextProperty =
-        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(HotkeyBox), new PropertyMetadata("Press a shortcut"));
+        DependencyProperty.Register(nameof(PlaceholderText), typeof(string), typeof(HotkeyBox), new PropertyMetadata(Strings.HotkeyBox_PlaceholderText.GetLocalized()));
 
     public bool RequireModifier
     {

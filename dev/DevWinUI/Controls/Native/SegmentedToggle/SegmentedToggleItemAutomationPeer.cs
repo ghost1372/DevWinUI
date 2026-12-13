@@ -100,7 +100,7 @@ public partial class SegmentedToggleItemAutomationPeer(SegmentedToggleItem owner
             return content;
         }
 
-        var badgeText = badge < 0 ? "new" : badge.ToString(CultureInfo.CurrentCulture);
+        var badgeText = badge < 0 ? Strings.SegmentedToggle_NewBadge.GetLocalized() : badge.ToString(CultureInfo.CurrentCulture);
         return content.Length == 0 ? badgeText : $"{content}, {badgeText}";
     }
 }
