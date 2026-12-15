@@ -53,17 +53,22 @@ public sealed partial class SunburstChartHierarchy
 
         var maxSize = Math.Max(LabelFontSize, 1);
         var minSize = Math.Min(Math.Max(MinLabelFontSize, 1), maxSize);
+        var maxLines = LabelWrapping ? int.MaxValue : 1;
 
         TextBlock block = new()
         {
             Text = text,
             Foreground = foreground,
             IsHitTestVisible = false,
-            TextWrapping = TextWrapping.NoWrap,
+            TextAlignment = TextAlignment.Center,
         };
 
-        double available = 0;
-        var alongRing = true;
+        bool[] orientations = LabelOrientation switch
+        {
+            SunburstLabelOrientation.Tangential => [true],
+            SunburstLabelOrientation.Radial => [false],
+            _ => [true, false],
+        };
 
         for (var size = maxSize; ; size -= 1)
         {
@@ -72,23 +77,13 @@ public sealed partial class SunburstChartHierarchy
                 size = minSize;
             }
 
-            block.FontSize = size;
-            block.MaxWidth = double.PositiveInfinity;
-            block.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-
-            var w = block.DesiredSize.Width;
-            var h = block.DesiredSize.Height;
-
-            var ringAvailable = h <= thickness ? chord * 0.9 : 0;
-            var radialAvailable = h <= chord ? thickness * 0.95 : 0;
-
-            alongRing = ringAvailable >= radialAvailable;
-            available = Math.Max(ringAvailable, radialAvailable);
-
-            if (available >= w && available > 0)
+            foreach (var alongRing in orientations)
             {
-                alongRing = ringAvailable >= w;
-                return PlaceInside(block, midRadius, mid, alongRing);
+                var (along, cross) = GetLabelSpace(alongRing, chord, thickness);
+                if (TryFitLabel(block, size, along, cross, maxLines))
+                {
+                    return PlaceInside(block, midRadius, mid, alongRing);
+                }
             }
 
             if (size <= minSize)
@@ -97,15 +92,100 @@ public sealed partial class SunburstChartHierarchy
             }
         }
 
-        if (available < MinTrimmedLabelWidth)
+        var bestAlong = 0.0;
+        var bestRing = true;
+        var bestLines = 1;
+
+        foreach (var alongRing in orientations)
+        {
+            var (along, cross) = GetLabelSpace(alongRing, chord, thickness);
+            var lineHeight = MeasureSingleLine(block, minSize);
+
+            if (lineHeight > cross || along <= bestAlong)
+            {
+                continue;
+            }
+
+            bestAlong = along;
+            bestRing = alongRing;
+            bestLines = Math.Min(maxLines, Math.Max(1, (int)Math.Floor(cross / lineHeight)));
+        }
+
+        if (bestAlong < MinTrimmedLabelWidth)
         {
             return null;
         }
 
         block.TextTrimming = TextTrimming.CharacterEllipsis;
-        block.MaxWidth = available;
+        block.MaxWidth = bestAlong;
+
+        if (bestLines > 1)
+        {
+            block.TextWrapping = TextWrapping.Wrap;
+            block.MaxLines = bestLines;
+        }
+
         block.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        return PlaceInside(block, midRadius, mid, alongRing);
+        return PlaceInside(block, midRadius, mid, bestRing);
+    }
+
+    private static (double Along, double Cross) GetLabelSpace(bool alongRing, double chord, double thickness)
+    {
+        return alongRing ? (chord * 0.9, thickness) : (thickness * 0.95, chord);
+    }
+
+    private static double MeasureSingleLine(TextBlock block, double size)
+    {
+        block.FontSize = size;
+        block.TextWrapping = TextWrapping.NoWrap;
+        block.TextTrimming = TextTrimming.None;
+        block.MaxLines = 0;
+        block.MaxWidth = double.PositiveInfinity;
+        block.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        return block.DesiredSize.Height;
+    }
+
+    private static bool TryFitLabel(TextBlock block, double size, double along, double cross, int maxLines)
+    {
+        var lineHeight = MeasureSingleLine(block, size);
+
+        if (lineHeight > cross)
+        {
+            return false;
+        }
+
+        if (block.DesiredSize.Width <= along)
+        {
+            return true;
+        }
+
+        if (maxLines < 2 || LongestWordWidth(block) > along)
+        {
+            return false;
+        }
+
+        block.TextWrapping = TextWrapping.Wrap;
+        block.MaxWidth = along;
+        block.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+
+        var height = block.DesiredSize.Height;
+        return height <= cross && height <= lineHeight * maxLines + 0.5;
+    }
+
+    private static double LongestWordWidth(TextBlock block)
+    {
+        var text = block.Text;
+        double longest = 0;
+
+        foreach (var word in text.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            block.Text = word;
+            block.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            longest = Math.Max(longest, block.DesiredSize.Width);
+        }
+
+        block.Text = text;
+        return longest;
     }
 
     private TextBlock PlaceInside(TextBlock block, double midRadius, double mid, bool alongRing)

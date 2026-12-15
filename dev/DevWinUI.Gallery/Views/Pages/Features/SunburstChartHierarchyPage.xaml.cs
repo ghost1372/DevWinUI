@@ -68,6 +68,8 @@ public sealed partial class SunburstChartHierarchyPage : Page
         Chart.ShowLabels = true;
         Chart.LabelContent = SunburstLabelContent.Label;
         Chart.LabelPlacement = SunburstLabelPlacement.Inside;
+        Chart.LabelOrientation = SunburstLabelOrientation.Auto;
+        Chart.LabelWrapping = false;
         Chart.LabelFontSize = 11;
         Chart.OuterLabelMargin = 80;
         Chart.DrillDownEnabled = true;

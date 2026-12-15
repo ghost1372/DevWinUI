@@ -265,6 +265,24 @@ public sealed partial class SunburstChartHierarchy : Control
     public static readonly DependencyProperty LabelPlacementProperty =
         DependencyProperty.Register(nameof(LabelPlacement), typeof(SunburstLabelPlacement), typeof(SunburstChartHierarchy), new PropertyMetadata(SunburstLabelPlacement.Inside, OnLayoutPropertyChanged));
 
+    public SunburstLabelOrientation LabelOrientation
+    {
+        get { return (SunburstLabelOrientation)GetValue(LabelOrientationProperty); }
+        set { SetValue(LabelOrientationProperty, value); }
+    }
+
+    public static readonly DependencyProperty LabelOrientationProperty =
+        DependencyProperty.Register(nameof(LabelOrientation), typeof(SunburstLabelOrientation), typeof(SunburstChartHierarchy), new PropertyMetadata(SunburstLabelOrientation.Auto, OnLayoutPropertyChanged));
+
+    public bool LabelWrapping
+    {
+        get { return (bool)GetValue(LabelWrappingProperty); }
+        set { SetValue(LabelWrappingProperty, value); }
+    }
+
+    public static readonly DependencyProperty LabelWrappingProperty =
+        DependencyProperty.Register(nameof(LabelWrapping), typeof(bool), typeof(SunburstChartHierarchy), new PropertyMetadata(false, OnLayoutPropertyChanged));
+
     public double LabelFontSize
     {
         get { return (double)GetValue(LabelFontSizeProperty); }

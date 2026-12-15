@@ -32,6 +32,8 @@
                             <ToggleSwitch Header="Show Labels" IsOn="{x:Bind Chart.ShowLabels, Mode=TwoWay}" />
                             <local:ChoiceOption Header="Label Content" Value="{x:Bind Chart.LabelContent, Mode=TwoWay}" />
                             <local:ChoiceOption Header="Label Placement" Value="{x:Bind Chart.LabelPlacement, Mode=TwoWay}" />
+                            <local:ChoiceOption Header="Label Orientation" Value="{x:Bind Chart.LabelOrientation, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Label Wrapping" IsOn="{x:Bind Chart.LabelWrapping, Mode=TwoWay}" />
                             <Slider Header="Label Font Size" Maximum="20" Minimum="8" Value="{x:Bind Chart.LabelFontSize, Mode=TwoWay}" />
                             <Slider Header="Outer Label Margin" Maximum="160" Minimum="0" Value="{x:Bind Chart.OuterLabelMargin, Mode=TwoWay}" />
                         </local:OptionPanel>
