@@ -35,6 +35,14 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    public void ScrollNavigationToSelectedItem()
+    {
+        if (NavView.SelectedItem is NavigationViewItem item)
+        {
+            item.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = true, VerticalAlignmentRatio = 0.5 });
+        }
+    }
+
     private void RootGrid_PointerPressed(object sender, PointerRoutedEventArgs e)
     {
         var props = e.GetCurrentPoint(null).Properties;

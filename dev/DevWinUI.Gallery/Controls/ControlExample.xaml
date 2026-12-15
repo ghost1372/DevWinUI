@@ -121,6 +121,7 @@
                                                     <Button x:Name="PART_GlowButton" Style="{StaticResource ExampleToolButtonStyle}" ToolTipService.ToolTip="Toggle glowing border">
                                                         <FontIcon x:Name="PART_GlowIcon" FontSize="16" Glyph="&#xE706;" />
                                                     </Button>
+                                                    <Button x:Name="PART_ScrollToNavItemButton" Content="{dev:FontIcon GlyphCode=E707, FontSize=16}" Style="{StaticResource ExampleToolButtonStyle}" ToolTipService.ToolTip="Scroll navigation to selected item" />
                                                     <Button x:Name="PART_PaneToggleButton" Content="{dev:FontIcon GlyphCode=E9E9, FontSize=16}" Style="{StaticResource ExampleToolButtonStyle}" ToolTipService.ToolTip="Toggle interactions panel" Visibility="Collapsed" />
                                                 </StackPanel>
                                             </Border>

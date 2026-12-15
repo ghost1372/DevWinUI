@@ -16,6 +16,8 @@ using Windows.System;
 using Windows.UI;
 using DispatcherQueueTimer = Microsoft.UI.Dispatching.DispatcherQueueTimer;
 
+using DevWinUIGallery.Views;
+
 namespace DevWinUIGallery;
 
 [TemplatePart(Name = HeaderTintHostPart, Type = typeof(Grid))]
@@ -45,6 +47,7 @@ namespace DevWinUIGallery;
 [TemplatePart(Name = BackgroundIconPart, Type = typeof(FontIcon))]
 [TemplatePart(Name = GlowButtonPart, Type = typeof(Button))]
 [TemplatePart(Name = GlowIconPart, Type = typeof(FontIcon))]
+[TemplatePart(Name = ScrollToNavItemButtonPart, Type = typeof(Button))]
 [TemplatePart(Name = PaneToggleButtonPart, Type = typeof(Button))]
 [TemplatePart(Name = FooterExpanderPart, Type = typeof(Expander))]
 [TemplatePart(Name = CodeSelectorPart, Type = typeof(SelectorBar))]
@@ -81,6 +84,7 @@ public sealed partial class ControlExample : Control
     private const string BackgroundIconPart = "PART_BackgroundIcon";
     private const string GlowButtonPart = "PART_GlowButton";
     private const string GlowIconPart = "PART_GlowIcon";
+    private const string ScrollToNavItemButtonPart = "PART_ScrollToNavItemButton";
     private const string PaneToggleButtonPart = "PART_PaneToggleButton";
     private const string FooterExpanderPart = "PART_FooterExpander";
     private const string CodeSelectorPart = "PART_CodeSelector";
@@ -130,6 +134,7 @@ public sealed partial class ControlExample : Control
     private FontIcon _backgroundIcon = null!;
     private Button _glowButton = null!;
     private FontIcon _glowIcon = null!;
+    private Button _scrollToNavItemButton = null!;
     private Button _paneToggleButton = null!;
     private Expander _footerExpander = null!;
     private SelectorBar _codeSelector = null!;
@@ -249,6 +254,7 @@ public sealed partial class ControlExample : Control
         _backgroundIcon = GetPart<FontIcon>(BackgroundIconPart);
         _glowButton = GetPart<Button>(GlowButtonPart);
         _glowIcon = GetPart<FontIcon>(GlowIconPart);
+        _scrollToNavItemButton = GetPart<Button>(ScrollToNavItemButtonPart);
         _paneToggleButton = GetPart<Button>(PaneToggleButtonPart);
         _footerExpander = GetPart<Expander>(FooterExpanderPart);
         _codeSelector = GetPart<SelectorBar>(CodeSelectorPart);
@@ -270,6 +276,7 @@ public sealed partial class ControlExample : Control
         _docButton.Click += GoToDoc_Click;
         _backgroundButton.Click += ToggleBackground_Click;
         _glowButton.Click += ToggleGlow_Click;
+        _scrollToNavItemButton.Click += ScrollToNavItem_Click;
         _paneToggleButton.Click += TogglePane_Click;
         _codeSelector.SelectionChanged += CodeSelector_SelectionChanged;
         _footerExpander.Expanding += FooterExpander_Expanding;
@@ -1145,6 +1152,11 @@ public sealed partial class ControlExample : Control
         }
 
         IsPaneOpen = !IsPaneOpen;
+    }
+
+    private void ScrollToNavItem_Click(object sender, RoutedEventArgs e)
+    {
+        MainWindow.Instance?.ScrollNavigationToSelectedItem();
     }
 
     private void ToggleBackground_Click(object sender, RoutedEventArgs e)
