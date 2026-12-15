@@ -7,5 +7,3 @@ public sealed partial class ThemeSettingPage : Page
         this.InitializeComponent();
     }
 }
-
-

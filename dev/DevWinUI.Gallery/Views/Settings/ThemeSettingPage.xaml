@@ -2,6 +2,7 @@
 <Page x:Class="DevWinUIGallery.Views.ThemeSettingPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:common="using:DevWinUIGallery.Common"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:dev="using:DevWinUI"
       xmlns:local="using:DevWinUIGallery"
@@ -29,7 +30,15 @@
                 </ComboBox>
             </dev:SettingsCard>
             <dev:SettingsCard ActionIcon="{dev:BitmapIcon Source=Assets/Fluent/External.png}" Description="Sync your app’s color with your Windows accent color. You can open the Windows accent color setting by clicking this card." Header="Accent color" HeaderIcon="{dev:BitmapIcon Source=Assets/Fluent/Color.png}" IsClickEnabled="True" LaunchUri="ms-settings:colors" />
+            <dev:SettingsCard Description="Choose the background pattern used in the preview area of control examples." Header="Example background pattern" HeaderIcon="{dev:BitmapIcon Source=Assets/Fluent/Grid.png}">
+                <local:ChoiceOption Value="{x:Bind common:AppHelper.Settings.ExampleBackgroundPattern, Mode=TwoWay}" />
+            </dev:SettingsCard>
+            <dev:SettingsCard Description="Choose whether control examples are tinted with a default color or with your Windows accent color." Header="Example tint source" HeaderIcon="{dev:BitmapIcon Source=Assets/Fluent/Color.png}">
+                <local:ChoiceOption Value="{x:Bind common:AppHelper.Settings.ExampleTintSource, Mode=TwoWay}" />
+            </dev:SettingsCard>
+            <dev:SettingsCard Description="Choose where the tool buttons (documentation, background, glow...) appear in control examples." Header="Example toolbar placement" HeaderIcon="{dev:BitmapIcon Source=Assets/Fluent/Theme.png}">
+                <local:ChoiceOption Value="{x:Bind common:AppHelper.Settings.ExampleToolbarPlacement, Mode=TwoWay}" />
+            </dev:SettingsCard>
         </StackPanel>
     </ScrollView>
 </Page>
-

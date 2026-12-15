@@ -13,4 +13,8 @@ public partial class AppConfig : NotifiyingJsonSettings, IVersionable
     public override string FileName { get; set; } = Constants.AppConfigPath;
     public bool UseDeveloperMode { get; set; } = true;
     public string? LastUpdateCheck { get; set; }
+
+    public PreviewBackgroundPattern ExampleBackgroundPattern { get; set; } = PreviewBackgroundPattern.Dotted;
+    public ExampleTintSource ExampleTintSource { get; set; } = ExampleTintSource.Default;
+    public ExampleToolbarPlacement ExampleToolbarPlacement { get; set; } = ExampleToolbarPlacement.Header;
 }
