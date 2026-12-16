@@ -37,7 +37,7 @@ namespace DevWinUI;
 [TemplateVisualState(Name = NoContentSpacingState, GroupName = ContentSpacingStates)]
 [TemplateVisualState(Name = ContentSpacingState, GroupName = ContentSpacingStates)]
 
-public partial class SettingsCard : ButtonBase
+public partial class SettingsCard : Button
 {
     internal const string CommonStates = "CommonStates";
     internal const string NormalState = "Normal";
@@ -73,6 +73,7 @@ public partial class SettingsCard : ButtonBase
     {
         this.DefaultStyleKey = typeof(SettingsCard);
 
+        // This is perhaps indicative of an issue with the action icon requiring a concrete FontElement instead of a template
         ActionIcon = new FontIcon { Glyph = "\ue974", MirroredWhenRightToLeft = true };
     }
 
@@ -163,12 +164,18 @@ public partial class SettingsCard : ButtonBase
         }
     }
 
+    /// <summary>
+    /// Handles the PointerEntered event.
+    /// </summary>
     public void Control_PointerEntered(object sender, PointerRoutedEventArgs e)
     {
         base.OnPointerEntered(e);
         VisualStateManager.GoToState(this, PointerOverState, true);
     }
 
+    /// <summary>
+    /// Handles the PointerExited event.
+    /// </summary>
     public void Control_PointerExited(object sender, PointerRoutedEventArgs e)
     {
         base.OnPointerExited(e);
@@ -187,6 +194,52 @@ public partial class SettingsCard : ButtonBase
         VisualStateManager.GoToState(this, NormalState, true);
     }
 
+    /// <inheritdoc/>
+    protected override void OnPointerEntered(PointerRoutedEventArgs e)
+    {
+        // Button updates the visual state when the pointer is over it, which must only happen for clickable cards
+        if (IsClickEnabled)
+        {
+            base.OnPointerEntered(e);
+        }
+    }
+
+    /// <inheritdoc/>
+    protected override void OnKeyDown(KeyRoutedEventArgs e)
+    {
+        if (IsClickEnabled)
+        {
+            base.OnKeyDown(e);
+        }
+        else if (IsPressKey(e.Key))
+        {
+            // Keys bubbling up from the content (e.g. Space on a Slider) must not press or click a non-clickable card,
+            // but are still handled like ButtonBase does, so they don't reach a parent that reacts to them (e.g. an Expander header).
+            e.Handled = true;
+        }
+    }
+
+    /// <inheritdoc/>
+    protected override void OnKeyUp(KeyRoutedEventArgs e)
+    {
+        if (IsClickEnabled)
+        {
+            base.OnKeyUp(e);
+        }
+        else if (IsPressKey(e.Key))
+        {
+            e.Handled = true;
+        }
+    }
+
+    private static bool IsPressKey(Windows.System.VirtualKey key)
+    {
+        return key == Windows.System.VirtualKey.Enter || key == Windows.System.VirtualKey.Space || key == Windows.System.VirtualKey.GamepadA;
+    }
+
+    /// <summary>
+    /// Handles the PointerPressed event.
+    /// </summary>
     protected override void OnPointerPressed(PointerRoutedEventArgs e)
     {
         if (IsClickEnabled)
@@ -196,7 +249,10 @@ public partial class SettingsCard : ButtonBase
         }
     }
 
-    protected override async void OnPointerReleased(PointerRoutedEventArgs e)
+    /// <summary>
+    /// Handles the PointerReleased event.
+    /// </summary>
+    protected override void OnPointerReleased(PointerRoutedEventArgs e)
     {
         if (IsClickEnabled)
         {
@@ -323,7 +379,10 @@ public partial class SettingsCard : ButtonBase
         }
         else
         {
+            // Obsolete on WinUI 3/Uno, but required as a fallback where XamlRoot is unavailable (e.g. UWP).
+#pragma warning disable CS0618
             return FocusManager.GetFocusedElement() as FrameworkElement;
+#pragma warning restore CS0618
         }
     }
 

@@ -5,7 +5,7 @@
 using Microsoft.UI.Xaml.Controls.Primitives;
 
 namespace DevWinUI;
-public partial class SettingsCard : ButtonBase
+public partial class SettingsCard : Button
 {
     public string LaunchUri
     {

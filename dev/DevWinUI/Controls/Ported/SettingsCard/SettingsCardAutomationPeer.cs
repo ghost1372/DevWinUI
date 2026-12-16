@@ -10,7 +10,7 @@ namespace DevWinUI;
 /// <summary>
 /// AutomationPeer for SettingsCard
 /// </summary>
-public partial class SettingsCardAutomationPeer : ButtonBaseAutomationPeer
+public partial class SettingsCardAutomationPeer : ButtonAutomationPeer
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SettingsCard"/> class.
@@ -47,6 +47,7 @@ public partial class SettingsCardAutomationPeer : ButtonBaseAutomationPeer
         return Owner.GetType().Name;
     }
 
+    /// <inheritdoc/>
     protected override string GetNameCore()
     {
         // We only want to announce the button card name if it is clickable, else it's just a regular card that does not receive focus
@@ -69,20 +70,14 @@ public partial class SettingsCardAutomationPeer : ButtonBaseAutomationPeer
         return base.GetNameCore();
     }
 
+    /// <inheritdoc/>
     protected override object? GetPatternCore(PatternInterface patternInterface)
     {
-        if (patternInterface == PatternInterface.Invoke)
+        // The Invoke pattern is provided by ButtonAutomationPeer, which clicks the card the same way a pointer or the keyboard does
+        // (raising Click and running Command). It is only exposed if the card is clickable, and it is gated here for every client.
+        if (patternInterface == PatternInterface.Invoke && !(Owner is SettingsCard { IsClickEnabled: true }))
         {
-            if (Owner is SettingsCard settingsCard && settingsCard.IsClickEnabled)
-            {
-                // Only provide Invoke pattern if the card is clickable
-                return this;
-            }
-            else
-            {
-                // Not clickable, do not provide Invoke pattern
-                return null;
-            }
+            return null;
         }
 
         return base.GetPatternCore(patternInterface);
