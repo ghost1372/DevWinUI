@@ -252,7 +252,7 @@ public partial class SettingsCard : Button
     /// <summary>
     /// Handles the PointerReleased event.
     /// </summary>
-    protected override void OnPointerReleased(PointerRoutedEventArgs e)
+    protected override async void OnPointerReleased(PointerRoutedEventArgs e)
     {
         if (IsClickEnabled)
         {
