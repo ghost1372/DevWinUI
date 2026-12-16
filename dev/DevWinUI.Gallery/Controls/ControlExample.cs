@@ -190,7 +190,8 @@ public sealed partial class ControlExample : Control
     private double SafePaneMaxHeight => double.IsNaN(PaneMaxHeight) || PaneMaxHeight <= 0 ? 480 : PaneMaxHeight;
 
     private Sample? CurrentSample => _selectedSampleIndex >= 0 && _selectedSampleIndex < _samples.Count ? _samples[_selectedSampleIndex] : null;
-
+    private (bool BackgroundPattern, bool TintSource, bool ToolbarPlacement)? _followsSettings;
+    private PreviewBackgroundPattern? _appliedBackgroundPattern;
     public ControlExample()
     {
         DefaultStyleKey = typeof(ControlExample);
@@ -367,6 +368,7 @@ public sealed partial class ControlExample : Control
     private void ControlExample_Loaded(object sender, RoutedEventArgs e)
     {
         _isLoaded = true;
+        ApplySettings();
 
         if (_isTemplateApplied)
         {
@@ -1449,6 +1451,32 @@ public sealed partial class ControlExample : Control
     {
         return Color.FromArgb(alpha, color.R, color.G, color.B);
     }
+
+    private void ApplySettings()
+    {
+        _followsSettings ??= (IsUnset(BackgroundPatternProperty), IsUnset(TintSourceProperty), IsUnset(ToolbarPlacementProperty));
+
+        var follows = _followsSettings.Value;
+        var settings = AppHelper.Settings;
+
+        if (follows.BackgroundPattern && _appliedBackgroundPattern != settings.ExampleBackgroundPattern)
+        {
+            _appliedBackgroundPattern = settings.ExampleBackgroundPattern;
+            BackgroundPattern = settings.ExampleBackgroundPattern;
+        }
+
+        if (follows.TintSource)
+        {
+            TintSource = settings.ExampleTintSource;
+        }
+
+        if (follows.ToolbarPlacement)
+        {
+            ToolbarPlacement = settings.ExampleToolbarPlacement;
+        }
+    }
+
+    private bool IsUnset(DependencyProperty property) => ReadLocalValue(property) == DependencyProperty.UnsetValue;
 }
 
 [ContentProperty(Name = nameof(Content))]
