@@ -477,6 +477,13 @@
       "ImagePath": "ms-appx:///Assets/Fluent/Grid.png",
       "Items": [
         {
+          "UniqueId": "DevWinUIGallery.Views.CollectionViewPage",
+          "Title": "CollectionView",
+          "Subtitle": "Search, filter and sort a list with live updates",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Grid.png"
+        },
+        {
           "UniqueId": "DevWinUIGallery.Views.Hover3DCardPage",
           "Title": "Hover 3D Card",
           "Subtitle": "A content card that tilts toward the pointer in 3D with a smooth hover scale",

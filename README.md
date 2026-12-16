@@ -149,6 +149,9 @@ dotnet add package DevWinUI.Shader
 
 ## 🕰️ History
 
+### CollectionView
+![CollectionView](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/CollectionView.gif)
+
 ### AnalogClock
 ![AnalogClock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/AnalogClock.gif)
 ![AnalogClock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/AnalogClock2.gif)

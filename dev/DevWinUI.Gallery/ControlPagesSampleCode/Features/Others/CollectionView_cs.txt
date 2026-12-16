@@ -1,0 +1,15 @@
+var view = new CollectionView<Product>(products)
+{
+    SearchDelay = TimeSpan.FromMilliseconds(200),
+    IsLive = true,
+};
+
+view.AddSearchField(p => p.Name)
+    .AddSearchField(p => p.Category)
+    .ObserveProperty(nameof(Product.IsInStock));
+
+view.SortDescriptions.Add(CollectionViewSortDescription.Create<Product, string>(p => p.Name));
+view.Filter = p => p.IsInStock;
+view.SearchText = "lap";
+
+ProductList.ItemsSource = view;
