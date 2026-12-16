@@ -7,7 +7,7 @@
 
     <ScrollViewer>
         <StackPanel Padding="24" Spacing="16">
-            <local:ControlExample Title="CollectionView">
+            <local:ControlExample Title="CollectionView" Doc="common/collectionView" DocType="Core">
                 <local:ControlExample.Samples>
                     <local:Sample Title="Search, filter, sort and live updates" CSharp="Features\Others\CollectionView_cs.txt">
                         <local:Sample.XamlCode>
