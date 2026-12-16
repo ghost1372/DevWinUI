@@ -14,235 +14,11 @@
       ]
     },
     {
-      "UniqueId": "Common",
+      "UniqueId": "BasicInput",
       "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
-      "Title": "Common",
-      "ImagePath": "ms-appx:///Assets/Fluent/Extensions.png",
+      "Title": "Basic input",
+      "ImagePath": "ms-appx:///Assets/Fluent/Button.png",
       "Items": [
-        {
-          "UniqueId": "DevWinUIGallery.Views.TextBlockHelperPage",
-          "Title": "TextBlock Helper",
-          "Subtitle": "Animate TextBlock Text when Changed",
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.MaterialAttachPage",
-          "Title": "Material Attach",
-          "Subtitle": "Use Acrylic Background for Some controls",
-          "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.BarcodePage",
-          "Title": "BarCode",
-          "Subtitle": "Generate BarCode",
-          "ImagePath": "ms-appx:///Assets/Fluent/QRCode.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.PasswordGeneratorPage",
-          "Title": "Password Generator",
-          "Subtitle": "Creating strong and customizable passwords",
-          "ImagePath": "ms-appx:///Assets/Fluent/PasswordBox.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.EyeDropperPage",
-          "Title": "Eye Dropper",
-          "Subtitle": "Pick a color from everywhere",
-          "ImagePath": "ms-appx:///Assets/Fluent/ColorPicker.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.NTPClientPage",
-          "Title": "NTP Client",
-          "Subtitle": "Querying NTP servers to retrieve accurate network time",
-          "ImagePath": "ms-appx:///Assets/Fluent/Clock.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.QRCodePage",
-          "Title": "QR Code",
-          "Subtitle": "Generate QR Code",
-          "ImagePath": "ms-appx:///Assets/Fluent/QRCode.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.UacStyleDialogWindowPage",
-          "Title": "Uac Style Dialog Window",
-          "Subtitle": "A dialog control with UAC Style",
-          "ImagePath": "ms-appx:///Assets/Fluent/ContentDialog.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ColorAnalyzerPage",
-          "Title": "Color Analyzer",
-          "Subtitle": "Generates a color palette from any UIElement.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Color.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.MenuFlyoutSecondaryMenuPage",
-          "Title": "MenuFlyout Attach",
-          "Subtitle": "Provides attached properties and behavior extensions for to support a customizable secondary menu section.",
-          "ImagePath": "ms-appx:///Assets/Fluent/CommandBarFlyout.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SunTimesHelperPage",
-          "Title": "SunTimes Helper",
-          "Subtitle": "A helper class for calculating sunrise and sunset",
-          "ImagePath": "ms-appx:///Assets/Fluent/Sunny.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SystemTrayIconPage",
-          "Title": "SystemTrayIcon",
-          "Subtitle": "SystemTrayIcon is a class that manages an application’s icon in the Windows system tray. It allows showing an icon, setting a tooltip, handling click events, and displaying a context menu directly from the tray area.",
-          "ImagePath": "ms-appx:///Assets/Fluent/MenuFlyout.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.PreviewKeyDownHelperPage",
-          "Title": "Preview Key Down Helper",
-          "Subtitle": "A helper that intercepts and processes keyboard input during the PreviewKeyDown stage",
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBox.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.WindowedContentDialogPage",
-          "Title": "Windowed Content Dialog",
-          "Subtitle": "A dialog control that behaves like ContentDialog but opens in its own window",
-          "ImagePath": "ms-appx:///Assets/Fluent/ContentDialog.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.MessageBoxPage",
-          "Title": "MessageBox",
-          "Subtitle": "A simple dialog for displaying messages and prompts with customizable buttons and icons, commonly used for alerts, confirmations, and quick user decisions.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ContentDialog.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.DragMoveAndResizePage",
-          "Title": "Drag Move",
-          "Subtitle": "Drag and Move Window by UIElement",
-          "ImagePath": "ms-appx:///Assets/Fluent/Extensions.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SemanticVersionPage",
-          "Title": "Semantic Version",
-          "Subtitle": "A helper class for parsing, comparing, and managing version numbers based on Semantic Versioning (MAJOR.MINOR.PATCH)",
-          "ImagePath": "ms-appx:///Assets/Fluent/Extensions.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ColorBrightnessPage",
-          "Title": "Color Brightness",
-          "Subtitle": "A utility for adjusting or evaluating the brightness level of colors, useful for theme adaptation and contrast handling.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Sunny.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.RelativeDatePage",
-          "Title": "Relative Date",
-          "Subtitle": "A helper that formats dates into human-readable relative strings (e.g., “just now”, “5 minutes ago”, “yesterday”).",
-          "ImagePath": "ms-appx:///Assets/Fluent/DatePicker.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.BackdropPage",
-          "Title": "System Backdrops",
-          "Subtitle": "Applying system backdrops (like Mica, Acrylic, or Blur) to windows (Transparent, Acrylic, Mica)",
-          "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.CommandPage",
-          "Title": "Delegate Command",
-          "Subtitle": "An ICommand implementation that binds actions and conditions to UI commands",
-          "ImagePath": "ms-appx:///Assets/Fluent/Triggers.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.LegacyMessageBoxPage",
-          "Title": "Legacy MessageBox",
-          "Subtitle": "A classic-style message box that mimics the traditional Windows message dialog",
-          "ImagePath": "ms-appx:///Assets/Fluent/ContentDialog.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.RichTextFormatterPage",
-          "Title": "RichText Formatter",
-          "Subtitle": "Formats a TextBlock/RichTextBlock using HTML-like formatting codes",
-          "ImagePath": "ms-appx:///Assets/Fluent/RichEditBox.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.CredentialHelperPage",
-          "Title": "Credential Helper",
-          "Subtitle": "A utility for securely storing, retrieving, and managing user credentials, simplifying authentication tasks in applications.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ContentDialog.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.CompositionHelperPage",
-          "Title": "Composition Helper",
-          "Subtitle": "A utility class that simplifies working with Microsoft.Windows Composition APIs",
-          "ImagePath": "ms-appx:///Assets/Fluent/ImplicitTransition.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ValidationPage",
-          "Title": "Validation",
-          "Subtitle": "A helper for checking and enforcing data rules, ensuring input or properties meet required conditions before processing.",
-          "ImagePath": "ms-appx:///Assets/Fluent/InputValidation.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.RainbowFramePage",
-          "Title": "Rainbow Frame",
-          "Subtitle": "A window with Rainbow Frame",
-          "ImagePath": "ms-appx:///Assets/Fluent/ColorPaletteResources.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ExtensionPage",
-          "Title": "Extensions",
-          "Subtitle": "A utility class containing reusable extension methods that add functionality to existing types without modifying their original definitions.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Extensions.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ThemeManagerPage",
-          "Title": "Theme Service",
-          "Subtitle": "Change Application Theme and Material Easily",
-          "ImagePath": "ms-appx:///Assets/Fluent/RadialGradientBrush.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.CheckUpdatePage",
-          "Title": "Update Helper",
-          "Subtitle": "Check Application Update from Github",
-          "ImagePath": "ms-appx:///Assets/Fluent/Update.png"
-        }
-      ]
-    },
-    {
-      "UniqueId": "Features",
-      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
-      "Title": "Features",
-      "ImagePath": "ms-appx:///Assets/Fluent/RatingControl.png",
-      "IsSpecialSection": false,
-      "Items": [
-        {
-          "UniqueId": "DevWinUIGallery.Views.SpoilerBlockPage",
-          "Title": "Spoiler Block",
-          "Subtitle": "Hide any content behind twinkling particles until the user reveals it",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SpoilerTextBlockPage",
-          "Title": "Spoiler TextBlock",
-          "Subtitle": "Hide parts of a sentence with || || markers and reveal them one by one or together",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.BatteryIndicatorPage",
-          "Title": "Battery Indicator",
-          "Subtitle": "A battery gauge with level colors, charging bolt, segments, percentage and vertical layout",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressBar.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.StreamGraphPage",
-          "Title": "Stream Graph",
-          "Subtitle": "A stacked area chart with flowing layers, live data, palettes, gradients and hover or click focus",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.TreemapChartPage",
-          "Title": "Treemap Chart",
-          "Subtitle": "A hierarchical treemap with layouts, drill-down, color by metric, palettes, icon tiles, selection and legends",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
         {
           "UniqueId": "DevWinUIGallery.Views.MultiSelectComboBoxPage",
           "Title": "MultiSelect ComboBox",
@@ -251,32 +27,11 @@
           "ImagePath": "ms-appx:///Assets/Fluent/ListBox.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.PointerOverlayPage",
-          "Title": "Pointer Overlay",
-          "Subtitle": "Dim everything except a shaped spotlight that follows the mouse pointer",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/RevealFocus.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.TimeSpanPickerPage",
           "Title": "Time Span Picker",
           "Subtitle": "Pick a duration with days, hours, minutes, seconds and milliseconds",
           "IsNew": true,
           "ImagePath": "ms-appx:///Assets/Fluent/TimePicker.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SparklinePage",
-          "Title": "Sparkline",
-          "Subtitle": "Compact interactive charts with trend coloring, markers, targets and live data",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ScreenRulerPage",
-          "Title": "Screen Ruler",
-          "Subtitle": "Measure anything on screen, including other apps, with bounds and spacing modes",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/InkToolbar.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.SegmentedTogglePage",
@@ -293,46 +48,11 @@
           "ImagePath": "ms-appx:///Assets/Fluent/ToggleButton.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.BackToTopPage",
-          "Title": "Back To Top",
-          "Subtitle": "A round scroll-to-edge button with a progress ring, chapter ticks, scrubbing and a new-content badge",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/ScrollViewer.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SevenSegmentDisplayPage",
-          "Title": "Seven Segment Display",
-          "Subtitle": "A seven-segment LED display for numbers, letters and clocks, with overflow handling, slant, glow and fade",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Countdown.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.WeekStripPage",
           "Title": "Week Strip",
           "Subtitle": "A horizontal week picker with navigation and support for other calendars, languages and numerals",
           "IsNew": true,
           "ImagePath": "ms-appx:///Assets/Fluent/CalendarView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.MdiHostPage",
-          "Title": "Mdi Host",
-          "Subtitle": "Host real child windows inside a parent area with cascade, tile, confinement and minimize styles",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/CreateMultipleWindows.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SplitFlapDisplayPage",
-          "Title": "Split Flap Display",
-          "Subtitle": "A mechanical split-flap board that flips each character into place, like an airport departures display",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.KeyframeTimelinePage",
-          "Title": "Keyframe Timeline",
-          "Subtitle": "A multi-track timeline for editing animation keyframes with snapping, multi-select, a work area and undo",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Slider.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.JoystickPadPage",
@@ -342,32 +62,11 @@
           "ImagePath": "ms-appx:///Assets/Fluent/Slider.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.ScratchCardPage",
-          "Title": "Scratch Card",
-          "Subtitle": "A scratch-off card with foil, noise, pattern or image covers, progress tracking, auto reveal, bounce and confetti",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/InkToolbar.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.RadialMenuPage",
-          "Title": "Radial Menu",
-          "Subtitle": "A radial context menu with nested submenus, sub-rings, an outer ring, icons and images, node layouts and keyboard support",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/MenuFlyout.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.HotkeyBoxPage",
           "Title": "Hotkey Box",
           "Subtitle": "Records a keyboard shortcut with keycap or text display, preset values, optional modifiers and validation",
           "IsNew": true,
           "ImagePath": "ms-appx:///Assets/Fluent/shortcutGuide.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.AnalogClockPage",
-          "Title": "Analog Clock",
-          "Subtitle": "A customizable analog clock with ready-made designs, numerals, hand styles, info boxes, live or fixed time and time zones",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Clock.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.AlignmentPickerPage",
@@ -384,125 +83,11 @@
           "ImagePath": "ms-appx:///Assets/Fluent/EasingFunction.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.StoriesViewerPage",
-          "Title": "Stories Viewer",
-          "Subtitle": "A full-screen stories viewer with segmented progress, tap and hold gestures, swipe to close and keyboard support",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.WordCloudPage",
-          "Title": "Word Cloud",
-          "Subtitle": "A word cloud with weighted words, shapes, orientation, gradient fill, selection and generation from text",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.HeatmapPage",
-          "Title": "Heatmap",
-          "Subtitle": "A color-coded grid and calendar with named color scales, thresholds, outlier clipping, legend and CSV export",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Grid.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.GradientEditorPage",
           "Title": "Gradient Editor",
           "Subtitle": "An interactive linear gradient editor with draggable color stops, angle, smooth interpolation and a built-in color picker",
           "IsNew": true,
           "ImagePath": "ms-appx:///Assets/Fluent/RadialGradientBrush.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SpeedDialPage",
-          "Title": "Speed Dial",
-          "Subtitle": "A floating action button that fans out or stacks quick actions with nested groups, animations and open/close events",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Button.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.NetworkGraphForcePage",
-          "Title": "Network Graph Force",
-          "Subtitle": "A force-directed network graph with draggable and pinnable nodes, selection modes, zoom and adjustable forces",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SankeyDiagramPage",
-          "Title": "Sankey Diagram",
-          "Subtitle": "A flow diagram with presets, link and node styling, selection modes, hover tracing, dragging and legends",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.MinimapScrollViewerPage",
-          "Title": "Minimap ScrollViewer",
-          "Subtitle": "A scroll viewer with a code-style minimap in Visual Studio or VS Code mode, hover preview and markers",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/ScrollViewer.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ThermometerGaugeLiquidPage",
-          "Title": "Thermometer Gauge Liquid",
-          "Subtitle": "A liquid thermometer gauge with ticks, readout styles, color scales and animated value changes",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SunburstChartHierarchyPage",
-          "Title": "Sunburst Chart Hierarchy",
-          "Subtitle": "A multi-ring hierarchy chart with drill-down zoom, hover and selection, center content and configurable labels",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.TypingIndicatorPage",
-          "Title": "Typing Indicator",
-          "Subtitle": "An animated typing indicator with configurable dots, bubble shape, text and animation kinds",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SignalStrengthPage",
-          "Title": "Signal Strength",
-          "Subtitle": "A bar-style signal indicator with levels, quality states, offline mode and color by level",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressBar.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SpotlightOverlayPage",
-          "Title": "Spotlight Overlay",
-          "Subtitle": "A dimmed overlay that spotlights any element with animated cutouts, shapes and a guided step-by-step tour",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/RevealFocus.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.DiagramPage",
-          "Title": "Diagram",
-          "Subtitle": "Interactive diagrams with hierarchical and freeform layouts, typed pin connections, conflict diagnostics, selection, zoom, minimap and adjustable options.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.Timeline2Page",
-          "Title": "Timeline2",
-          "Subtitle": "A vertical or horizontal event timeline with progress state, icon or avatar markers, and templated content.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.TypeFlowPage",
-          "Title": "Type Flow",
-          "Subtitle": "Types text out character by character with a natural, slightly random rhythm",
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.VisualStepperPage",
-          "Title": "Visual Stepper",
-          "Subtitle": "A vertical step list with an animated progress rail and a crossfading detail card",
-          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ProgressStepperPage",
-          "Title": "Progress Stepper",
-          "Subtitle": "A vertical step indicator with animated status markers and expandable sub-steps",
-          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.SearchBoxPage",
@@ -511,280 +96,59 @@
           "ImagePath": "ms-appx:///Assets/Fluent/AutoSuggestBox.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.SegmentedMeterPage",
-          "Title": "Segmented Meter",
-          "Subtitle": "A horizontal or vertical meter that splits a whole into labeled, themed segments",
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressBar.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.DotMatrixTextPage",
-          "Title": "Dot Matrix Text",
-          "Subtitle": "Text rendered as a grid of lit and unlit dots with an optional glow",
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.TableOfContentsPage",
-          "Title": "Table Of Contents",
-          "Subtitle": "A scroll-tracking table of contents with a curved or straight rail, moving indicator and click-to-scroll links",
-          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.Hover3DCardPage",
-          "Title": "Hover 3D Card",
-          "Subtitle": "A content card that tilts toward the pointer in 3D with a smooth hover scale",
-          "ImagePath": "ms-appx:///Assets/Fluent/ParallaxView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.BankCardPage",
-          "Title": "Bank Card",
-          "Subtitle": "A payment card that tilts in 3D on hover with a moving glare, number masking and optional chip",
-          "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.FillButtonPage",
-          "Title": "Fill Button",
-          "Subtitle": "A call to action whose icon tile expands into a full fill on hover or focus and swaps the label",
-          "ImagePath": "ms-appx:///Assets/Fluent/Button.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.MorphingWizardPage",
-          "Title": "Morphing Wizard",
-          "Subtitle": "A multi-step wizard with sliding steps, a segmented progress bar and a spring-animated card height",
-          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ExpandingCardsPage",
-          "Title": "Expanding Cards",
-          "Subtitle": "A row of image cards where the hovered, focused or selected card smoothly expands and the others collapse",
-          "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.DiffViewPage",
-          "Title": "Diff View",
-          "Subtitle": "A virtualized text diff viewer with unified and split modes, intra-line highlights, collapsible context and text selection",
-          "ImagePath": "ms-appx:///Assets/Fluent/ListView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.HoldToConfirmPage",
-          "Title": "Hold To Confirm",
-          "Subtitle": "A press-and-hold button that fills while held and morphs into a confirmed state, with spring-back on release",
-          "ImagePath": "ms-appx:///Assets/Fluent/Button.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.EyeTrackingPage",
-          "Title": "Eye Tracking",
-          "Subtitle": "Animated eyes that follow the pointer, blink and react in realistic, cartoon, minimal or cyber styles",
-          "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.OrbitCardStackPage",
-          "Title": "Orbit Card Stack",
-          "Subtitle": "A fanned stack of cards that opens into an arc, row or grid on hover or focus",
-          "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ReasoningPage",
-          "Title": "Reasoning",
-          "Subtitle": "A collapsible thinking panel with animated steps, sources, search results and code changes",
-          "ImagePath": "ms-appx:///Assets/Fluent/InfoBadge.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ShowMorePage",
-          "Title": "Show More",
-          "Subtitle": "Clamps long content to a number of lines and offers an expander only when it overflows",
-          "ImagePath": "ms-appx:///Assets/Fluent/DropDownButton.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ScrambledTextPage",
-          "Title": "Scrambled Text",
-          "Subtitle": "Text that scrambles, lifts, blurs or magnifies letters around the pointer",
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ScrollSplitCardPage",
-          "Title": "Scroll Split Card",
-          "Subtitle": "A card row that splits apart and flips over as you scroll",
-          "ImagePath": "ms-appx:///Assets/Fluent/ScrollViewer.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.UnderlineAnimationPage",
-          "Title": "Underline Animation",
-          "Subtitle": "Text with an animated underline in slide, center, fill, wavy or gradient styles",
-          "ImagePath": "ms-appx:///Assets/Fluent/HyperlinkButton.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.TextScribblePage",
-          "Title": "Text Scribble",
-          "Subtitle": "Hand-drawn scribble, underline, strike-through, circle or box marks drawn around text",
-          "ImagePath": "ms-appx:///Assets/Fluent/RichEditBox.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.TextHighlightPage",
-          "Title": "Text Highlight",
-          "Subtitle": "A marker-style highlight that sweeps across text, line by line",
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.AnimatedTocPage",
-          "Title": "Animated Toc",
-          "Subtitle": "A table of contents with a spring-animated rail that bends through nested levels",
-          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ColorArchiveScrollPage",
-          "Title": "Color Archive Scroll",
-          "Subtitle": "A scroll-driven project archive that morphs its background and card colors per item",
-          "ImagePath": "ms-appx:///Assets/Fluent/Color.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.GitHubActivityGridPage",
-          "Title": "GitHub Activity Grid",
-          "Subtitle": "A contribution heatmap with a reveal animation, hover tooltips and a legend",
-          "ImagePath": "ms-appx:///Assets/Fluent/CalendarView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.LoadingStatePage",
-          "Title": "LoadingState",
-          "Subtitle": "Pixel-grid wavefront loader with a shimmering label and a live elapsed timer.",
-          "ImagePath": "ms-appx:///Assets/Fluent/RevealFocus.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.FizzyCoverPage",
-          "Title": "Fizzy Cover",
-          "Subtitle": "A control that starts to fizz as your pointer approaches, then floods with rising particles and inverts on hover.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.LineSidebarPage",
-          "Title": "Line Sidebar",
-          "Subtitle": "List navigation with a rail of markers.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ListView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.IssueLabelPage",
-          "Title": "Issue Label",
-          "Subtitle": "Displays compact labels with semantic severity and theme-aware colors.",
-          "ImagePath": "ms-appx:///Assets/Fluent/InfoBadge.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.BruteForcePage",
-          "Title": "Brute Force",
-          "Subtitle": "Displays characters in individual boxes with a randomized animation, creating a visual brute-force effect as the characters rapidly change.",
-          "ImagePath": "ms-appx:///Assets/Fluent/PasswordBox.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.ClockPickerPage",
           "Title": "Clock Picker",
           "Subtitle": "Pick a Time from Clock Picker",
           "ImagePath": "ms-appx:///Assets/Fluent/Clock.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.ParallaxTiltPage",
-          "Title": "Parallax Tilt",
-          "Subtitle": "Parallax Effect",
-          "ImagePath": "ms-appx:///Assets/Fluent/ParallaxView.png"
+          "UniqueId": "DevWinUIGallery.Views.DateTimePickerPage",
+          "Title": "Date Time Picker",
+          "Subtitle": "Pick a Date and Time with CalendarWithClock",
+          "ImagePath": "ms-appx:///Assets/Fluent/DatePicker.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.RichButtonPage",
-          "Title": "Rich Button",
-          "Subtitle": "A Button with More Options",
-          "ImagePath": "ms-appx:///Assets/Fluent/Button.png"
+          "UniqueId": "DevWinUIGallery.Views.CalendarWithClockPage",
+          "Title": "Calendar With Clock",
+          "Subtitle": "A CalendarView with a TimePicker/Clock",
+          "ImagePath": "ms-appx:///Assets/Fluent/CalendarView.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.SpoilerPage",
-          "Title": "Spoiler",
-          "Subtitle": "Show/Hide a Content.",
+          "UniqueId": "DevWinUIGallery.Views.TextBoxPage",
+          "Title": "TextBox",
+          "Subtitle": "TextBox with Content",
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBox.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.PinBoxPage",
+          "Title": "PinBox",
+          "Subtitle": "A control for entering or displaying PIN codes, typically splitting input into individual boxes for each digit.",
+          "ImagePath": "ms-appx:///Assets/Fluent/PasswordBox.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.InlineAutoCompleteTextBoxPage",
+          "Title": "Inline AutoComplete TextBox",
+          "Subtitle": "Inline AutoComplete TextBox",
+          "ImagePath": "ms-appx:///Assets/Fluent/HyperlinkButton.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.DropdownColorPickerPage",
+          "Title": "Dropdown Color Picker",
+          "Subtitle": "A color selection control that opens a dropdown palette",
           "ImagePath": "ms-appx:///Assets/Fluent/DropDownButton.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.SideBarViewPage",
-          "Title": "SideBarView",
-          "Subtitle": "Provides top-level navigation for your app.",
-          "ImagePath": "ms-appx:///Assets/Fluent/NavigationView.png"
+          "UniqueId": "DevWinUIGallery.Views.ColorPalettePage",
+          "Title": "Color Palette",
+          "Subtitle": "Presents a set of selectable colors, enabling users to quickly choose or apply colors in an interface.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ColorPicker.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.ToolbarPage",
-          "Title": "Toolbar",
-          "Subtitle": "A toolbar control is a user interface element that provides a row or column of buttons, icons, or menus, allowing users to quickly access common commands or functions within an application.",
-          "ImagePath": "ms-appx:///Assets/Fluent/CommandBar.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.BreadcrumbBarPage",
-          "Title": "BreadcrumbBar",
-          "Subtitle": "A BreadcrumbBar provides the direct path of pages or folders to the current location.",
-          "ImagePath": "ms-appx:///Assets/Fluent/BreadcrumbBar.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ThemedIconPage",
-          "Title": "Themed Icon",
-          "Subtitle": "A control for a State and Color aware Icon",
-          "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SamplePanelPage",
-          "Title": "Sample Panel",
-          "Subtitle": "Sample panel with 2 Side.",
-          "ImagePath": "ms-appx:///Assets/Fluent/AppBarSeparator.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SpectrumAnalyzerPage",
-          "Title": "Spectrum Analyzer",
-          "Subtitle": "Displays audio level and frequency data.",
-          "ImagePath": "ms-appx:///Assets/Fluent/AudioWave2.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.StatusCenterPage",
-          "Title": "Status Center",
-          "Subtitle": "A status center that tracks the progress of operations, from long-running tasks with detailed progress to quick status notifications.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.WaveformTimelinePage",
-          "Title": "Waveform Timeline",
-          "Subtitle": "Displays a stereo waveform and allows a user to change playback position.",
-          "ImagePath": "ms-appx:///Assets/Fluent/AudioWave.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.LoopPanelPage",
-          "Title": "Loop Panel",
-          "Subtitle": "An infinitely scrolling panel.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ListBox.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.CoverFlowPage",
-          "Title": "Cover Flow",
-          "Subtitle": "A CoverFlow control is a 3D-style carousel that highlights a centered item while showing neighboring items angled.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.WaveProgressBarPage",
-          "Title": "Wave ProgressBar",
-          "Subtitle": "Wave ProgressBar",
-          "ImagePath": "ms-appx:///Assets/Fluent/WaveProgress.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.LoadingIndicatorPage",
-          "Title": "Loading Indicator",
-          "Subtitle": "Loading Indicator",
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.HaloPage",
-          "Title": "Halo",
-          "Subtitle": "The Halo is a set of interconnected UI components for circular or arc-based interfaces.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.OffsetBoxPage",
-          "Title": "Offset Box",
-          "Subtitle": "a ContentControl box which can change content offset by hovering it.",
-          "ImagePath": "ms-appx:///Assets/Fluent/external.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.GoToCardPage",
-          "Title": "Go To Card",
-          "Subtitle": "a versatile card control that displays a title, optional icon, and an action button, allowing users to navigate to a URI or trigger a custom action when clicked.",
-          "ImagePath": "ms-appx:///Assets/Fluent/external.png"
+          "UniqueId": "DevWinUIGallery.Views.FontPickerPage",
+          "Title": "Font Picker",
+          "Subtitle": "A searchable font drop-down with system or custom font lists, live previews and keyboard navigation",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/DropDownButton.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.LoopingListPage",
@@ -805,166 +169,10 @@
           "ImagePath": "ms-appx:///Assets/Fluent/Slider.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.TimelinePage",
-          "Title": "Timeline",
-          "Subtitle": "A visual control to display a day’s time range with key points like StartTime, EndTime, Sunrise, and Sunset.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.WanderingParticlesPage",
-          "Title": "Wandering Particles",
-          "Subtitle": "A visual effect that generates particles moving in random, flowing paths, creating a dynamic and wandering animation.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SnowFlakeEffectPage",
-          "Title": "SnowFlake Effect",
-          "Subtitle": "A visual effect that simulates falling snowflakes, with customizable particle count.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Snowflake.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.FlipCardsPage",
-          "Title": "Flip Cards",
-          "Subtitle": "A container of multiple FlipBlocks to show time, date, or multi-digit values with dynamic flipping animations.",
-          "ImagePath": "ms-appx:///Assets/Fluent/GridSplitter.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.FlipBlockPage",
-          "Title": "Flip Block",
-          "Subtitle": "A single animated panel that “flips” to display a number or character with smooth transitions",
-          "ImagePath": "ms-appx:///Assets/Fluent/ContentSizer.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.HomePageHeaderPage",
-          "Title": "Home Page Header",
-          "Subtitle": "A control for displaying the main header section of a home page, typically including title, subtitle, and Image.",
-          "ImagePath": "ms-appx:///Assets/Fluent/CommandBarFlyout.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.HeaderTilePage",
-          "Title": "Header Tile",
-          "Subtitle": "A UI element used to display a compact, interactive header block, often combining an icon, title, and description for quick access or navigation.",
-          "ImagePath": "ms-appx:///Assets/Fluent/RevealFocus.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SegmentCharPage",
-          "Title": "Segment Char",
-          "Subtitle": "A base class representing a digital display character, typically used in custom controls to render segments for numbers or letters (like SixteenSegmentChar, FourteenSegmentChar, MatrixSegmentChar)",
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.DigitalSegmentPage",
-          "Title": "Digital Segment",
-          "Subtitle": "A digital segment is a visual element that represents a portion of a character in a segmented display.",
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.CheckUpdateControlPage",
-          "Title": "CheckUpdateControl",
-          "Subtitle": "A control that checks for software updates and notifies the user",
-          "ImagePath": "ms-appx:///Assets/Fluent/update.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.OutOfBoxPagePage",
-          "Title": "OutOfBoxPage",
-          "Subtitle": "A page displayed during the initial setup or first launch of an application, guiding users through onboarding, configuration, or feature introduction.",
-          "ImagePath": "ms-appx:///Assets/Fluent/dataGrid.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.CardPage",
-          "Title": "Card",
-          "Subtitle": "A versatile container control that groups related content.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ContentIsland.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.StorageRingPage",
-          "Title": "Storage Ring",
-          "Subtitle": "Progress bar controls displaying as a circular ring.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.StorageBarPage",
-          "Title": "Storage Bar",
-          "Subtitle": "Progress bar controls displaying as a horizontal bar.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressBar.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.GifImagePage",
-          "Title": "Gif Image",
-          "Subtitle": "A control for displaying animated GIFs",
-          "ImagePath": "ms-appx:///Assets/Fluent/GridView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.AccordionPage",
-          "Title": "Accordion",
-          "Subtitle": "organizes content into expandable and collapsible sections",
-          "ImagePath": "ms-appx:///Assets/Fluent/StackPanel.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ArcProgressPage",
-          "Title": "Arc Progress",
-          "Subtitle": "A circular progress indicator that displays progress as a portion of an arc",
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.DonutChartPage",
-          "Title": "Donut Chart",
-          "Subtitle": "An animated donut chart with hover highlighting and an interactive legend",
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.BranchedMenuPage",
-          "Title": "Branched Menu",
-          "Subtitle": "A collapsible tree menu with animated branch lines and a sliding selection marker",
-          "ImagePath": "ms-appx:///Assets/Fluent/ListBox.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.MagicKeyboardPage",
           "Title": "Magic Keyboard",
           "Subtitle": "An on-screen keyboard that mirrors physical key presses with themeable skins",
           "ImagePath": "ms-appx:///Assets/Fluent/keyboardManager.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.DropdownColorPickerPage",
-          "Title": "Dropdown Color Picker",
-          "Subtitle": "A color selection control that opens a dropdown palette",
-          "ImagePath": "ms-appx:///Assets/Fluent/DropDownButton.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ColorPalettePage",
-          "Title": "Color Palette",
-          "Subtitle": "Presents a set of selectable colors, enabling users to quickly choose or apply colors in an interface.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ColorPicker.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SplitCirclePage",
-          "Title": "Split Circle",
-          "Subtitle": "Circle with 2 different Colors",
-          "ImagePath": "ms-appx:///Assets/Fluent/Color.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.HeaderCarouselPage",
-          "Title": "Header Carousel",
-          "Subtitle": "Header Carousel",
-          "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.AnimatedImagePage",
-          "Title": "Animated Image",
-          "Subtitle": "Animated Image",
-          "ImagePath": "ms-appx:///Assets/Fluent/Viewbox.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.BrushPage",
-          "Title": "Brush",
-          "Subtitle": "Brush",
-          "ImagePath": "ms-appx:///Assets/Fluent/RadialGradientBrush.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.OverviewPageHeaderPage",
-          "Title": "Overview Page Header",
-          "Subtitle": "Overview Page Header",
-          "ImagePath": "ms-appx:///Assets/Fluent/Viewbox.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.ShortcutPage",
@@ -979,28 +187,105 @@
           "ImagePath": "ms-appx:///Assets/Fluent/keyboardManager.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.MagnifierPage",
-          "Title": "Magnifier",
-          "Subtitle": "A control that zooms in on a portion of the UI or content.",
-          "ImagePath": "ms-appx:///Assets/Fluent/IconElement.png"
+          "UniqueId": "DevWinUIGallery.Views.FillButtonPage",
+          "Title": "Fill Button",
+          "Subtitle": "A call to action whose icon tile expands into a full fill on hover or focus and swaps the label",
+          "ImagePath": "ms-appx:///Assets/Fluent/Button.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.LayeredFontIconsPage",
-          "Title": "Layered Font Icons",
-          "Subtitle": "Combine Multiple Icons",
-          "ImagePath": "ms-appx:///Assets/Fluent/Workspaces.png"
+          "UniqueId": "DevWinUIGallery.Views.HoldToConfirmPage",
+          "Title": "Hold To Confirm",
+          "Subtitle": "A press-and-hold button that fills while held and morphs into a confirmed state, with spring-back on release",
+          "ImagePath": "ms-appx:///Assets/Fluent/Button.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.ShimmerPage",
-          "Title": "Shimmer",
-          "Subtitle": "Construct a beautiful loading effect",
-          "ImagePath": "ms-appx:///Assets/Fluent/SwipeControl.png"
+          "UniqueId": "DevWinUIGallery.Views.RichButtonPage",
+          "Title": "Rich Button",
+          "Subtitle": "A Button with More Options",
+          "ImagePath": "ms-appx:///Assets/Fluent/Button.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.ModalWindowPage",
-          "Title": "Modal Window",
-          "Subtitle": "A window that captures user interaction exclusively until it is closed, typically used for dialogs, alerts, or important prompts.",
-          "ImagePath": "ms-appx:///Assets/Fluent/CreateMultipleWindows.png"
+          "UniqueId": "DevWinUIGallery.Views.ProgressButtonPage",
+          "Title": "Progress Button",
+          "Subtitle": "Progress Button",
+          "ImagePath": "ms-appx:///Assets/Fluent/ToggleButton.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SpeedDialPage",
+          "Title": "Speed Dial",
+          "Subtitle": "A floating action button that fans out or stacks quick actions with nested groups, animations and open/close events",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Button.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.BackToTopPage",
+          "Title": "Back To Top",
+          "Subtitle": "A round scroll-to-edge button with a progress ring, chapter ticks, scrubbing and a new-content badge",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/ScrollViewer.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.GoToTopPage",
+          "Title": "Go To Top",
+          "Subtitle": "Scrolls content back to the top of a page or container when triggered.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ScrollView.png"
+        }
+      ]
+    },
+    {
+      "UniqueId": "Navigation",
+      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
+      "Title": "Navigation",
+      "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png",
+      "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.RadialMenuPage",
+          "Title": "Radial Menu",
+          "Subtitle": "A radial context menu with nested submenus, sub-rings, an outer ring, icons and images, node layouts and keyboard support",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/MenuFlyout.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.TableOfContentsPage",
+          "Title": "Table Of Contents",
+          "Subtitle": "A scroll-tracking table of contents with a curved or straight rail, moving indicator and click-to-scroll links",
+          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.AnimatedTocPage",
+          "Title": "Animated Toc",
+          "Subtitle": "A table of contents with a spring-animated rail that bends through nested levels",
+          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.LineSidebarPage",
+          "Title": "Line Sidebar",
+          "Subtitle": "List navigation with a rail of markers.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ListView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SideBarViewPage",
+          "Title": "SideBarView",
+          "Subtitle": "Provides top-level navigation for your app.",
+          "ImagePath": "ms-appx:///Assets/Fluent/NavigationView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ToolbarPage",
+          "Title": "Toolbar",
+          "Subtitle": "A toolbar control is a user interface element that provides a row or column of buttons, icons, or menus, allowing users to quickly access common commands or functions within an application.",
+          "ImagePath": "ms-appx:///Assets/Fluent/CommandBar.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.BreadcrumbBarPage",
+          "Title": "BreadcrumbBar",
+          "Subtitle": "A BreadcrumbBar provides the direct path of pages or folders to the current location.",
+          "ImagePath": "ms-appx:///Assets/Fluent/BreadcrumbBar.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.BranchedMenuPage",
+          "Title": "Branched Menu",
+          "Subtitle": "A collapsible tree menu with animated branch lines and a sliding selection marker",
+          "ImagePath": "ms-appx:///Assets/Fluent/ListBox.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.StepBarPage",
@@ -1009,16 +294,74 @@
           "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.LayoutTransformerPage",
-          "Title": "Layout Transformer",
-          "Subtitle": "Represents a control that applies a layout transformation to its Content.",
-          "ImagePath": "ms-appx:///Assets/Fluent/LayoutTransformControl.png"
+          "UniqueId": "DevWinUIGallery.Views.VisualStepperPage",
+          "Title": "Visual Stepper",
+          "Subtitle": "A vertical step list with an animated progress rail and a crossfading detail card",
+          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.GoToTopPage",
-          "Title": "Go To Top",
-          "Subtitle": "Scrolls content back to the top of a page or container when triggered.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ScrollView.png"
+          "UniqueId": "DevWinUIGallery.Views.ProgressStepperPage",
+          "Title": "Progress Stepper",
+          "Subtitle": "A vertical step indicator with animated status markers and expandable sub-steps",
+          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.MorphingWizardPage",
+          "Title": "Morphing Wizard",
+          "Subtitle": "A multi-step wizard with sliding steps, a segmented progress bar and a spring-animated card height",
+          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SelectorBarSegmentedPage",
+          "Title": "SelectorBar Segmented",
+          "Subtitle": "SelectorBar Segmented",
+          "ImagePath": "ms-appx:///Assets/Fluent/Segmented.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.PagerControlPage",
+          "Title": "Pager Control",
+          "Subtitle": "Pager Control",
+          "ImagePath": "ms-appx:///Assets/Fluent/PipsPager.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.MinimapScrollViewerPage",
+          "Title": "Minimap ScrollViewer",
+          "Subtitle": "A scroll viewer with a code-style minimap in Visual Studio or VS Code mode, hover preview and markers",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/ScrollViewer.png"
+        }
+      ]
+    },
+    {
+      "UniqueId": "Layout",
+      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
+      "Title": "Layout",
+      "ImagePath": "ms-appx:///Assets/Fluent/NavigationView.png",
+      "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.MdiHostPage",
+          "Title": "Mdi Host",
+          "Subtitle": "Host real child windows inside a parent area with cascade, tile, confinement and minimize styles",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/CreateMultipleWindows.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SamplePanelPage",
+          "Title": "Sample Panel",
+          "Subtitle": "Sample panel with 2 Side.",
+          "ImagePath": "ms-appx:///Assets/Fluent/AppBarSeparator.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.LoopPanelPage",
+          "Title": "Loop Panel",
+          "Subtitle": "An infinitely scrolling panel.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ListBox.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.AccordionPage",
+          "Title": "Accordion",
+          "Subtitle": "organizes content into expandable and collapsible sections",
+          "ImagePath": "ms-appx:///Assets/Fluent/StackPanel.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.FlexPanelPage",
@@ -1039,10 +382,16 @@
           "ImagePath": "ms-appx:///Assets/Fluent/VariableSizedWrapGrid.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.CompareSliderPage",
-          "Title": "Compare Slider",
-          "Subtitle": "Comapre Two Images (Before/After)",
-          "ImagePath": "ms-appx:///Assets/Fluent/AppBarSeparator.png"
+          "UniqueId": "DevWinUIGallery.Views.CirclePanelPage",
+          "Title": "Circle Panel",
+          "Subtitle": "Circle Panel",
+          "ImagePath": "ms-appx:///Assets/Fluent/RadioButton.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.LayoutTransformerPage",
+          "Title": "Layout Transformer",
+          "Subtitle": "Represents a control that applies a layout transformation to its Content.",
+          "ImagePath": "ms-appx:///Assets/Fluent/LayoutTransformControl.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.TransitioningContentControlPage",
@@ -1051,100 +400,29 @@
           "ImagePath": "ms-appx:///Assets/Fluent/SwipeControl.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.CirclePanelPage",
-          "Title": "Circle Panel",
-          "Subtitle": "Circle Panel",
-          "ImagePath": "ms-appx:///Assets/Fluent/RadioButton.png"
+          "UniqueId": "DevWinUIGallery.Views.OffsetBoxPage",
+          "Title": "Offset Box",
+          "Subtitle": "a ContentControl box which can change content offset by hovering it.",
+          "ImagePath": "ms-appx:///Assets/Fluent/external.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.ClockPage",
-          "Title": "Clock",
-          "Subtitle": "Analog Clock",
-          "ImagePath": "ms-appx:///Assets/Fluent/Clock.png"
+          "UniqueId": "DevWinUIGallery.Views.ShowMorePage",
+          "Title": "Show More",
+          "Subtitle": "Clamps long content to a number of lines and offers an expander only when it overflows",
+          "ImagePath": "ms-appx:///Assets/Fluent/DropDownButton.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.RealClockPage",
-          "Title": "Real Clock",
-          "Subtitle": "A non-interactive analog clock that shows the actual time, with time zone support",
-          "ImagePath": "ms-appx:///Assets/Fluent/Clock.png"
+          "UniqueId": "DevWinUIGallery.Views.SpoilerPage",
+          "Title": "Spoiler",
+          "Subtitle": "Show/Hide a Content.",
+          "ImagePath": "ms-appx:///Assets/Fluent/DropDownButton.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.DateTimePickerPage",
-          "Title": "Date Time Picker",
-          "Subtitle": "Pick a Date and Time with CalendarWithClock",
-          "ImagePath": "ms-appx:///Assets/Fluent/DatePicker.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.CalendarWithClockPage",
-          "Title": "Calendar With Clock",
-          "Subtitle": "A CalendarView with a TimePicker/Clock",
-          "ImagePath": "ms-appx:///Assets/Fluent/CalendarView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ProgressButtonPage",
-          "Title": "Progress Button",
-          "Subtitle": "Progress Button",
-          "ImagePath": "ms-appx:///Assets/Fluent/ToggleButton.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.TextBoxPage",
-          "Title": "TextBox",
-          "Subtitle": "TextBox with Content",
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBox.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.TileControlPage",
-          "Title": "Tile Control",
-          "Subtitle": "TileControl",
-          "ImagePath": "ms-appx:///Assets/Fluent/CommandBar.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.PinBoxPage",
-          "Title": "PinBox",
-          "Subtitle": "A control for entering or displaying PIN codes, typically splitting input into individual boxes for each digit.",
-          "ImagePath": "ms-appx:///Assets/Fluent/PasswordBox.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SelectorBarSegmentedPage",
-          "Title": "SelectorBar Segmented",
-          "Subtitle": "SelectorBar Segmented",
-          "ImagePath": "ms-appx:///Assets/Fluent/Segmented.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ColorfulShimmingEffectPage",
-          "Title": "Colorful Shimming Effect",
-          "Subtitle": "Colorful Shimming Effect",
-          "ImagePath": "ms-appx:///Assets/Fluent/Color.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.LongShadowTextBlockPage",
-          "Title": "Long Shadow TextBlock",
-          "Subtitle": "Long Shadow TextBlock",
-          "ImagePath": "ms-appx:///Assets/Fluent/RichEditBox.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.FlipSidePage",
-          "Title": "Flip Side",
-          "Subtitle": "A control that allows content to be flipped.",
-          "ImagePath": "ms-appx:///Assets/Fluent/PageTransition.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.PagerControlPage",
-          "Title": "Pager Control",
-          "Subtitle": "Pager Control",
-          "ImagePath": "ms-appx:///Assets/Fluent/PipsPager.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.AutoScrollViewPage",
-          "Title": "Auto ScrollView",
-          "Subtitle": "Auto ScrollView",
-          "ImagePath": "ms-appx:///Assets/Fluent/ScrollViewer.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.OpacityMaskViewPage",
-          "Title": "OpacityMaskView",
-          "Subtitle": "A control that applies an opacity mask to its content, enabling gradient fades, shape-based transparency, or custom visual effects.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
+          "UniqueId": "DevWinUIGallery.Views.SpoilerBlockPage",
+          "Title": "Spoiler Block",
+          "Subtitle": "Hide any content behind twinkling particles until the user reveals it",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.DividerPage",
@@ -1153,46 +431,16 @@
           "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.ShieldPage",
-          "Title": "Shield",
-          "Subtitle": "Shield",
-          "ImagePath": "ms-appx:///Assets/Fluent/Shield.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.GravatarPage",
-          "Title": "Gravatar",
-          "Subtitle": "Gravatar",
-          "ImagePath": "ms-appx:///Assets/Fluent/Gravatar.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.GrowlPage",
-          "Title": "Growl",
-          "Subtitle": "Growl",
-          "ImagePath": "ms-appx:///Assets/Fluent/InfoBar.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.OptionsPageControlPage",
-          "Title": "Options Page Control",
-          "Subtitle": "A page with options",
-          "ImagePath": "ms-appx:///Assets/Fluent/StackedNotificationsBehavior.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.StylesPage",
-          "Title": "Styles",
-          "Subtitle": "Styles",
-          "ImagePath": "ms-appx:///Assets/Fluent/InfoBadge.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.SwitchPresenterPage",
           "Title": "Switch Presenter",
           "Subtitle": "Switch Presenter",
           "ImagePath": "ms-appx:///Assets/Fluent/SwitchPresenter.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.InlineAutoCompleteTextBoxPage",
-          "Title": "Inline AutoComplete TextBox",
-          "Subtitle": "Inline AutoComplete TextBox",
-          "ImagePath": "ms-appx:///Assets/Fluent/HyperlinkButton.png"
+          "UniqueId": "DevWinUIGallery.Views.AutoScrollViewPage",
+          "Title": "Auto ScrollView",
+          "Subtitle": "Auto ScrollView",
+          "ImagePath": "ms-appx:///Assets/Fluent/ScrollViewer.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.BottomSheetPage",
@@ -1202,13 +450,6 @@
           "ImagePath": "ms-appx:///Assets/Fluent/SwipeControl.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.ChordDiagramGroupPage",
-          "Title": "Chord Diagram",
-          "Subtitle": "A chord diagram with grouped categories, ribbons or lines, bars, rings, ticks, sorting, selection and rotation",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.DrawerPage",
           "Title": "Drawer",
           "Subtitle": "A slide-in drawer from any edge with modal scrim, light dismiss and parallax main content",
@@ -1216,31 +457,110 @@
           "ImagePath": "ms-appx:///Assets/Fluent/SplitView.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.DropCapTextLargePage",
-          "Title": "Drop Cap Text",
-          "Subtitle": "Text with a large drop cap spanning multiple lines, custom fonts, justification and paragraph indent",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+          "UniqueId": "DevWinUIGallery.Views.ShyHeaderPage",
+          "Title": "Shy Header",
+          "Subtitle": "A header that automatically hides or collapses when scrolling down and reappears when scrolling up.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ListView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.OpacityMaskViewPage",
+          "Title": "OpacityMaskView",
+          "Subtitle": "A control that applies an opacity mask to its content, enabling gradient fades, shape-based transparency, or custom visual effects.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
         }
       ]
     },
     {
-      "UniqueId": "Composition",
+      "UniqueId": "Collections",
       "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
-      "Title": "Composition",
-      "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png",
+      "Title": "Collections",
+      "ImagePath": "ms-appx:///Assets/Fluent/Grid.png",
       "Items": [
         {
-          "UniqueId": "DevWinUIGallery.Views.WelcomeHeroPage",
-          "Title": "WelcomeHero",
-          "Subtitle": "Powertoys WelcomeHero Composition Effects",
-          "ImagePath": "ms-appx:///Assets/Fluent/ImplicitTransition.png"
+          "UniqueId": "DevWinUIGallery.Views.Hover3DCardPage",
+          "Title": "Hover 3D Card",
+          "Subtitle": "A content card that tilts toward the pointer in 3D with a smooth hover scale",
+          "ImagePath": "ms-appx:///Assets/Fluent/ParallaxView.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.EdgeLightingPage",
-          "Title": "Edge Lighting",
-          "Subtitle": "Edge Lighting",
-          "ImagePath": "ms-appx:///Assets/Fluent/RevealFocus.png"
+          "UniqueId": "DevWinUIGallery.Views.BankCardPage",
+          "Title": "Bank Card",
+          "Subtitle": "A payment card that tilts in 3D on hover with a moving glare, number masking and optional chip",
+          "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ExpandingCardsPage",
+          "Title": "Expanding Cards",
+          "Subtitle": "A row of image cards where the hovered, focused or selected card smoothly expands and the others collapse",
+          "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.OrbitCardStackPage",
+          "Title": "Orbit Card Stack",
+          "Subtitle": "A fanned stack of cards that opens into an arc, row or grid on hover or focus",
+          "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ScrollSplitCardPage",
+          "Title": "Scroll Split Card",
+          "Subtitle": "A card row that splits apart and flips over as you scroll",
+          "ImagePath": "ms-appx:///Assets/Fluent/ScrollViewer.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ColorArchiveScrollPage",
+          "Title": "Color Archive Scroll",
+          "Subtitle": "A scroll-driven project archive that morphs its background and card colors per item",
+          "ImagePath": "ms-appx:///Assets/Fluent/Color.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.CoverFlowPage",
+          "Title": "Cover Flow",
+          "Subtitle": "A CoverFlow control is a 3D-style carousel that highlights a centered item while showing neighboring items angled.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.GoToCardPage",
+          "Title": "Go To Card",
+          "Subtitle": "a versatile card control that displays a title, optional icon, and an action button, allowing users to navigate to a URI or trigger a custom action when clicked.",
+          "ImagePath": "ms-appx:///Assets/Fluent/external.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.CardPage",
+          "Title": "Card",
+          "Subtitle": "A versatile container control that groups related content.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ContentIsland.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.HeaderCarouselPage",
+          "Title": "Header Carousel",
+          "Subtitle": "Header Carousel",
+          "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.FlipSidePage",
+          "Title": "Flip Side",
+          "Subtitle": "A control that allows content to be flipped.",
+          "ImagePath": "ms-appx:///Assets/Fluent/PageTransition.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.FlipToRevealPage",
+          "Title": "Flip To Reveal",
+          "Subtitle": "A control that flips its content to show alternative information or a “back” view, often with a smooth animation.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Converters.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.StoriesViewerPage",
+          "Title": "Stories Viewer",
+          "Subtitle": "A full-screen stories viewer with segmented progress, tap and hold gestures, swipe to close and keyboard support",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ScratchCardPage",
+          "Title": "Scratch Card",
+          "Subtitle": "A scratch-off card with foil, noise, pattern or image covers, progress tracking, auto reveal, bounce and confetti",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/InkToolbar.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.CarouselView2Page",
@@ -1267,28 +587,10 @@
           "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.StarsPage",
-          "Title": "Stars",
-          "Subtitle": "Animated sky background with stars",
-          "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.BannerViewPage",
           "Title": "Banner View",
           "Subtitle": "An enhanced FlipView with smooth composition animations, optional scaling and perspective effects, and seamless infinite cycling of items with automatic shuffle support",
           "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.LinearGradientBlurPanelPage",
-          "Title": "Linear Gradient Blur Panel",
-          "Subtitle": "Apply linear gradient blur to the content and the elements behind it.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.OrbitLoadingIndicatorPage",
-          "Title": "Orbit Loading Indicator",
-          "Subtitle": "A composition-based loading indicator with orbiting animations to show progress.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.StoreCarouselPage",
@@ -1297,10 +599,654 @@
           "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.XamlLightsPage",
-          "Title": "Xaml Lights",
-          "Subtitle": "A set of interactive lighting effects that enhance UI feedback: Ambient adds a constant soft glow, Hover highlights elements when the pointer moves over them, and Ripple creates a brief expanding light when the user clicks or taps.",
-          "ImagePath": "ms-appx:///Assets/Fluent/RadioButton.png"
+          "UniqueId": "DevWinUIGallery.Views.FluidBannerPage",
+          "Title": "Fluid Banner",
+          "Subtitle": "FluidBanner is a control that displays multiple images in a smooth, fluid banner.",
+          "ImagePath": "ms-appx:///Assets/Fluent/StackPanelHorizontal.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.HeaderTilePage",
+          "Title": "Header Tile",
+          "Subtitle": "A UI element used to display a compact, interactive header block, often combining an icon, title, and description for quick access or navigation.",
+          "ImagePath": "ms-appx:///Assets/Fluent/RevealFocus.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.TileControlPage",
+          "Title": "Tile Control",
+          "Subtitle": "TileControl",
+          "ImagePath": "ms-appx:///Assets/Fluent/CommandBar.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.FlightStatusCardPage",
+          "Title": "Flight Status Card",
+          "Subtitle": "A flight progress card with dot-matrix airport codes, an animated progress track and a layout that adapts to its size",
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressBar.png"
+        }
+      ]
+    },
+    {
+      "UniqueId": "Charts",
+      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
+      "Title": "Charts",
+      "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png",
+      "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.StreamGraphPage",
+          "Title": "Stream Graph",
+          "Subtitle": "A stacked area chart with flowing layers, live data, palettes, gradients and hover or click focus",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.TreemapChartPage",
+          "Title": "Treemap Chart",
+          "Subtitle": "A hierarchical treemap with layouts, drill-down, color by metric, palettes, icon tiles, selection and legends",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SparklinePage",
+          "Title": "Sparkline",
+          "Subtitle": "Compact interactive charts with trend coloring, markers, targets and live data",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.HeatmapPage",
+          "Title": "Heatmap",
+          "Subtitle": "A color-coded grid and calendar with named color scales, thresholds, outlier clipping, legend and CSV export",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Grid.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.NetworkGraphForcePage",
+          "Title": "Network Graph Force",
+          "Subtitle": "A force-directed network graph with draggable and pinnable nodes, selection modes, zoom and adjustable forces",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SankeyDiagramPage",
+          "Title": "Sankey Diagram",
+          "Subtitle": "A flow diagram with presets, link and node styling, selection modes, hover tracing, dragging and legends",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SunburstChartHierarchyPage",
+          "Title": "Sunburst Chart Hierarchy",
+          "Subtitle": "A multi-ring hierarchy chart with drill-down zoom, hover and selection, center content and configurable labels",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.DiagramPage",
+          "Title": "Diagram",
+          "Subtitle": "Interactive diagrams with hierarchical and freeform layouts, typed pin connections, conflict diagnostics, selection, zoom, minimap and adjustable options.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.WordCloudPage",
+          "Title": "Word Cloud",
+          "Subtitle": "A word cloud with weighted words, shapes, orientation, gradient fill, selection and generation from text",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.GitHubActivityGridPage",
+          "Title": "GitHub Activity Grid",
+          "Subtitle": "A contribution heatmap with a reveal animation, hover tooltips and a legend",
+          "ImagePath": "ms-appx:///Assets/Fluent/CalendarView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.DonutChartPage",
+          "Title": "Donut Chart",
+          "Subtitle": "An animated donut chart with hover highlighting and an interactive legend",
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ChordDiagramGroupPage",
+          "Title": "Chord Diagram",
+          "Subtitle": "A chord diagram with grouped categories, ribbons or lines, bars, rings, ticks, sorting, selection and rotation",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SegmentedMeterPage",
+          "Title": "Segmented Meter",
+          "Subtitle": "A horizontal or vertical meter that splits a whole into labeled, themed segments",
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressBar.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.RadarPage",
+          "Title": "Radar",
+          "Subtitle": "A radar display with sweep and pulse modes, moving blips, scan-only visibility, zones, jammed sectors and phosphor afterglow",
+          "ImagePath": "ms-appx:///Assets/Fluent/Circle.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.WorldMapPage",
+          "Title": "World Map",
+          "Subtitle": "An interactive Win2D world map with country selection, hover tooltips, pan, zoom and customizable borders",
+          "ImagePath": "ms-appx:///Assets/Fluent/Canvas.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ParticleGlobePage",
+          "Title": "Particle Globe",
+          "Subtitle": "An interactive particle globe with selectable countries, animated events, themes and adjustable rendering quality",
+          "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.LiveGraphPage",
+          "Title": "Live Graph",
+          "Subtitle": "Draw Live/Static Graph",
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SpeedGraphPage",
+          "Title": "Speed Graph",
+          "Subtitle": "A dynamic, animated graph control inspired by the Windows 11 copy dialog.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        }
+      ]
+    },
+    {
+      "UniqueId": "StatusAndInfo",
+      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
+      "Title": "Status & info",
+      "ImagePath": "ms-appx:///Assets/Fluent/Image.png",
+      "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.BatteryIndicatorPage",
+          "Title": "Battery Indicator",
+          "Subtitle": "A battery gauge with level colors, charging bolt, segments, percentage and vertical layout",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressBar.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ThermometerGaugeLiquidPage",
+          "Title": "Thermometer Gauge Liquid",
+          "Subtitle": "A liquid thermometer gauge with ticks, readout styles, color scales and animated value changes",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SignalStrengthPage",
+          "Title": "Signal Strength",
+          "Subtitle": "A bar-style signal indicator with levels, quality states, offline mode and color by level",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressBar.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.TypingIndicatorPage",
+          "Title": "Typing Indicator",
+          "Subtitle": "An animated typing indicator with configurable dots, bubble shape, text and animation kinds",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.LoadingStatePage",
+          "Title": "LoadingState",
+          "Subtitle": "Pixel-grid wavefront loader with a shimmering label and a live elapsed timer.",
+          "ImagePath": "ms-appx:///Assets/Fluent/RevealFocus.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.IssueLabelPage",
+          "Title": "Issue Label",
+          "Subtitle": "Displays compact labels with semantic severity and theme-aware colors.",
+          "ImagePath": "ms-appx:///Assets/Fluent/InfoBadge.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.StatusCenterPage",
+          "Title": "Status Center",
+          "Subtitle": "A status center that tracks the progress of operations, from long-running tasks with detailed progress to quick status notifications.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.WaveProgressBarPage",
+          "Title": "Wave ProgressBar",
+          "Subtitle": "Wave ProgressBar",
+          "ImagePath": "ms-appx:///Assets/Fluent/WaveProgress.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.LoadingIndicatorPage",
+          "Title": "Loading Indicator",
+          "Subtitle": "Loading Indicator",
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.StorageRingPage",
+          "Title": "Storage Ring",
+          "Subtitle": "Progress bar controls displaying as a circular ring.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.StorageBarPage",
+          "Title": "Storage Bar",
+          "Subtitle": "Progress bar controls displaying as a horizontal bar.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressBar.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ArcProgressPage",
+          "Title": "Arc Progress",
+          "Subtitle": "A circular progress indicator that displays progress as a portion of an arc",
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ShimmerPage",
+          "Title": "Shimmer",
+          "Subtitle": "Construct a beautiful loading effect",
+          "ImagePath": "ms-appx:///Assets/Fluent/SwipeControl.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.StatusMarkPage",
+          "Title": "Status Mark",
+          "Subtitle": "Task status glyph that morphs from a dashed ring to a spinning or progress arc, then a closed ring with a check or cross.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.OrbitLoadingIndicatorPage",
+          "Title": "Orbit Loading Indicator",
+          "Subtitle": "A composition-based loading indicator with orbiting animations to show progress.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ReasoningPage",
+          "Title": "Reasoning",
+          "Subtitle": "A collapsible thinking panel with animated steps, sources, search results and code changes",
+          "ImagePath": "ms-appx:///Assets/Fluent/InfoBadge.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.HaloPage",
+          "Title": "Halo",
+          "Subtitle": "The Halo is a set of interconnected UI components for circular or arc-based interfaces.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ShieldPage",
+          "Title": "Shield",
+          "Subtitle": "Shield",
+          "ImagePath": "ms-appx:///Assets/Fluent/Shield.png"
+        }
+      ]
+    },
+    {
+      "UniqueId": "DateAndTime",
+      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
+      "Title": "Date & time",
+      "ImagePath": "ms-appx:///Assets/Fluent/Graph.png",
+      "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.AnalogClockPage",
+          "Title": "Analog Clock",
+          "Subtitle": "A customizable analog clock with ready-made designs, numerals, hand styles, info boxes, live or fixed time and time zones",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Clock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ClockPage",
+          "Title": "Clock",
+          "Subtitle": "Analog Clock",
+          "ImagePath": "ms-appx:///Assets/Fluent/Clock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.RealClockPage",
+          "Title": "Real Clock",
+          "Subtitle": "A non-interactive analog clock that shows the actual time, with time zone support",
+          "ImagePath": "ms-appx:///Assets/Fluent/Clock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.TimelinePage",
+          "Title": "Timeline",
+          "Subtitle": "A visual control to display a day’s time range with key points like StartTime, EndTime, Sunrise, and Sunset.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.Timeline2Page",
+          "Title": "Timeline2",
+          "Subtitle": "A vertical or horizontal event timeline with progress state, icon or avatar markers, and templated content.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.KeyframeTimelinePage",
+          "Title": "Keyframe Timeline",
+          "Subtitle": "A multi-track timeline for editing animation keyframes with snapping, multi-select, a work area and undo",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Slider.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.WaveformTimelinePage",
+          "Title": "Waveform Timeline",
+          "Subtitle": "Displays a stereo waveform and allows a user to change playback position.",
+          "ImagePath": "ms-appx:///Assets/Fluent/AudioWave.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.RoadmapPage",
+          "Title": "Roadmap",
+          "Subtitle": "A horizontal timeline with status tracking, lanes and sci-fi effects",
+          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.FlipCardsPage",
+          "Title": "Flip Cards",
+          "Subtitle": "A container of multiple FlipBlocks to show time, date, or multi-digit values with dynamic flipping animations.",
+          "ImagePath": "ms-appx:///Assets/Fluent/GridSplitter.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.FlipBlockPage",
+          "Title": "Flip Block",
+          "Subtitle": "A single animated panel that “flips” to display a number or character with smooth transitions",
+          "ImagePath": "ms-appx:///Assets/Fluent/ContentSizer.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.CountdownPage",
+          "Title": "Countdown",
+          "Subtitle": "Countdown is a circular animated timer with customizable border, gradient background, and center text showing remaining seconds or a label.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Countdown.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SevenSegmentDisplayPage",
+          "Title": "Seven Segment Display",
+          "Subtitle": "A seven-segment LED display for numbers, letters and clocks, with overflow handling, slant, glow and fade",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/Countdown.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SplitFlapDisplayPage",
+          "Title": "Split Flap Display",
+          "Subtitle": "A mechanical split-flap board that flips each character into place, like an airport departures display",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/FlipView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SegmentCharPage",
+          "Title": "Segment Char",
+          "Subtitle": "A base class representing a digital display character, typically used in custom controls to render segments for numbers or letters (like SixteenSegmentChar, FourteenSegmentChar, MatrixSegmentChar)",
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.DigitalSegmentPage",
+          "Title": "Digital Segment",
+          "Subtitle": "A digital segment is a visual element that represents a portion of a character in a segmented display.",
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.DotMatrixDisplayPage",
+          "Title": "Dot Matrix Display",
+          "Subtitle": "An LED dot-matrix board with scrolling, typewriter, blink and slide animations, inline color and icon markup, message queues and bitmap sprites",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        }
+      ]
+    },
+    {
+      "UniqueId": "DialogsAndWindows",
+      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
+      "Title": "Dialogs & windows",
+      "ImagePath": "ms-appx:///Assets/Fluent/CalendarView.png",
+      "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.UacStyleDialogWindowPage",
+          "Title": "Uac Style Dialog Window",
+          "Subtitle": "A dialog control with UAC Style",
+          "ImagePath": "ms-appx:///Assets/Fluent/ContentDialog.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.WindowedContentDialogPage",
+          "Title": "Windowed Content Dialog",
+          "Subtitle": "A dialog control that behaves like ContentDialog but opens in its own window",
+          "ImagePath": "ms-appx:///Assets/Fluent/ContentDialog.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.MessageBoxPage",
+          "Title": "MessageBox",
+          "Subtitle": "A simple dialog for displaying messages and prompts with customizable buttons and icons, commonly used for alerts, confirmations, and quick user decisions.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ContentDialog.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.LegacyMessageBoxPage",
+          "Title": "Legacy MessageBox",
+          "Subtitle": "A classic-style message box that mimics the traditional Windows message dialog",
+          "ImagePath": "ms-appx:///Assets/Fluent/ContentDialog.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ModalWindowPage",
+          "Title": "Modal Window",
+          "Subtitle": "A window that captures user interaction exclusively until it is closed, typically used for dialogs, alerts, or important prompts.",
+          "ImagePath": "ms-appx:///Assets/Fluent/CreateMultipleWindows.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.GrowlPage",
+          "Title": "Growl",
+          "Subtitle": "Growl",
+          "ImagePath": "ms-appx:///Assets/Fluent/InfoBar.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.DragMoveAndResizePage",
+          "Title": "Drag Move",
+          "Subtitle": "Drag and Move Window by UIElement",
+          "ImagePath": "ms-appx:///Assets/Fluent/Extensions.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SystemTrayIconPage",
+          "Title": "SystemTrayIcon",
+          "Subtitle": "SystemTrayIcon is a class that manages an application’s icon in the Windows system tray. It allows showing an icon, setting a tooltip, handling click events, and displaying a context menu directly from the tray area.",
+          "ImagePath": "ms-appx:///Assets/Fluent/MenuFlyout.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.BackdropPage",
+          "Title": "System Backdrops",
+          "Subtitle": "Applying system backdrops (like Mica, Acrylic, or Blur) to windows (Transparent, Acrylic, Mica)",
+          "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.RainbowFramePage",
+          "Title": "Rainbow Frame",
+          "Subtitle": "A window with Rainbow Frame",
+          "ImagePath": "ms-appx:///Assets/Fluent/ColorPaletteResources.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.CheckUpdateControlPage",
+          "Title": "CheckUpdateControl",
+          "Subtitle": "A control that checks for software updates and notifies the user",
+          "ImagePath": "ms-appx:///Assets/Fluent/update.png"
+        }
+      ]
+    },
+    {
+      "UniqueId": "Text",
+      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
+      "Title": "Text",
+      "ImagePath": "ms-appx:///Assets/Fluent/InfoBadge.png",
+      "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.TextBlockHelperPage",
+          "Title": "TextBlock Helper",
+          "Subtitle": "Animate TextBlock Text when Changed",
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SpoilerTextBlockPage",
+          "Title": "Spoiler TextBlock",
+          "Subtitle": "Hide parts of a sentence with || || markers and reveal them one by one or together",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.DotMatrixTextPage",
+          "Title": "Dot Matrix Text",
+          "Subtitle": "Text rendered as a grid of lit and unlit dots with an optional glow",
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.TypeFlowPage",
+          "Title": "Type Flow",
+          "Subtitle": "Types text out character by character with a natural, slightly random rhythm",
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ScrambledTextPage",
+          "Title": "Scrambled Text",
+          "Subtitle": "Text that scrambles, lifts, blurs or magnifies letters around the pointer",
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.UnderlineAnimationPage",
+          "Title": "Underline Animation",
+          "Subtitle": "Text with an animated underline in slide, center, fill, wavy or gradient styles",
+          "ImagePath": "ms-appx:///Assets/Fluent/HyperlinkButton.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.TextScribblePage",
+          "Title": "Text Scribble",
+          "Subtitle": "Hand-drawn scribble, underline, strike-through, circle or box marks drawn around text",
+          "ImagePath": "ms-appx:///Assets/Fluent/RichEditBox.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.TextHighlightPage",
+          "Title": "Text Highlight",
+          "Subtitle": "A marker-style highlight that sweeps across text, line by line",
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.BruteForcePage",
+          "Title": "Brute Force",
+          "Subtitle": "Displays characters in individual boxes with a randomized animation, creating a visual brute-force effect as the characters rapidly change.",
+          "ImagePath": "ms-appx:///Assets/Fluent/PasswordBox.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.LongShadowTextBlockPage",
+          "Title": "Long Shadow TextBlock",
+          "Subtitle": "Long Shadow TextBlock",
+          "ImagePath": "ms-appx:///Assets/Fluent/RichEditBox.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.DropCapTextLargePage",
+          "Title": "Drop Cap Text",
+          "Subtitle": "Text with a large drop cap spanning multiple lines, custom fonts, justification and paragraph indent",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ShimmerTextBlockPage",
+          "Title": "Shimmer TextBlock",
+          "Subtitle": "Target a TextBlock with a Composition Light",
+          "ImagePath": "ms-appx:///Assets/Fluent/SwipeControl.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.BetterLyricPage",
+          "Title": "Better Lyric",
+          "Subtitle": "An elegant and deeply customizable lyrics visualizer",
+          "ImagePath": "ms-appx:///Assets/Fluent/BetterLyric.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.AnimatedTextBlockPage",
+          "Title": "Animated TextBlock",
+          "Subtitle": "A TextBlock control which animates the text with customizable effects.",
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.OutlineTextControlPage",
+          "Title": "Outline Text Control",
+          "Subtitle": "Outline Text Control",
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.TextMorphEffectPage",
+          "Title": "Text Morph Effect",
+          "Subtitle": "Text Morhp Effect",
+          "ImagePath": "ms-appx:///Assets/Fluent/ConnectedAnimation.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.TextGlitchEffectPage",
+          "Title": "Text Glitch Effect",
+          "Subtitle": "Text Glitch Effect",
+          "ImagePath": "ms-appx:///Assets/Fluent/SwipeControl.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.TextBlockStrokeViewPage",
+          "Title": "TextBlock Stroke View",
+          "Subtitle": "TextBlock Stroke View",
+          "ImagePath": "ms-appx:///Assets/Fluent/AutoSuggestBox.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.RichTextFormatterPage",
+          "Title": "RichText Formatter",
+          "Subtitle": "Formats a TextBlock/RichTextBlock using HTML-like formatting codes",
+          "ImagePath": "ms-appx:///Assets/Fluent/RichEditBox.png"
+        }
+      ]
+    },
+    {
+      "UniqueId": "Media",
+      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
+      "Title": "Media",
+      "ImagePath": "ms-appx:///Assets/Fluent/ContentDialog.png",
+      "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.BarcodePage",
+          "Title": "BarCode",
+          "Subtitle": "Generate BarCode",
+          "ImagePath": "ms-appx:///Assets/Fluent/QRCode.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.QRCodePage",
+          "Title": "QR Code",
+          "Subtitle": "Generate QR Code",
+          "ImagePath": "ms-appx:///Assets/Fluent/QRCode.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.EyeDropperPage",
+          "Title": "Eye Dropper",
+          "Subtitle": "Pick a color from everywhere",
+          "ImagePath": "ms-appx:///Assets/Fluent/ColorPicker.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ColorAnalyzerPage",
+          "Title": "Color Analyzer",
+          "Subtitle": "Generates a color palette from any UIElement.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Color.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.DiffViewPage",
+          "Title": "Diff View",
+          "Subtitle": "A virtualized text diff viewer with unified and split modes, intra-line highlights, collapsible context and text selection",
+          "ImagePath": "ms-appx:///Assets/Fluent/ListView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SpectrumAnalyzerPage",
+          "Title": "Spectrum Analyzer",
+          "Subtitle": "Displays audio level and frequency data.",
+          "ImagePath": "ms-appx:///Assets/Fluent/AudioWave2.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.GifImagePage",
+          "Title": "Gif Image",
+          "Subtitle": "A control for displaying animated GIFs",
+          "ImagePath": "ms-appx:///Assets/Fluent/GridView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.CompareSliderPage",
+          "Title": "Compare Slider",
+          "Subtitle": "Comapre Two Images (Before/After)",
+          "ImagePath": "ms-appx:///Assets/Fluent/AppBarSeparator.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.AnimatedImagePage",
+          "Title": "Animated Image",
+          "Subtitle": "Animated Image",
+          "ImagePath": "ms-appx:///Assets/Fluent/Viewbox.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.MagnifierPage",
+          "Title": "Magnifier",
+          "Subtitle": "A control that zooms in on a portion of the UI or content.",
+          "ImagePath": "ms-appx:///Assets/Fluent/IconElement.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.GravatarPage",
+          "Title": "Gravatar",
+          "Subtitle": "Gravatar",
+          "ImagePath": "ms-appx:///Assets/Fluent/Gravatar.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.ImageFramePage",
@@ -1315,40 +1261,10 @@
           "ImagePath": "ms-appx:///Assets/Fluent/PersonPicture.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.FrostedGlassPage",
-          "Title": "Frosted Glass",
-          "Subtitle": "FrostedGlass is a control that creates a blurred, frosted‑glass background with configurable tint, blur, and shadow.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.FluidBannerPage",
-          "Title": "Fluid Banner",
-          "Subtitle": "FluidBanner is a control that displays multiple images in a smooth, fluid banner.",
-          "ImagePath": "ms-appx:///Assets/Fluent/StackPanelHorizontal.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.ColorShadowPage",
           "Title": "Color Shadow",
           "Subtitle": "ColorShadow is a control that draws an image along with a softly blurred, color-based shadow generated from the image itself.",
           "ImagePath": "ms-appx:///Assets/Fluent/ThemeShadow.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.DepthLayerViewPage",
-          "Title": "Depth Layer View",
-          "Subtitle": "Depth Layer View",
-          "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ShyHeaderPage",
-          "Title": "Shy Header",
-          "Subtitle": "A header that automatically hides or collapses when scrolling down and reappears when scrolling up.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ListView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.FlipToRevealPage",
-          "Title": "Flip To Reveal",
-          "Subtitle": "A control that flips its content to show alternative information or a “back” view, often with a smooth animation.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Converters.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.CompositionImagePage",
@@ -1357,10 +1273,140 @@
           "ImagePath": "ms-appx:///Assets/Fluent/GridView.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.CompositionBrushPage",
-          "Title": "Composition Brush",
-          "Subtitle": "Paint XAML UIElements with CompositionBrushes (and load Surfaces from XAML to CompositionBrushes)",
-          "ImagePath": "ms-appx:///Assets/Fluent/InkToolbar.png"
+          "UniqueId": "DevWinUIGallery.Views.BlendedImagePage",
+          "Title": "Blended Image",
+          "Subtitle": "Create a dynamic blend of two images.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.TiledImageBrushPage",
+          "Title": "Tiled ImageBrush",
+          "Subtitle": "Tiled ImageBrush",
+          "ImagePath": "ms-appx:///Assets/Fluent/GridView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.WatermarkPage",
+          "Title": "Watermark",
+          "Subtitle": "Watermark a Text or Image",
+          "ImagePath": "ms-appx:///Assets/Fluent/ListView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.AudioWavePage",
+          "Title": "Audio Wave",
+          "Subtitle": "Audio visualizer",
+          "ImagePath": "ms-appx:///Assets/Fluent/Spectrum.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SpectrumVisualizerPage",
+          "Title": "Spectrum Visualizer",
+          "Subtitle": "Lightweight real-time audio visualizer capturing system or mic input, displaying dynamic waveforms and spectrum effects.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Spectrum.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.CircleIconPage",
+          "Title": "Circle Icon",
+          "Subtitle": "CircleIcon is a circular control with customizable border, gradient background, and optional content.",
+          "ImagePath": "ms-appx:///Assets/Fluent/InfoBadge.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ThemedIconPage",
+          "Title": "Themed Icon",
+          "Subtitle": "A control for a State and Color aware Icon",
+          "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.LayeredFontIconsPage",
+          "Title": "Layered Font Icons",
+          "Subtitle": "Combine Multiple Icons",
+          "ImagePath": "ms-appx:///Assets/Fluent/Workspaces.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SplitCirclePage",
+          "Title": "Split Circle",
+          "Subtitle": "Circle with 2 different Colors",
+          "ImagePath": "ms-appx:///Assets/Fluent/Color.png"
+        }
+      ]
+    },
+    {
+      "UniqueId": "Effects",
+      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
+      "Title": "Effects",
+      "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png",
+      "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.SpotlightOverlayPage",
+          "Title": "Spotlight Overlay",
+          "Subtitle": "A dimmed overlay that spotlights any element with animated cutouts, shapes and a guided step-by-step tour",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/RevealFocus.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.PointerOverlayPage",
+          "Title": "Pointer Overlay",
+          "Subtitle": "Dim everything except a shaped spotlight that follows the mouse pointer",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/RevealFocus.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.WanderingParticlesPage",
+          "Title": "Wandering Particles",
+          "Subtitle": "A visual effect that generates particles moving in random, flowing paths, creating a dynamic and wandering animation.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SnowFlakeEffectPage",
+          "Title": "SnowFlake Effect",
+          "Subtitle": "A visual effect that simulates falling snowflakes, with customizable particle count.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Snowflake.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ColorfulShimmingEffectPage",
+          "Title": "Colorful Shimming Effect",
+          "Subtitle": "Colorful Shimming Effect",
+          "ImagePath": "ms-appx:///Assets/Fluent/Color.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.WelcomeHeroPage",
+          "Title": "WelcomeHero",
+          "Subtitle": "Powertoys WelcomeHero Composition Effects",
+          "ImagePath": "ms-appx:///Assets/Fluent/ImplicitTransition.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.EdgeLightingPage",
+          "Title": "Edge Lighting",
+          "Subtitle": "Edge Lighting",
+          "ImagePath": "ms-appx:///Assets/Fluent/RevealFocus.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.StarsPage",
+          "Title": "Stars",
+          "Subtitle": "Animated sky background with stars",
+          "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.LinearGradientBlurPanelPage",
+          "Title": "Linear Gradient Blur Panel",
+          "Subtitle": "Apply linear gradient blur to the content and the elements behind it.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.XamlLightsPage",
+          "Title": "Xaml Lights",
+          "Subtitle": "A set of interactive lighting effects that enhance UI feedback: Ambient adds a constant soft glow, Hover highlights elements when the pointer moves over them, and Ripple creates a brief expanding light when the user clicks or taps.",
+          "ImagePath": "ms-appx:///Assets/Fluent/RadioButton.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.FrostedGlassPage",
+          "Title": "Frosted Glass",
+          "Subtitle": "FrostedGlass is a control that creates a blurred, frosted‑glass background with configurable tint, blur, and shadow.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.AnimatedGradientPage",
+          "Title": "Animated Gradient",
+          "Subtitle": "Simple visual effect showing linear gradient animations",
+          "ImagePath": "ms-appx:///Assets/Fluent/RadialGradientBrush.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.BlurEffectControlPage",
@@ -1375,67 +1421,28 @@
           "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.AnimatedGradientPage",
-          "Title": "Animated Gradient",
-          "Subtitle": "Simple visual effect showing linear gradient animations",
-          "ImagePath": "ms-appx:///Assets/Fluent/RadialGradientBrush.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ShimmerTextBlockPage",
-          "Title": "Shimmer TextBlock",
-          "Subtitle": "Target a TextBlock with a Composition Light",
-          "ImagePath": "ms-appx:///Assets/Fluent/SwipeControl.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ColorSlideControlPage",
-          "Title": "Color Slide Control",
-          "Subtitle": "Use Visuals and Animations to create a color slide effect during page or state transitions.",
-          "ImagePath": "ms-appx:///Assets/Fluent/PageTransition.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ColorBloomControlPage",
-          "Title": "Color Bloom Control",
-          "Subtitle": "Use Visuals and Animations to create a color bloom effect during page or state transitions.",
-          "ImagePath": "ms-appx:///Assets/Fluent/PageTransition.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.ForegroundFocusEffectsPage",
           "Title": "Foreground Focus Effects",
           "Subtitle": "Use a BackDrop effect to deemphasize background content.",
           "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.PerspectiveZoomPage",
-          "Title": "Perspective Zoom",
-          "Subtitle": "Zoom With Perspective.",
-          "ImagePath": "ms-appx:///Assets/Fluent/IconElement.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.CompositionAnimationControllerPage",
-          "Title": "Composition Animation Controller",
-          "Subtitle": "Play, pause, speed up, slow down, or scrub your animation with the CompositionAnimationController API",
-          "ImagePath": "ms-appx:///Assets/Fluent/commandBar.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.CompositionShadowPage",
           "Title": "Composition Shadow",
           "Subtitle": "Demonstrates how to apply drop shadows to Xaml elements",
           "ImagePath": "ms-appx:///Assets/Fluent/ThemeShadow.png"
-        }
-      ]
-    },
-    {
-      "UniqueId": "Win2dFeatures",
-      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
-      "Title": "Features (Win2D)",
-      "ImagePath": "ms-appx:///Assets/Fluent/Canvas.png",
-      "Items": [
+        },
         {
-          "UniqueId": "DevWinUIGallery.Views.DotMatrixDisplayPage",
-          "Title": "Dot Matrix Display",
-          "Subtitle": "An LED dot-matrix board with scrolling, typewriter, blink and slide animations, inline color and icon markup, message queues and bitmap sprites",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
+          "UniqueId": "DevWinUIGallery.Views.CompositionBrushPage",
+          "Title": "Composition Brush",
+          "Subtitle": "Paint XAML UIElements with CompositionBrushes (and load Surfaces from XAML to CompositionBrushes)",
+          "ImagePath": "ms-appx:///Assets/Fluent/InkToolbar.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.BrushPage",
+          "Title": "Brush",
+          "Subtitle": "Brush",
+          "ImagePath": "ms-appx:///Assets/Fluent/RadialGradientBrush.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.PatternBackgroundPage",
@@ -1445,53 +1452,10 @@
           "ImagePath": "ms-appx:///Assets/Fluent/Grid.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.FontPickerPage",
-          "Title": "Font Picker",
-          "Subtitle": "A searchable font drop-down with system or custom font lists, live previews and keyboard navigation",
-          "IsNew": true,
-          "ImagePath": "ms-appx:///Assets/Fluent/DropDownButton.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.RoadmapPage",
-          "Title": "Roadmap",
-          "Subtitle": "A horizontal timeline with status tracking, lanes and sci-fi effects",
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.AntigravityPage",
           "Title": "Antigravity",
           "Subtitle": "An interactive particle field that lifts into a glowing ring around the pointer",
           "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.MotionPage",
-          "Title": "Motion Wall",
-          "Subtitle": "A perspective wall of moving lanes of image and text tiles",
-          "ImagePath": "ms-appx:///Assets/Fluent/ItemsRepeater.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.RadarPage",
-          "Title": "Radar",
-          "Subtitle": "A radar display with sweep and pulse modes, moving blips, scan-only visibility, zones, jammed sectors and phosphor afterglow",
-          "ImagePath": "ms-appx:///Assets/Fluent/Circle.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ParticleGlobePage",
-          "Title": "Particle Globe",
-          "Subtitle": "An interactive particle globe with selectable countries, animated events, themes and adjustable rendering quality",
-          "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.WorldMapPage",
-          "Title": "World Map",
-          "Subtitle": "An interactive Win2D world map with country selection, hover tooltips, pan, zoom and customizable borders",
-          "ImagePath": "ms-appx:///Assets/Fluent/Canvas.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.FlightStatusCardPage",
-          "Title": "Flight Status Card",
-          "Subtitle": "A flight progress card with dot-matrix airport codes, an animated progress track and a layout that adapts to its size",
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressBar.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.PlayStationParticlesPage",
@@ -1512,10 +1476,10 @@
           "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.StatusMarkPage",
-          "Title": "Status Mark",
-          "Subtitle": "Task status glyph that morphs from a dashed ring to a spinning or progress arc, then a closed ring with a check or cross.",
-          "ImagePath": "ms-appx:///Assets/Fluent/ProgressRing.png"
+          "UniqueId": "DevWinUIGallery.Views.BorderBeamPage",
+          "Title": "Border Beam",
+          "Subtitle": "A glowing beam of light that travels around the border of an element",
+          "ImagePath": "ms-appx:///Assets/Fluent/RevealFocus.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.BlinkingSquaresPage",
@@ -1530,118 +1494,10 @@
           "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
         },
         {
-          "UniqueId": "DevWinUIGallery.Views.BetterLyricPage",
-          "Title": "Better Lyric",
-          "Subtitle": "An elegant and deeply customizable lyrics visualizer",
-          "ImagePath": "ms-appx:///Assets/Fluent/BetterLyric.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.MorphingAnimationPage",
-          "Title": "Morphing Animation",
-          "Subtitle": "Change a geometry with animation to a different geometry",
-          "ImagePath": "ms-appx:///Assets/Fluent/ConnectedAnimation.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.AnimationPathPage",
-          "Title": "Animation Path",
-          "Subtitle": "Achieve a fixed path animation effect",
-          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.LiveGraphPage",
-          "Title": "Live Graph",
-          "Subtitle": "Draw Live/Static Graph",
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.AudioWavePage",
-          "Title": "Audio Wave",
-          "Subtitle": "Audio visualizer",
-          "ImagePath": "ms-appx:///Assets/Fluent/Spectrum.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SpectrumVisualizerPage",
-          "Title": "Spectrum Visualizer",
-          "Subtitle": "Lightweight real-time audio visualizer capturing system or mic input, displaying dynamic waveforms and spectrum effects.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Spectrum.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.AnimatedTextBlockPage",
-          "Title": "Animated TextBlock",
-          "Subtitle": "A TextBlock control which animates the text with customizable effects.",
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.BlendedImagePage",
-          "Title": "Blended Image",
-          "Subtitle": "Create a dynamic blend of two images.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.CountdownPage",
-          "Title": "Countdown",
-          "Subtitle": "Countdown is a circular animated timer with customizable border, gradient background, and center text showing remaining seconds or a label.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Countdown.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.CircleIconPage",
-          "Title": "Circle Icon",
-          "Subtitle": "CircleIcon is a circular control with customizable border, gradient background, and optional content.",
-          "ImagePath": "ms-appx:///Assets/Fluent/InfoBadge.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.SpeedGraphPage",
-          "Title": "Speed Graph",
-          "Subtitle": "A dynamic, animated graph control inspired by the Windows 11 copy dialog.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Graph.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.ConfettiCannonPage",
-          "Title": "Confetti Cannon",
-          "Subtitle": "A control that generates animated confetti particles, creating celebratory or festive visual effects.",
-          "ImagePath": "ms-appx:///Assets/Fluent/Confetti.png"
-        },
-        {
           "UniqueId": "DevWinUIGallery.Views.HatchPage",
           "Title": "Hatch",
           "Subtitle": "A utility or control that applies patterned fills, such as lines or crosshatches.",
           "ImagePath": "ms-appx:///Assets/Fluent/Grid.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.TiledImageBrushPage",
-          "Title": "Tiled ImageBrush",
-          "Subtitle": "Tiled ImageBrush",
-          "ImagePath": "ms-appx:///Assets/Fluent/GridView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.OutlineTextControlPage",
-          "Title": "Outline Text Control",
-          "Subtitle": "Outline Text Control",
-          "ImagePath": "ms-appx:///Assets/Fluent/TextBlock.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.WatermarkPage",
-          "Title": "Watermark",
-          "Subtitle": "Watermark a Text or Image",
-          "ImagePath": "ms-appx:///Assets/Fluent/ListView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.TextMorphEffectPage",
-          "Title": "Text Morph Effect",
-          "Subtitle": "Text Morhp Effect",
-          "ImagePath": "ms-appx:///Assets/Fluent/ConnectedAnimation.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.TextGlitchEffectPage",
-          "Title": "Text Glitch Effect",
-          "Subtitle": "Text Glitch Effect",
-          "ImagePath": "ms-appx:///Assets/Fluent/SwipeControl.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.TextBlockStrokeViewPage",
-          "Title": "TextBlock Stroke View",
-          "Subtitle": "TextBlock Stroke View",
-          "ImagePath": "ms-appx:///Assets/Fluent/AutoSuggestBox.png"
         },
         {
           "UniqueId": "DevWinUIGallery.Views.ParticlePage",
@@ -1666,22 +1522,236 @@
           "Title": "Gooey",
           "Subtitle": "Gooey",
           "ImagePath": "ms-appx:///Assets/Fluent/ParallaxView.png"
-        },
-        {
-          "UniqueId": "DevWinUIGallery.Views.BorderBeamPage",
-          "Title": "Border Beam",
-          "Subtitle": "A glowing beam of light that travels around the border of an element",
-          "ImagePath": "ms-appx:///Assets/Fluent/RevealFocus.png"
         }
       ]
     },
     {
-      "UniqueId": "LandingPages",
+      "UniqueId": "Motion",
       "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
-      "Title": "LandingPages",
-      "SecondaryTitle": "",
-      "ImagePath": "ms-appx:///Assets/Fluent/dataGrid.png",
+      "Title": "Motion",
+      "ImagePath": "ms-appx:///Assets/Fluent/EasingFunction.png",
       "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.EyeTrackingPage",
+          "Title": "Eye Tracking",
+          "Subtitle": "Animated eyes that follow the pointer, blink and react in realistic, cartoon, minimal or cyber styles",
+          "ImagePath": "ms-appx:///Assets/Fluent/Image.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.FizzyCoverPage",
+          "Title": "Fizzy Cover",
+          "Subtitle": "A control that starts to fizz as your pointer approaches, then floods with rising particles and inverts on hover.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Particle.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ParallaxTiltPage",
+          "Title": "Parallax Tilt",
+          "Subtitle": "Parallax Effect",
+          "ImagePath": "ms-appx:///Assets/Fluent/ParallaxView.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.MotionPage",
+          "Title": "Motion Wall",
+          "Subtitle": "A perspective wall of moving lanes of image and text tiles",
+          "ImagePath": "ms-appx:///Assets/Fluent/ItemsRepeater.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.DepthLayerViewPage",
+          "Title": "Depth Layer View",
+          "Subtitle": "Depth Layer View",
+          "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ColorSlideControlPage",
+          "Title": "Color Slide Control",
+          "Subtitle": "Use Visuals and Animations to create a color slide effect during page or state transitions.",
+          "ImagePath": "ms-appx:///Assets/Fluent/PageTransition.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ColorBloomControlPage",
+          "Title": "Color Bloom Control",
+          "Subtitle": "Use Visuals and Animations to create a color bloom effect during page or state transitions.",
+          "ImagePath": "ms-appx:///Assets/Fluent/PageTransition.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.PerspectiveZoomPage",
+          "Title": "Perspective Zoom",
+          "Subtitle": "Zoom With Perspective.",
+          "ImagePath": "ms-appx:///Assets/Fluent/IconElement.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.CompositionAnimationControllerPage",
+          "Title": "Composition Animation Controller",
+          "Subtitle": "Play, pause, speed up, slow down, or scrub your animation with the CompositionAnimationController API",
+          "ImagePath": "ms-appx:///Assets/Fluent/commandBar.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.MorphingAnimationPage",
+          "Title": "Morphing Animation",
+          "Subtitle": "Change a geometry with animation to a different geometry",
+          "ImagePath": "ms-appx:///Assets/Fluent/ConnectedAnimation.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.AnimationPathPage",
+          "Title": "Animation Path",
+          "Subtitle": "Achieve a fixed path animation effect",
+          "ImagePath": "ms-appx:///Assets/Fluent/Line.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ConfettiCannonPage",
+          "Title": "Confetti Cannon",
+          "Subtitle": "A control that generates animated confetti particles, creating celebratory or festive visual effects.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Confetti.png"
+        }
+      ]
+    },
+    {
+      "UniqueId": "System",
+      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
+      "Title": "System",
+      "ImagePath": "ms-appx:///Assets/Fluent/Extensions.png",
+      "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.ScreenRulerPage",
+          "Title": "Screen Ruler",
+          "Subtitle": "Measure anything on screen, including other apps, with bounds and spacing modes",
+          "IsNew": true,
+          "ImagePath": "ms-appx:///Assets/Fluent/InkToolbar.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.MaterialAttachPage",
+          "Title": "Material Attach",
+          "Subtitle": "Use Acrylic Background for Some controls",
+          "ImagePath": "ms-appx:///Assets/Fluent/Acrylic.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.PasswordGeneratorPage",
+          "Title": "Password Generator",
+          "Subtitle": "Creating strong and customizable passwords",
+          "ImagePath": "ms-appx:///Assets/Fluent/PasswordBox.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.NTPClientPage",
+          "Title": "NTP Client",
+          "Subtitle": "Querying NTP servers to retrieve accurate network time",
+          "ImagePath": "ms-appx:///Assets/Fluent/Clock.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.MenuFlyoutSecondaryMenuPage",
+          "Title": "MenuFlyout Attach",
+          "Subtitle": "Provides attached properties and behavior extensions for to support a customizable secondary menu section.",
+          "ImagePath": "ms-appx:///Assets/Fluent/CommandBarFlyout.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SunTimesHelperPage",
+          "Title": "SunTimes Helper",
+          "Subtitle": "A helper class for calculating sunrise and sunset",
+          "ImagePath": "ms-appx:///Assets/Fluent/Sunny.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.PreviewKeyDownHelperPage",
+          "Title": "Preview Key Down Helper",
+          "Subtitle": "A helper that intercepts and processes keyboard input during the PreviewKeyDown stage",
+          "ImagePath": "ms-appx:///Assets/Fluent/TextBox.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.SemanticVersionPage",
+          "Title": "Semantic Version",
+          "Subtitle": "A helper class for parsing, comparing, and managing version numbers based on Semantic Versioning (MAJOR.MINOR.PATCH)",
+          "ImagePath": "ms-appx:///Assets/Fluent/Extensions.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ColorBrightnessPage",
+          "Title": "Color Brightness",
+          "Subtitle": "A utility for adjusting or evaluating the brightness level of colors, useful for theme adaptation and contrast handling.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Sunny.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.RelativeDatePage",
+          "Title": "Relative Date",
+          "Subtitle": "A helper that formats dates into human-readable relative strings (e.g., “just now”, “5 minutes ago”, “yesterday”).",
+          "ImagePath": "ms-appx:///Assets/Fluent/DatePicker.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.CommandPage",
+          "Title": "Delegate Command",
+          "Subtitle": "An ICommand implementation that binds actions and conditions to UI commands",
+          "ImagePath": "ms-appx:///Assets/Fluent/Triggers.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.CredentialHelperPage",
+          "Title": "Credential Helper",
+          "Subtitle": "A utility for securely storing, retrieving, and managing user credentials, simplifying authentication tasks in applications.",
+          "ImagePath": "ms-appx:///Assets/Fluent/ContentDialog.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.CompositionHelperPage",
+          "Title": "Composition Helper",
+          "Subtitle": "A utility class that simplifies working with Microsoft.Windows Composition APIs",
+          "ImagePath": "ms-appx:///Assets/Fluent/ImplicitTransition.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ValidationPage",
+          "Title": "Validation",
+          "Subtitle": "A helper for checking and enforcing data rules, ensuring input or properties meet required conditions before processing.",
+          "ImagePath": "ms-appx:///Assets/Fluent/InputValidation.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ExtensionPage",
+          "Title": "Extensions",
+          "Subtitle": "A utility class containing reusable extension methods that add functionality to existing types without modifying their original definitions.",
+          "ImagePath": "ms-appx:///Assets/Fluent/Extensions.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.ThemeManagerPage",
+          "Title": "Theme Service",
+          "Subtitle": "Change Application Theme and Material Easily",
+          "ImagePath": "ms-appx:///Assets/Fluent/RadialGradientBrush.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.CheckUpdatePage",
+          "Title": "Update Helper",
+          "Subtitle": "Check Application Update from Github",
+          "ImagePath": "ms-appx:///Assets/Fluent/Update.png"
+        }
+      ]
+    },
+    {
+      "UniqueId": "PagesAndSettings",
+      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
+      "Title": "Pages & settings",
+      "ImagePath": "ms-appx:///Assets/Fluent/Settings.png",
+      "Items": [
+        {
+          "UniqueId": "DevWinUIGallery.Views.HomePageHeaderPage",
+          "Title": "Home Page Header",
+          "Subtitle": "A control for displaying the main header section of a home page, typically including title, subtitle, and Image.",
+          "ImagePath": "ms-appx:///Assets/Fluent/CommandBarFlyout.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.OverviewPageHeaderPage",
+          "Title": "Overview Page Header",
+          "Subtitle": "Overview Page Header",
+          "ImagePath": "ms-appx:///Assets/Fluent/Viewbox.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.OutOfBoxPagePage",
+          "Title": "OutOfBoxPage",
+          "Subtitle": "A page displayed during the initial setup or first launch of an application, guiding users through onboarding, configuration, or feature introduction.",
+          "ImagePath": "ms-appx:///Assets/Fluent/dataGrid.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.OptionsPageControlPage",
+          "Title": "Options Page Control",
+          "Subtitle": "A page with options",
+          "ImagePath": "ms-appx:///Assets/Fluent/StackedNotificationsBehavior.png"
+        },
+        {
+          "UniqueId": "DevWinUIGallery.Views.StylesPage",
+          "Title": "Styles",
+          "Subtitle": "Styles",
+          "ImagePath": "ms-appx:///Assets/Fluent/InfoBadge.png"
+        },
         {
           "UniqueId": "DevWinUIGallery.Views.AllLandingsPage",
           "Title": "All Landing Page",
@@ -1693,15 +1763,7 @@
           "Title": "Home Landing Page",
           "Subtitle": "Show Simple Landing Page",
           "ImagePath": "ms-appx:///Assets/Fluent/SplitView.png"
-        }
-      ]
-    },
-    {
-      "UniqueId": "Settings Control",
-      "SectionId": "DevWinUIGallery.Views.DemoSectionPage",
-      "Title": "Settings Control",
-      "ImagePath": "ms-appx:///Assets/Fluent/StackPanel.png",
-      "Items": [
+        },
         {
           "UniqueId": "DevWinUIGallery.Views.SettingsGroup",
           "Title": "SettingsGroup Sample",
