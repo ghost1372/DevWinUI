@@ -176,10 +176,10 @@ dotnet add package DevWinUI.Shader
 ![FontPicker](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/FontPicker.gif)
 
 ### SpoilerBlock
-![SpoilerBlock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/SpoilerBlock.gif)
+![SpoilerBlock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SpoilerBlock.gif)
 
 ### SpoilerTextBlock
-![SpoilerTextBlock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/SpoilerTextBlock.gif)
+![SpoilerTextBlock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SpoilerTextBlock.gif)
 
 ### PatternBackground
 ![PatternBackground](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/PatternBackground.gif)
