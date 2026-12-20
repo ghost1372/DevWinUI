@@ -1,7 +1,8 @@
-﻿<Project>
+<Project>
   <ItemGroup>
     <CompilerVisibleProperty Include="StringsNamespace" />
     <CompilerVisibleProperty Include="NavigationMappingsNamespace" />
     <CompilerVisibleProperty Include="BreadcrumbMappingsNamespace" />
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="StringsClassName" />
   </ItemGroup>
 </Project>
