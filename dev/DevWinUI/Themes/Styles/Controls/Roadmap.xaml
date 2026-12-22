@@ -28,6 +28,29 @@
             <StaticResource x:Key="RoadmapSegmentCriticalBackground" ResourceKey="SystemFillColorCriticalBrush" />
         </ResourceDictionary>
 
+        <ResourceDictionary x:Key="Light">
+            <StaticResource x:Key="RoadmapForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="RoadmapAxisBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+            <StaticResource x:Key="RoadmapStemBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+            <StaticResource x:Key="RoadmapMarkerFillBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <StaticResource x:Key="RoadmapAccentBrush" ResourceKey="AccentFillColorDefaultBrush" />
+
+            <StaticResource x:Key="RoadmapItemForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="RoadmapItemHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="RoadmapItemBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+            <StaticResource x:Key="RoadmapItemBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+
+            <StaticResource x:Key="RoadmapLaneForeground" ResourceKey="TextFillColorSecondaryBrush" />
+
+            <StaticResource x:Key="RoadmapSegmentBackground" ResourceKey="ControlFillColorSecondaryBrush" />
+            <StaticResource x:Key="RoadmapSegmentForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="RoadmapSegmentToneForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="RoadmapSegmentAccentBackground" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="RoadmapSegmentSuccessBackground" ResourceKey="SystemFillColorSuccessBrush" />
+            <StaticResource x:Key="RoadmapSegmentCautionBackground" ResourceKey="SystemFillColorCautionBrush" />
+            <StaticResource x:Key="RoadmapSegmentCriticalBackground" ResourceKey="SystemFillColorCriticalBrush" />
+        </ResourceDictionary>
+
         <ResourceDictionary x:Key="HighContrast">
             <StaticResource x:Key="RoadmapForegroundBrush" ResourceKey="SystemColorWindowTextColorBrush" />
             <StaticResource x:Key="RoadmapAxisBrush" ResourceKey="SystemColorWindowTextColorBrush" />
