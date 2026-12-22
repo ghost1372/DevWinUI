@@ -178,13 +178,10 @@ public partial class LoadingIndicator : Control
 
     public string? GetLoadingIndicatorModeDescription(LoadingIndicatorMode value)
     {
-        return
-            value
-                .GetType()
-                .GetMember(value.ToString())
-                .FirstOrDefault()
-                ?.GetCustomAttribute<DescriptionAttribute>()
-                ?.Description;
+        return typeof(LoadingIndicatorMode)
+            .GetField(value.ToString())
+            ?.GetCustomAttribute<DescriptionAttribute>()
+            ?.Description;
     }
 
     private static (double Size, double Duration) Defaults(LoadingIndicatorMode type) => type switch
