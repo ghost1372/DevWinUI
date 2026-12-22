@@ -228,6 +228,13 @@ public partial class FileHelper
         return null;
     }
 
+    /// <summary>
+    /// <see cref="GetFileFromUri"/> as a WinRT stream, for callers that have no .NET <see cref="Stream"/>.
+    /// The caller closes it. Returns null when the file cannot be opened.
+    /// </summary>
+    public static Windows.Storage.Streams.IRandomAccessStream? GetRandomAccessStreamFromUri(Uri uri)
+        => GetFileFromUri(uri)?.AsRandomAccessStream();
+
     public static Stream? GetFileFromEmbededResourcesOrUri(Uri uri, Assembly? assembly = null)
     {
         var stream = assembly is null ? null : GetFileFromEmbededResources(assembly, uri);

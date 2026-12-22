@@ -35,7 +35,7 @@ public partial class CycleCollection<T> : IList<T>, INotifyCollectionChanged, IN
                 OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, e.NewItems!, e.NewStartingIndex));
                 break;
             case NotifyCollectionChangedAction.Move:
-                OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Move, e.OldItems!, e.OldStartingIndex, e.NewStartingIndex));
+                OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Move, e.OldItems!, e.NewStartingIndex, e.OldStartingIndex));
                 break;
             case NotifyCollectionChangedAction.Remove:
                 OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Remove, e.OldItems!, e.OldStartingIndex));
@@ -57,7 +57,7 @@ public partial class CycleCollection<T> : IList<T>, INotifyCollectionChanged, IN
                 OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, e.NewItems!, e.NewStartingIndex + headers.Count + ItemsCount));
                 break;
             case NotifyCollectionChangedAction.Move:
-                OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Move, e.OldItems!, e.OldStartingIndex + headers.Count + collection.Count, e.NewStartingIndex + headers.Count + collection.Count));
+                OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Move, e.OldItems!, e.NewStartingIndex + headers.Count + collection.Count, e.OldStartingIndex + headers.Count + collection.Count));
                 break;
             case NotifyCollectionChangedAction.Remove:
                 OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Remove, e.OldItems!, e.OldStartingIndex + headers.Count + ItemsCount));
@@ -254,8 +254,8 @@ public partial class CycleCollection<T> : IList<T>, INotifyCollectionChanged, IN
 
     public void Move(int oldIndex, int newIndex)
     {
+        // ItemsCollectionChanged raises the Move event (with converted indexes).
         collection.Move(ConvertToItemIndex(oldIndex), ConvertToItemIndex(newIndex));
-        OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Move, oldIndex, newIndex));
     }
 
     #region INotifyChanged
@@ -326,7 +326,7 @@ public partial class CycleCollection<T> : IList<T>, INotifyCollectionChanged, IN
                 OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, e.NewItems!, ConvertFromItemIndex(e.NewStartingIndex)));
                 break;
             case NotifyCollectionChangedAction.Move:
-                OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Move, e.OldItems!, ConvertFromItemIndex(e.OldStartingIndex), ConvertFromItemIndex(e.NewStartingIndex)));
+                OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Move, e.OldItems!, ConvertFromItemIndex(e.NewStartingIndex), ConvertFromItemIndex(e.OldStartingIndex)));
                 break;
             case NotifyCollectionChangedAction.Remove:
                 OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Remove, e.OldItems!, ConvertFromItemIndex(e.OldStartingIndex)));
