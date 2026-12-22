@@ -3178,6 +3178,23 @@ Themes\Styles\Controls\WorldMap.xaml
       <StaticResource x:Key="ReasoningSelectedBackground" ResourceKey="SubtleFillColorSecondaryBrush" />
       <StaticResource x:Key="ReasoningAddedForeground" ResourceKey="SystemFillColorSuccessBrush" />
       <StaticResource x:Key="ReasoningRemovedForeground" ResourceKey="SystemFillColorCriticalBrush" />
+      <StaticResource x:Key="RoadmapForegroundBrush" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="RoadmapAxisBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+      <StaticResource x:Key="RoadmapStemBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+      <StaticResource x:Key="RoadmapMarkerFillBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+      <StaticResource x:Key="RoadmapAccentBrush" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="RoadmapItemForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="RoadmapItemHeaderForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="RoadmapItemBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+      <StaticResource x:Key="RoadmapItemBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+      <StaticResource x:Key="RoadmapLaneForeground" ResourceKey="TextFillColorSecondaryBrush" />
+      <StaticResource x:Key="RoadmapSegmentBackground" ResourceKey="ControlFillColorSecondaryBrush" />
+      <StaticResource x:Key="RoadmapSegmentForeground" ResourceKey="TextFillColorPrimaryBrush" />
+      <StaticResource x:Key="RoadmapSegmentToneForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+      <StaticResource x:Key="RoadmapSegmentAccentBackground" ResourceKey="AccentFillColorDefaultBrush" />
+      <StaticResource x:Key="RoadmapSegmentSuccessBackground" ResourceKey="SystemFillColorSuccessBrush" />
+      <StaticResource x:Key="RoadmapSegmentCautionBackground" ResourceKey="SystemFillColorCautionBrush" />
+      <StaticResource x:Key="RoadmapSegmentCriticalBackground" ResourceKey="SystemFillColorCriticalBrush" />
       <SolidColorBrush x:Key="SankeyDiagramFocusBrush" Color="{ThemeResource SystemAccentColorDark1}" />
       <SolidColorBrush x:Key="SankeyDiagramSelectionBrush" Color="Transparent" />
       <SolidColorBrush x:Key="SankeyDiagramNodeStrokeBrush" Color="Transparent" />
@@ -31296,6 +31313,17 @@ Themes\Styles\Controls\WorldMap.xaml
                             <StaticResource x:Key="ListViewItemBackgroundSelectedPointerOver" ResourceKey="SystemControlTransparentBrush" />
                             <StaticResource x:Key="ListViewItemBackgroundSelectedPressed" ResourceKey="SystemControlTransparentBrush" />
                           </ResourceDictionary>
+                          <ResourceDictionary x:Key="Light">
+                            <StaticResource x:Key="ListViewItemBackgroundSelected" ResourceKey="SystemControlTransparentBrush" />
+                            <StaticResource x:Key="ListViewItemBackgroundSelectedPointerOver" ResourceKey="SystemControlTransparentBrush" />
+                            <StaticResource x:Key="ListViewItemBackgroundSelectedPressed" ResourceKey="SystemControlTransparentBrush" />
+                          </ResourceDictionary>
+                          <ResourceDictionary x:Key="HighContrast">
+                            <StaticResource x:Key="ListViewItemBackgroundSelected" ResourceKey="SystemColorHighlightColorBrush" />
+                            <StaticResource x:Key="ListViewItemBackgroundSelectedPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+                            <StaticResource x:Key="ListViewItemBackgroundSelectedPressed" ResourceKey="SystemColorHighlightColorBrush" />
+                            <StaticResource x:Key="ListViewItemForegroundSelected" ResourceKey="SystemColorHighlightTextColorBrush" />
+                          </ResourceDictionary>
                         </ResourceDictionary.ThemeDictionaries>
                       </ResourceDictionary>
                     </ListView.Resources>
@@ -31317,6 +31345,24 @@ Themes\Styles\Controls\WorldMap.xaml
                             <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
                             <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
                             <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                          </ResourceDictionary>
+                          <ResourceDictionary x:Key="Light">
+                            <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
+                            <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
+                            <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
+                            <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
+                            <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
+                            <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
+                            <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                          </ResourceDictionary>
+                          <ResourceDictionary x:Key="HighContrast">
+                            <StaticResource x:Key="TextControlBackground" ResourceKey="SystemColorWindowColorBrush" />
+                            <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="SystemColorWindowColorBrush" />
+                            <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="SystemColorWindowColorBrush" />
+                            <StaticResource x:Key="TextControlBorderBrush" ResourceKey="SystemColorWindowTextColorBrush" />
+                            <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="SystemColorHighlightColorBrush" />
+                            <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="SystemColorHighlightColorBrush" />
+                            <Thickness x:Key="TextControlBorderThemeThicknessFocused">2</Thickness>
                           </ResourceDictionary>
                         </ResourceDictionary.ThemeDictionaries>
                       </ResourceDictionary>
