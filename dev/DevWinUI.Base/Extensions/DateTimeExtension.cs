@@ -108,13 +108,7 @@ public static partial class DateTimeExtension
 
         public double DateDifference(PersianDateTime value) => (persianDateTime.DateTime - value.DateTime).TotalDays;
 
-        public DateTime ToGregorianDate()
-        {
-            GregorianCalendar gc = new GregorianCalendar();
-            return new DateTime(gc.GetYear(persianDateTime.DateTime), gc.GetMonth(persianDateTime.DateTime),
-                gc.GetDayOfMonth(persianDateTime.DateTime), gc.GetHour(persianDateTime.DateTime),
-                gc.GetMinute(persianDateTime.DateTime), gc.GetSecond(persianDateTime.DateTime),
-                new System.Globalization.PersianCalendar());
-        }
+        // PersianDateTime.DateTime already holds the Gregorian value.
+        public DateTime ToGregorianDate() => persianDateTime.DateTime;
     }
 }
