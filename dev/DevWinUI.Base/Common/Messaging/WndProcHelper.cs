@@ -30,7 +30,7 @@ public partial class WndProcHelper
     public void RegisterWndProc(NativeValues.WNDPROC wndProc)
     {
         newMainWindowWndProc = wndProc;
-        oldMainWindowWndProc = PInvoke.SetWindowLong(new HWND(Handle), Windows.Win32.UI.WindowsAndMessaging.WINDOW_LONG_PTR_INDEX.GWL_WNDPROC, (int)Marshal.GetFunctionPointerForDelegate(newMainWindowWndProc));
+        oldMainWindowWndProc = NativeMethods.SetWindowLong(Handle, (int)Windows.Win32.UI.WindowsAndMessaging.WINDOW_LONG_PTR_INDEX.GWL_WNDPROC, Marshal.GetFunctionPointerForDelegate(newMainWindowWndProc));
     }
 
     public void RegisterInputNonClientPointerSourceWndProc(NativeValues.WNDPROC wndProc)
@@ -43,7 +43,7 @@ public partial class WndProcHelper
             PInvoke.SetWindowLong(new HWND(Handle), Windows.Win32.UI.WindowsAndMessaging.WINDOW_LONG_PTR_INDEX.GWL_STYLE, (style & ~(int)NativeValues.WindowStyle.WS_SYSMENU));
 
             newInputNonClientPointerSourceWndProc = wndProc;
-            oldInputNonClientPointerSourceWndProc = PInvoke.SetWindowLong(inputNonClientPointerSourceHandle, Windows.Win32.UI.WindowsAndMessaging.WINDOW_LONG_PTR_INDEX.GWLP_WNDPROC, (int)Marshal.GetFunctionPointerForDelegate(newInputNonClientPointerSourceWndProc));
+            oldInputNonClientPointerSourceWndProc = NativeMethods.SetWindowLong((IntPtr)inputNonClientPointerSourceHandle, (int)Windows.Win32.UI.WindowsAndMessaging.WINDOW_LONG_PTR_INDEX.GWLP_WNDPROC, Marshal.GetFunctionPointerForDelegate(newInputNonClientPointerSourceWndProc));
         }
     }
 }
