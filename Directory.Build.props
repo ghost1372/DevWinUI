@@ -15,14 +15,14 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <LibraryMajorVersion>11</LibraryMajorVersion>
+    <LibraryMajorVersion>12</LibraryMajorVersion>
 
-    <DevWinUI_MinorVersion>2</DevWinUI_MinorVersion>
-    <DevWinUI_Base_MinorVersion>1</DevWinUI_Base_MinorVersion>
-    <DevWinUI_ContextMenu_MinorVersion>1</DevWinUI_ContextMenu_MinorVersion>
-    <DevWinUI_SourceGenerator_MinorVersion>3</DevWinUI_SourceGenerator_MinorVersion>
-    <DevWinUI_Shader_MinorVersion>1</DevWinUI_Shader_MinorVersion>
-    <DevWinUI_Gallery_MinorVersion>2</DevWinUI_Gallery_MinorVersion>
+    <DevWinUI_MinorVersion>0</DevWinUI_MinorVersion>
+    <DevWinUI_Base_MinorVersion>0</DevWinUI_Base_MinorVersion>
+    <DevWinUI_ContextMenu_MinorVersion>0</DevWinUI_ContextMenu_MinorVersion>
+    <DevWinUI_SourceGenerator_MinorVersion>0</DevWinUI_SourceGenerator_MinorVersion>
+    <DevWinUI_Shader_MinorVersion>0</DevWinUI_Shader_MinorVersion>
+    <DevWinUI_Gallery_MinorVersion>0</DevWinUI_Gallery_MinorVersion>
 
     <DevWinUI_PatchVersion>0</DevWinUI_PatchVersion>
     <DevWinUI_Base_PatchVersion>0</DevWinUI_Base_PatchVersion>
@@ -36,12 +36,12 @@
     <PreviewBuildSuffix Condition="'$(IsPreviewBuild)' == 'true'">$(PreviewLabel)</PreviewBuildSuffix>
 
     <XAMLToolsVersion>1.0.0-alpha.189</XAMLToolsVersion>
-    <CsWin32Version>0.3.371</CsWin32Version>
+    <CsWin32Version>0.3.382</CsWin32Version>
     <Win2dVersion>1.4.0</Win2dVersion>
     <ComputeSharpVersion>3.2.0</ComputeSharpVersion>
     <WASDKWinUIVersion>2.3.6</WASDKWinUIVersion>
     <BuildToolsMSIXVersion>1.7.261119100</BuildToolsMSIXVersion>
-    <DevWinUISourceGeneratorVersion>11.2.0</DevWinUISourceGeneratorVersion>
+    <DevWinUISourceGeneratorVersion>11.3.0</DevWinUISourceGeneratorVersion>
   </PropertyGroup>
 
   <PropertyGroup>
