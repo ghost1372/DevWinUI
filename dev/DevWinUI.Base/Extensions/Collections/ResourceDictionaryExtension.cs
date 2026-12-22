@@ -30,6 +30,16 @@ public static partial class ResourceDictionaryExtension
                 dictionaries.Insert(index, item);
         }
 
+        /// <summary><see cref="RemoveAll{T}"/> with the type given at run time.</summary>
+        public void RemoveAll(Type type)
+        {
+            for (int i = dictionaries.Count - 1; i >= 0; i--)
+            {
+                if (type.IsInstanceOfType(dictionaries[i]))
+                    dictionaries.RemoveAt(i);
+            }
+        }
+
         public void RemoveAll<T>() where T : ResourceDictionary
         {
             for (int i = dictionaries.Count - 1; i >= 0; i--)
@@ -93,6 +103,16 @@ public static partial class ResourceDictionaryExtension
                 dictionaries[index] = item;
             else
                 dictionaries.Insert(index, item);
+        }
+
+        /// <summary><see cref="RemoveAll{T}"/> with the type given at run time.</summary>
+        public void RemoveAll(Type type)
+        {
+            for (int i = dictionaries.Count - 1; i >= 0; i--)
+            {
+                if (type.IsInstanceOfType(dictionaries[i]))
+                    dictionaries.RemoveAt(i);
+            }
         }
 
         public void RemoveAll<T>() where T : ResourceDictionary
