@@ -27,7 +27,7 @@ public static partial class NativeMethods
     [LibraryImport(ExternDll.UxTheme, EntryPoint = "#135", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
     public static partial int SetPreferredAppMode(PreferredAppMode preferredAppMode);
 
-    [LibraryImport(ExternDll.User32)]
+    [LibraryImport(ExternDll.User32, EntryPoint = "CallWindowProcW")]
     internal static partial IntPtr CallWindowProc(IntPtr lpPrevWndFunc, IntPtr hWnd, WindowMessage Msg, IntPtr wParam, IntPtr lParam);
 
     [DllImport(ExternDll.User32)]
