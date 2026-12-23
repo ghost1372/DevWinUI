@@ -20,6 +20,7 @@ public partial class ChipGroup
         _input.TextChanged += OnInputTextChanged;
         _input.QuerySubmitted += OnInputQuerySubmitted;
         _input.PreviewKeyDown += OnInputPreviewKeyDown;
+        _input.LostFocus += OnInputLostFocus;
         UpdateInputVisibility();
     }
 
@@ -33,8 +34,31 @@ public partial class ChipGroup
         _input.TextChanged -= OnInputTextChanged;
         _input.QuerySubmitted -= OnInputQuerySubmitted;
         _input.PreviewKeyDown -= OnInputPreviewKeyDown;
+        _input.LostFocus -= OnInputLostFocus;
     }
+    private void OnInputLostFocus(object sender, RoutedEventArgs e)
+    {
+        if (!SubmitOnLostFocus || _input is null || XamlRoot is null)
+        {
+            return;
+        }
 
+        if (e.OriginalSource is Microsoft.UI.Xaml.Controls.TextBox { ContextFlyout.IsOpen: true } or Microsoft.UI.Xaml.Controls.TextBox { SelectionFlyout.IsOpen: true })
+        {
+            return;
+        }
+
+        if (_input.IsSuggestionListOpen && FocusManager.GetFocusedElement(XamlRoot) is Microsoft.UI.Xaml.Controls.Primitives.SelectorItem)
+        {
+            return;
+        }
+
+        if (TrySubmit(_input.Text))
+        {
+            _input.Text = string.Empty;
+            _input.ItemsSource = null;
+        }
+    }
     private void UpdateInputVisibility()
     {
         if (_input is null)

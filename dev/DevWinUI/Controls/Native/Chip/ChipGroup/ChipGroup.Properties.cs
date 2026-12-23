@@ -2,6 +2,14 @@
 
 public partial class ChipGroup
 {
+    public bool SubmitOnLostFocus
+    {
+        get { return (bool)GetValue(SubmitOnLostFocusProperty); }
+        set { SetValue(SubmitOnLostFocusProperty, value); }
+    }
+
+    public static readonly DependencyProperty SubmitOnLostFocusProperty =
+        DependencyProperty.Register(nameof(SubmitOnLostFocus), typeof(bool), typeof(ChipGroup), new PropertyMetadata(false));
     public bool IsWrapping
     {
         get { return (bool)GetValue(IsWrappingProperty); }
