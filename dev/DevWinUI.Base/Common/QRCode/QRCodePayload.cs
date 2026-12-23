@@ -434,6 +434,55 @@ public static partial class QRCodePayload
     }
 
     /// <summary>
+    /// Creates a Nano (XNO) payment URI, as described in the Nano integration guide
+    /// (https://docs.nano.org/integration-guides/the-basics/#uri-and-qr-code-standards).
+    /// </summary>
+    /// <param name="address">The Nano address (nano_...).</param>
+    /// <param name="amountRaw">The amount in raw, the smallest unit (1 XNO = 10^30 raw).</param>
+    /// <param name="label">A label for the address (e.g., recipient name).</param>
+    /// <param name="message">A message describing the transaction.</param>
+    /// <returns>A string formatted as a Nano payment URI.</returns>
+    public static string Nano(string address, System.Numerics.BigInteger? amountRaw = null, string? label = null, string? message = null)
+    {
+        ArgumentNullException.ThrowIfNull(address);
+
+        if (amountRaw is not null && amountRaw.Value.Sign < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(amountRaw), amountRaw, "The amount cannot be negative.");
+        }
+
+        var sb = new StringBuilder();
+        sb.Append("nano:");
+        sb.Append(address);
+
+        var separator = '?';
+        if (amountRaw is not null)
+        {
+            sb.Append(separator);
+            sb.Append("amount=");
+            sb.Append(amountRaw.Value.ToString(CultureInfo.InvariantCulture));
+            separator = '&';
+        }
+
+        if (label is not null)
+        {
+            sb.Append(separator);
+            sb.Append("label=");
+            sb.Append(Uri.EscapeDataString(label));
+            separator = '&';
+        }
+
+        if (message is not null)
+        {
+            sb.Append(separator);
+            sb.Append("message=");
+            sb.Append(Uri.EscapeDataString(message));
+        }
+
+        return sb.ToString();
+    }
+
+    /// <summary>
     /// Creates an EPC QR code payload for SEPA credit transfers (European Payments Council standard EPC069-12).
     /// </summary>
     /// <param name="beneficiaryName">The name of the beneficiary (max 70 characters).</param>
