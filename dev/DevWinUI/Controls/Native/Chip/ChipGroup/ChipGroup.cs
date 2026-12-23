@@ -130,7 +130,15 @@ public partial class ChipGroup : ItemsControl
 
     internal void RaiseChipRemoveRequested(ChipRemoveRequestedEventArgs args)
     {
+        FindOwner(args.Chip, out var container);
+        var index = RemoveOnRequest && CanModifyItems ? IndexFromContainer(container) : -1;
+
         ChipRemoveRequested?.Invoke(this, args);
+
+        if (index >= 0 && index < Items.Count && Equals(Items[index], args.Item))
+        {
+            RemoveItemAt(index);
+        }
     }
 
     internal void RaiseChipClick(ChipClickEventArgs args)

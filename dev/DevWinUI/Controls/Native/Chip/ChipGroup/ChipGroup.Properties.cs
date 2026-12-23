@@ -2,6 +2,15 @@
 
 public partial class ChipGroup
 {
+    public bool RemoveOnRequest
+    {
+        get { return (bool)GetValue(RemoveOnRequestProperty); }
+        set { SetValue(RemoveOnRequestProperty, value); }
+    }
+
+    public static readonly DependencyProperty RemoveOnRequestProperty =
+        DependencyProperty.Register(nameof(RemoveOnRequest), typeof(bool), typeof(ChipGroup), new PropertyMetadata(false));
+
     public bool SubmitOnLostFocus
     {
         get { return (bool)GetValue(SubmitOnLostFocusProperty); }
