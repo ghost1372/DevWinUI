@@ -73,7 +73,9 @@ Make sure to also check out the Gallery App, our interactive sample experience s
 ![DevWinUI](https://raw.githubusercontent.com/Ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/GalleryApp.png)
 
 
-https://github.com/user-attachments/assets/fc96f8a2-88b6-48cd-ad03-ce7b94ee6b61
+
+https://github.com/user-attachments/assets/3e4cfddc-6417-481d-a026-bce1ee58c5db
+
 
 
 ## 💻 DevWinUI.Base
