@@ -63,7 +63,7 @@
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
-    <Thickness x:Key="SelectorBarSegmentedPadding">-1</Thickness>
+    <Thickness x:Key="SelectorBarSegmentedPadding">0</Thickness>
     <Thickness x:Key="SelectorBarSegmentedItemPadding">12,5,12,2</Thickness>
     <Thickness x:Key="SelectorBarSegmentedItemVerticalPadding">12,5,12,5</Thickness>
     <Thickness x:Key="SelectorBarLeftItemHoverMargin">3, 3, 1, 3</Thickness>
@@ -96,12 +96,15 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:SelectorBarSegmented">
-                    <Grid HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" ColumnDefinitions="Auto" CornerRadius="{TemplateBinding CornerRadius}" RowDefinitions="Auto">
+                    <Grid HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Background="{TemplateBinding Background}" ColumnDefinitions="Auto" CornerRadius="{TemplateBinding CornerRadius}" RowDefinitions="Auto">
                         <Grid.ChildrenTransitions>
                             <TransitionCollection>
                                 <RepositionThemeTransition />
                             </TransitionCollection>
                         </Grid.ChildrenTransitions>
+
+                        <!--  Border sits behind the items so they can overlap it without negative Padding (layout cycle, see issue #269)  -->
+                        <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" />
 
                         <ItemsView x:Name="PART_ItemsView" MaxWidth="{TemplateBinding MaxWidth}" MaxHeight="{TemplateBinding MaxHeight}" Padding="{TemplateBinding Padding}" ItemsSource="{TemplateBinding Items}" SelectionMode="{TemplateBinding SelectionMode}" TabNavigation="{TemplateBinding TabNavigation}">
                             <ItemsView.Layout>
