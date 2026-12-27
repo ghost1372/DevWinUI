@@ -70,6 +70,9 @@ public partial class DigitalSegment : Control
         while (Digits.Count > count)
             Digits.RemoveAt(Digits.Count - 1);
 
+        // XAML crashes laying out the Viewbox around a repeater that has no items, so leave it out until there is a symbol.
+        repeater.Visibility = Digits.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+
         // Only rebuild the scroll buffer when its inputs changed.
         if (scrollBufferSymbols != Digits.Count || !string.Equals(scrollBufferText, text, StringComparison.Ordinal))
         {
