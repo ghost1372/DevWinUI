@@ -64,7 +64,9 @@ public partial class BreadcrumbBar : Control
 
 		_itemsRepeater.ElementPrepared += ItemsRepeater_ElementPrepared;
 		_itemsRepeater.ElementClearing += ItemsRepeater_ElementClearing;
-		_itemsRepeater.ItemsSourceView.CollectionChanged += ItemsSourceView_CollectionChanged;
+		// There is no view until ItemsSource has a value.
+		if (_itemsRepeater.ItemsSourceView is { } view)
+			view.CollectionChanged += ItemsSourceView_CollectionChanged;
 	}
 
 	internal protected virtual void RaiseItemClickedEvent(BreadcrumbBarItem item, PointerRoutedEventArgs? pointerRoutedEventArgs = null)

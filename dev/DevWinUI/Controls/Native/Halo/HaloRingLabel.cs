@@ -1,7 +1,9 @@
 ﻿using Microsoft.UI.Xaml.Shapes;
 
 namespace DevWinUI;
-
+#if NET10_0_OR_GREATER
+[WinRT.GeneratedBindableCustomProperty]
+#endif
 public partial class HaloRingLabel : HaloChain
 {
     public string Text
