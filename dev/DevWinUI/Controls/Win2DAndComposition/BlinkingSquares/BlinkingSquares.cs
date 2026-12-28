@@ -4,6 +4,8 @@ public sealed partial class BlinkingSquares : Control
 {
     private const string PartDrawingCanvas = "PART_DrawingCanvas";
     private const double TwoPi = Math.PI * 2;
+    private const double FallbackWidth = 300;
+    private const double FallbackHeight = 200;
     private readonly List<Cell> _cells = [];
     private CanvasAnimatedControl? _drawingCanvas;
     private CancellationTokenSource? _resizeCancellation;
@@ -18,6 +20,18 @@ public sealed partial class BlinkingSquares : Control
         SizeChanged += OnSizeChanged;
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
+    }
+
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        // Still measure the template so the canvas takes part in layout.
+        base.MeasureOverride(availableSize);
+
+        // The canvas has no natural size, so claim the available space.
+        // Use a fallback where the parent offers unlimited space (StackPanel, Auto row, Canvas, ScrollViewer).
+        return new Size(
+            double.IsInfinity(availableSize.Width) ? FallbackWidth : availableSize.Width,
+            double.IsInfinity(availableSize.Height) ? FallbackHeight : availableSize.Height);
     }
 
     public BlinkingSquaresDirection Direction
