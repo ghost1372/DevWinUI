@@ -12,6 +12,7 @@ DeleteObject
 DestroyWindow
 DragDetect
 DwmGetWindowAttribute
+DwmSetWindowAttribute
 GetAsyncKeyState
 GetClientRect
 GetCursorPos
@@ -19,6 +20,7 @@ GetCursorPos
 GetDC
 GetDIBits
 GetDpiForMonitor
+GetDpiForWindow
 GetForegroundWindow
 GetForegroundWindow
 GetKeyboardLayout

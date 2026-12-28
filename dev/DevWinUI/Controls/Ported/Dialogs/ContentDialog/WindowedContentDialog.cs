@@ -1,8 +1,8 @@
 ﻿// https://github.com/SuGar0218/SuGarToolkit.WinUI3
 
 using System.Windows.Input;
-using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml.Markup;
+using AppWindow = Microsoft.UI.Windowing.AppWindow;
 
 namespace DevWinUI;
 
@@ -20,7 +20,7 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     public object? Header
     {
-        get => (object?)GetValue(HeaderProperty);
+        get => (object?) GetValue(HeaderProperty);
         set => SetValue(HeaderProperty, value);
     }
 
@@ -33,12 +33,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnHeaderChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.Header = e.NewValue;
+        ((WindowedContentDialog) d)._view.Header = e.NewValue;
     }
 
     public DataTemplate? HeaderTemplate
     {
-        get => (DataTemplate?)GetValue(HeaderTemplateProperty);
+        get => (DataTemplate?) GetValue(HeaderTemplateProperty);
         set => SetValue(HeaderTemplateProperty, value);
     }
 
@@ -51,12 +51,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnHeaderTemplateChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.HeaderTemplate = (DataTemplate?)e.NewValue;
+        ((WindowedContentDialog) d)._view.HeaderTemplate = (DataTemplate?) e.NewValue;
     }
 
     public object? Content
     {
-        get => (object?)GetValue(ContentProperty);
+        get => (object?) GetValue(ContentProperty);
         set => SetValue(ContentProperty, value);
     }
 
@@ -69,12 +69,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnContentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.Content = e.NewValue;
+        ((WindowedContentDialog) d)._view.Content = e.NewValue;
     }
 
     public DataTemplate? ContentTemplate
     {
-        get => (DataTemplate?)GetValue(ContentTemplateProperty);
+        get => (DataTemplate?) GetValue(ContentTemplateProperty);
         set => SetValue(ContentTemplateProperty, value);
     }
 
@@ -87,12 +87,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnContentTemplateChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.ContentTemplate = (DataTemplate?)e.NewValue;
+        ((WindowedContentDialog) d)._view.ContentTemplate = (DataTemplate?) e.NewValue;
     }
 
     public object? PrimaryButtonContent
     {
-        get => (object?)GetValue(PrimaryButtonContentProperty);
+        get => (object?) GetValue(PrimaryButtonContentProperty);
         set => SetValue(PrimaryButtonContentProperty, value);
     }
 
@@ -105,12 +105,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnPrimaryButtonContentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.PrimaryButtonContent = e.NewValue;
+        ((WindowedContentDialog) d)._view.PrimaryButtonContent = e.NewValue;
     }
 
     public DataTemplate? PrimaryButtonTemplate
     {
-        get => (DataTemplate?)GetValue(PrimaryButtonTemplateProperty);
+        get => (DataTemplate?) GetValue(PrimaryButtonTemplateProperty);
         set => SetValue(PrimaryButtonTemplateProperty, value);
     }
 
@@ -123,7 +123,7 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     public object? SecondaryButtonContent
     {
-        get => (object?)GetValue(SecondaryButtonContentProperty);
+        get => (object?) GetValue(SecondaryButtonContentProperty);
         set => SetValue(SecondaryButtonContentProperty, value);
     }
 
@@ -136,12 +136,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnSecondaryButtonContentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.SecondaryButtonContent = e.NewValue;
+        ((WindowedContentDialog) d)._view.SecondaryButtonContent = e.NewValue;
     }
 
     public DataTemplate? SecondaryButtonTemplate
     {
-        get => (DataTemplate?)GetValue(SecondaryButtonTemplateProperty);
+        get => (DataTemplate?) GetValue(SecondaryButtonTemplateProperty);
         set => SetValue(SecondaryButtonTemplateProperty, value);
     }
 
@@ -154,12 +154,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnSecondaryButtonTemplateChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.SecondaryButtonTemplate = (DataTemplate?)e.NewValue;
+        ((WindowedContentDialog) d)._view.SecondaryButtonTemplate = (DataTemplate?) e.NewValue;
     }
 
     public object? CloseButtonContent
     {
-        get => (object?)GetValue(CloseButtonContentProperty);
+        get => (object?) GetValue(CloseButtonContentProperty);
         set => SetValue(CloseButtonContentProperty, value);
     }
 
@@ -172,12 +172,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnCloseButtonContentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.CloseButtonContent = e.NewValue;
+        ((WindowedContentDialog) d)._view.CloseButtonContent = e.NewValue;
     }
 
     public DataTemplate? CloseButtonTemplate
     {
-        get => (DataTemplate?)GetValue(CloseButtonTemplateProperty);
+        get => (DataTemplate?) GetValue(CloseButtonTemplateProperty);
         set => SetValue(CloseButtonTemplateProperty, value);
     }
 
@@ -190,12 +190,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnCloseButtonTemplateChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.CloseButtonTemplate = (DataTemplate?)e.NewValue;
+        ((WindowedContentDialog) d)._view.CloseButtonTemplate = (DataTemplate?) e.NewValue;
     }
 
     public ICommand? PrimaryButtonCommand
     {
-        get => (ICommand?)GetValue(PrimaryButtonCommandProperty);
+        get => (ICommand?) GetValue(PrimaryButtonCommandProperty);
         set => SetValue(PrimaryButtonCommandProperty, value);
     }
 
@@ -208,12 +208,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnPrimaryButtonCommandChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.PrimaryButtonCommand = (ICommand?)e.NewValue;
+        ((WindowedContentDialog) d)._view.PrimaryButtonCommand = (ICommand?) e.NewValue;
     }
 
     public ICommand? SecondaryButtonCommand
     {
-        get => (ICommand?)GetValue(SecondaryButtonCommandProperty);
+        get => (ICommand?) GetValue(SecondaryButtonCommandProperty);
         set => SetValue(SecondaryButtonCommandProperty, value);
     }
 
@@ -226,12 +226,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnSecondaryButtonCommandChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.SecondaryButtonCommand = (ICommand?)e.NewValue;
+        ((WindowedContentDialog) d)._view.SecondaryButtonCommand = (ICommand?) e.NewValue;
     }
 
     public ICommand? CloseButtonCommand
     {
-        get => (ICommand?)GetValue(CloseButtonCommandProperty);
+        get => (ICommand?) GetValue(CloseButtonCommandProperty);
         set => SetValue(CloseButtonCommandProperty, value);
     }
 
@@ -244,12 +244,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnCloseButtonCommandChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.CloseButtonCommand = (ICommand?)e.NewValue;
+        ((WindowedContentDialog) d)._view.CloseButtonCommand = (ICommand?) e.NewValue;
     }
 
     public bool IsPrimaryButtonEnabled
     {
-        get => (bool)GetValue(IsPrimaryButtonEnabledProperty);
+        get => (bool) GetValue(IsPrimaryButtonEnabledProperty);
         set => SetValue(IsPrimaryButtonEnabledProperty, value);
     }
 
@@ -262,12 +262,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnIsPrimaryButtonEnabledChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.IsPrimaryButtonEnabled = (bool)e.NewValue;
+        ((WindowedContentDialog) d)._view.IsPrimaryButtonEnabled = (bool) e.NewValue;
     }
 
     public bool IsSecondaryButtonEnabled
     {
-        get => (bool)GetValue(IsSecondaryButtonEnabledProperty);
+        get => (bool) GetValue(IsSecondaryButtonEnabledProperty);
         set => SetValue(IsSecondaryButtonEnabledProperty, value);
     }
 
@@ -280,12 +280,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnIsSecondaryButtonEnabledChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.IsSecondaryButtonEnabled = (bool)e.NewValue;
+        ((WindowedContentDialog) d)._view.IsSecondaryButtonEnabled = (bool) e.NewValue;
     }
 
     public Orientation ButtonOrientation
     {
-        get => (Orientation)GetValue(ButtonOrientationProperty);
+        get => (Orientation) GetValue(ButtonOrientationProperty);
         set => SetValue(ButtonOrientationProperty, value);
     }
 
@@ -298,12 +298,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnButtonOrientationChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.ButtonOrientation = (Orientation)e.NewValue;
+        ((WindowedContentDialog) d)._view.ButtonOrientation = (Orientation) e.NewValue;
     }
 
     public Style? PrimaryButtonStyle
     {
-        get => (Style?)GetValue(PrimaryButtonStyleProperty);
+        get => (Style?) GetValue(PrimaryButtonStyleProperty);
         set => SetValue(PrimaryButtonStyleProperty, value);
     }
 
@@ -316,12 +316,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnPrimaryButtonStyleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.PrimaryButtonStyle = (Style?)e.NewValue;
+        ((WindowedContentDialog) d)._view.PrimaryButtonStyle = (Style?) e.NewValue;
     }
 
     public Style? SecondaryButtonStyle
     {
-        get => (Style?)GetValue(SecondaryButtonStyleProperty);
+        get => (Style?) GetValue(SecondaryButtonStyleProperty);
         set => SetValue(SecondaryButtonStyleProperty, value);
     }
 
@@ -334,12 +334,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnSecondaryButtonStyleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.SecondaryButtonStyle = (Style?)e.NewValue;
+        ((WindowedContentDialog) d)._view.SecondaryButtonStyle = (Style?) e.NewValue;
     }
 
     public Style? CloseButtonStyle
     {
-        get => (Style?)GetValue(CloseButtonStyleProperty);
+        get => (Style?) GetValue(CloseButtonStyleProperty);
         set => SetValue(CloseButtonStyleProperty, value);
     }
 
@@ -352,12 +352,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnCloseButtonStyleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.CloseButtonStyle = (Style?)e.NewValue;
+        ((WindowedContentDialog) d)._view.CloseButtonStyle = (Style?) e.NewValue;
     }
 
     public string? PrimaryButtonAccessKey
     {
-        get => (string?)GetValue(PrimaryButtonAccessKeyProperty);
+        get => (string?) GetValue(PrimaryButtonAccessKeyProperty);
         set => SetValue(PrimaryButtonAccessKeyProperty, value);
     }
 
@@ -370,12 +370,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnPrimaryButtonAccessKeyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.PrimaryButtonAccessKey = (string?)e.NewValue;
+        ((WindowedContentDialog) d)._view.PrimaryButtonAccessKey = (string?) e.NewValue;
     }
 
     public string? SecondaryButtonAccessKey
     {
-        get => (string?)GetValue(SecondaryButtonAccessKeyProperty);
+        get => (string?) GetValue(SecondaryButtonAccessKeyProperty);
         set => SetValue(SecondaryButtonAccessKeyProperty, value);
     }
 
@@ -388,12 +388,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnSecondaryButtonAccessKeyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.SecondaryButtonAccessKey = (string?)e.NewValue;
+        ((WindowedContentDialog) d)._view.SecondaryButtonAccessKey = (string?) e.NewValue;
     }
 
     public string? CloseButtonAccessKey
     {
-        get => (string?)GetValue(CloseButtonAccessKeyProperty);
+        get => (string?) GetValue(CloseButtonAccessKeyProperty);
         set => SetValue(CloseButtonAccessKeyProperty, value);
     }
 
@@ -406,12 +406,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnCloseButtonAccessKeyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.CloseButtonAccessKey = (string?)e.NewValue;
+        ((WindowedContentDialog) d)._view.CloseButtonAccessKey = (string?) e.NewValue;
     }
 
     public ContentDialogButton DefaultButton
     {
-        get => (ContentDialogButton)GetValue(DefaultButtonProperty);
+        get => (ContentDialogButton) GetValue(DefaultButtonProperty);
         set => SetValue(DefaultButtonProperty, value);
     }
 
@@ -424,12 +424,12 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private static void OnDefaultButtonChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        ((WindowedContentDialog)d)._view.DefaultButton = (ContentDialogButton)e.NewValue;
+        ((WindowedContentDialog) d)._view.DefaultButton = (ContentDialogButton) e.NewValue;
     }
 
     public SystemBackdrop? SystemBackdrop
     {
-        get => (SystemBackdrop?)GetValue(SystemBackdropProperty);
+        get => (SystemBackdrop?) GetValue(SystemBackdropProperty);
         set => SetValue(SystemBackdropProperty, value);
     }
 
@@ -466,8 +466,9 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
             MinHeight = MinHeight,
             MinWidth = MinWidth,
         };
+        var windowHandle = Win32Interop.GetWindowFromWindowId(_window.AppWindow.Id);
 
-        dragMoveHelper = new DragMoveHelper(_window.Window);
+        dragMoveHelper = new DragMoveHelper(windowHandle);
 
         if (CanDragMoveWindow)
         {
@@ -479,20 +480,19 @@ public partial class WindowedContentDialog : DependencyObject, IContentDialog, I
 
     private void OnPrimaryButtonClick(object? sender, EventArgs e)
     {
-        _window!.TryClose();
+        _window!.Close();
         PrimaryButtonClick?.Invoke(this, EventArgs.Empty);
     }
 
     private void OnSecondaryButtonClick(object? sender, EventArgs e)
     {
-        _window!.TryClose();
+        _window!.Close();
         SecondaryButtonClick?.Invoke(this, EventArgs.Empty);
     }
 
     private void OnCloseButtonClick(object? sender, EventArgs e)
     {
-        _window!.TryClose();
+        _window!.Close();
         CloseButtonClick?.Invoke(this, EventArgs.Empty);
     }
 }
-

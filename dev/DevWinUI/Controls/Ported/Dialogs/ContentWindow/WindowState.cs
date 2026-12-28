@@ -6,6 +6,5 @@ public enum WindowState
 {
     Normal,
     Minimized,
-    Maximized,
-    Closed
+    Maximized
 }

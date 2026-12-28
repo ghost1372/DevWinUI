@@ -19,7 +19,8 @@ public partial class MessageBox : DependencyObject
         _window.HasTitleBar = HasTitleBar;
         if (CanDragMoveWindow)
         {
-            new DragMoveHelper(_window.Window).SetDragMove(_view);
+            var windowHandle = Win32Interop.GetWindowFromWindowId(_window.AppWindow.Id);
+            new DragMoveHelper(windowHandle).SetDragMove(_view);
         }
         _view.ResultChanged += OnResultChanged;
     }
@@ -140,6 +141,6 @@ public partial class MessageBox : DependencyObject
 
     private void OnResultChanged(object? sender, EventArgs e)
     {
-        _window.TryClose();
+        _window.Close();
     }
 }

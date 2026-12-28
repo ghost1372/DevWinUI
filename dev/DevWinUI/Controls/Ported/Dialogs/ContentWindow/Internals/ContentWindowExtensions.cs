@@ -1,13 +1,13 @@
-﻿namespace DevWinUI;
+﻿using Microsoft.UI.Windowing;
+
+namespace DevWinUI;
 
 internal static partial class ContentWindowExtensions
 {
-    extension(Window window)
+    extension(AppWindow appWindow)
     {
-        public Color? BorderColor() => Win32DwmWindowAttributes.GetBorderColor(window.Handle());
-        public void BorderColor(Color? color) => Win32DwmWindowAttributes.SetBorderColor(window.Handle(), color);
-        public WindowCornerRoundness CornerRoundness() => Win32DwmWindowAttributes.GetCornerRoundness(window.Handle());
-        public void CornerRoundness(WindowCornerRoundness cornerRoundness) => Win32DwmWindowAttributes.SetCornerRoundness(window.Handle(), cornerRoundness);
-        private nint Handle() => WinRT.Interop.WindowNative.GetWindowHandle(window);
+        public void BorderColor(Color? color) => Win32DwmWindowAttributes.SetBorderColor(appWindow.Handle(), color);
+        public void CornerRoundness(WindowCornerRoundness cornerRoundness) => Win32DwmWindowAttributes.SetCornerRoundness(appWindow.Handle(), cornerRoundness);
+        private nint Handle() => Win32Interop.GetWindowFromWindowId(appWindow.Id);
     }
 }

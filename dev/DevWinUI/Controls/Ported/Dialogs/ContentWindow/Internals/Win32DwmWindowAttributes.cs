@@ -1,75 +1,29 @@
-﻿using System.Runtime.InteropServices;
+﻿using Windows.Win32;
+using Windows.Win32.Foundation;
+using Windows.Win32.Graphics.Dwm;
 
 namespace DevWinUI;
 
-internal unsafe partial class Win32DwmWindowAttributes
+internal partial class Win32DwmWindowAttributes
 {
-    public const uint DWMWA_BORDER_COLOR = 34;
-    public const uint DWMWA_WINDOW_CORNER_PREFERENCE = 33;
+    public static void SetBorderColor(nint hwnd, Color? color) => SetDwmColorAttribute(hwnd, DWMWINDOWATTRIBUTE.DWMWA_BORDER_COLOR, color);
+    public static void SetCornerRoundness(nint hwnd, WindowCornerRoundness cornerRoundness) => SetDwmIntAttribute(hwnd, DWMWINDOWATTRIBUTE.DWMWA_WINDOW_CORNER_PREFERENCE, (int) cornerRoundness);
 
-    [LibraryImport("dwmapi.dll")]
-    internal static partial int DwmGetWindowAttribute(nint hwnd, uint dwAttribute, void* pvAttribute, uint cbAttribute);
-
-    [LibraryImport("dwmapi.dll")]
-    internal static partial int DwmSetWindowAttribute(nint hwnd, uint dwAttribute, void* pvAttribute, uint cbAttribute);
-
-    public static unsafe Color? GetDwmColorAttribute(nint hwnd)
+    private static void SetDwmColorAttribute(nint hwnd, DWMWINDOWATTRIBUTE attribute, Color? color)
     {
-        Span<byte> bytes = stackalloc byte[4];
-
-        fixed (byte* pBytes = bytes)
+        if (color.HasValue)
         {
-            DwmGetWindowAttribute(hwnd, DWMWA_BORDER_COLOR, pBytes, (uint)bytes.Length);
-        }
-
-        if (bytes[0] == 0xFF &&
-            bytes[1] == 0xFF &&
-            bytes[2] == 0xFF &&
-            bytes[3] == 0xFF)
-        {
-            return null;
-        }
-
-        return Color.FromArgb(255, bytes[0], bytes[1], bytes[2]);
-    }
-
-    public static unsafe void SetDwmColorAttribute(nint hwnd, Color? color)
-    {
-        Span<byte> bytes = stackalloc byte[4];
-
-        if (color is Color value)
-        {
-            bytes[0] = value.R;
-            bytes[1] = value.G;
-            bytes[2] = value.B;
-            bytes[3] = 0;
+            Color value = color.Value;
+            PInvoke.DwmSetWindowAttribute(new HWND(hwnd), attribute, [value.R, value.G, value.B, 0]);
         }
         else
         {
-            bytes.Fill(0xFF);
-        }
-
-        fixed (byte* pBytes = bytes)
-        {
-            DwmSetWindowAttribute(hwnd, DWMWA_BORDER_COLOR, pBytes, (uint)bytes.Length);
+            PInvoke.DwmSetWindowAttribute(new HWND(hwnd), attribute, [byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue]);
         }
     }
-    public static int GetDwmIntAttribute(nint hwnd)
+
+    private static void SetDwmIntAttribute(nint hwnd, DWMWINDOWATTRIBUTE attribute, int value)
     {
-        int value = 0;
-
-        DwmGetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, &value, sizeof(int));
-
-        return value;
+        PInvoke.DwmSetWindowAttribute(new HWND(hwnd), attribute, BitConverter.GetBytes(value));
     }
-
-    public static void SetDwmIntAttribute(nint hwnd, int value)
-    {
-        DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, &value, sizeof(int));
-    }
-    public static Color? GetBorderColor(nint hwnd) => GetDwmColorAttribute(hwnd);
-    public static void SetBorderColor(nint hwnd, Color? color) => SetDwmColorAttribute(hwnd, color);
-
-    public static WindowCornerRoundness GetCornerRoundness(nint hwnd) => (WindowCornerRoundness)GetDwmIntAttribute(hwnd);
-    public static void SetCornerRoundness(nint hwnd, WindowCornerRoundness cornerRoundness) => SetDwmIntAttribute(hwnd, (int)cornerRoundness);
 }

@@ -11,7 +11,7 @@ public partial class ContentWindow
         set
         {
             _hasTitleBar = value;
-            (Window.AppWindow.Presenter as OverlappedPresenter)?.SetBorderAndTitleBar(true, value);
+            (AppWindow.Presenter as OverlappedPresenter)?.SetBorderAndTitleBar(true, value);
         }
     }
 }
